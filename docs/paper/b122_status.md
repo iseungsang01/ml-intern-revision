@@ -1,8 +1,8 @@
 # B122 neural PINN status
 
-running
+complete
 
 {
-  "phase": "V1_r2_k0_relaxation",
-  "child_pid": 20452
+  "all_pass": true,
+  "TEST_accessed": false
 }
