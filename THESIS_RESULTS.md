@@ -717,3 +717,18 @@ B119 COMPLETE / independently audited. One registered anchored residual LSTM eva
 ## B123 causal NBI memory neural experiment started
 
 2026-11-29. Prospective registration/source 26e5cd0 committed and pushed before actual data construction and updates. Four actual-TRAIN-prefix CUDA diagnostic instances passed finite backward, full/step/prefix/reset/save-load and independent NumPy GRU checks; fresh production raw_soft fit observed beyond25 validated epochs. The fixed16-fit four-design TRAIN/VAL queue runs hidden with full checkpoint recovery state, independent audit/publication and local completion/failure notification. No interim performance conclusion or TEST construction/scoring. Source: docs/paper/pinn_literature_design_20261129.md and ces_prediction/experiments/PREREGISTRATION_B123.md; private qualification/progress/one-start receipts data/.b123/. This is a causal physical-memory-input NN, not a thermal PDE PINN.
+
+
+## B123 causal NBI memory neural ablations
+
+B123 COMPLETE / independently audited:16 registered full-prefix GPU fits, all selected VAL outputs independently replayed with NumPy, real-time NBI convolution checks and paired intervals published in docs/paper/b123_causal_physics.json/md. No TEST constructed/scored. This is a causal NBI-memory neural model, not a thermal-field PDE PINN. Older PREPARED/RUNNING entries are historical.
+
+Source: docs/paper/b123_causal_physics.json. All four designs, matched positive GRUs, raw/filtered power crossed with soft/age-gated corrections. Descriptive aggregate points and within-design conditional intervals must be read together; no physical coefficient identification.
+
+filtered_hard: {"MSE_change_percent_vs_TRAIN_only_GP_fast": 24.293906550242838, "MSE_change_percent_vs_raw_soft": 14.53883094534647, "all_fits_converged": true, "descriptive_one_percent_help_gate": false, "mean_unit_rule_VAL_MSE_eV2": 60772.43227306419}
+
+filtered_soft: {"MSE_change_percent_vs_TRAIN_only_GP_fast": 8.317697726734941, "MSE_change_percent_vs_raw_soft": -0.1835020504680318, "all_fits_converged": true, "descriptive_one_percent_help_gate": false, "mean_unit_rule_VAL_MSE_eV2": 52961.00293067325}
+
+raw_hard: {"MSE_change_percent_vs_TRAIN_only_GP_fast": 20.41374202453181, "MSE_change_percent_vs_raw_soft": 10.963197022609506, "all_fits_converged": true, "descriptive_one_percent_help_gate": false, "mean_unit_rule_VAL_MSE_eV2": 58875.259335211435}
+
+raw_soft: {"MSE_change_percent_vs_TRAIN_only_GP_fast": 8.516828331826698, "MSE_change_percent_vs_raw_soft": 0.0, "all_fits_converged": true, "descriptive_one_percent_help_gate": false, "mean_unit_rule_VAL_MSE_eV2": 53058.36612044911}
