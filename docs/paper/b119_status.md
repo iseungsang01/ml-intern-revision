@@ -1,5 +1,11 @@
-# B119 stopped by author
+# B119 CPU finalization
 
-Author requested stop. No active owned queue/training processes were present: the workflow had already stopped on final numerical-audit failure. Scheduled task disabled; no automatic resume/retry. Latest validated checkpoint, best weights, readout and failure provenance preserved. Numerical results remain unpublished and unaudited.
+running
 
-Stop receipt: data/.b119/workflow/resume2/author_stop_resume2.json.
+{
+  "phase": "closeout",
+  "child_pid": 20716,
+  "deadline": 1795958778.444958
+}
+
+No training or prediction generation. Live: data/.b119/workflow/finalize3/status.json.

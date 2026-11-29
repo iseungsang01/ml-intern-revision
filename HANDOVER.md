@@ -1,5 +1,9 @@
 # 인수인계 문서 (2026-11-22)
 
+**B119 COMPLETE / independently audited. One registered anchored residual LSTM evaluated without additional fitting; exploratory reused TEST comparison. No further fits queued.**
+
+동일한 순환 구조와 입력을 유지하고 현재 보이는 과거 CES 값에 학습한 보정을 더하는 단일 LSTM을 비교했다. 보정 출력의 마지막 층은 영으로 초기화하여 처음에는 보이는 CES 값 또는 학습 평균을 출력한다. 독립적인 학습·검증 감사와 등록한 종료 조건 충족 뒤에만 고정 체크포인트를 평가했다. GP를 입력하거나 대체 예측으로 사용하지 않았고 새로운 후보 탐색은 수행하지 않았다. 점추정, 구간과 영 제외 여부는 독립 감사한 비교 기록을 따른다. 구간은 고정한 학습과 선택에 조건부이며 재사용한 평가 자료의 탐색 결과다. 다른 검증 설계와 사용하지 않은 관측에 대한 충분 학습 비교가 해석을 바꿀 수 있다.
+
 B119 FINALIZATION3 PREPARED (2026-11-29): author resumed after stop. PREREGISTRATION_B119_ADDENDUM3.md -> b119_finalize/finalize119.py -> correct only stale final-auditor8h/10h duration assertion to prospectively registered26h/28h -> original full numerical audit -> unchanged independent resume2 provenance audit -> original publisher. Freeze all existing fit/VAL/TEST/readout/figure hashes; no training, new predictions or scientific readout. Failed logs/stop receipts and original clocks preserved; hidden CPU-only task, original CPU deadline. Live ignored workflow/finalize3/; plan docs/paper/b119_plan.md.
 
 B119 RESUME2 RUNNING (2026-11-28): extension/addendum2 source59e792a pushed before resumed optimization. Independent checkpoint21 preflight and actual live-restored model/optimizer/scheduler/all RNG/history/best/counters equality passed; epoch22 GPU training observed. Same fit, no fresh initialization. Total active cap24h/1000epochs includes prior active/partial work; minimum100 plus lowLR20/no-significant-improvement40. New hidden CES_B119_Resume2_Long auto-follows original independent all-VAL gate -> fixed TEST only if converged -> readout/numerical+continuation audits -> verified publication. Original and resume1 source/clock/archive receipts retained. Live data/.b119/workflow/resume2/status.json and progress.json; all descendants hidden.
