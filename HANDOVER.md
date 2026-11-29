@@ -1,5 +1,7 @@
 # 인수인계 문서 (2026-11-22)
 
+B119 FINALIZATION3 COMPLETE / independently audited (2026-11-29): stale operational duration assertion corrected without changing fits, VAL/TEST predictions, readout or tolerances. Original full numerical audit, resume2 recovery/provenance audit, unchanged artifact hashes, record checks and89tests passed. Published docs/paper/b119_comparison.json/md,b119_audit.json and figures; publication commit2a7d4dd. No new fit/prediction or additional job queued. Original failure/stop/clock/source receipts preserved; finalization receipt data/.b119/workflow/finalize3/closeout.json.
+
 **B119 COMPLETE / independently audited. One registered anchored residual LSTM evaluated without additional fitting; exploratory reused TEST comparison. No further fits queued.**
 
 동일한 순환 구조와 입력을 유지하고 현재 보이는 과거 CES 값에 학습한 보정을 더하는 단일 LSTM을 비교했다. 보정 출력의 마지막 층은 영으로 초기화하여 처음에는 보이는 CES 값 또는 학습 평균을 출력한다. 독립적인 학습·검증 감사와 등록한 종료 조건 충족 뒤에만 고정 체크포인트를 평가했다. GP를 입력하거나 대체 예측으로 사용하지 않았고 새로운 후보 탐색은 수행하지 않았다. 점추정, 구간과 영 제외 여부는 독립 감사한 비교 기록을 따른다. 구간은 고정한 학습과 선택에 조건부이며 재사용한 평가 자료의 탐색 결과다. 다른 검증 설계와 사용하지 않은 관측에 대한 충분 학습 비교가 해석을 바꿀 수 있다.
