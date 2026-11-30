@@ -777,3 +777,7 @@ B125 RESUME1 PREPARED (2026-11-30): author requested continuation after explicit
 ## B125 exact-state GPU continuation observed
 
 B125 RESUME1 RUNNING (2026-11-30): registration aeb5248 and prelaunch Windows/clock correction fda59b5 pushed before optimization. Independent read-only review,101tests, frozen five-fit/checkpoint preflight and selected-best VAL replay passed. Live GPU restoration verified exact model/optimizer/scheduler/allRNG state and next epoch114; prior6198.03seconds charged against original7200second fit cap. Five completed fits remain unchanged. Hidden resume queue continues original allocation/audit/publication; no B127 hybrid adoption, no new fit or TEST. Canonical data/.b125/workflow/status.json and progress.json; resume1 logs/provenance/archive preserved.
+
+## B125 resume1 author stop
+
+B125 RESUME1 STOPPED BY AUTHOR: explicit stop; owned supervisor and active trainer exited, no B125 process remains, no automatic restart. Preserved16completed fits and V3_q3/observer_discrete validated epoch16 checkpoint. Stop/process/artifact hashes: data/.b125/workflow/resume1/author_stop_resume1.json; original stop and continuation receipts retained. No final audit or GP-relative conclusion.

@@ -1,3 +1,3 @@
-# B125 resume status
+# B125 status
 
-B125 RESUME1 PREPARED (2026-11-30): author requested continuation after explicit stop. PREREGISTRATION_B125_ADDENDUM1.md -> b125_resume/common_resume125.py,resume_train125.py,queue_resume125.py,audit_resume125.py. Five completed fits preserved; partial V1 continuous observer resumes validated113 at114 with exact optimizer/scheduler/allRNG/history/counters, prior active work charged against original7200second fit cap. Only author pause excluded from original wall deadlines; no fresh fit or B127 hybrid adoption. Frozen original sources untouched. Separate resume1 archive/provenance and canonical status; original full VAL audit plus independent continuation/preservation checks before publication.
+B125 RESUME1 STOPPED BY AUTHOR: explicit stop; owned supervisor and active trainer exited, no B125 process remains, no automatic restart. Preserved16completed fits and V3_q3/observer_discrete validated epoch16 checkpoint. Stop/process/artifact hashes: data/.b125/workflow/resume1/author_stop_resume1.json; original stop and continuation receipts retained. No final audit or GP-relative conclusion.
