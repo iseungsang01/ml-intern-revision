@@ -39,7 +39,7 @@ def preflight(archive=False):
             if (folder/'complete.json').exists():
                 done=C.read(folder/'complete.json');assert done['all_pass'] and done['sources']==sources
                 for name,h in done['files'].items():assert C.sha(folder/name)==h
-                completed[str(folder.relative_to(C.OUT))]=hashes(folder)
+                completed[folder.relative_to(C.OUT).as_posix()]=hashes(folder)
     assert len(completed)==5
     cp=torch.load(FIT/'latest.pt',map_location='cpu',weights_only=False)
     assert cp['validated'] and cp['next_epoch']==114 and len(cp['history'])==113

@@ -6,9 +6,10 @@ import queue125 as Q
 
 
 def main():
+    resume_launched=time.time()
     pre=R.preflight(archive=True);R.W.mkdir(parents=True,exist_ok=True)
     original=C.read(C.OUT/'workflow/started.json');stop=C.read(C.OUT/'workflow/author_stop.json')
-    paused=time.time()-stop['stopped'];assert paused>=0
+    paused=resume_launched-stop['stopped'];assert paused>=0
     effective=original['started']+paused
     C.save(R.W/'resume_clock.json',{'original_started':original['started'],'excluded_author_pause_seconds':paused,
         'effective_original_started':effective,'GPU_end':effective+60*3600,'CPU_end':effective+72*3600,'resume_sources':pre['resume_sources']})
