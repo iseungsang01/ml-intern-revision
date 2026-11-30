@@ -1,5 +1,7 @@
 # Experiment batches
 
+B124 RUNNING / normalized2 (2026-11-30): original sources/registration0528cb7; operational correctioncbd75f3; independently checked stored-fit diagnosis published3e2f331. All3 actual-prefix CUDA/NumPy/block-scalar-gradient/causal/stream qualifications passed, first direct GPU fit beyond42 validated epochs. Frozen12-fit queue continues under original bounds; source code unchanged. Canonical data/.b124/workflow/status.json and progress.json, detailed workflow/normalized2; completion notification after final audit/publication. No TEST or interim performance claims.
+
 B124 ADDENDUM2 -> `b124_background/run124b.py` fixes only adapter1's zero-work clock-proxy definition; no scientific child was launched. Separate normalized2 workflow/provenance, original time bounds and scientific sources preserved. All earlier failures retained; use canonical data/.b124/workflow/status.json.
 
 B124 ADDENDUM1 source-byte recovery (2026-11-30): zero-work CRLF/LF source rejection -> restore exact registered bytes -> `b124_background/run124.py` guards separate operational source/provenance, archives original failure and dispatches unchanged B124 queue under workflow/normalized1 with original deadlines; canonical status mirrored. No additional/scientific retry. See PREREGISTRATION_B124_ADDENDUM1.md.
