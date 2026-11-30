@@ -1,5 +1,7 @@
 # Experiment batches
 
+B124 ADDENDUM2 -> `b124_background/run124b.py` fixes only adapter1's zero-work clock-proxy definition; no scientific child was launched. Separate normalized2 workflow/provenance, original time bounds and scientific sources preserved. All earlier failures retained; use canonical data/.b124/workflow/status.json.
+
 B124 ADDENDUM1 source-byte recovery (2026-11-30): zero-work CRLF/LF source rejection -> restore exact registered bytes -> `b124_background/run124.py` guards separate operational source/provenance, archives original failure and dispatches unchanged B124 queue under workflow/normalized1 with original deadlines; canonical status mirrored. No additional/scientific retry. See PREREGISTRATION_B124_ADDENDUM1.md.
 
 B124 PREPARED (2026-11-30): author-requested stable-response/measurement redesign, `PREREGISTRATION_B124.md` -> `b124_stable_observer/`; immutable B123 data reuse, stored-history/shared-GP diagnosis, three positive NN/direct/stable/exposure arms x four units/one seed12 GPU fits. Exact scalar recurrence and declared finite-exposure approximation, not a calibrated thermal PDE PINN. Independent all-VAL NumPy/scalar/paired-cluster audit -> docs/paper/b124_observer.json/md; stored diagnostics b124_diagnostics.json/md and b124_training_diagnosis.png; design b124_design.md; live b124_status.md/data/.b124/. Hidden queue owns qualification, source guards, captured publication checks and originating-session notification. No TEST construction/scoring.
