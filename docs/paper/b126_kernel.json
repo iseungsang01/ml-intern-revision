@@ -1,0 +1,237 @@
+{
+  "batch": "B126",
+  "scope": "gp_causal only (acausal gp / offline GP / PCHIP untouched)",
+  "arms": [
+    "matern32",
+    "matern52",
+    "matern32_plus_matern52"
+  ],
+  "units": "physical CES (raw CSV units)",
+  "split": "val",
+  "note": "SELECTION-VAL FALLBACK (optimism caveat)",
+  "stats_source": "data\\.b1_w2cut_s42\\metrics.json",
+  "bootstrap": {
+    "B": 10000,
+    "seed": 12345,
+    "cluster": "shot"
+  },
+  "sum_kernel_grid": {
+    "ls_matern32_s": [
+      0.005,
+      0.01,
+      0.02
+    ],
+    "ls_matern52_s": [
+      0.02,
+      0.04,
+      0.08
+    ],
+    "signal_var_matern32": [
+      0.5,
+      1.0
+    ],
+    "signal_var_matern52": [
+      0.5,
+      1.0
+    ],
+    "noise_var": [
+      0.0001,
+      0.001,
+      0.01,
+      0.1
+    ],
+    "n_points": 144
+  },
+  "env": {
+    "CES_WINDOW_SIZE": 2,
+    "CES_DROP_STUCK_TARGETS": "1",
+    "CES_TI_SPIKE_CUT_EV": "3000",
+    "CES_MAX_SAMPLES_PER_FILE": "500",
+    "CES_PER_SHOT_NORM": "0",
+    "CES_SEED": 42,
+    "CES_MAX_VAL_SAMPLES": 40000,
+    "CES_SPLIT_TAG": "val",
+    "CES_DATA_DIR": "data",
+    "CES_SPLIT_DIR": "data\\splits",
+    "CES_STATS_DIR": "data\\.b1_w2cut_s42",
+    "CES_OUTPUT_DIR": "data\\.b126"
+  },
+  "consistency_matern32_vs_predict_gp_causal": {
+    "max_abs_diff": 0.0,
+    "ok": true,
+    "spot": [
+      {
+        "sample": 0,
+        "target": "CES_TI",
+        "arm_matern32": 856.2488019219528,
+        "predict_gp_causal": 856.2488019219528
+      },
+      {
+        "sample": 0,
+        "target": "CES_VT",
+        "arm_matern32": 120.12093961239343,
+        "predict_gp_causal": 120.12093961239343
+      },
+      {
+        "sample": 1,
+        "target": "CES_TI",
+        "arm_matern32": 596.5275010135917,
+        "predict_gp_causal": 596.5275010135917
+      },
+      {
+        "sample": 1,
+        "target": "CES_VT",
+        "arm_matern32": 64.41682982444763,
+        "predict_gp_causal": 64.41682982444763
+      },
+      {
+        "sample": 2,
+        "target": "CES_TI",
+        "arm_matern32": 1019.7949202794189,
+        "predict_gp_causal": 1019.7949202794189
+      },
+      {
+        "sample": 2,
+        "target": "CES_VT",
+        "arm_matern32": 65.93833669666837,
+        "predict_gp_causal": 65.93833669666837
+      },
+      {
+        "sample": 3,
+        "target": "CES_TI",
+        "arm_matern32": 159.21080043111556,
+        "predict_gp_causal": 159.21080043111556
+      },
+      {
+        "sample": 3,
+        "target": "CES_VT",
+        "arm_matern32": 10.989589728213288,
+        "predict_gp_causal": 10.989589728213288
+      }
+    ]
+  },
+  "per_target": {
+    "CES_TI": {
+      "n": 38466,
+      "rmse": {
+        "matern32": 171.18894117918776,
+        "matern52": 172.2725959393436,
+        "matern32_plus_matern52": 173.98105906007177
+      },
+      "contrasts": {
+        "matern52_vs_matern32": {
+          "n_shots": 127,
+          "skill_point": -0.012700407059233143,
+          "skill_ci95": [
+            -0.017828667741352423,
+            -0.007890388828754383
+          ],
+          "paired_diff_point": 372.19372962892555,
+          "paired_diff_ci95": [
+            214.85465415286683,
+            563.0198850720357
+          ],
+          "pass": false,
+          "excludes_zero": true,
+          "direction": "baseline_lower_error",
+          "n_rows": 38466
+        },
+        "matern32_plus_matern52_vs_matern32": {
+          "n_shots": 127,
+          "skill_point": -0.032886327783626434,
+          "skill_ci95": [
+            -0.04750491403709328,
+            -0.017075686158009185
+          ],
+          "paired_diff_point": 963.7553296127477,
+          "paired_diff_ci95": [
+            451.18038545967954,
+            1550.2138365866679
+          ],
+          "pass": false,
+          "excludes_zero": true,
+          "direction": "baseline_lower_error",
+          "n_rows": 38466
+        },
+        "matern32_plus_matern52_vs_matern52": {
+          "n_shots": 127,
+          "skill_point": -0.019932766476327357,
+          "skill_ci95": [
+            -0.03542284043147489,
+            -0.0028289224995415954
+          ],
+          "paired_diff_point": 591.5615999838221,
+          "paired_diff_ci95": [
+            74.4397263207731,
+            1144.852726644481
+          ],
+          "pass": false,
+          "excludes_zero": true,
+          "direction": "baseline_lower_error",
+          "n_rows": 38466
+        }
+      }
+    },
+    "CES_VT": {
+      "n": 12232,
+      "rmse": {
+        "matern32": 31.645887648355128,
+        "matern52": 32.55720372424646,
+        "matern32_plus_matern52": 33.0582243492007
+      },
+      "contrasts": {
+        "matern52_vs_matern32": {
+          "n_shots": 79,
+          "skill_point": -0.05842388159492762,
+          "skill_ci95": [
+            -0.10448074068381999,
+            -0.008027850987931361
+          ],
+          "paired_diff_point": 58.509309289771686,
+          "paired_diff_ci95": [
+            5.752008062067938,
+            151.94740398911267
+          ],
+          "pass": false,
+          "excludes_zero": true,
+          "direction": "baseline_lower_error",
+          "n_rows": 12232
+        },
+        "matern32_plus_matern52_vs_matern32": {
+          "n_shots": 79,
+          "skill_point": -0.0912505650325528,
+          "skill_ci95": [
+            -0.14353878012625731,
+            -0.045517391775416444
+          ],
+          "paired_diff_point": 91.38399206977012,
+          "paired_diff_ci95": [
+            27.277540537923407,
+            179.73915306316158
+          ],
+          "pass": false,
+          "excludes_zero": true,
+          "direction": "baseline_lower_error",
+          "n_rows": 12232
+        },
+        "matern32_plus_matern52_vs_matern52": {
+          "n_shots": 79,
+          "skill_point": -0.03101468514500927,
+          "skill_ci95": [
+            -0.10916858947584876,
+            0.02246084587698682
+          ],
+          "paired_diff_point": 32.87468277999843,
+          "paired_diff_ci95": [
+            -26.79574121774602,
+            108.72999926797551
+          ],
+          "pass": false,
+          "excludes_zero": false,
+          "direction": "null",
+          "n_rows": 12232
+        }
+      }
+    }
+  }
+}
