@@ -769,3 +769,7 @@ B127 CPU PHASE COMPLETE (2026-11-30): actual TRAIN batch CPU forward/backward ti
 ## B125 author stop
 
 B125 STOPPED BY AUTHOR (2026-11-30): hidden supervisor and its owned active trainer terminated on explicit stop instruction; no B125 process remains and no automatic continuation is scheduled. Five completed fits preserved; current V1 continuous observer has a validated checkpoint at epoch113. All checkpoint hashes and prior process/status evidence retained in data/.b125/workflow/author_stop.json. Active scientific sources unchanged, no final result/TEST claim.
+
+## B125 resume1 preparation
+
+B125 RESUME1 PREPARED (2026-11-30): author requested continuation after explicit stop. PREREGISTRATION_B125_ADDENDUM1.md -> b125_resume/common_resume125.py,resume_train125.py,queue_resume125.py,audit_resume125.py. Five completed fits preserved; partial V1 continuous observer resumes validated113 at114 with exact optimizer/scheduler/allRNG/history/counters, prior active work charged against original7200second fit cap. Only author pause excluded from original wall deadlines; no fresh fit or B127 hybrid adoption. Frozen original sources untouched. Separate resume1 archive/provenance and canonical status; original full VAL audit plus independent continuation/preservation checks before publication.
