@@ -753,3 +753,7 @@ stable_instant: {"MSE_change_percent_vs_TRAIN_only_GP_fast": 10.8520821080897, "
 ## B125 previously untried candidate preparation
 
 B125 PREPARED (2026-11-30): author requested previously untried candidates and GPU execution. `docs/paper/b125_plan.md` inventories completed vs pending earlier directions; `PREREGISTRATION_B125.md` -> `b125_untried/` common125/data125/models125/train125/queue125/audit125. Five untried loss/head/latent-observer directions plus matched MSE GRU, four designs/one seed,24 full-prefix fits. Frozen B124 causal inputs/support and specialized/shared causal GP+fast references, pure MSE VAL selection, sufficient-learning stop, independent full VAL NumPy/filter/statistical audit -> b125_untried.json/md. Hidden single-start sequential queue, live b125_status.md and ignored data/.b125/. No TEST construction/scoring; B124 complete and untouched.
+
+## B125 qualified GPU launch
+
+B125 RUNNING (2026-11-30): registration/source78438c4 committed and pushed before actual-data work. All six actual64-row CUDA qualifications passed independent NumPy mean/loss formulas, Gaussian logvariance/variance gradients, full/stream/prefix/reset/padding/save-load and finite backward. Hidden sequential queue dispatched first V1_r2_k0/direct production fit; registered24fits across four designs continue under frozen sources. Live data/.b125/workflow/status.json and progress.json, public b125_status.md. No interim predictive result, no TEST; audit/publication/local completion notification queued.
