@@ -11,13 +11,13 @@ sys.path.insert(0,str(HERE.parent/'b125_untried'))
 import common125 as C
 import data125 as D
 from models125 import Model,numpy_forward
-from hybrid126 import HybridModel
-OUT=ROOT/'data/.b126'
+from hybrid127 import HybridModel
+OUT=ROOT/'data/.b127'
 
 
 def main():
     torch.set_num_threads(2);sources=C.sources()
-    for p in [*HERE.glob('*.py'),HERE.parent/'PREREGISTRATION_B126.md']:
+    for p in [*HERE.glob('*.py'),HERE.parent/'PREREGISTRATION_B127.md']:
         rel=p.relative_to(ROOT).as_posix();blob=subprocess.check_output(['git','show','HEAD:'+rel],cwd=ROOT)
         assert hashlib.sha256(blob).hexdigest()==C.sha(p);sources[rel]=C.sha(p)
     OUT.mkdir(exist_ok=True)
@@ -54,12 +54,12 @@ def main():
         'batch_shape':list(x.shape),'observed_targets':int(mask.sum()),'data':meta,'reports':reports,
         'optimizer_updates':0,'VAL_TEST_scores':False,'B125_modified_or_stopped':False,
         'next_gate':'Matched CUDA-vs-hybrid forward/parameter-gradient/stream/recovery equivalence and synchronized timing after exclusive GPU access; no automatic B125 replacement.'}
-    C.save(OUT/'cpu_probe.json',result);C.save(ROOT/'docs/paper/b126_cpu_probe.json',result)
-    lines=['# B126 observer runtime CPU probe','',result['scope'],'',f"Actual TRAIN batch shape: {list(x.shape)}; checkpoint epoch: {len(state['history'])}.",'',
+    C.save(OUT/'cpu_probe.json',result);C.save(ROOT/'docs/paper/b127_cpu_probe.json',result)
+    lines=['# B127 observer runtime CPU probe','',result['scope'],'',f"Actual TRAIN batch shape: {list(x.shape)}; checkpoint epoch: {len(state['history'])}.",'',
         '| Runtime | CPU forward+backward median seconds | Max independent NumPy difference keV |','|---|---:|---:|']
     for k,v in reports.items():lines.append(f"| {k} | {v['median_seconds']:.6f} | {v['max_numpy_keV_difference']:.9g} |")
     lines+=['',result['next_gate'],'','No optimization, no model accuracy readout, no GPU use, no modification to B125.']
-    (ROOT/'docs/paper/b126_cpu_probe.md').write_text('\n'.join(lines)+'\n',encoding='utf8')
+    (ROOT/'docs/paper/b127_cpu_probe.md').write_text('\n'.join(lines)+'\n',encoding='utf8')
     print(json.dumps({'all_pass':True,'batch_shape':list(x.shape),'reports':reports}))
 
 
