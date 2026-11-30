@@ -765,3 +765,7 @@ B127 PREPARED (2026-11-30): author requested a remedy for the continuous-observe
 ## B127 CPU-only runtime qualification
 
 B127 CPU PHASE COMPLETE (2026-11-30): actual TRAIN batch CPU forward/backward timing, independent NumPy means and original-vs-candidate parameter gradients passed. Report docs/paper/b127_cpu_probe.json/md. Opt-in bulk CPU-recursion candidate implemented; CUDA transfer timing/equivalence is still unmeasured and no speedup is established. Active B125 continues unchanged; no production adoption, optimizer updates, VAL/TEST score or GPU interruption. Concurrent B126 kernel registration restored byte-for-byte before the B127 probe; no history rewrite.
+
+## B125 author stop
+
+B125 STOPPED BY AUTHOR (2026-11-30): hidden supervisor and its owned active trainer terminated on explicit stop instruction; no B125 process remains and no automatic continuation is scheduled. Five completed fits preserved; current V1 continuous observer has a validated checkpoint at epoch113. All checkpoint hashes and prior process/status evidence retained in data/.b125/workflow/author_stop.json. Active scientific sources unchanged, no final result/TEST claim.
