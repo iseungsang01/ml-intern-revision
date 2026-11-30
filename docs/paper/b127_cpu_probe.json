@@ -1,0 +1,3698 @@
+{
+  "B125_modified_or_stopped": false,
+  "VAL_TEST_scores": false,
+  "all_pass": true,
+  "batch_shape": [
+    4,
+    297,
+    39
+  ],
+  "checkpoint_epoch": 49,
+  "checkpoint_sha256": "0e7e7a3aadf3898e252feced997889449155d78417cf7d33fa6a82574138313e",
+  "data": {
+    "TEST_accessed": false,
+    "counts": {
+      "train": {
+        "D10": 152095,
+        "D100": 152095,
+        "D1000": 152095,
+        "D300": 152095,
+        "D50": 152095,
+        "D650": 152095,
+        "S": 152095
+      },
+      "val": {
+        "D10": 21080,
+        "D100": 21080,
+        "D1000": 21080,
+        "D300": 21080,
+        "D50": 21080,
+        "D650": 21080,
+        "S": 21080
+      }
+    },
+    "excluded_segments": [
+      {
+        "fidx": 10,
+        "reason": "nonfinite_or_negative_power_in_prefix",
+        "role": "train",
+        "segment": 32
+      },
+      {
+        "fidx": 17,
+        "reason": "nonfinite_or_negative_power_in_prefix",
+        "role": "train",
+        "segment": 53
+      },
+      {
+        "fidx": 18,
+        "reason": "nonfinite_or_negative_power_in_prefix",
+        "role": "train",
+        "segment": 56
+      },
+      {
+        "fidx": 19,
+        "reason": "nonfinite_or_negative_power_in_prefix",
+        "role": "train",
+        "segment": 59
+      },
+      {
+        "fidx": 20,
+        "reason": "nonfinite_or_negative_power_in_prefix",
+        "role": "train",
+        "segment": 62
+      },
+      {
+        "fidx": 21,
+        "reason": "nonfinite_or_negative_power_in_prefix",
+        "role": "train",
+        "segment": 65
+      },
+      {
+        "fidx": 22,
+        "reason": "nonfinite_or_negative_power_in_prefix",
+        "role": "train",
+        "segment": 68
+      },
+      {
+        "fidx": 23,
+        "reason": "nonfinite_or_negative_power_in_prefix",
+        "role": "train",
+        "segment": 71
+      },
+      {
+        "fidx": 24,
+        "reason": "nonfinite_or_negative_power_in_prefix",
+        "role": "train",
+        "segment": 74
+      },
+      {
+        "fidx": 25,
+        "reason": "nonfinite_or_negative_power_in_prefix",
+        "role": "train",
+        "segment": 77
+      },
+      {
+        "fidx": 26,
+        "reason": "nonfinite_or_negative_power_in_prefix",
+        "role": "train",
+        "segment": 80
+      },
+      {
+        "fidx": 27,
+        "reason": "nonfinite_or_negative_power_in_prefix",
+        "role": "train",
+        "segment": 83
+      },
+      {
+        "fidx": 28,
+        "reason": "nonfinite_or_negative_power_in_prefix",
+        "role": "train",
+        "segment": 86
+      },
+      {
+        "fidx": 29,
+        "reason": "nonfinite_or_negative_power_in_prefix",
+        "role": "train",
+        "segment": 89
+      },
+      {
+        "fidx": 30,
+        "reason": "nonfinite_or_negative_power_in_prefix",
+        "role": "train",
+        "segment": 92
+      },
+      {
+        "fidx": 31,
+        "reason": "nonfinite_or_negative_power_in_prefix",
+        "role": "train",
+        "segment": 95
+      },
+      {
+        "fidx": 32,
+        "reason": "nonfinite_or_negative_power_in_prefix",
+        "role": "train",
+        "segment": 98
+      },
+      {
+        "fidx": 33,
+        "reason": "nonfinite_or_negative_power_in_prefix",
+        "role": "train",
+        "segment": 101
+      },
+      {
+        "fidx": 34,
+        "reason": "nonfinite_or_negative_power_in_prefix",
+        "role": "train",
+        "segment": 104
+      },
+      {
+        "fidx": 35,
+        "reason": "nonfinite_or_negative_power_in_prefix",
+        "role": "train",
+        "segment": 107
+      },
+      {
+        "fidx": 36,
+        "reason": "nonfinite_or_negative_power_in_prefix",
+        "role": "train",
+        "segment": 110
+      },
+      {
+        "fidx": 37,
+        "reason": "nonfinite_or_negative_power_in_prefix",
+        "role": "train",
+        "segment": 113
+      },
+      {
+        "fidx": 38,
+        "reason": "nonfinite_or_negative_power_in_prefix",
+        "role": "train",
+        "segment": 116
+      },
+      {
+        "fidx": 40,
+        "reason": "nonfinite_or_negative_power_in_prefix",
+        "role": "train",
+        "segment": 122
+      },
+      {
+        "fidx": 42,
+        "reason": "nonfinite_or_negative_power_in_prefix",
+        "role": "train",
+        "segment": 128
+      },
+      {
+        "fidx": 44,
+        "reason": "nonfinite_or_negative_power_in_prefix",
+        "role": "train",
+        "segment": 134
+      },
+      {
+        "fidx": 47,
+        "reason": "nonfinite_or_negative_power_in_prefix",
+        "role": "train",
+        "segment": 143
+      },
+      {
+        "fidx": 49,
+        "reason": "nonfinite_or_negative_power_in_prefix",
+        "role": "train",
+        "segment": 149
+      },
+      {
+        "fidx": 50,
+        "reason": "nonfinite_or_negative_power_in_prefix",
+        "role": "train",
+        "segment": 152
+      },
+      {
+        "fidx": 51,
+        "reason": "nonfinite_or_negative_power_in_prefix",
+        "role": "train",
+        "segment": 155
+      },
+      {
+        "fidx": 53,
+        "reason": "nonfinite_or_negative_power_in_prefix",
+        "role": "train",
+        "segment": 161
+      },
+      {
+        "fidx": 54,
+        "reason": "nonfinite_or_negative_power_in_prefix",
+        "role": "train",
+        "segment": 164
+      },
+      {
+        "fidx": 55,
+        "reason": "nonfinite_or_negative_power_in_prefix",
+        "role": "train",
+        "segment": 167
+      },
+      {
+        "fidx": 57,
+        "reason": "nonfinite_or_negative_power_in_prefix",
+        "role": "train",
+        "segment": 173
+      },
+      {
+        "fidx": 58,
+        "reason": "nonfinite_or_negative_power_in_prefix",
+        "role": "train",
+        "segment": 176
+      },
+      {
+        "fidx": 59,
+        "reason": "nonfinite_or_negative_power_in_prefix",
+        "role": "train",
+        "segment": 179
+      },
+      {
+        "fidx": 61,
+        "reason": "nonfinite_or_negative_power_in_prefix",
+        "role": "train",
+        "segment": 185
+      },
+      {
+        "fidx": 62,
+        "reason": "nonfinite_or_negative_power_in_prefix",
+        "role": "train",
+        "segment": 188
+      },
+      {
+        "fidx": 64,
+        "reason": "nonfinite_or_negative_power_in_prefix",
+        "role": "train",
+        "segment": 194
+      },
+      {
+        "fidx": 65,
+        "reason": "nonfinite_or_negative_power_in_prefix",
+        "role": "train",
+        "segment": 197
+      },
+      {
+        "fidx": 66,
+        "reason": "nonfinite_or_negative_power_in_prefix",
+        "role": "train",
+        "segment": 200
+      },
+      {
+        "fidx": 67,
+        "reason": "nonfinite_or_negative_power_in_prefix",
+        "role": "train",
+        "segment": 203
+      },
+      {
+        "fidx": 68,
+        "reason": "nonfinite_or_negative_power_in_prefix",
+        "role": "train",
+        "segment": 206
+      },
+      {
+        "fidx": 70,
+        "reason": "nonfinite_or_negative_power_in_prefix",
+        "role": "train",
+        "segment": 212
+      },
+      {
+        "fidx": 71,
+        "reason": "nonfinite_or_negative_power_in_prefix",
+        "role": "train",
+        "segment": 215
+      },
+      {
+        "fidx": 72,
+        "reason": "nonfinite_or_negative_power_in_prefix",
+        "role": "train",
+        "segment": 218
+      },
+      {
+        "fidx": 73,
+        "reason": "nonfinite_or_negative_power_in_prefix",
+        "role": "train",
+        "segment": 221
+      },
+      {
+        "fidx": 74,
+        "reason": "nonfinite_or_negative_power_in_prefix",
+        "role": "train",
+        "segment": 224
+      },
+      {
+        "fidx": 75,
+        "reason": "nonfinite_or_negative_power_in_prefix",
+        "role": "train",
+        "segment": 227
+      },
+      {
+        "fidx": 77,
+        "reason": "nonfinite_or_negative_power_in_prefix",
+        "role": "train",
+        "segment": 233
+      },
+      {
+        "fidx": 79,
+        "reason": "nonfinite_or_negative_power_in_prefix",
+        "role": "train",
+        "segment": 239
+      },
+      {
+        "fidx": 80,
+        "reason": "nonfinite_or_negative_power_in_prefix",
+        "role": "train",
+        "segment": 242
+      },
+      {
+        "fidx": 82,
+        "reason": "nonfinite_or_negative_power_in_prefix",
+        "role": "train",
+        "segment": 248
+      },
+      {
+        "fidx": 83,
+        "reason": "nonfinite_or_negative_power_in_prefix",
+        "role": "train",
+        "segment": 251
+      },
+      {
+        "fidx": 84,
+        "reason": "nonfinite_or_negative_power_in_prefix",
+        "role": "train",
+        "segment": 254
+      },
+      {
+        "fidx": 86,
+        "reason": "nonfinite_or_negative_power_in_prefix",
+        "role": "train",
+        "segment": 260
+      },
+      {
+        "fidx": 87,
+        "reason": "nonfinite_or_negative_power_in_prefix",
+        "role": "train",
+        "segment": 263
+      },
+      {
+        "fidx": 88,
+        "reason": "nonfinite_or_negative_power_in_prefix",
+        "role": "train",
+        "segment": 266
+      },
+      {
+        "fidx": 89,
+        "reason": "nonfinite_or_negative_power_in_prefix",
+        "role": "train",
+        "segment": 269
+      },
+      {
+        "fidx": 91,
+        "reason": "nonfinite_or_negative_power_in_prefix",
+        "role": "train",
+        "segment": 275
+      },
+      {
+        "fidx": 92,
+        "reason": "nonfinite_or_negative_power_in_prefix",
+        "role": "train",
+        "segment": 278
+      },
+      {
+        "fidx": 93,
+        "reason": "nonfinite_or_negative_power_in_prefix",
+        "role": "train",
+        "segment": 281
+      },
+      {
+        "fidx": 94,
+        "reason": "nonfinite_or_negative_power_in_prefix",
+        "role": "train",
+        "segment": 284
+      },
+      {
+        "fidx": 95,
+        "reason": "nonfinite_or_negative_power_in_prefix",
+        "role": "train",
+        "segment": 287
+      },
+      {
+        "fidx": 96,
+        "reason": "nonfinite_or_negative_power_in_prefix",
+        "role": "train",
+        "segment": 290
+      },
+      {
+        "fidx": 97,
+        "reason": "nonfinite_or_negative_power_in_prefix",
+        "role": "train",
+        "segment": 293
+      },
+      {
+        "fidx": 98,
+        "reason": "nonfinite_or_negative_power_in_prefix",
+        "role": "train",
+        "segment": 296
+      },
+      {
+        "fidx": 101,
+        "reason": "nonfinite_or_negative_power_in_prefix",
+        "role": "train",
+        "segment": 305
+      },
+      {
+        "fidx": 102,
+        "reason": "nonfinite_or_negative_power_in_prefix",
+        "role": "train",
+        "segment": 308
+      },
+      {
+        "fidx": 104,
+        "reason": "nonfinite_or_negative_power_in_prefix",
+        "role": "train",
+        "segment": 314
+      },
+      {
+        "fidx": 106,
+        "reason": "nonfinite_or_negative_power_in_prefix",
+        "role": "train",
+        "segment": 320
+      },
+      {
+        "fidx": 108,
+        "reason": "nonfinite_or_negative_power_in_prefix",
+        "role": "train",
+        "segment": 326
+      },
+      {
+        "fidx": 109,
+        "reason": "nonfinite_or_negative_power_in_prefix",
+        "role": "train",
+        "segment": 329
+      },
+      {
+        "fidx": 111,
+        "reason": "nonfinite_or_negative_power_in_prefix",
+        "role": "train",
+        "segment": 335
+      },
+      {
+        "fidx": 112,
+        "reason": "nonfinite_or_negative_power_in_prefix",
+        "role": "train",
+        "segment": 338
+      },
+      {
+        "fidx": 113,
+        "reason": "nonfinite_or_negative_power_in_prefix",
+        "role": "train",
+        "segment": 341
+      },
+      {
+        "fidx": 114,
+        "reason": "nonfinite_or_negative_power_in_prefix",
+        "role": "train",
+        "segment": 344
+      },
+      {
+        "fidx": 115,
+        "reason": "nonfinite_or_negative_power_in_prefix",
+        "role": "train",
+        "segment": 347
+      },
+      {
+        "fidx": 116,
+        "reason": "nonfinite_or_negative_power_in_prefix",
+        "role": "train",
+        "segment": 350
+      },
+      {
+        "fidx": 117,
+        "reason": "nonfinite_or_negative_power_in_prefix",
+        "role": "train",
+        "segment": 353
+      },
+      {
+        "fidx": 118,
+        "reason": "nonfinite_or_negative_power_in_prefix",
+        "role": "train",
+        "segment": 356
+      },
+      {
+        "fidx": 119,
+        "reason": "nonfinite_or_negative_power_in_prefix",
+        "role": "train",
+        "segment": 359
+      },
+      {
+        "fidx": 120,
+        "reason": "nonfinite_or_negative_power_in_prefix",
+        "role": "train",
+        "segment": 362
+      },
+      {
+        "fidx": 122,
+        "reason": "nonfinite_or_negative_power_in_prefix",
+        "role": "train",
+        "segment": 368
+      },
+      {
+        "fidx": 123,
+        "reason": "nonfinite_or_negative_power_in_prefix",
+        "role": "train",
+        "segment": 371
+      },
+      {
+        "fidx": 124,
+        "reason": "nonfinite_or_negative_power_in_prefix",
+        "role": "train",
+        "segment": 374
+      },
+      {
+        "fidx": 125,
+        "reason": "nonfinite_or_negative_power_in_prefix",
+        "role": "train",
+        "segment": 377
+      },
+      {
+        "fidx": 126,
+        "reason": "nonfinite_or_negative_power_in_prefix",
+        "role": "train",
+        "segment": 380
+      },
+      {
+        "fidx": 127,
+        "reason": "nonfinite_or_negative_power_in_prefix",
+        "role": "train",
+        "segment": 383
+      },
+      {
+        "fidx": 129,
+        "reason": "nonfinite_or_negative_power_in_prefix",
+        "role": "train",
+        "segment": 389
+      },
+      {
+        "fidx": 130,
+        "reason": "nonfinite_or_negative_power_in_prefix",
+        "role": "train",
+        "segment": 392
+      },
+      {
+        "fidx": 131,
+        "reason": "nonfinite_or_negative_power_in_prefix",
+        "role": "train",
+        "segment": 395
+      },
+      {
+        "fidx": 132,
+        "reason": "nonfinite_or_negative_power_in_prefix",
+        "role": "train",
+        "segment": 398
+      },
+      {
+        "fidx": 134,
+        "reason": "nonfinite_or_negative_power_in_prefix",
+        "role": "train",
+        "segment": 404
+      },
+      {
+        "fidx": 135,
+        "reason": "nonfinite_or_negative_power_in_prefix",
+        "role": "train",
+        "segment": 407
+      },
+      {
+        "fidx": 136,
+        "reason": "nonfinite_or_negative_power_in_prefix",
+        "role": "train",
+        "segment": 410
+      },
+      {
+        "fidx": 138,
+        "reason": "nonfinite_or_negative_power_in_prefix",
+        "role": "train",
+        "segment": 416
+      },
+      {
+        "fidx": 139,
+        "reason": "nonfinite_or_negative_power_in_prefix",
+        "role": "train",
+        "segment": 419
+      },
+      {
+        "fidx": 140,
+        "reason": "nonfinite_or_negative_power_in_prefix",
+        "role": "train",
+        "segment": 422
+      },
+      {
+        "fidx": 143,
+        "reason": "nonfinite_or_negative_power_in_prefix",
+        "role": "train",
+        "segment": 431
+      },
+      {
+        "fidx": 144,
+        "reason": "nonfinite_or_negative_power_in_prefix",
+        "role": "train",
+        "segment": 434
+      },
+      {
+        "fidx": 145,
+        "reason": "nonfinite_or_negative_power_in_prefix",
+        "role": "train",
+        "segment": 437
+      },
+      {
+        "fidx": 148,
+        "reason": "nonfinite_or_negative_power_in_prefix",
+        "role": "train",
+        "segment": 446
+      },
+      {
+        "fidx": 152,
+        "reason": "nonfinite_or_negative_power_in_prefix",
+        "role": "train",
+        "segment": 458
+      },
+      {
+        "fidx": 153,
+        "reason": "nonfinite_or_negative_power_in_prefix",
+        "role": "train",
+        "segment": 461
+      },
+      {
+        "fidx": 154,
+        "reason": "nonfinite_or_negative_power_in_prefix",
+        "role": "train",
+        "segment": 464
+      },
+      {
+        "fidx": 155,
+        "reason": "nonfinite_or_negative_power_in_prefix",
+        "role": "train",
+        "segment": 468
+      },
+      {
+        "fidx": 156,
+        "reason": "nonfinite_or_negative_power_in_prefix",
+        "role": "train",
+        "segment": 471
+      },
+      {
+        "fidx": 157,
+        "reason": "nonfinite_or_negative_power_in_prefix",
+        "role": "train",
+        "segment": 474
+      },
+      {
+        "fidx": 158,
+        "reason": "nonfinite_or_negative_power_in_prefix",
+        "role": "train",
+        "segment": 477
+      },
+      {
+        "fidx": 159,
+        "reason": "nonfinite_or_negative_power_in_prefix",
+        "role": "train",
+        "segment": 480
+      },
+      {
+        "fidx": 161,
+        "reason": "nonfinite_or_negative_power_in_prefix",
+        "role": "train",
+        "segment": 486
+      },
+      {
+        "fidx": 162,
+        "reason": "nonfinite_or_negative_power_in_prefix",
+        "role": "train",
+        "segment": 489
+      },
+      {
+        "fidx": 163,
+        "reason": "nonfinite_or_negative_power_in_prefix",
+        "role": "train",
+        "segment": 492
+      },
+      {
+        "fidx": 165,
+        "reason": "nonfinite_or_negative_power_in_prefix",
+        "role": "train",
+        "segment": 498
+      },
+      {
+        "fidx": 167,
+        "reason": "nonfinite_or_negative_power_in_prefix",
+        "role": "train",
+        "segment": 504
+      },
+      {
+        "fidx": 168,
+        "reason": "nonfinite_or_negative_power_in_prefix",
+        "role": "train",
+        "segment": 507
+      },
+      {
+        "fidx": 169,
+        "reason": "nonfinite_or_negative_power_in_prefix",
+        "role": "train",
+        "segment": 510
+      },
+      {
+        "fidx": 171,
+        "reason": "nonfinite_or_negative_power_in_prefix",
+        "role": "train",
+        "segment": 516
+      },
+      {
+        "fidx": 173,
+        "reason": "nonfinite_or_negative_power_in_prefix",
+        "role": "train",
+        "segment": 522
+      },
+      {
+        "fidx": 175,
+        "reason": "nonfinite_or_negative_power_in_prefix",
+        "role": "train",
+        "segment": 528
+      },
+      {
+        "fidx": 176,
+        "reason": "nonfinite_or_negative_power_in_prefix",
+        "role": "train",
+        "segment": 531
+      },
+      {
+        "fidx": 178,
+        "reason": "nonfinite_or_negative_power_in_prefix",
+        "role": "train",
+        "segment": 537
+      },
+      {
+        "fidx": 180,
+        "reason": "nonfinite_or_negative_power_in_prefix",
+        "role": "train",
+        "segment": 543
+      },
+      {
+        "fidx": 183,
+        "reason": "nonfinite_or_negative_power_in_prefix",
+        "role": "train",
+        "segment": 553
+      },
+      {
+        "fidx": 184,
+        "reason": "nonfinite_or_negative_power_in_prefix",
+        "role": "train",
+        "segment": 556
+      },
+      {
+        "fidx": 186,
+        "reason": "nonfinite_or_negative_power_in_prefix",
+        "role": "train",
+        "segment": 562
+      },
+      {
+        "fidx": 187,
+        "reason": "nonfinite_or_negative_power_in_prefix",
+        "role": "train",
+        "segment": 565
+      },
+      {
+        "fidx": 189,
+        "reason": "nonfinite_or_negative_power_in_prefix",
+        "role": "train",
+        "segment": 571
+      },
+      {
+        "fidx": 191,
+        "reason": "nonfinite_or_negative_power_in_prefix",
+        "role": "train",
+        "segment": 577
+      },
+      {
+        "fidx": 192,
+        "reason": "nonfinite_or_negative_power_in_prefix",
+        "role": "train",
+        "segment": 580
+      },
+      {
+        "fidx": 195,
+        "reason": "nonfinite_or_negative_power_in_prefix",
+        "role": "train",
+        "segment": 589
+      },
+      {
+        "fidx": 197,
+        "reason": "nonfinite_or_negative_power_in_prefix",
+        "role": "train",
+        "segment": 595
+      },
+      {
+        "fidx": 198,
+        "reason": "nonfinite_or_negative_power_in_prefix",
+        "role": "train",
+        "segment": 598
+      },
+      {
+        "fidx": 199,
+        "reason": "nonfinite_or_negative_power_in_prefix",
+        "role": "train",
+        "segment": 601
+      },
+      {
+        "fidx": 200,
+        "reason": "nonfinite_or_negative_power_in_prefix",
+        "role": "train",
+        "segment": 604
+      },
+      {
+        "fidx": 204,
+        "reason": "nonfinite_or_negative_power_in_prefix",
+        "role": "train",
+        "segment": 617
+      },
+      {
+        "fidx": 210,
+        "reason": "nonfinite_or_negative_power_in_prefix",
+        "role": "train",
+        "segment": 644
+      },
+      {
+        "fidx": 214,
+        "reason": "nonfinite_or_negative_power_in_prefix",
+        "role": "train",
+        "segment": 656
+      },
+      {
+        "fidx": 215,
+        "reason": "nonfinite_or_negative_power_in_prefix",
+        "role": "train",
+        "segment": 659
+      },
+      {
+        "fidx": 217,
+        "reason": "nonfinite_or_negative_power_in_prefix",
+        "role": "train",
+        "segment": 665
+      },
+      {
+        "fidx": 219,
+        "reason": "nonfinite_or_negative_power_in_prefix",
+        "role": "train",
+        "segment": 671
+      },
+      {
+        "fidx": 220,
+        "reason": "nonfinite_or_negative_power_in_prefix",
+        "role": "train",
+        "segment": 674
+      },
+      {
+        "fidx": 223,
+        "reason": "nonfinite_or_negative_power_in_prefix",
+        "role": "train",
+        "segment": 683
+      },
+      {
+        "fidx": 225,
+        "reason": "nonfinite_or_negative_power_in_prefix",
+        "role": "train",
+        "segment": 690
+      },
+      {
+        "fidx": 226,
+        "reason": "nonfinite_or_negative_power_in_prefix",
+        "role": "train",
+        "segment": 693
+      },
+      {
+        "fidx": 230,
+        "reason": "nonfinite_or_negative_power_in_prefix",
+        "role": "train",
+        "segment": 705
+      },
+      {
+        "fidx": 231,
+        "reason": "nonfinite_or_negative_power_in_prefix",
+        "role": "train",
+        "segment": 708
+      },
+      {
+        "fidx": 232,
+        "reason": "nonfinite_or_negative_power_in_prefix",
+        "role": "train",
+        "segment": 711
+      },
+      {
+        "fidx": 233,
+        "reason": "nonfinite_or_negative_power_in_prefix",
+        "role": "train",
+        "segment": 714
+      },
+      {
+        "fidx": 235,
+        "reason": "nonfinite_or_negative_power_in_prefix",
+        "role": "train",
+        "segment": 720
+      },
+      {
+        "fidx": 237,
+        "reason": "nonfinite_or_negative_power_in_prefix",
+        "role": "train",
+        "segment": 726
+      },
+      {
+        "fidx": 238,
+        "reason": "nonfinite_or_negative_power_in_prefix",
+        "role": "train",
+        "segment": 729
+      },
+      {
+        "fidx": 239,
+        "reason": "nonfinite_or_negative_power_in_prefix",
+        "role": "train",
+        "segment": 732
+      },
+      {
+        "fidx": 240,
+        "reason": "nonfinite_or_negative_power_in_prefix",
+        "role": "train",
+        "segment": 735
+      },
+      {
+        "fidx": 241,
+        "reason": "nonfinite_or_negative_power_in_prefix",
+        "role": "train",
+        "segment": 738
+      },
+      {
+        "fidx": 242,
+        "reason": "nonfinite_or_negative_power_in_prefix",
+        "role": "train",
+        "segment": 741
+      },
+      {
+        "fidx": 243,
+        "reason": "nonfinite_or_negative_power_in_prefix",
+        "role": "train",
+        "segment": 744
+      },
+      {
+        "fidx": 244,
+        "reason": "nonfinite_or_negative_power_in_prefix",
+        "role": "train",
+        "segment": 747
+      },
+      {
+        "fidx": 245,
+        "reason": "nonfinite_or_negative_power_in_prefix",
+        "role": "train",
+        "segment": 750
+      },
+      {
+        "fidx": 246,
+        "reason": "nonfinite_or_negative_power_in_prefix",
+        "role": "train",
+        "segment": 753
+      },
+      {
+        "fidx": 247,
+        "reason": "nonfinite_or_negative_power_in_prefix",
+        "role": "train",
+        "segment": 756
+      },
+      {
+        "fidx": 249,
+        "reason": "nonfinite_or_negative_power_in_prefix",
+        "role": "train",
+        "segment": 762
+      },
+      {
+        "fidx": 250,
+        "reason": "nonfinite_or_negative_power_in_prefix",
+        "role": "train",
+        "segment": 765
+      },
+      {
+        "fidx": 251,
+        "reason": "nonfinite_or_negative_power_in_prefix",
+        "role": "train",
+        "segment": 768
+      },
+      {
+        "fidx": 252,
+        "reason": "nonfinite_or_negative_power_in_prefix",
+        "role": "train",
+        "segment": 771
+      },
+      {
+        "fidx": 253,
+        "reason": "nonfinite_or_negative_power_in_prefix",
+        "role": "train",
+        "segment": 774
+      },
+      {
+        "fidx": 254,
+        "reason": "nonfinite_or_negative_power_in_prefix",
+        "role": "train",
+        "segment": 777
+      },
+      {
+        "fidx": 255,
+        "reason": "nonfinite_or_negative_power_in_prefix",
+        "role": "train",
+        "segment": 780
+      },
+      {
+        "fidx": 257,
+        "reason": "nonfinite_or_negative_power_in_prefix",
+        "role": "train",
+        "segment": 786
+      },
+      {
+        "fidx": 258,
+        "reason": "nonfinite_or_negative_power_in_prefix",
+        "role": "train",
+        "segment": 789
+      },
+      {
+        "fidx": 259,
+        "reason": "nonfinite_or_negative_power_in_prefix",
+        "role": "train",
+        "segment": 792
+      },
+      {
+        "fidx": 261,
+        "reason": "nonfinite_or_negative_power_in_prefix",
+        "role": "train",
+        "segment": 798
+      },
+      {
+        "fidx": 262,
+        "reason": "nonfinite_or_negative_power_in_prefix",
+        "role": "train",
+        "segment": 801
+      },
+      {
+        "fidx": 263,
+        "reason": "nonfinite_or_negative_power_in_prefix",
+        "role": "train",
+        "segment": 804
+      },
+      {
+        "fidx": 265,
+        "reason": "nonfinite_or_negative_power_in_prefix",
+        "role": "train",
+        "segment": 810
+      },
+      {
+        "fidx": 266,
+        "reason": "nonfinite_or_negative_power_in_prefix",
+        "role": "train",
+        "segment": 813
+      },
+      {
+        "fidx": 267,
+        "reason": "nonfinite_or_negative_power_in_prefix",
+        "role": "train",
+        "segment": 816
+      },
+      {
+        "fidx": 268,
+        "reason": "nonfinite_or_negative_power_in_prefix",
+        "role": "train",
+        "segment": 819
+      },
+      {
+        "fidx": 270,
+        "reason": "nonfinite_or_negative_power_in_prefix",
+        "role": "train",
+        "segment": 825
+      },
+      {
+        "fidx": 271,
+        "reason": "nonfinite_or_negative_power_in_prefix",
+        "role": "train",
+        "segment": 828
+      },
+      {
+        "fidx": 273,
+        "reason": "nonfinite_or_negative_power_in_prefix",
+        "role": "train",
+        "segment": 834
+      },
+      {
+        "fidx": 275,
+        "reason": "nonfinite_or_negative_power_in_prefix",
+        "role": "train",
+        "segment": 840
+      },
+      {
+        "fidx": 276,
+        "reason": "nonfinite_or_negative_power_in_prefix",
+        "role": "train",
+        "segment": 843
+      },
+      {
+        "fidx": 278,
+        "reason": "nonfinite_or_negative_power_in_prefix",
+        "role": "train",
+        "segment": 849
+      },
+      {
+        "fidx": 280,
+        "reason": "nonfinite_or_negative_power_in_prefix",
+        "role": "train",
+        "segment": 855
+      },
+      {
+        "fidx": 281,
+        "reason": "nonfinite_or_negative_power_in_prefix",
+        "role": "train",
+        "segment": 858
+      },
+      {
+        "fidx": 282,
+        "reason": "nonfinite_or_negative_power_in_prefix",
+        "role": "train",
+        "segment": 861
+      },
+      {
+        "fidx": 284,
+        "reason": "nonfinite_or_negative_power_in_prefix",
+        "role": "train",
+        "segment": 867
+      },
+      {
+        "fidx": 286,
+        "reason": "nonfinite_or_negative_power_in_prefix",
+        "role": "train",
+        "segment": 874
+      },
+      {
+        "fidx": 287,
+        "reason": "nonfinite_or_negative_power_in_prefix",
+        "role": "train",
+        "segment": 877
+      },
+      {
+        "fidx": 290,
+        "reason": "nonfinite_or_negative_power_in_prefix",
+        "role": "train",
+        "segment": 886
+      },
+      {
+        "fidx": 293,
+        "reason": "nonfinite_or_negative_power_in_prefix",
+        "role": "train",
+        "segment": 895
+      },
+      {
+        "fidx": 296,
+        "reason": "nonfinite_or_negative_power_in_prefix",
+        "role": "train",
+        "segment": 904
+      },
+      {
+        "fidx": 298,
+        "reason": "nonfinite_or_negative_power_in_prefix",
+        "role": "train",
+        "segment": 910
+      },
+      {
+        "fidx": 300,
+        "reason": "nonfinite_or_negative_power_in_prefix",
+        "role": "train",
+        "segment": 916
+      },
+      {
+        "fidx": 303,
+        "reason": "nonfinite_or_negative_power_in_prefix",
+        "role": "train",
+        "segment": 925
+      },
+      {
+        "fidx": 304,
+        "reason": "nonfinite_or_negative_power_in_prefix",
+        "role": "train",
+        "segment": 928
+      },
+      {
+        "fidx": 306,
+        "reason": "nonfinite_or_negative_power_in_prefix",
+        "role": "train",
+        "segment": 934
+      },
+      {
+        "fidx": 307,
+        "reason": "nonfinite_or_negative_power_in_prefix",
+        "role": "train",
+        "segment": 937
+      },
+      {
+        "fidx": 308,
+        "reason": "nonfinite_or_negative_power_in_prefix",
+        "role": "train",
+        "segment": 940
+      },
+      {
+        "fidx": 309,
+        "reason": "nonfinite_or_negative_power_in_prefix",
+        "role": "train",
+        "segment": 944
+      },
+      {
+        "fidx": 310,
+        "reason": "nonfinite_or_negative_power_in_prefix",
+        "role": "train",
+        "segment": 947
+      },
+      {
+        "fidx": 311,
+        "reason": "nonfinite_or_negative_power_in_prefix",
+        "role": "train",
+        "segment": 950
+      },
+      {
+        "fidx": 312,
+        "reason": "nonfinite_or_negative_power_in_prefix",
+        "role": "train",
+        "segment": 953
+      },
+      {
+        "fidx": 313,
+        "reason": "nonfinite_or_negative_power_in_prefix",
+        "role": "train",
+        "segment": 956
+      },
+      {
+        "fidx": 314,
+        "reason": "nonfinite_or_negative_power_in_prefix",
+        "role": "train",
+        "segment": 959
+      },
+      {
+        "fidx": 315,
+        "reason": "nonfinite_or_negative_power_in_prefix",
+        "role": "train",
+        "segment": 962
+      },
+      {
+        "fidx": 316,
+        "reason": "nonfinite_or_negative_power_in_prefix",
+        "role": "train",
+        "segment": 965
+      },
+      {
+        "fidx": 317,
+        "reason": "nonfinite_or_negative_power_in_prefix",
+        "role": "train",
+        "segment": 968
+      },
+      {
+        "fidx": 319,
+        "reason": "nonfinite_or_negative_power_in_prefix",
+        "role": "train",
+        "segment": 975
+      },
+      {
+        "fidx": 323,
+        "reason": "nonfinite_or_negative_power_in_prefix",
+        "role": "train",
+        "segment": 986
+      },
+      {
+        "fidx": 324,
+        "reason": "nonfinite_or_negative_power_in_prefix",
+        "role": "train",
+        "segment": 989
+      },
+      {
+        "fidx": 326,
+        "reason": "nonfinite_or_negative_power_in_prefix",
+        "role": "train",
+        "segment": 995
+      },
+      {
+        "fidx": 327,
+        "reason": "nonfinite_or_negative_power_in_prefix",
+        "role": "train",
+        "segment": 998
+      },
+      {
+        "fidx": 328,
+        "reason": "nonfinite_or_negative_power_in_prefix",
+        "role": "train",
+        "segment": 1001
+      },
+      {
+        "fidx": 330,
+        "reason": "nonfinite_or_negative_power_in_prefix",
+        "role": "train",
+        "segment": 1007
+      },
+      {
+        "fidx": 331,
+        "reason": "nonfinite_or_negative_power_in_prefix",
+        "role": "train",
+        "segment": 1010
+      },
+      {
+        "fidx": 333,
+        "reason": "nonfinite_or_negative_power_in_prefix",
+        "role": "train",
+        "segment": 1016
+      },
+      {
+        "fidx": 334,
+        "reason": "nonfinite_or_negative_power_in_prefix",
+        "role": "train",
+        "segment": 1019
+      },
+      {
+        "fidx": 335,
+        "reason": "nonfinite_or_negative_power_in_prefix",
+        "role": "train",
+        "segment": 1022
+      },
+      {
+        "fidx": 336,
+        "reason": "nonfinite_or_negative_power_in_prefix",
+        "role": "train",
+        "segment": 1025
+      },
+      {
+        "fidx": 337,
+        "reason": "nonfinite_or_negative_power_in_prefix",
+        "role": "train",
+        "segment": 1028
+      },
+      {
+        "fidx": 338,
+        "reason": "nonfinite_or_negative_power_in_prefix",
+        "role": "train",
+        "segment": 1031
+      },
+      {
+        "fidx": 340,
+        "reason": "nonfinite_or_negative_power_in_prefix",
+        "role": "train",
+        "segment": 1037
+      },
+      {
+        "fidx": 341,
+        "reason": "nonfinite_or_negative_power_in_prefix",
+        "role": "train",
+        "segment": 1040
+      },
+      {
+        "fidx": 343,
+        "reason": "nonfinite_or_negative_power_in_prefix",
+        "role": "train",
+        "segment": 1047
+      },
+      {
+        "fidx": 344,
+        "reason": "nonfinite_or_negative_power_in_prefix",
+        "role": "train",
+        "segment": 1050
+      },
+      {
+        "fidx": 346,
+        "reason": "nonfinite_or_negative_power_in_prefix",
+        "role": "train",
+        "segment": 1056
+      },
+      {
+        "fidx": 347,
+        "reason": "nonfinite_or_negative_power_in_prefix",
+        "role": "train",
+        "segment": 1059
+      },
+      {
+        "fidx": 348,
+        "reason": "nonfinite_or_negative_power_in_prefix",
+        "role": "train",
+        "segment": 1062
+      },
+      {
+        "fidx": 349,
+        "reason": "nonfinite_or_negative_power_in_prefix",
+        "role": "train",
+        "segment": 1065
+      },
+      {
+        "fidx": 350,
+        "reason": "nonfinite_or_negative_power_in_prefix",
+        "role": "train",
+        "segment": 1068
+      },
+      {
+        "fidx": 352,
+        "reason": "nonfinite_or_negative_power_in_prefix",
+        "role": "train",
+        "segment": 1074
+      },
+      {
+        "fidx": 354,
+        "reason": "nonfinite_or_negative_power_in_prefix",
+        "role": "train",
+        "segment": 1080
+      },
+      {
+        "fidx": 357,
+        "reason": "nonfinite_or_negative_power_in_prefix",
+        "role": "train",
+        "segment": 1089
+      },
+      {
+        "fidx": 359,
+        "reason": "nonfinite_or_negative_power_in_prefix",
+        "role": "train",
+        "segment": 1095
+      },
+      {
+        "fidx": 360,
+        "reason": "nonfinite_or_negative_power_in_prefix",
+        "role": "train",
+        "segment": 1098
+      },
+      {
+        "fidx": 362,
+        "reason": "nonfinite_or_negative_power_in_prefix",
+        "role": "train",
+        "segment": 1104
+      },
+      {
+        "fidx": 363,
+        "reason": "nonfinite_or_negative_power_in_prefix",
+        "role": "train",
+        "segment": 1107
+      },
+      {
+        "fidx": 364,
+        "reason": "nonfinite_or_negative_power_in_prefix",
+        "role": "train",
+        "segment": 1110
+      },
+      {
+        "fidx": 367,
+        "reason": "nonfinite_or_negative_power_in_prefix",
+        "role": "train",
+        "segment": 1121
+      },
+      {
+        "fidx": 368,
+        "reason": "nonfinite_or_negative_power_in_prefix",
+        "role": "train",
+        "segment": 1124
+      },
+      {
+        "fidx": 370,
+        "reason": "nonfinite_or_negative_power_in_prefix",
+        "role": "train",
+        "segment": 1130
+      },
+      {
+        "fidx": 371,
+        "reason": "nonfinite_or_negative_power_in_prefix",
+        "role": "train",
+        "segment": 1133
+      },
+      {
+        "fidx": 372,
+        "reason": "nonfinite_or_negative_power_in_prefix",
+        "role": "train",
+        "segment": 1136
+      },
+      {
+        "fidx": 373,
+        "reason": "nonfinite_or_negative_power_in_prefix",
+        "role": "train",
+        "segment": 1139
+      },
+      {
+        "fidx": 374,
+        "reason": "nonfinite_or_negative_power_in_prefix",
+        "role": "train",
+        "segment": 1142
+      },
+      {
+        "fidx": 375,
+        "reason": "nonfinite_or_negative_power_in_prefix",
+        "role": "train",
+        "segment": 1145
+      },
+      {
+        "fidx": 377,
+        "reason": "nonfinite_or_negative_power_in_prefix",
+        "role": "train",
+        "segment": 1151
+      },
+      {
+        "fidx": 379,
+        "reason": "nonfinite_or_negative_power_in_prefix",
+        "role": "train",
+        "segment": 1157
+      },
+      {
+        "fidx": 380,
+        "reason": "nonfinite_or_negative_power_in_prefix",
+        "role": "train",
+        "segment": 1160
+      },
+      {
+        "fidx": 381,
+        "reason": "nonfinite_or_negative_power_in_prefix",
+        "role": "train",
+        "segment": 1163
+      },
+      {
+        "fidx": 383,
+        "reason": "nonfinite_or_negative_power_in_prefix",
+        "role": "train",
+        "segment": 1169
+      },
+      {
+        "fidx": 384,
+        "reason": "nonfinite_or_negative_power_in_prefix",
+        "role": "train",
+        "segment": 1172
+      },
+      {
+        "fidx": 385,
+        "reason": "nonfinite_or_negative_power_in_prefix",
+        "role": "train",
+        "segment": 1175
+      },
+      {
+        "fidx": 386,
+        "reason": "nonfinite_or_negative_power_in_prefix",
+        "role": "train",
+        "segment": 1178
+      },
+      {
+        "fidx": 387,
+        "reason": "nonfinite_or_negative_power_in_prefix",
+        "role": "train",
+        "segment": 1181
+      },
+      {
+        "fidx": 391,
+        "reason": "nonfinite_or_negative_power_in_prefix",
+        "role": "train",
+        "segment": 1192
+      },
+      {
+        "fidx": 394,
+        "reason": "nonfinite_or_negative_power_in_prefix",
+        "role": "train",
+        "segment": 1201
+      },
+      {
+        "fidx": 396,
+        "reason": "nonfinite_or_negative_power_in_prefix",
+        "role": "train",
+        "segment": 1207
+      },
+      {
+        "fidx": 397,
+        "reason": "nonfinite_or_negative_power_in_prefix",
+        "role": "train",
+        "segment": 1210
+      },
+      {
+        "fidx": 399,
+        "reason": "nonfinite_or_negative_power_in_prefix",
+        "role": "train",
+        "segment": 1220
+      },
+      {
+        "fidx": 402,
+        "reason": "nonfinite_or_negative_power_in_prefix",
+        "role": "train",
+        "segment": 1229
+      },
+      {
+        "fidx": 403,
+        "reason": "nonfinite_or_negative_power_in_prefix",
+        "role": "train",
+        "segment": 1232
+      },
+      {
+        "fidx": 404,
+        "reason": "nonfinite_or_negative_power_in_prefix",
+        "role": "train",
+        "segment": 1235
+      },
+      {
+        "fidx": 405,
+        "reason": "nonfinite_or_negative_power_in_prefix",
+        "role": "train",
+        "segment": 1239
+      },
+      {
+        "fidx": 409,
+        "reason": "nonfinite_or_negative_power_in_prefix",
+        "role": "train",
+        "segment": 1251
+      },
+      {
+        "fidx": 410,
+        "reason": "nonfinite_or_negative_power_in_prefix",
+        "role": "train",
+        "segment": 1255
+      },
+      {
+        "fidx": 414,
+        "reason": "nonfinite_or_negative_power_in_prefix",
+        "role": "train",
+        "segment": 1267
+      },
+      {
+        "fidx": 415,
+        "reason": "nonfinite_or_negative_power_in_prefix",
+        "role": "train",
+        "segment": 1271
+      },
+      {
+        "fidx": 416,
+        "reason": "nonfinite_or_negative_power_in_prefix",
+        "role": "train",
+        "segment": 1274
+      },
+      {
+        "fidx": 419,
+        "reason": "nonfinite_or_negative_power_in_prefix",
+        "role": "train",
+        "segment": 1283
+      },
+      {
+        "fidx": 420,
+        "reason": "nonfinite_or_negative_power_in_prefix",
+        "role": "train",
+        "segment": 1286
+      },
+      {
+        "fidx": 422,
+        "reason": "nonfinite_or_negative_power_in_prefix",
+        "role": "train",
+        "segment": 1292
+      },
+      {
+        "fidx": 423,
+        "reason": "nonfinite_or_negative_power_in_prefix",
+        "role": "train",
+        "segment": 1295
+      },
+      {
+        "fidx": 425,
+        "reason": "nonfinite_or_negative_power_in_prefix",
+        "role": "train",
+        "segment": 1301
+      },
+      {
+        "fidx": 426,
+        "reason": "nonfinite_or_negative_power_in_prefix",
+        "role": "train",
+        "segment": 1304
+      },
+      {
+        "fidx": 427,
+        "reason": "nonfinite_or_negative_power_in_prefix",
+        "role": "train",
+        "segment": 1307
+      },
+      {
+        "fidx": 428,
+        "reason": "nonfinite_or_negative_power_in_prefix",
+        "role": "train",
+        "segment": 1310
+      },
+      {
+        "fidx": 429,
+        "reason": "nonfinite_or_negative_power_in_prefix",
+        "role": "train",
+        "segment": 1313
+      },
+      {
+        "fidx": 430,
+        "reason": "nonfinite_or_negative_power_in_prefix",
+        "role": "train",
+        "segment": 1316
+      },
+      {
+        "fidx": 432,
+        "reason": "nonfinite_or_negative_power_in_prefix",
+        "role": "train",
+        "segment": 1322
+      },
+      {
+        "fidx": 433,
+        "reason": "nonfinite_or_negative_power_in_prefix",
+        "role": "train",
+        "segment": 1325
+      },
+      {
+        "fidx": 434,
+        "reason": "nonfinite_or_negative_power_in_prefix",
+        "role": "train",
+        "segment": 1328
+      },
+      {
+        "fidx": 435,
+        "reason": "nonfinite_or_negative_power_in_prefix",
+        "role": "train",
+        "segment": 1331
+      },
+      {
+        "fidx": 436,
+        "reason": "nonfinite_or_negative_power_in_prefix",
+        "role": "train",
+        "segment": 1334
+      },
+      {
+        "fidx": 437,
+        "reason": "nonfinite_or_negative_power_in_prefix",
+        "role": "train",
+        "segment": 1338
+      },
+      {
+        "fidx": 438,
+        "reason": "nonfinite_or_negative_power_in_prefix",
+        "role": "train",
+        "segment": 1341
+      },
+      {
+        "fidx": 440,
+        "reason": "nonfinite_or_negative_power_in_prefix",
+        "role": "train",
+        "segment": 1347
+      },
+      {
+        "fidx": 441,
+        "reason": "nonfinite_or_negative_power_in_prefix",
+        "role": "train",
+        "segment": 1350
+      },
+      {
+        "fidx": 443,
+        "reason": "nonfinite_or_negative_power_in_prefix",
+        "role": "train",
+        "segment": 1356
+      },
+      {
+        "fidx": 444,
+        "reason": "nonfinite_or_negative_power_in_prefix",
+        "role": "train",
+        "segment": 1359
+      },
+      {
+        "fidx": 446,
+        "reason": "nonfinite_or_negative_power_in_prefix",
+        "role": "train",
+        "segment": 1365
+      },
+      {
+        "fidx": 447,
+        "reason": "nonfinite_or_negative_power_in_prefix",
+        "role": "train",
+        "segment": 1368
+      },
+      {
+        "fidx": 448,
+        "reason": "nonfinite_or_negative_power_in_prefix",
+        "role": "train",
+        "segment": 1371
+      },
+      {
+        "fidx": 449,
+        "reason": "nonfinite_or_negative_power_in_prefix",
+        "role": "train",
+        "segment": 1374
+      },
+      {
+        "fidx": 450,
+        "reason": "nonfinite_or_negative_power_in_prefix",
+        "role": "train",
+        "segment": 1377
+      },
+      {
+        "fidx": 452,
+        "reason": "nonfinite_or_negative_power_in_prefix",
+        "role": "train",
+        "segment": 1383
+      },
+      {
+        "fidx": 453,
+        "reason": "nonfinite_or_negative_power_in_prefix",
+        "role": "train",
+        "segment": 1386
+      },
+      {
+        "fidx": 454,
+        "reason": "nonfinite_or_negative_power_in_prefix",
+        "role": "train",
+        "segment": 1389
+      },
+      {
+        "fidx": 456,
+        "reason": "nonfinite_or_negative_power_in_prefix",
+        "role": "train",
+        "segment": 1395
+      },
+      {
+        "fidx": 457,
+        "reason": "nonfinite_or_negative_power_in_prefix",
+        "role": "train",
+        "segment": 1398
+      },
+      {
+        "fidx": 458,
+        "reason": "nonfinite_or_negative_power_in_prefix",
+        "role": "train",
+        "segment": 1401
+      },
+      {
+        "fidx": 460,
+        "reason": "nonfinite_or_negative_power_in_prefix",
+        "role": "train",
+        "segment": 1407
+      },
+      {
+        "fidx": 461,
+        "reason": "nonfinite_or_negative_power_in_prefix",
+        "role": "train",
+        "segment": 1410
+      },
+      {
+        "fidx": 462,
+        "reason": "nonfinite_or_negative_power_in_prefix",
+        "role": "train",
+        "segment": 1413
+      },
+      {
+        "fidx": 463,
+        "reason": "nonfinite_or_negative_power_in_prefix",
+        "role": "train",
+        "segment": 1416
+      },
+      {
+        "fidx": 465,
+        "reason": "nonfinite_or_negative_power_in_prefix",
+        "role": "train",
+        "segment": 1422
+      },
+      {
+        "fidx": 466,
+        "reason": "nonfinite_or_negative_power_in_prefix",
+        "role": "train",
+        "segment": 1425
+      },
+      {
+        "fidx": 470,
+        "reason": "nonfinite_or_negative_power_in_prefix",
+        "role": "train",
+        "segment": 1437
+      },
+      {
+        "fidx": 471,
+        "reason": "nonfinite_or_negative_power_in_prefix",
+        "role": "train",
+        "segment": 1440
+      },
+      {
+        "fidx": 472,
+        "reason": "nonfinite_or_negative_power_in_prefix",
+        "role": "train",
+        "segment": 1443
+      },
+      {
+        "fidx": 473,
+        "reason": "nonfinite_or_negative_power_in_prefix",
+        "role": "train",
+        "segment": 1446
+      },
+      {
+        "fidx": 474,
+        "reason": "nonfinite_or_negative_power_in_prefix",
+        "role": "train",
+        "segment": 1449
+      },
+      {
+        "fidx": 475,
+        "reason": "nonfinite_or_negative_power_in_prefix",
+        "role": "train",
+        "segment": 1452
+      },
+      {
+        "fidx": 476,
+        "reason": "nonfinite_or_negative_power_in_prefix",
+        "role": "train",
+        "segment": 1455
+      },
+      {
+        "fidx": 477,
+        "reason": "nonfinite_or_negative_power_in_prefix",
+        "role": "train",
+        "segment": 1458
+      },
+      {
+        "fidx": 478,
+        "reason": "nonfinite_or_negative_power_in_prefix",
+        "role": "train",
+        "segment": 1461
+      },
+      {
+        "fidx": 479,
+        "reason": "nonfinite_or_negative_power_in_prefix",
+        "role": "train",
+        "segment": 1463
+      },
+      {
+        "fidx": 481,
+        "reason": "nonfinite_or_negative_power_in_prefix",
+        "role": "train",
+        "segment": 1467
+      },
+      {
+        "fidx": 483,
+        "reason": "nonfinite_or_negative_power_in_prefix",
+        "role": "train",
+        "segment": 1472
+      },
+      {
+        "fidx": 484,
+        "reason": "nonfinite_or_negative_power_in_prefix",
+        "role": "train",
+        "segment": 1475
+      },
+      {
+        "fidx": 486,
+        "reason": "nonfinite_or_negative_power_in_prefix",
+        "role": "train",
+        "segment": 1482
+      },
+      {
+        "fidx": 487,
+        "reason": "nonfinite_or_negative_power_in_prefix",
+        "role": "train",
+        "segment": 1485
+      },
+      {
+        "fidx": 488,
+        "reason": "nonfinite_or_negative_power_in_prefix",
+        "role": "train",
+        "segment": 1488
+      },
+      {
+        "fidx": 489,
+        "reason": "nonfinite_or_negative_power_in_prefix",
+        "role": "train",
+        "segment": 1491
+      },
+      {
+        "fidx": 490,
+        "reason": "nonfinite_or_negative_power_in_prefix",
+        "role": "train",
+        "segment": 1494
+      },
+      {
+        "fidx": 492,
+        "reason": "nonfinite_or_negative_power_in_prefix",
+        "role": "train",
+        "segment": 1500
+      },
+      {
+        "fidx": 494,
+        "reason": "nonfinite_or_negative_power_in_prefix",
+        "role": "train",
+        "segment": 1506
+      },
+      {
+        "fidx": 495,
+        "reason": "nonfinite_or_negative_power_in_prefix",
+        "role": "train",
+        "segment": 1509
+      },
+      {
+        "fidx": 497,
+        "reason": "nonfinite_or_negative_power_in_prefix",
+        "role": "train",
+        "segment": 1515
+      },
+      {
+        "fidx": 498,
+        "reason": "nonfinite_or_negative_power_in_prefix",
+        "role": "train",
+        "segment": 1518
+      },
+      {
+        "fidx": 501,
+        "reason": "nonfinite_or_negative_power_in_prefix",
+        "role": "train",
+        "segment": 1527
+      },
+      {
+        "fidx": 502,
+        "reason": "nonfinite_or_negative_power_in_prefix",
+        "role": "train",
+        "segment": 1530
+      },
+      {
+        "fidx": 503,
+        "reason": "nonfinite_or_negative_power_in_prefix",
+        "role": "train",
+        "segment": 1533
+      },
+      {
+        "fidx": 504,
+        "reason": "nonfinite_or_negative_power_in_prefix",
+        "role": "train",
+        "segment": 1536
+      },
+      {
+        "fidx": 505,
+        "reason": "nonfinite_or_negative_power_in_prefix",
+        "role": "train",
+        "segment": 1539
+      },
+      {
+        "fidx": 507,
+        "reason": "nonfinite_or_negative_power_in_prefix",
+        "role": "train",
+        "segment": 1545
+      },
+      {
+        "fidx": 508,
+        "reason": "nonfinite_or_negative_power_in_prefix",
+        "role": "train",
+        "segment": 1548
+      },
+      {
+        "fidx": 509,
+        "reason": "nonfinite_or_negative_power_in_prefix",
+        "role": "train",
+        "segment": 1551
+      },
+      {
+        "fidx": 510,
+        "reason": "nonfinite_or_negative_power_in_prefix",
+        "role": "train",
+        "segment": 1554
+      },
+      {
+        "fidx": 512,
+        "reason": "nonfinite_or_negative_power_in_prefix",
+        "role": "train",
+        "segment": 1560
+      },
+      {
+        "fidx": 514,
+        "reason": "nonfinite_or_negative_power_in_prefix",
+        "role": "train",
+        "segment": 1566
+      },
+      {
+        "fidx": 515,
+        "reason": "nonfinite_or_negative_power_in_prefix",
+        "role": "train",
+        "segment": 1569
+      },
+      {
+        "fidx": 517,
+        "reason": "nonfinite_or_negative_power_in_prefix",
+        "role": "train",
+        "segment": 1575
+      },
+      {
+        "fidx": 518,
+        "reason": "nonfinite_or_negative_power_in_prefix",
+        "role": "train",
+        "segment": 1578
+      },
+      {
+        "fidx": 519,
+        "reason": "nonfinite_or_negative_power_in_prefix",
+        "role": "train",
+        "segment": 1581
+      },
+      {
+        "fidx": 520,
+        "reason": "nonfinite_or_negative_power_in_prefix",
+        "role": "train",
+        "segment": 1584
+      },
+      {
+        "fidx": 522,
+        "reason": "nonfinite_or_negative_power_in_prefix",
+        "role": "train",
+        "segment": 1590
+      },
+      {
+        "fidx": 523,
+        "reason": "nonfinite_or_negative_power_in_prefix",
+        "role": "train",
+        "segment": 1593
+      },
+      {
+        "fidx": 524,
+        "reason": "nonfinite_or_negative_power_in_prefix",
+        "role": "train",
+        "segment": 1596
+      },
+      {
+        "fidx": 527,
+        "reason": "nonfinite_or_negative_power_in_prefix",
+        "role": "train",
+        "segment": 1605
+      },
+      {
+        "fidx": 529,
+        "reason": "nonfinite_or_negative_power_in_prefix",
+        "role": "train",
+        "segment": 1611
+      },
+      {
+        "fidx": 530,
+        "reason": "nonfinite_or_negative_power_in_prefix",
+        "role": "train",
+        "segment": 1614
+      },
+      {
+        "fidx": 531,
+        "reason": "nonfinite_or_negative_power_in_prefix",
+        "role": "train",
+        "segment": 1617
+      },
+      {
+        "fidx": 532,
+        "reason": "nonfinite_or_negative_power_in_prefix",
+        "role": "train",
+        "segment": 1620
+      },
+      {
+        "fidx": 533,
+        "reason": "nonfinite_or_negative_power_in_prefix",
+        "role": "train",
+        "segment": 1623
+      },
+      {
+        "fidx": 536,
+        "reason": "nonfinite_or_negative_power_in_prefix",
+        "role": "train",
+        "segment": 1632
+      },
+      {
+        "fidx": 538,
+        "reason": "nonfinite_or_negative_power_in_prefix",
+        "role": "train",
+        "segment": 1638
+      },
+      {
+        "fidx": 542,
+        "reason": "nonfinite_or_negative_power_in_prefix",
+        "role": "train",
+        "segment": 1650
+      },
+      {
+        "fidx": 544,
+        "reason": "nonfinite_or_negative_power_in_prefix",
+        "role": "train",
+        "segment": 1656
+      },
+      {
+        "fidx": 546,
+        "reason": "nonfinite_or_negative_power_in_prefix",
+        "role": "train",
+        "segment": 1662
+      },
+      {
+        "fidx": 548,
+        "reason": "nonfinite_or_negative_power_in_prefix",
+        "role": "train",
+        "segment": 1670
+      },
+      {
+        "fidx": 550,
+        "reason": "nonfinite_or_negative_power_in_prefix",
+        "role": "train",
+        "segment": 1678
+      },
+      {
+        "fidx": 551,
+        "reason": "nonfinite_or_negative_power_in_prefix",
+        "role": "train",
+        "segment": 1682
+      },
+      {
+        "fidx": 552,
+        "reason": "nonfinite_or_negative_power_in_prefix",
+        "role": "train",
+        "segment": 1686
+      },
+      {
+        "fidx": 554,
+        "reason": "nonfinite_or_negative_power_in_prefix",
+        "role": "train",
+        "segment": 1694
+      },
+      {
+        "fidx": 556,
+        "reason": "nonfinite_or_negative_power_in_prefix",
+        "role": "train",
+        "segment": 1701
+      },
+      {
+        "fidx": 557,
+        "reason": "nonfinite_or_negative_power_in_prefix",
+        "role": "train",
+        "segment": 1704
+      },
+      {
+        "fidx": 558,
+        "reason": "nonfinite_or_negative_power_in_prefix",
+        "role": "train",
+        "segment": 1708
+      },
+      {
+        "fidx": 559,
+        "reason": "nonfinite_or_negative_power_in_prefix",
+        "role": "train",
+        "segment": 1712
+      },
+      {
+        "fidx": 561,
+        "reason": "nonfinite_or_negative_power_in_prefix",
+        "role": "train",
+        "segment": 1719
+      },
+      {
+        "fidx": 562,
+        "reason": "nonfinite_or_negative_power_in_prefix",
+        "role": "train",
+        "segment": 1722
+      },
+      {
+        "fidx": 563,
+        "reason": "nonfinite_or_negative_power_in_prefix",
+        "role": "train",
+        "segment": 1725
+      },
+      {
+        "fidx": 565,
+        "reason": "nonfinite_or_negative_power_in_prefix",
+        "role": "train",
+        "segment": 1731
+      },
+      {
+        "fidx": 566,
+        "reason": "nonfinite_or_negative_power_in_prefix",
+        "role": "train",
+        "segment": 1735
+      },
+      {
+        "fidx": 567,
+        "reason": "nonfinite_or_negative_power_in_prefix",
+        "role": "train",
+        "segment": 1738
+      },
+      {
+        "fidx": 571,
+        "reason": "nonfinite_or_negative_power_in_prefix",
+        "role": "train",
+        "segment": 1750
+      },
+      {
+        "fidx": 572,
+        "reason": "nonfinite_or_negative_power_in_prefix",
+        "role": "train",
+        "segment": 1753
+      },
+      {
+        "fidx": 573,
+        "reason": "nonfinite_or_negative_power_in_prefix",
+        "role": "train",
+        "segment": 1756
+      },
+      {
+        "fidx": 574,
+        "reason": "nonfinite_or_negative_power_in_prefix",
+        "role": "train",
+        "segment": 1759
+      },
+      {
+        "fidx": 575,
+        "reason": "nonfinite_or_negative_power_in_prefix",
+        "role": "train",
+        "segment": 1762
+      },
+      {
+        "fidx": 576,
+        "reason": "nonfinite_or_negative_power_in_prefix",
+        "role": "train",
+        "segment": 1765
+      },
+      {
+        "fidx": 578,
+        "reason": "nonfinite_or_negative_power_in_prefix",
+        "role": "train",
+        "segment": 1771
+      },
+      {
+        "fidx": 579,
+        "reason": "nonfinite_or_negative_power_in_prefix",
+        "role": "train",
+        "segment": 1774
+      },
+      {
+        "fidx": 580,
+        "reason": "nonfinite_or_negative_power_in_prefix",
+        "role": "train",
+        "segment": 1777
+      },
+      {
+        "fidx": 583,
+        "reason": "nonfinite_or_negative_power_in_prefix",
+        "role": "train",
+        "segment": 1788
+      },
+      {
+        "fidx": 584,
+        "reason": "nonfinite_or_negative_power_in_prefix",
+        "role": "train",
+        "segment": 1792
+      },
+      {
+        "fidx": 585,
+        "reason": "nonfinite_or_negative_power_in_prefix",
+        "role": "train",
+        "segment": 1798
+      },
+      {
+        "fidx": 586,
+        "reason": "nonfinite_or_negative_power_in_prefix",
+        "role": "train",
+        "segment": 1802
+      },
+      {
+        "fidx": 588,
+        "reason": "nonfinite_or_negative_power_in_prefix",
+        "role": "train",
+        "segment": 1808
+      },
+      {
+        "fidx": 589,
+        "reason": "nonfinite_or_negative_power_in_prefix",
+        "role": "train",
+        "segment": 1811
+      },
+      {
+        "fidx": 591,
+        "reason": "nonfinite_or_negative_power_in_prefix",
+        "role": "train",
+        "segment": 1817
+      },
+      {
+        "fidx": 592,
+        "reason": "nonfinite_or_negative_power_in_prefix",
+        "role": "train",
+        "segment": 1820
+      },
+      {
+        "fidx": 595,
+        "reason": "nonfinite_or_negative_power_in_prefix",
+        "role": "train",
+        "segment": 1829
+      },
+      {
+        "fidx": 596,
+        "reason": "nonfinite_or_negative_power_in_prefix",
+        "role": "train",
+        "segment": 1832
+      },
+      {
+        "fidx": 597,
+        "reason": "nonfinite_or_negative_power_in_prefix",
+        "role": "train",
+        "segment": 1835
+      },
+      {
+        "fidx": 598,
+        "reason": "nonfinite_or_negative_power_in_prefix",
+        "role": "train",
+        "segment": 1838
+      },
+      {
+        "fidx": 599,
+        "reason": "nonfinite_or_negative_power_in_prefix",
+        "role": "train",
+        "segment": 1841
+      },
+      {
+        "fidx": 601,
+        "reason": "nonfinite_or_negative_power_in_prefix",
+        "role": "train",
+        "segment": 1847
+      },
+      {
+        "fidx": 602,
+        "reason": "nonfinite_or_negative_power_in_prefix",
+        "role": "train",
+        "segment": 1850
+      },
+      {
+        "fidx": 603,
+        "reason": "nonfinite_or_negative_power_in_prefix",
+        "role": "train",
+        "segment": 1853
+      },
+      {
+        "fidx": 605,
+        "reason": "nonfinite_or_negative_power_in_prefix",
+        "role": "train",
+        "segment": 1859
+      },
+      {
+        "fidx": 607,
+        "reason": "nonfinite_or_negative_power_in_prefix",
+        "role": "train",
+        "segment": 1865
+      },
+      {
+        "fidx": 608,
+        "reason": "nonfinite_or_negative_power_in_prefix",
+        "role": "train",
+        "segment": 1868
+      },
+      {
+        "fidx": 610,
+        "reason": "nonfinite_or_negative_power_in_prefix",
+        "role": "train",
+        "segment": 1874
+      },
+      {
+        "fidx": 611,
+        "reason": "nonfinite_or_negative_power_in_prefix",
+        "role": "train",
+        "segment": 1877
+      },
+      {
+        "fidx": 615,
+        "reason": "nonfinite_or_negative_power_in_prefix",
+        "role": "train",
+        "segment": 1890
+      },
+      {
+        "fidx": 617,
+        "reason": "nonfinite_or_negative_power_in_prefix",
+        "role": "train",
+        "segment": 1898
+      },
+      {
+        "fidx": 618,
+        "reason": "nonfinite_or_negative_power_in_prefix",
+        "role": "train",
+        "segment": 1902
+      },
+      {
+        "fidx": 621,
+        "reason": "nonfinite_or_negative_power_in_prefix",
+        "role": "train",
+        "segment": 1913
+      },
+      {
+        "fidx": 622,
+        "reason": "nonfinite_or_negative_power_in_prefix",
+        "role": "train",
+        "segment": 1916
+      },
+      {
+        "fidx": 624,
+        "reason": "nonfinite_or_negative_power_in_prefix",
+        "role": "train",
+        "segment": 1922
+      },
+      {
+        "fidx": 626,
+        "reason": "nonfinite_or_negative_power_in_prefix",
+        "role": "train",
+        "segment": 1928
+      },
+      {
+        "fidx": 627,
+        "reason": "nonfinite_or_negative_power_in_prefix",
+        "role": "train",
+        "segment": 1932
+      },
+      {
+        "fidx": 628,
+        "reason": "nonfinite_or_negative_power_in_prefix",
+        "role": "train",
+        "segment": 1935
+      },
+      {
+        "fidx": 629,
+        "reason": "nonfinite_or_negative_power_in_prefix",
+        "role": "train",
+        "segment": 1938
+      },
+      {
+        "fidx": 632,
+        "reason": "nonfinite_or_negative_power_in_prefix",
+        "role": "train",
+        "segment": 1947
+      },
+      {
+        "fidx": 634,
+        "reason": "nonfinite_or_negative_power_in_prefix",
+        "role": "train",
+        "segment": 1953
+      },
+      {
+        "fidx": 636,
+        "reason": "nonfinite_or_negative_power_in_prefix",
+        "role": "train",
+        "segment": 1959
+      },
+      {
+        "fidx": 637,
+        "reason": "nonfinite_or_negative_power_in_prefix",
+        "role": "train",
+        "segment": 1962
+      },
+      {
+        "fidx": 639,
+        "reason": "nonfinite_or_negative_power_in_prefix",
+        "role": "train",
+        "segment": 1968
+      },
+      {
+        "fidx": 640,
+        "reason": "nonfinite_or_negative_power_in_prefix",
+        "role": "train",
+        "segment": 1971
+      },
+      {
+        "fidx": 9,
+        "reason": "nonfinite_or_negative_power_in_prefix",
+        "role": "val",
+        "segment": 29
+      },
+      {
+        "fidx": 39,
+        "reason": "nonfinite_or_negative_power_in_prefix",
+        "role": "val",
+        "segment": 119
+      },
+      {
+        "fidx": 41,
+        "reason": "nonfinite_or_negative_power_in_prefix",
+        "role": "val",
+        "segment": 125
+      },
+      {
+        "fidx": 43,
+        "reason": "nonfinite_or_negative_power_in_prefix",
+        "role": "val",
+        "segment": 131
+      },
+      {
+        "fidx": 45,
+        "reason": "nonfinite_or_negative_power_in_prefix",
+        "role": "val",
+        "segment": 137
+      },
+      {
+        "fidx": 46,
+        "reason": "nonfinite_or_negative_power_in_prefix",
+        "role": "val",
+        "segment": 140
+      },
+      {
+        "fidx": 56,
+        "reason": "nonfinite_or_negative_power_in_prefix",
+        "role": "val",
+        "segment": 170
+      },
+      {
+        "fidx": 60,
+        "reason": "nonfinite_or_negative_power_in_prefix",
+        "role": "val",
+        "segment": 182
+      },
+      {
+        "fidx": 63,
+        "reason": "nonfinite_or_negative_power_in_prefix",
+        "role": "val",
+        "segment": 191
+      },
+      {
+        "fidx": 76,
+        "reason": "nonfinite_or_negative_power_in_prefix",
+        "role": "val",
+        "segment": 230
+      },
+      {
+        "fidx": 78,
+        "reason": "nonfinite_or_negative_power_in_prefix",
+        "role": "val",
+        "segment": 236
+      },
+      {
+        "fidx": 85,
+        "reason": "nonfinite_or_negative_power_in_prefix",
+        "role": "val",
+        "segment": 257
+      },
+      {
+        "fidx": 90,
+        "reason": "nonfinite_or_negative_power_in_prefix",
+        "role": "val",
+        "segment": 272
+      },
+      {
+        "fidx": 105,
+        "reason": "nonfinite_or_negative_power_in_prefix",
+        "role": "val",
+        "segment": 317
+      },
+      {
+        "fidx": 133,
+        "reason": "nonfinite_or_negative_power_in_prefix",
+        "role": "val",
+        "segment": 401
+      },
+      {
+        "fidx": 141,
+        "reason": "nonfinite_or_negative_power_in_prefix",
+        "role": "val",
+        "segment": 425
+      },
+      {
+        "fidx": 146,
+        "reason": "nonfinite_or_negative_power_in_prefix",
+        "role": "val",
+        "segment": 440
+      },
+      {
+        "fidx": 147,
+        "reason": "nonfinite_or_negative_power_in_prefix",
+        "role": "val",
+        "segment": 443
+      },
+      {
+        "fidx": 164,
+        "reason": "nonfinite_or_negative_power_in_prefix",
+        "role": "val",
+        "segment": 495
+      },
+      {
+        "fidx": 170,
+        "reason": "nonfinite_or_negative_power_in_prefix",
+        "role": "val",
+        "segment": 513
+      },
+      {
+        "fidx": 177,
+        "reason": "nonfinite_or_negative_power_in_prefix",
+        "role": "val",
+        "segment": 534
+      },
+      {
+        "fidx": 188,
+        "reason": "nonfinite_or_negative_power_in_prefix",
+        "role": "val",
+        "segment": 568
+      },
+      {
+        "fidx": 194,
+        "reason": "nonfinite_or_negative_power_in_prefix",
+        "role": "val",
+        "segment": 586
+      },
+      {
+        "fidx": 201,
+        "reason": "nonfinite_or_negative_power_in_prefix",
+        "role": "val",
+        "segment": 607
+      },
+      {
+        "fidx": 209,
+        "reason": "nonfinite_or_negative_power_in_prefix",
+        "role": "val",
+        "segment": 641
+      },
+      {
+        "fidx": 212,
+        "reason": "nonfinite_or_negative_power_in_prefix",
+        "role": "val",
+        "segment": 650
+      },
+      {
+        "fidx": 218,
+        "reason": "nonfinite_or_negative_power_in_prefix",
+        "role": "val",
+        "segment": 668
+      },
+      {
+        "fidx": 222,
+        "reason": "nonfinite_or_negative_power_in_prefix",
+        "role": "val",
+        "segment": 680
+      },
+      {
+        "fidx": 224,
+        "reason": "nonfinite_or_negative_power_in_prefix",
+        "role": "val",
+        "segment": 687
+      },
+      {
+        "fidx": 227,
+        "reason": "nonfinite_or_negative_power_in_prefix",
+        "role": "val",
+        "segment": 696
+      },
+      {
+        "fidx": 236,
+        "reason": "nonfinite_or_negative_power_in_prefix",
+        "role": "val",
+        "segment": 723
+      },
+      {
+        "fidx": 260,
+        "reason": "nonfinite_or_negative_power_in_prefix",
+        "role": "val",
+        "segment": 795
+      },
+      {
+        "fidx": 264,
+        "reason": "nonfinite_or_negative_power_in_prefix",
+        "role": "val",
+        "segment": 807
+      },
+      {
+        "fidx": 272,
+        "reason": "nonfinite_or_negative_power_in_prefix",
+        "role": "val",
+        "segment": 831
+      },
+      {
+        "fidx": 277,
+        "reason": "nonfinite_or_negative_power_in_prefix",
+        "role": "val",
+        "segment": 846
+      },
+      {
+        "fidx": 283,
+        "reason": "nonfinite_or_negative_power_in_prefix",
+        "role": "val",
+        "segment": 864
+      },
+      {
+        "fidx": 285,
+        "reason": "nonfinite_or_negative_power_in_prefix",
+        "role": "val",
+        "segment": 870
+      },
+      {
+        "fidx": 291,
+        "reason": "nonfinite_or_negative_power_in_prefix",
+        "role": "val",
+        "segment": 889
+      },
+      {
+        "fidx": 292,
+        "reason": "nonfinite_or_negative_power_in_prefix",
+        "role": "val",
+        "segment": 892
+      },
+      {
+        "fidx": 294,
+        "reason": "nonfinite_or_negative_power_in_prefix",
+        "role": "val",
+        "segment": 898
+      },
+      {
+        "fidx": 297,
+        "reason": "nonfinite_or_negative_power_in_prefix",
+        "role": "val",
+        "segment": 907
+      },
+      {
+        "fidx": 301,
+        "reason": "nonfinite_or_negative_power_in_prefix",
+        "role": "val",
+        "segment": 919
+      },
+      {
+        "fidx": 305,
+        "reason": "nonfinite_or_negative_power_in_prefix",
+        "role": "val",
+        "segment": 931
+      },
+      {
+        "fidx": 318,
+        "reason": "nonfinite_or_negative_power_in_prefix",
+        "role": "val",
+        "segment": 971
+      },
+      {
+        "fidx": 325,
+        "reason": "nonfinite_or_negative_power_in_prefix",
+        "role": "val",
+        "segment": 992
+      },
+      {
+        "fidx": 353,
+        "reason": "nonfinite_or_negative_power_in_prefix",
+        "role": "val",
+        "segment": 1077
+      },
+      {
+        "fidx": 356,
+        "reason": "nonfinite_or_negative_power_in_prefix",
+        "role": "val",
+        "segment": 1086
+      },
+      {
+        "fidx": 361,
+        "reason": "nonfinite_or_negative_power_in_prefix",
+        "role": "val",
+        "segment": 1101
+      },
+      {
+        "fidx": 365,
+        "reason": "nonfinite_or_negative_power_in_prefix",
+        "role": "val",
+        "segment": 1114
+      },
+      {
+        "fidx": 390,
+        "reason": "nonfinite_or_negative_power_in_prefix",
+        "role": "val",
+        "segment": 1189
+      },
+      {
+        "fidx": 395,
+        "reason": "nonfinite_or_negative_power_in_prefix",
+        "role": "val",
+        "segment": 1204
+      },
+      {
+        "fidx": 400,
+        "reason": "nonfinite_or_negative_power_in_prefix",
+        "role": "val",
+        "segment": 1223
+      },
+      {
+        "fidx": 401,
+        "reason": "nonfinite_or_negative_power_in_prefix",
+        "role": "val",
+        "segment": 1226
+      },
+      {
+        "fidx": 411,
+        "reason": "nonfinite_or_negative_power_in_prefix",
+        "role": "val",
+        "segment": 1258
+      },
+      {
+        "fidx": 417,
+        "reason": "nonfinite_or_negative_power_in_prefix",
+        "role": "val",
+        "segment": 1277
+      },
+      {
+        "fidx": 442,
+        "reason": "nonfinite_or_negative_power_in_prefix",
+        "role": "val",
+        "segment": 1353
+      },
+      {
+        "fidx": 455,
+        "reason": "nonfinite_or_negative_power_in_prefix",
+        "role": "val",
+        "segment": 1392
+      },
+      {
+        "fidx": 467,
+        "reason": "nonfinite_or_negative_power_in_prefix",
+        "role": "val",
+        "segment": 1428
+      },
+      {
+        "fidx": 468,
+        "reason": "nonfinite_or_negative_power_in_prefix",
+        "role": "val",
+        "segment": 1431
+      },
+      {
+        "fidx": 469,
+        "reason": "nonfinite_or_negative_power_in_prefix",
+        "role": "val",
+        "segment": 1434
+      },
+      {
+        "fidx": 480,
+        "reason": "nonfinite_or_negative_power_in_prefix",
+        "role": "val",
+        "segment": 1465
+      },
+      {
+        "fidx": 493,
+        "reason": "nonfinite_or_negative_power_in_prefix",
+        "role": "val",
+        "segment": 1503
+      },
+      {
+        "fidx": 496,
+        "reason": "nonfinite_or_negative_power_in_prefix",
+        "role": "val",
+        "segment": 1512
+      },
+      {
+        "fidx": 521,
+        "reason": "nonfinite_or_negative_power_in_prefix",
+        "role": "val",
+        "segment": 1587
+      },
+      {
+        "fidx": 525,
+        "reason": "nonfinite_or_negative_power_in_prefix",
+        "role": "val",
+        "segment": 1599
+      },
+      {
+        "fidx": 534,
+        "reason": "nonfinite_or_negative_power_in_prefix",
+        "role": "val",
+        "segment": 1626
+      },
+      {
+        "fidx": 539,
+        "reason": "nonfinite_or_negative_power_in_prefix",
+        "role": "val",
+        "segment": 1641
+      },
+      {
+        "fidx": 543,
+        "reason": "nonfinite_or_negative_power_in_prefix",
+        "role": "val",
+        "segment": 1653
+      },
+      {
+        "fidx": 549,
+        "reason": "nonfinite_or_negative_power_in_prefix",
+        "role": "val",
+        "segment": 1674
+      },
+      {
+        "fidx": 553,
+        "reason": "nonfinite_or_negative_power_in_prefix",
+        "role": "val",
+        "segment": 1690
+      },
+      {
+        "fidx": 577,
+        "reason": "nonfinite_or_negative_power_in_prefix",
+        "role": "val",
+        "segment": 1768
+      },
+      {
+        "fidx": 582,
+        "reason": "nonfinite_or_negative_power_in_prefix",
+        "role": "val",
+        "segment": 1784
+      },
+      {
+        "fidx": 604,
+        "reason": "nonfinite_or_negative_power_in_prefix",
+        "role": "val",
+        "segment": 1856
+      },
+      {
+        "fidx": 623,
+        "reason": "nonfinite_or_negative_power_in_prefix",
+        "role": "val",
+        "segment": 1919
+      },
+      {
+        "fidx": 631,
+        "reason": "nonfinite_or_negative_power_in_prefix",
+        "role": "val",
+        "segment": 1944
+      },
+      {
+        "fidx": 635,
+        "reason": "nonfinite_or_negative_power_in_prefix",
+        "role": "val",
+        "segment": 1956
+      },
+      {
+        "fidx": 638,
+        "reason": "nonfinite_or_negative_power_in_prefix",
+        "role": "val",
+        "segment": 1965
+      }
+    ],
+    "extra_comparator": "Frozen internal-TRAIN rule-balanced shared GP residual tree; no new fit",
+    "filter_seconds": [
+      0.02,
+      0.05,
+      0.1
+    ],
+    "initial_filter_state": "first real segment power; unknown prehistory approximation",
+    "mixture_reference_hashes": {
+      "D10": "8980c69e5fc68037fdf419ece8ec8d97c584434e4ad69754eac934821d2c88ad",
+      "D100": "2f6e5382f324206e50932f7f8a2bdaa945ef8c71a5126c3756c3372d6dfc1c37",
+      "D1000": "48084b193a124ac7422f02e29566698cf45080d55c9dec58b6f057c178832251",
+      "D300": "833dc6ea96df5de892061eea608d309252630f24379cd97b5def663bfb8979ce",
+      "D50": "79a5e65bc2c8a718ed7caf00af7b71b9d75fcea2bd9ada300833c07885ad74d5",
+      "D650": "b5d5f43e31a25f8a4dad305a9b02784de29c1e870b3f60aa57b0cc96c840910e",
+      "S": "7fc108d9fc2ca7a779384cedbbd43ce07b4702d91a88ce3d9f4451656ef3eb39"
+    },
+    "prepared_sha256": "960b5421ed79727caff452d644dee3ec990e69a283a50a2dc14d2abda2a1a0cd",
+    "prior_support_sha256": "fddd609456e2a524eee7d59313552635fa0af4d6e27f3126fc344fd04b37f930",
+    "raw_nbi_hashes": {
+      "data/nbi/s30893_NBI.csv": "16dde6a3475059be38ee1626d68d9712df7af462f55888c6c67c6d7d772a1d2b",
+      "data/nbi/s30894_NBI.csv": "3d498a88dc020026fa65478f3a4bac393f68f30a42e2e93b20896df98b6419a5",
+      "data/nbi/s31023_NBI.csv": "ef6daa3c1d85183094db67b22f22e57f4610df4512d83edd90786deb53ff95fc",
+      "data/nbi/s31024_NBI.csv": "5fd986b6f16e76e05a3ca9b34f7c39e3fbf69f7a520c93739c2f1deb4c43f72b",
+      "data/nbi/s31025_NBI.csv": "f81231d84861308503404fec0c4e239a0f480eb76476c5481c0a90570c6f3622",
+      "data/nbi/s31026_NBI.csv": "b169c8e738e630c7b334ce20d5d9fb59d1be0f6dcf7ec1204354287a293e02f4",
+      "data/nbi/s31027_NBI.csv": "16c5d5da1c90607de51000bf7add8bde8303ad2d9386f41953fc3ac87ac65b2a",
+      "data/nbi/s31031_NBI.csv": "16e0b485bcc878bd0b667d12ff708f6ec3b5a7b5671b2d9ba0cba6290e465b52",
+      "data/nbi/s31034_NBI.csv": "5319370bc3be255a4e69b7cdd8de125f1ddc30bfb5643088a042bd544257ae13",
+      "data/nbi/s31035_NBI.csv": "2f4cd64b84cac0642a607df8012ddf5b44bdf23bac742d47a9b9f9d83f66db82",
+      "data/nbi/s31036_NBI.csv": "58bc2807ab78d3a917e581962b532f9401716b3072ce371ae411f7d5f6523ffb",
+      "data/nbi/s31040_NBI.csv": "efce569d0d0c2b3c43d8866429ec63b7d3f1c9e86e9f39c227351e74995ae885",
+      "data/nbi/s31041_NBI.csv": "1c697ad1558e13f01f74ece14fd176345de89149fe0cfdff00099fdd6b3cffab",
+      "data/nbi/s31043_NBI.csv": "5b2e816a610d527b494165aa8a59b8ad7d03016fdad00688d32b4814471413ad",
+      "data/nbi/s31046_NBI.csv": "e0fc9d34dc277997e0aef35ec605af0dcc775dfc7d4c0ccf6307a5b9d6a0b586",
+      "data/nbi/s31047_NBI.csv": "972449a3234780df74fc39967653453ca9ec5ef0dbc3a3f397a687e9d1b64906",
+      "data/nbi/s31054_NBI.csv": "7d1b2068eb05fddb06a8ee9399ab38c2ace120b57849766ea6ec7c5ee83f466b",
+      "data/nbi/s31055_NBI.csv": "947ccc0f48ca868ae7a1e0c12a3de98a12d23dbe988fe1e6bf4296f14e88b1e6",
+      "data/nbi/s31056_NBI.csv": "c49965ebaef3cdd9b36f28c75594c69cf09874359befc5e398acf87e78be1cd6",
+      "data/nbi/s31057_NBI.csv": "3b99dc0eec282f8af5ac36ad3e71e21daa8d7a82c6a0e71d7214db679e89ce49",
+      "data/nbi/s31058_NBI.csv": "9ff7a19f06e72d31767d53973b688bb48b456b1ff846e751d53698286504bc19",
+      "data/nbi/s31059_NBI.csv": "da1283a78658bd60152cc5c6e1a83ffade5a4d9bcfe44cd488e27d697212b85b",
+      "data/nbi/s31060_NBI.csv": "ef4f7a3967f69aa1bb6208fc73ae0e541bfba67112a34a2f97b82d08951049af",
+      "data/nbi/s31061_NBI.csv": "5edf6501687005a6d49f180e90ec57a4728d4bc4a1e68e4e34430123edf1ab09",
+      "data/nbi/s31070_NBI.csv": "d46725ae9162703a97fd51c04f7abc3486e7d94f7ec02f7022db0a996169cc53",
+      "data/nbi/s31071_NBI.csv": "9128ac00311b3c2f64cd4395a6c55ec9a6b63419f5cae6d145551d7e6c471eec",
+      "data/nbi/s31072_NBI.csv": "3bd4bba92a9f84b7530e6e0bd841118265ca2df29fc83e3c20af12f63238049a",
+      "data/nbi/s31073_NBI.csv": "80c92f4945e81bb431f826c6edf219de3c87c01cf618f891695557a86057baca",
+      "data/nbi/s31074_NBI.csv": "d51c8c338479c7de2e18541642b200e20200ef0c75b284fbc2ce84bc7b6385fa",
+      "data/nbi/s31075_NBI.csv": "21d7a19a951d01feddc93674362482e1070b69adacdec01891573510ea7333f3",
+      "data/nbi/s31076_NBI.csv": "df05622eaade35448211e06b26c514e2a01bf4c30c6ce63e4e550956e64a6653",
+      "data/nbi/s31077_NBI.csv": "8c198e01dde9e4cdedfca3a870a11c2552cef4884b84232e08c1ede0c528779d",
+      "data/nbi/s31078_NBI.csv": "d066637d4d8b99065d617f5275214941ce688771773e5954e39217a28e7d6028",
+      "data/nbi/s31081_NBI.csv": "aaa720b5fcf3f3fb23f40d06812cfac1a0791aa3318c9eb68cfb4b5d8ab45414",
+      "data/nbi/s31082_NBI.csv": "0c5c6ddc66a39c31c417ac258051bcb07379c45d4909d5081d12ca02621b4f97",
+      "data/nbi/s31083_NBI.csv": "dd34cc4ffa6efbddf1037e8af81b9c9484037c3690b45cb9eec8e54bff000954",
+      "data/nbi/s31085_NBI.csv": "b1b2366011597136a95e1e8a3ba8f76f736ee9239f4f1ab72487ee6fef4d9dbc",
+      "data/nbi/s31087_NBI.csv": "ead70169a5dbd48cbaa0780b1aeff7128dbb05b2a2c2b61c854b3cce0262eec0",
+      "data/nbi/s31088_NBI.csv": "243b2289ad87ad5c35feaca433a4116e8ee7572282fbfc2c330b4daa232e1434",
+      "data/nbi/s31089_NBI.csv": "69433f0db93a214ca26b38bcda323fb9572851b210ca4a854701e5cbd84f5b88",
+      "data/nbi/s31091_NBI.csv": "58617312da5cee034691af441cdeb3f3f2f145c34d67a501cb02bb16f9b7b12a",
+      "data/nbi/s31092_NBI.csv": "0f2f3a872b32780815f2a129e6aeefd79848058788928c7e194ca63b53fdd030",
+      "data/nbi/s31093_NBI.csv": "46a53d709940398d607044474f5ff4e83c9c443ac0b3be210ecddb81f2cf66f7",
+      "data/nbi/s31094_NBI.csv": "54ef7cdda442a6c738d6912f4ee0d1f4e25509e88d31594c2f7f314710769ed7",
+      "data/nbi/s31095_NBI.csv": "8561b9e64b8626fc48d49e23e1426947d6dc04c30739de8725f26ea3833df02d",
+      "data/nbi/s31097_NBI.csv": "fcf6f2e900f232ef444de203508764734521c2288f1c62f80e6ce96541ce4fcd",
+      "data/nbi/s31099_NBI.csv": "cd43d8b5c16254963e3d0dbc548685720eab2a005744def5586fc660fd5821ab",
+      "data/nbi/s31101_NBI.csv": "23f535c842bff7283a77036c41e9b8e122f062c0f6a65a76576b4c2c0a8cbc22",
+      "data/nbi/s31102_NBI.csv": "caae2f144dcd0dd0a4785784251dacced6408801f52cb9b0615eca3cb7fd13f0",
+      "data/nbi/s31103_NBI.csv": "64d5aea6356cfa135b4a8b4ffad56cd3231d0bff1cddcc76c1b36e3425411748",
+      "data/nbi/s31104_NBI.csv": "f3d6dd15f0f3b8518a39a4834b80114661cb62d3e893c64d570f663177395e11",
+      "data/nbi/s31105_NBI.csv": "138084bfaf421aec68e8f90d9968c72fe6d0a6cfcb1f463bd7ac3434b73ac552",
+      "data/nbi/s31113_NBI.csv": "7094f8061375a31a547ca2a68071ff9b2d5d4e4bf18b3a957daf507febee8be5",
+      "data/nbi/s31114_NBI.csv": "c3711f2e52176872c292b7ae61bc32417bd3a1608d143bf0eebe954258cb3b67",
+      "data/nbi/s31118_NBI.csv": "7b57f7818adf2fe2fdcdf9ec70ad57c9fbaf380f64607221a0f2336e7eaecdf5",
+      "data/nbi/s31119_NBI.csv": "2ae756fc42cf8f9058e2e3651477bdfb260d14cc22b51fbc29d861b335d0d87f",
+      "data/nbi/s31121_NBI.csv": "e6b0aa9d5353f765d9970fabb71da5b6939a23ebeaf8153dae22c9d7d0167f6c",
+      "data/nbi/s31122_NBI.csv": "bbf6454b9a7a6034ee7f0b341a97cabe91f531274cd870cd59811880178f7d9d",
+      "data/nbi/s31160_NBI.csv": "0b12de60f7810b219bc3cc35347105bd2bdadaddae08884e2aa61de1ba945102",
+      "data/nbi/s31161_NBI.csv": "54863051e7322277b490fc070a958d6190dc12eb117d928d7d29c32a6096ce05",
+      "data/nbi/s31166_NBI.csv": "f86cd665737df8e5595517fce20a6a47acb44237ebb69bae4a7575b8f4071a95",
+      "data/nbi/s31181_NBI.csv": "0a9c694426c4cff877c176dc33846a6a22748dcc21f6d0e429d2970b6e32d3f7",
+      "data/nbi/s31198_NBI.csv": "7f4aa3fb94958f49d9826ef8d2730eea86dc0e326867e9ec47b6103a477b92fb",
+      "data/nbi/s31212_NBI.csv": "8d074cc59f5989e57b43ebfdc09083c07b4d294aa0389615a31f5fb9828508a1",
+      "data/nbi/s31213_NBI.csv": "f5258bdd94f81f51079fe1f2bf0365bc8286703314dbb0dff027efb40b5217ac",
+      "data/nbi/s31214_NBI.csv": "5c008a08bc4c27d0086a5c2b96f5dae90c547f7d05301a9b79de7757157ba2bc",
+      "data/nbi/s31215_NBI.csv": "1fb1977d772f060e41191ffe9d6251316f3412cad6124885dd27d8ec5126c88a",
+      "data/nbi/s31216_NBI.csv": "ab8b6a5ff43f44308e08046ceeb65548a0884fc741e0c9cb82b972787bffff3b",
+      "data/nbi/s31217_NBI.csv": "45afff140f030c5fc9106e4e63b8670ae582ee2ece2e36dfeb483f0ad44e32c0",
+      "data/nbi/s31218_NBI.csv": "96674df22242489487cc710304f505d56cc96881f7ace993d501c4166c14f3f6",
+      "data/nbi/s31219_NBI.csv": "7291998cc087e2a06a25a52fba5a5ae85e006d5d4dcc73e6eaf30691b1ba06a6",
+      "data/nbi/s31245_NBI.csv": "7f5721410871ab1c99e3277b4d142db8d64d47b9725e21ffe79031844e794747",
+      "data/nbi/s31246_NBI.csv": "ee9b52a588783c4ba9c3f61cbdd4d20c66ed0479369785cbee4c5033a68dc8b3",
+      "data/nbi/s31249_NBI.csv": "a6e5f9adb11f585d2f833cc413a4d128fadca1ee555ce00fef763c78813ee4d2",
+      "data/nbi/s31250_NBI.csv": "79147da2b0f6772d9c19f9ca2a4ca629b63f886e86e484f8cbace7654694eeaf",
+      "data/nbi/s31251_NBI.csv": "d02536aeaefe9ac16835617e93eea143a4fd13113669daca3bac4cebcf860d86",
+      "data/nbi/s31252_NBI.csv": "edc4f001c03a165f971e4daf59aea454bd08a37fd70a135f29e217e0d384e4c1",
+      "data/nbi/s31253_NBI.csv": "b72207cd25dd82e54c7cf36be5a759a84e85f2d0ae4687d8de2fd22ccbe7dbca",
+      "data/nbi/s31256_NBI.csv": "c869936b51cc00814c84fa42562c19294c9bd257d6e802acaa06cb22490bdd10",
+      "data/nbi/s31257_NBI.csv": "f2559c53745e7dc3911488760e86b3706ac2d9850e077aadb80fd2d643144776",
+      "data/nbi/s31261_NBI.csv": "e19b75f6d2f804b07647de724cf22b1b5df63fa3d40e313be1ece0e092f19e32",
+      "data/nbi/s31262_NBI.csv": "ec93e9a96a800f9ff979ca487692e9cff892959ffcb80e2a5f791bb4c55df844",
+      "data/nbi/s31266_NBI.csv": "265acb1c338c52a797a0b264a338ae7cf433d28cad7eab6c674008f0d9c05bf8",
+      "data/nbi/s31268_NBI.csv": "4a261d3f1f6d1283dd7109ab21a6c89bc2b437c1f99d74ed0dac249ea6f88189",
+      "data/nbi/s31270_NBI.csv": "b4c376c9e69228fb5c357fca395fd2937e2838e365629bbe47553ff6c85d701b",
+      "data/nbi/s31272_NBI.csv": "38b9b83bf5f7cb35ea54b01a17db49c67f0d38334322fabc8bb3e624c2907be4",
+      "data/nbi/s31273_NBI.csv": "d94ed6dab2de8a826a2e0824734675b60929ee0a61f13058e0a6e250470da546",
+      "data/nbi/s31275_NBI.csv": "1941c45a375596c6fc00a10ed34e6b1691efd6d515372f2c2eeafcc3c354ed46",
+      "data/nbi/s31276_NBI.csv": "4cffd9809659a1dd22b1776cbe6949ad32b8dc3074becf66168f7b82c77cfd03",
+      "data/nbi/s31282_NBI.csv": "7069aed5763f1e768be53d80f68ad51d936b3444d5b295d93ae3173bc90dd438",
+      "data/nbi/s31283_NBI.csv": "da73d5594a59070a4ec605457d2353696345187fcbb1864fbc78e75ca7730219",
+      "data/nbi/s31289_NBI.csv": "c3e653d0222fdeef69511e11d4ae4b99da2450d833d56e191e5ea9e90644d170",
+      "data/nbi/s31318_NBI.csv": "84fdb602529eab5aeca7463282c01a27e2471ec0cb44e2bb8528c5780a134ffd",
+      "data/nbi/s31319_NBI.csv": "5e1cbdfd9ab641b50ec86d79845f47fce7cd2b69cf33b85b62a3941fc6c35eba",
+      "data/nbi/s31320_NBI.csv": "26914c4b8d12063bc04efa492e643554d71adb3cd0439a71e2ac38f13a747fba",
+      "data/nbi/s31321_NBI.csv": "dc14da39d23ee017daad32a884eeeb686436f30aed6b65e1cedfc66ca119ad28",
+      "data/nbi/s31322_NBI.csv": "4c611386d9cd709ec4f91581974675de25b6212b437633d4f47a33ff030d1fc3",
+      "data/nbi/s31324_NBI.csv": "bc8332dfcdcc91d706a0c3c1ed3f4bd6cb9e64516273fb3be0c304852d45643c",
+      "data/nbi/s31325_NBI.csv": "552c92244f08280558c327272fce609d430911b5fc6ef734bf8c08928ceb3d77",
+      "data/nbi/s31326_NBI.csv": "322afe158898acba617e9a2aa2b9387db5667d63d8fa25cd4b7daee1b294d298",
+      "data/nbi/s31327_NBI.csv": "caf65cbe13e2a8f5c0b124a63bb80dd335d6055206b9118108ba2994ca39e591",
+      "data/nbi/s31328_NBI.csv": "04b53d5fc2b142d5c59fdef240089b975a55f6f87e972c844454b6ff4188f2e1",
+      "data/nbi/s31329_NBI.csv": "cd4afbc0678731a7caa6276bf77ab141f95d5e018692b708ad32a7730a291782",
+      "data/nbi/s31334_NBI.csv": "8f1501daf8e5f1d35881c23bef60fcf04c23d51940b5df4c2cb1e201937733c6",
+      "data/nbi/s31335_NBI.csv": "d399fc9ea888a18679252c15f5cdead915f458be2ccc2a5ea719db215c56cbb9",
+      "data/nbi/s31336_NBI.csv": "f2812ae0fbb78c6e5a45d765f33b1f3503fbab32c919d77a940db2c7b665c7a1",
+      "data/nbi/s31337_NBI.csv": "71f54805033a5524bbfffd9b577b8cadadf41e15b4be0995faa2c263fe91ea94",
+      "data/nbi/s31338_NBI.csv": "8858babab0030898fcf083fdee5d6e7dea14c2169f7de6a5f0b00da64c820198",
+      "data/nbi/s31339_NBI.csv": "8e1c14caae0bb73e34642c0c92e3a7425465afa88bb019660d4e1e2d934461cf",
+      "data/nbi/s31340_NBI.csv": "3aded092b89d1ebf4bdfef635868ae5c7a5ad16f3192ebc990ac81931e27fe41",
+      "data/nbi/s31341_NBI.csv": "d677c71bd3dc3cd0e766dbfa6d40ae19f3d35fe55cc0d03ec0d3e49e3df7b8e4",
+      "data/nbi/s31343_NBI.csv": "2e1c102c8d1f7fd439e5156b32b399a800c5d98aee4a379dccd59e40582d2a11",
+      "data/nbi/s31344_NBI.csv": "13bf1a52e07bf49ad8f7fd90497fa7d624cc469a881de94a357d1e822630d2e9",
+      "data/nbi/s31345_NBI.csv": "db99d2e2462f1c05a2377e8da24148d11d6a567f9d5be7595d976877bf800796",
+      "data/nbi/s31351_NBI.csv": "64933b3ac7c0260876f29b4c6eef5c66fdab1adf99c6ec5c980361e4e6db4234",
+      "data/nbi/s31357_NBI.csv": "383a7c2dfb931cd6520b2ed57f0f47dbd135b161cfd37cd52b5964d6e7dbc67e",
+      "data/nbi/s31358_NBI.csv": "af5aa39be48a91ae9d0832d1c59dd0065ba13cf2dc2f9ef83db2dafc007e6b64",
+      "data/nbi/s31359_NBI.csv": "31728ab896fb3555d00706c4e95e0fcfb2ec9053302f4c16ecaadfbb8f87eda5",
+      "data/nbi/s31361_NBI.csv": "0d8f93fd877af7220950742c91b6afb6e4eca2b7c2f30715d521da06754bb8b8",
+      "data/nbi/s31362_NBI.csv": "ee9abfd32fdf0b2b819b46ded754f253e542856607eae5392a2b75ac1a68fe86",
+      "data/nbi/s31364_NBI.csv": "65b29979d82a03cfd715ec6778984619c8246445f68cddf2ad3e7a1168d027a8",
+      "data/nbi/s31368_NBI.csv": "dff520416e52f62de98b050aa253501f9d6c2d2e923b7da24bdf68ff2117e630",
+      "data/nbi/s31369_NBI.csv": "771847f1c38b240099e0a2f4d8859b0d96b0008bb819ad6bc6aed28e2e67ec2f",
+      "data/nbi/s31370_NBI.csv": "4f6d4a1200e81b8040581e0efeb8bca9e6615547423b4fe516789af75171e256",
+      "data/nbi/s31372_NBI.csv": "f97d1b7dc52a56c7e286129b42bdc959ddb2d79b9a394928344da7d22154a6f5",
+      "data/nbi/s31373_NBI.csv": "05cff893de75dd576a1d729f42c18f6589e3f5ae726842e4e6d5821bc1152148",
+      "data/nbi/s31374_NBI.csv": "4c9efb6c5185c2d9d8474e2ee318cef2cd4ff0dd1ca71fa7c21375d92a2ceeda",
+      "data/nbi/s31375_NBI.csv": "c9b0346d7fccbb7e640f43a984bc984e9c4cb89b6abf051eec46e7f3415e0663",
+      "data/nbi/s31376_NBI.csv": "ddb0ffe5c4e980413dfa6bf466a63bb0ff938c2c51b7e7e078bf26c90acd8f1e",
+      "data/nbi/s31379_NBI.csv": "2b50648c6c6f3969fdd8e6b6258b00b90b60af97e4d7a7e073a9861f79121c37",
+      "data/nbi/s31382_NBI.csv": "12735cce5afab0ace45efc4ab1c821364b6be5379d76ff4880c943a5783f520c",
+      "data/nbi/s31384_NBI.csv": "28dde9193e23e806ce5af8fc28ddca0b38a946e5bc4e6cdfe80fd6a5b1fccab8",
+      "data/nbi/s31393_NBI.csv": "332b9f9643ce8c383288261658634ec35daeb74d51aa926a40d69a3e51672581",
+      "data/nbi/s31394_NBI.csv": "2f251a60ded15ecc9ba740663438a1abdf30cbba809d2c858d202bb9c433632b",
+      "data/nbi/s31396_NBI.csv": "6d6221a3313bb90c880cd7428a950d8f01b05d22350e245ee0e2d043432c5c44",
+      "data/nbi/s31397_NBI.csv": "22121237cf72d4ccfc788ec0ee496c9bef38f358917e495949a3106d2f257879",
+      "data/nbi/s31398_NBI.csv": "76b96c42236b15fab629afd2ecfd665e6c0073f075651b0bf617ad5ccec29321",
+      "data/nbi/s31399_NBI.csv": "c321b2332e8f2f1f2dec17d5c0cb826ddae1868a9d34062017b011a49da3336d",
+      "data/nbi/s31400_NBI.csv": "69363905f6ac8ed3fea7d689d7d045f4e9d0a79df32ff4c88d37658b0d046878",
+      "data/nbi/s31403_NBI.csv": "f990ba073e249d772229c8238d70a9e9108eb68120e09083ad834695a77d66ed",
+      "data/nbi/s31406_NBI.csv": "857cb518150b99bfe8af5b848904bb3fb40c85e1adc522e8d1f0585eff865226",
+      "data/nbi/s31407_NBI.csv": "4f426a2e3c7b87eaeb1e9058e76a3184c0e16862055309acffc3a80bfbe46bcf",
+      "data/nbi/s31409_NBI.csv": "67d3384d35e358017c23cdccb45bbff5fb9e469b36b4882fb51e5adb70ea5fa0",
+      "data/nbi/s31410_NBI.csv": "9506b849584d8e0d21a71f3c8b3657b3c67c794be37aff1e94d2d92387c1d44b",
+      "data/nbi/s31421_NBI.csv": "56e1c507b42002bd479c8b1576f6886550b8079bd19724c041ad110214f59403",
+      "data/nbi/s31424_NBI.csv": "b0650e1c2c8ac71d82e06e5667f00bdde6a9fa0d3676f3a04cf05ac192ec5f28",
+      "data/nbi/s31425_NBI.csv": "4cf734a7a688ca4c9ae1d12be74fd694e3917bf35874e8fecd7a37112fec7d82",
+      "data/nbi/s31427_NBI.csv": "d6469e007a87fda9a23112e7145cc4165d6b98e739c048758d866630d1fd67a5",
+      "data/nbi/s31428_NBI.csv": "b4391274d4799f7e451978f4e882d8582329742bb64318b27ba8bb1ee47fffd4",
+      "data/nbi/s31429_NBI.csv": "d9779b68e73c2e91fa54ad5026e25159f6f12dd98753dcae46e79edf6e4a8c24",
+      "data/nbi/s31430_NBI.csv": "c35714633223ee5908163626f69a182bc9ec91e3260677dc741ed252b9263527",
+      "data/nbi/s31436_NBI.csv": "b885acc7ed515e7c883c4dd10e4f585bd62afae47dcac6cdf131a350635fd62d",
+      "data/nbi/s31437_NBI.csv": "24e880c26a4631ee49f29ec04cc5a6bfaaab9029978bc3c4004cc532dca4faaa",
+      "data/nbi/s31439_NBI.csv": "0049638cd7fabf975e393573b4ad1496a663b806e4c8268503036b36e9bc6b4b",
+      "data/nbi/s31442_NBI.csv": "111bce7549ac4236f42da0985afddf2aa433a7e969e4c0804c34f8973fb7fab6",
+      "data/nbi/s31444_NBI.csv": "d0b7a2b7078c10a429b2e4dd7a59741931df176137a57256a8c4baa7d31161d9",
+      "data/nbi/s31445_NBI.csv": "36f3b663478842f242189713cb97936bcfa762b7b4f1f75665a9f78201cdd1aa",
+      "data/nbi/s31447_NBI.csv": "8429e950d55516c7febdf3f9b41d6bf4f8c155b0f504992a65310a64ca3c40eb",
+      "data/nbi/s31448_NBI.csv": "ccbe01804b2754069541d3dc8fed250144d49a4d89ea0f971be9146f289de512",
+      "data/nbi/s31449_NBI.csv": "769eb9e1deaa46dc375a72c0adae7f6c59a753fa8d64940e09acc06fc28796b2",
+      "data/nbi/s31483_NBI.csv": "15cad19b7ba6cf3a483369863a86650cc2862b8babb0b6201e1281be10fba7fb",
+      "data/nbi/s31496_NBI.csv": "b7b7574f23efaf54c43e262437311278d711961e963c43912ecaad9c76ed76a5",
+      "data/nbi/s31498_NBI.csv": "2aca039bb5ccaebb14fc5242cfa80f39f35e59b552c7ce4ade79371543eb4635",
+      "data/nbi/s31500_NBI.csv": "c15f58acde2f419d868c146de65747b4a4c2dcf87908321ecd02f032ae3e02f8",
+      "data/nbi/s31502_NBI.csv": "2fe9360ed3422d85ad7ee5a32678bf10b708aa79881b831c230000c3648f8a8d",
+      "data/nbi/s31503_NBI.csv": "bb3199b3c3e2f7653005ed70e26eaa5e39060f0b5d546967171baace5b76a3f7",
+      "data/nbi/s31505_NBI.csv": "e320802554acfd9572b0b1ebb558cacd3d57f17494e86ec67bcd832295345e55",
+      "data/nbi/s31506_NBI.csv": "b2818a6a525a668e271df799324f937c0ea04d7a96decb22d912edf2c84bc0ee",
+      "data/nbi/s31507_NBI.csv": "ed275a530afc70e37281c5447ea90d32901eb278a9257a892c96ca24bb64c324",
+      "data/nbi/s31508_NBI.csv": "16cd44fdcf139a8d01a860eed111be13f33d05b1f19ed3c3b481ded91da82703",
+      "data/nbi/s31510_NBI.csv": "e62886f6b7b3b3c2e31f4702be290a7109bd9a12738694a97ac3006b048a29d3",
+      "data/nbi/s31511_NBI.csv": "b41ea58330002aafe21ed2c83358ff459ef0cf3ba102dba4c6c126ef69653d7d",
+      "data/nbi/s31512_NBI.csv": "f1f1dab6a4e7ad878b8991e508376cddfc5483cfb67e2e0bba78404e4d5360a8",
+      "data/nbi/s31513_NBI.csv": "6b455f9f0fe35913e9ce5b1ab1911273dcd8dd6b4e8bd9858cb70248d3cf215f",
+      "data/nbi/s31517_NBI.csv": "24a2862bd751e5f61b3250f88d553c87a58eabdeda0e54c9893948d6f733fb26",
+      "data/nbi/s31540_NBI.csv": "bcdbdf779f9ed6fa4b84eff4d6c7a0b64857da093c451ba3b94a4811b93c77f1",
+      "data/nbi/s31545_NBI.csv": "feffbc3241fd8ac92ea883a5bf9e77b49fc956e94abb069a7ae22117fea6e2ba",
+      "data/nbi/s31546_NBI.csv": "24395911e8b3bc222eaf974c09fbf18220d4f9c9db1bff061a7173a2a96bb6a2",
+      "data/nbi/s31547_NBI.csv": "a1ffea0d592cd3bf9ea7b64673e03dfb9447df89c776b8a27fb2c324cc2d7386",
+      "data/nbi/s31548_NBI.csv": "bdf5e072ce058fdf4c044d107fb3bcfd4b6a2411c1df80afbe70339b8765d011",
+      "data/nbi/s31550_NBI.csv": "6f2cf8ca5cc60f46331761041e8cc4281e4ed52648333cecad7b221cc5e2709b",
+      "data/nbi/s31552_NBI.csv": "a3524d3bf6f25a1bd9d2b0ef5bd556baafba6509671b6273f8ac195f0f778bea",
+      "data/nbi/s31553_NBI.csv": "7070ce38dbb0a21979565522e738a0887ba847e00b560cf84a32b929fcee012c",
+      "data/nbi/s31554_NBI.csv": "a530a80f015c149bf17f06a4db498e6867808ad80894243257c6bb1aa138e745",
+      "data/nbi/s31555_NBI.csv": "a954abb942d358a67e941599147274c8f6d70571a5db2728395d6931189d4c06",
+      "data/nbi/s31556_NBI.csv": "cec3f27241c0be7bd44cb56aa5868de3c3403798b8a2e966ed5a5667c51faacc",
+      "data/nbi/s31558_NBI.csv": "d00ff3b14477ee84a2b68d2b286059af029926ba5a259acfa2f90e0f19f68a2f",
+      "data/nbi/s31559_NBI.csv": "2b35e8f5f5d1a601a9e75f33f45fed2f53a600e5c3a6950386b402efa6fa6e3c",
+      "data/nbi/s31560_NBI.csv": "2da2f111f6cd577b548c74d94ebc9ccac7fbe29babfb11308ce4ab51c73a5bbf",
+      "data/nbi/s31561_NBI.csv": "11fb21b64ee3c45511f73e84d513703d0f64ee7eb6e174d8cdf74339d9ce9b12",
+      "data/nbi/s31562_NBI.csv": "f85b720e80da4ba4e6a4edec92b6d01e3a6b332163cf918db85bf3bdccd6aeda",
+      "data/nbi/s31563_NBI.csv": "c926720dc3728be65880439edbe3b0b16f7f01552c19974ed592c8e358d6a467",
+      "data/nbi/s31564_NBI.csv": "93b63c55a9a4a78fb34a5350259040fd3a34de942826676f63ad2ac93ecbcafc",
+      "data/nbi/s31567_NBI.csv": "61cdefa9e8586c9a2dc38c7376c4579d6a21c60a763dd3e4c9da1bb23f56dac8",
+      "data/nbi/s31568_NBI.csv": "e1bece010dd2bede3b42197ff87dd0b29bca6955e020c9c6e21e599b0f50112c",
+      "data/nbi/s31569_NBI.csv": "cbc1067aa39de1994520c89ba07f9d929517c1f5797297c6594ae684f58ee6c5",
+      "data/nbi/s31570_NBI.csv": "f0aa1a8ef436805e2a11636398ff0567b9232762f4995496a086a6bc2ce47976",
+      "data/nbi/s31580_NBI.csv": "438f14d2e70370bab1a83ca3e938c0e97b8d8a60e9a76fe936acecd8a3de6bb7",
+      "data/nbi/s31584_NBI.csv": "088c550b34cfcfccaa55b38a4aef08d2e147eb317b2b53001d14cb43d03181d6",
+      "data/nbi/s31586_NBI.csv": "2d1561bab5b561322b9b70f57c5817f415aee89b0565d69a893cb86a8355c652",
+      "data/nbi/s31590_NBI.csv": "944a59f2ae5af5517470768a12003df247568a4a19dec6d7bef2c70545605f00",
+      "data/nbi/s31592_NBI.csv": "33ae99fc252bf3a4a6b7b5e3cd524f2f7d5c05bf88909c1d780d3bce9f2e4eb6",
+      "data/nbi/s31593_NBI.csv": "56c02560c85b8c800e57ead3f077aa814e18a9fec6d48a6bd30542eeb76881b4",
+      "data/nbi/s31594_NBI.csv": "5c4e99cac846a3b009a65cbac160964f7e5af4704260a87acd0c73c3c7bc9c23",
+      "data/nbi/s31595_NBI.csv": "d4eec491dc1f8a3bf81d4ebc774008fc17ead17f7c29ca2071929c7e50e5194c",
+      "data/nbi/s31596_NBI.csv": "64bbfd186be26668f07ab35813259e1c4556b2a1005a8460fd0fde03aa1dc4f8",
+      "data/nbi/s31597_NBI.csv": "3aa59ce8d33a440edd892b30ee27494bd921bea225fe9c2669fdfc2ec9a9f48f",
+      "data/nbi/s31601_NBI.csv": "4ae8810ed911edfb0f3d7eddc750ec6c91995493327e6677ffc59c3595d5eef4",
+      "data/nbi/s31602_NBI.csv": "84879b6c13453c203d3e127f5c8a47321bed815ac5b5035b698f6974d49213da",
+      "data/nbi/s31604_NBI.csv": "2bda954137f98e8b3debb7a95968634d8454d3a2ccd30e8fd42628ceb5fc1446",
+      "data/nbi/s31619_NBI.csv": "6341610991f7aca954b237342702529b3231436e4efd0fe27ad14a3f77d1d025",
+      "data/nbi/s31623_NBI.csv": "7c98f8b9f3cb805c549cb8942c3dbf600eacefe8a83db4a9c6105f9d94013fab",
+      "data/nbi/s31626_NBI.csv": "9f452d407b531cee3e3bfa4d37ba30863c5ae928ae70cbbe37efd9c4873a38a9",
+      "data/nbi/s31630_NBI.csv": "b30ba2919a20e2dcea274aa0ce9afb172f6e00b7af52b6476745911f696ad9a3",
+      "data/nbi/s31633_NBI.csv": "a31e731d944b43f85027736dba31be77ca957ad2da9056e40a0b0d3d82da7997",
+      "data/nbi/s31634_NBI.csv": "2bab1384f06033105407114944502a1baba046616ad9c420b288fe9c4cea5fe6",
+      "data/nbi/s31636_NBI.csv": "a7ce4fa6b3ac8c5ce17fdd0fc7eb612171839829e1b38f8c3d1370ab9113c54a",
+      "data/nbi/s31637_NBI.csv": "798ad1dee2dfa02d2af8d8fb95301bca04f344813df0e043f582d3eb2f892700",
+      "data/nbi/s31639_NBI.csv": "c6fe0afc948c3697349f4ec4dcb68b2cc7ba4134637d76ed89dc8235b4f62f32",
+      "data/nbi/s31640_NBI.csv": "a0289b92d68d5376dd6fbcda4c5e43390fe1fa83a537c85cd31083c8a57a06f2",
+      "data/nbi/s31642_NBI.csv": "0dcc65717138031aef2368e25253bfbce2a85d4d385767191a3526777e5ccc6a",
+      "data/nbi/s31643_NBI.csv": "f16053839316ae35df08dceeffe8dfcde46f6bf9de7d1764fa873f57a1b0a634",
+      "data/nbi/s31644_NBI.csv": "661e810e460446bbea446062599c3011c8093366627639d66ef67f735880a26f",
+      "data/nbi/s31666_NBI.csv": "74c17d12fd00f7ab35e0ee6ac4625500020f88ae168f804ba196390f626edcd2",
+      "data/nbi/s31673_NBI.csv": "eb72224083358830d88b09b117788af2cb22dc87d236dc56c9909750c9749ed8",
+      "data/nbi/s31674_NBI.csv": "2597b14a01cf6a1d789151c9acf1615c07ac5a8c7801a5c2beb3465e9d0c6135",
+      "data/nbi/s31676_NBI.csv": "5ec8ea1210e48eb4d5ebc5808b5b51fb08e55435cda1238145cdba17d83da382",
+      "data/nbi/s31677_NBI.csv": "80d9090172fba5211b47cfd59371b65f159341283750799b05637414922ea452",
+      "data/nbi/s31681_NBI.csv": "f53f90cd1a34fff4da598bcd545eb2fa007126478fcfae1693568d5f4d69320f",
+      "data/nbi/s31682_NBI.csv": "3d01de09936a830bd8185323dde1a18b2600ed48d89da0b3793848b01f97b9d9",
+      "data/nbi/s31683_NBI.csv": "0e200c1c3d33a111c40d2cd4dc5812dd97ae4dab94808daf1f6e4f4ce57f9906",
+      "data/nbi/s31684_NBI.csv": "ad6b4695b4998dc7386639ec3aab685668ef54cd9ee9d0d1cc629910ac5d0083",
+      "data/nbi/s31685_NBI.csv": "ed0cc7037a15550e3195bc34a64e49b722a3432b2c9a6712f0c62404062addf8",
+      "data/nbi/s31687_NBI.csv": "5f07fdfbfcf9c3a9d56b41e73aa1303a71a53215111023ecb4e822be8e740319",
+      "data/nbi/s31688_NBI.csv": "28a9bbba5d4cbfd4a2f72d90a0d1153dd4e6fdcb53c5963c1aee24a8b8e531dd",
+      "data/nbi/s31689_NBI.csv": "78f693e16affdf54b693f19e2b66ea3f416b8794cbe9e2c872d86a0754d09fb2",
+      "data/nbi/s31704_NBI.csv": "1900c32f902bc725a6f909fe692c6064720040514331a9f4a2514857ae3980ee",
+      "data/nbi/s31706_NBI.csv": "9f77cfec92fb2e395a153ce2f0731ee66a66644761e1b75169f3de1c0d0ad113",
+      "data/nbi/s31713_NBI.csv": "135824bdc167dd972b9578e014c5cc1d1d19779257f9930401f63a74b0415ad3",
+      "data/nbi/s31714_NBI.csv": "a998484083b5b6cdb1dab947c98914b6dac60365c6563a76cc38cf10f33f31ea",
+      "data/nbi/s31715_NBI.csv": "93fec4828fc743acc4f13ebad52b5a1871834470d0b388a304ed1bbb0eaaaf86",
+      "data/nbi/s31716_NBI.csv": "20f7a3a9ba3b7adbee854a185d012bc8cbb9e654f8d0302ae98e37dddd6b8d24",
+      "data/nbi/s31717_NBI.csv": "43d534b64cff05dc5eb06d36d0ff9dafaa7a6f4aa317aa772960d2c9f7fe6b32",
+      "data/nbi/s31719_NBI.csv": "987e028ac2e4d2820ded22994034c7ace4c5602a6d2c79059f19fb49070d54fd",
+      "data/nbi/s31722_NBI.csv": "208b29ed2ae0752071474e5a2f34f6b5bf8d7cdb2c8d5bb936b62a7e594b7558",
+      "data/nbi/s31723_NBI.csv": "5d064bfc4986a36bcaa76bbc141a686ea5571ec74e51d9ee8e57d50f623f9332",
+      "data/nbi/s31725_NBI.csv": "a7958c77b505c5cbe4262d396c099987be586eb57ea7e4cae77e37fecce0e203",
+      "data/nbi/s31727_NBI.csv": "0ee34429284bdb88b987933a4fecccc9df08c88dc9f42d5fee64ad6629dcc595",
+      "data/nbi/s31730_NBI.csv": "1ef8fefa4374d02110abf61d3af8552acd4c84221067f6593d9b4520aaaf80a6",
+      "data/nbi/s31737_NBI.csv": "8623a78131e82ac7d3a8e2af83fdd63eb0e94ea14fb8c98da001732ecbac1afa",
+      "data/nbi/s31744_NBI.csv": "b62a90c7acf46a94b1a297fba4b1dfa82db3e56fb0a92c38b31f64e5f0d69262",
+      "data/nbi/s31745_NBI.csv": "c6b5388e46d510a16538d3a2b3bcf03ca5d10105b14fae7b8ecfef905e33d43c",
+      "data/nbi/s31746_NBI.csv": "3217a72d2ce77aa5ddbe1699799fe72dd9e3e22d7bdab934fd2c84f6f8dc4f88",
+      "data/nbi/s31747_NBI.csv": "d6d72483cda78ad8b1e48bf8a166f87a90d57eafc2c8d90670982f185f3f421d",
+      "data/nbi/s31766_NBI.csv": "b0e4098708101cf2092385710b1bc1abffdeeb66bc0c614d35ecdeaf2732b579",
+      "data/nbi/s31771_NBI.csv": "3135150467582df59b98327eec461ad8af7b33ec501f8a20872a82286f2275b4",
+      "data/nbi/s31772_NBI.csv": "e4787d4c708f0d06b5459a15012ac0d6ec7e1a3f99353822808d81230fc1dabf",
+      "data/nbi/s31780_NBI.csv": "447d8f638ec7b09a82e12c3cc99a8c68e4f97955a1952dd252c50b0b2a826405",
+      "data/nbi/s31781_NBI.csv": "75618b2b49cd97ea1222ed5a59b695e3439d8e651376c40e6ed33868e0150146",
+      "data/nbi/s31792_NBI.csv": "f20bc5e9b4d1be68b4603490d49fa660fa497172909afc7ab9dc4763dd85c4d8",
+      "data/nbi/s31793_NBI.csv": "d53b431709295f9947d615015a9f613686a5c8653ea4b27f8d73692332b4318c",
+      "data/nbi/s31798_NBI.csv": "d8c03988c46c238de26379b3de1173d77925380a2f9d5ad7d616eb51da0d5e2a",
+      "data/nbi/s31801_NBI.csv": "54281ec4575be4a47d60583dfa297ac01da0deffbcffedff4c1fd41335e7d320",
+      "data/nbi/s31803_NBI.csv": "5577a09e1eaaf90220ff08f0711f937446ab0bf2b0d63d60f96e8e69ba938f18",
+      "data/nbi/s31804_NBI.csv": "24d739d65b4e481fed7e1a9e8b757532e7370b2d80549557af0ce9e4743f220c",
+      "data/nbi/s31805_NBI.csv": "a64edd650dba1de926f5744722596303cf75260989fe6a2131efb11cdfed45f5",
+      "data/nbi/s31806_NBI.csv": "f01430673e507a2b2f8ad9231bf2bb6443c2b8ba540c97f7f8f4298c107e81eb",
+      "data/nbi/s31809_NBI.csv": "29fc0827ab0384babf140847f25b443330f6bb9dda138bf90d994b727be9f695",
+      "data/nbi/s31815_NBI.csv": "f8941a24be599dc2c51b2c460794c14c25c3d6f2013fd20651e4aaa5a66327b4",
+      "data/nbi/s31863_NBI.csv": "bdf137941393a02237640e482e52a6ee6eb4e45e39cccb6a0cd067effdfe1133",
+      "data/nbi/s31864_NBI.csv": "8ddb7cb795fa4084ef1b851dff813ddbdeca1d7321bf2e9f0eefc3aec4d5f54b",
+      "data/nbi/s31867_NBI.csv": "e768f99a4f8e9e11a510580dc61f0e7214514430ec2325cada5413367dafd00c",
+      "data/nbi/s31868_NBI.csv": "19a3a44c9bd996a32497bac9aabae561c04b5b17f3dc7d438e82adea44f6c452",
+      "data/nbi/s31872_NBI.csv": "2d2847a17ceea73e8d79fd4caac68a73d75a4f06d85b93fba2b55de7d248f1a9",
+      "data/nbi/s31873_NBI.csv": "44c6385488578db6ef8b7c562fb99819ba7d60c33d6e2ad491472210170d8636",
+      "data/nbi/s31878_NBI.csv": "ad3b3e74a57aebb2b328d42918bbaed7d582d0d7d07df2a2561a0ddae00bdd82",
+      "data/nbi/s31879_NBI.csv": "47710a9aa0a5ecf05dd1f5c962167e874f0bd89e8955a8009d2416a5dab4a7db",
+      "data/nbi/s31880_NBI.csv": "b28241f0b98365597e7624cfa46ad7efac2c5b4a307687fc01b16dbb49fa9584",
+      "data/nbi/s31885_NBI.csv": "c540fd897de1967ce6e3135ba3a0278c89dbfedeb16b033c95fb725fba0c700e",
+      "data/nbi/s31886_NBI.csv": "fae3a12a473e658c1700e88305b9aabfaa4dee6ef136396d7ba27a8df71c8918",
+      "data/nbi/s31887_NBI.csv": "98bf412e5576359418cc8cfca3e9bee32f003d703defe9edd6247315b9816846",
+      "data/nbi/s31889_NBI.csv": "08737af458b647d8db9d94c77fad54310a0c640b2cf5bd26a9e3093f21448ea5",
+      "data/nbi/s31890_NBI.csv": "05c2a068627c4a8dd35f85aab739c1bc623c07f8e96e41940c09cb046d9c22bf",
+      "data/nbi/s31892_NBI.csv": "13ce1a2c510ef1b46d0e495e313992382a63136c0f2caae28748ed541b84ef91",
+      "data/nbi/s31893_NBI.csv": "080bf92b27d8276e0577d39a62cd0c0fa85133b48b81de9da2618dde724b6117",
+      "data/nbi/s31894_NBI.csv": "e1638c7052f7daa0157d3b2f2559802d4337a1a929711cab1e1b3c1bd71518dc",
+      "data/nbi/s31895_NBI.csv": "a9352c5e832a39395c315c2c9bddfc76f063546090f79916e3671cb16f026a1c",
+      "data/nbi/s31896_NBI.csv": "35a7cf391666b5862da58dd7984e23810eac3189887a434811bf58c8e485d604",
+      "data/nbi/s31898_NBI.csv": "fdbe93e9c2eb8463b04d56f037234d4fb63dd3c358bb5c22fa3e7d95f66496ed",
+      "data/nbi/s31900_NBI.csv": "65539b214554be36f60a20cc5199c4ae24504c6baa39e68761dbfe02e4fb5071",
+      "data/nbi/s31902_NBI.csv": "1228e1a0719c2a3781292fcb4e18dfb64ca3524e94dad7a67fd492368b8b4b45",
+      "data/nbi/s31903_NBI.csv": "25f537db4ffa4e95e2c58dfb66b0f9077387f0f75b0c5c22079791a37c2f02ae",
+      "data/nbi/s31905_NBI.csv": "b3a41d4528b06babbad621175f8440835b4667f14223ada71c2646c34f203331",
+      "data/nbi/s31907_NBI.csv": "8bb21341955f1528e2e9cb6db8a386946a2670f6383571dd9788566992ef7901",
+      "data/nbi/s31908_NBI.csv": "c41cb2300239dc9e67c8909bc951cba879caee71855bd945e222a4a56167cf7e",
+      "data/nbi/s31909_NBI.csv": "c2edf70eb3e5d0801cd070f44679448e43d4950d5233bbdb91ab950cf4431efa",
+      "data/nbi/s31910_NBI.csv": "45758f6c27a21407f3c776590f18d92c0f436355a20496cbd45aefcdc536bf49",
+      "data/nbi/s31911_NBI.csv": "81b8976734720486106c44488bbdfdbd5f18b7d5ac8e0a52f715347a7914cd76",
+      "data/nbi/s31913_NBI.csv": "7800db9f4f810814b6fd3a3aa9b59c1bcdf13bdf8b7c3eb747f1f3d6a5e42a25",
+      "data/nbi/s31915_NBI.csv": "cd1883447e90c8957c9f1430325816a4e9e30a12171502d63bb4c3912adcd9b6",
+      "data/nbi/s31920_NBI.csv": "c570b0044dbaa02d80715f517a4f33ec73208eaf1052a8fd82f529bcc1b89f28",
+      "data/nbi/s31921_NBI.csv": "8d646f46073d9e42a12d3d74719d5e29551acbbe62568b76da3fb873038c88b8",
+      "data/nbi/s31923_NBI.csv": "f7929673c918895fd9a913c47bdacfd3ab5a7624c42b6a808315b05fbfe2edfb",
+      "data/nbi/s31924_NBI.csv": "65784d120f18a77434dba4d5eb99918e8c4842bfeb5a31f4219dc1e96d4c72a5",
+      "data/nbi/s31925_NBI.csv": "ea034e1546d52d046ed6426a39de6e12b1835302d947bf350aa03ae3fb2e117a",
+      "data/nbi/s31934_NBI.csv": "2b68a2c14a6bb82dfb583adb06f4a117cbaebf13e1b4f84b5300129f856a64e0",
+      "data/nbi/s31935_NBI.csv": "c2bb43b79a01daa6f28f4990f513972c570ec1e11abe428e9321e6b96b806ab1",
+      "data/nbi/s31939_NBI.csv": "07ca42c602ba6745972fa06cc08137351709e5967ed911738c1b296a1a580a65",
+      "data/nbi/s31940_NBI.csv": "f9b20a099d0ed40e4f16c108e23b084db3dc77eb20fa0dbe7f2937071dccaac6",
+      "data/nbi/s31943_NBI.csv": "2027251eb147559adfe5faf30d0ca7cb2b1c424d4cdf5df554c0ed3c689f88d1",
+      "data/nbi/s31944_NBI.csv": "282c295d1a84c7460a80cf2ee18cce107a5f67a4f2864193b730d3cfff4e0359",
+      "data/nbi/s31946_NBI.csv": "526e6a4c436039dba8fb37ed4a6a47750ef3454d2183d5899e4a036881b01eca",
+      "data/nbi/s31947_NBI.csv": "67599f745422924541393a3b70940b74b31a4246436fbc6711b619b20324df13",
+      "data/nbi/s31964_NBI.csv": "fd5b9b1cd7d3f8a2a6e4009fd6524f81d042e1f0d07816f14475afe7cac9cc58",
+      "data/nbi/s31965_NBI.csv": "9012bc0ef9c5c130e46b648fed01e63cfa4359c8cb348ebb9e39cd97c9edb019",
+      "data/nbi/s31967_NBI.csv": "7792f4903ea73b6224a58c8aff6f5be2eff4b806e1ab52af0e251ca9c58bfd61",
+      "data/nbi/s31968_NBI.csv": "08eeddf56a881e6fa96017151ef1e2ef6da4b2febcbdb9b90ca207f038c4b1e1",
+      "data/nbi/s31971_NBI.csv": "515e39d269622cadc3198b84a07633cfeae048876fb61ca706310fed488be5cf",
+      "data/nbi/s31972_NBI.csv": "947191e1f772aff1b7f8dbfd8704727d79800e815b2de2baa3d099e7fa8b523f",
+      "data/nbi/s31974_NBI.csv": "73982f008f4d2b8dea1c11067390e83c1a916a8350306fb1b798f366c3ff230b",
+      "data/nbi/s31983_NBI.csv": "168c85cbaff615f1307ae44ba238226026c02853e7c4203eaa8b986106611313",
+      "data/nbi/s31984_NBI.csv": "27328ec4f13f99185f23027dea84c67fb00b4f1173c6b2a205a0ac40e69168a5",
+      "data/nbi/s31985_NBI.csv": "a80da00e63793e05370f000a060140c7c4e8fccf657666b35e5771259c29cd60",
+      "data/nbi/s31990_NBI.csv": "e71e21654813cf63bbb87d14f769e98a7b1aad4e72c1bc053f337b88f341f63c",
+      "data/nbi/s31991_NBI.csv": "1756b0da61da420bd6d7f5590ba348cc4c478e2754eacd1f7556e3eff1b50e4f",
+      "data/nbi/s32002_NBI.csv": "4c390c94e971649d4ff7271d80e30e81d8801f7348dd87bc10b26a953086a93c",
+      "data/nbi/s32004_NBI.csv": "cdd8cbe62f6284c24c9ae9cd3c1e071ff0c1ca498c0f745183721feda20e487d",
+      "data/nbi/s32009_NBI.csv": "93ae49514317460c0f010354687fd326da171e2d6e3ad6fa5cdc2e69cd5d644f",
+      "data/nbi/s32011_NBI.csv": "f9fb9c998e09809af2473d35789a00425cc1ede5f1e19e9fdfd502c31bd7dbdb",
+      "data/nbi/s32014_NBI.csv": "f7cc61bf25a96d52d252f3f503db935e910a97eea85c8951d6973303c4eff053",
+      "data/nbi/s32015_NBI.csv": "38403161937e1b5515926eda52ec107e68e48467c6a566728c9fc2b83ef2f85f",
+      "data/nbi/s32017_NBI.csv": "708a428f1f1aea811db7c980ccfd7461dbf9cb84386ca38bd2b6ce3ea579fab7",
+      "data/nbi/s32018_NBI.csv": "857d038ab2d4d6d09fc7664cee02d1bdfe5d1685de5bbd3f090fe43f4735dc9e",
+      "data/nbi/s32020_NBI.csv": "2dc620d7cfd40fc2c1ca97192a634e1a496cf2e81628a7e9eb1d7e2565976ccb",
+      "data/nbi/s32023_NBI.csv": "39c9bf379c5dd42cfcf071d00af178dcc62c80628e3ec73de684b330cdb2aed5",
+      "data/nbi/s32024_NBI.csv": "f99691293f90464c24e19ca890bfbfbb34c68fca16afa003e30ce92a02e0f4ab",
+      "data/nbi/s32025_NBI.csv": "33c3503b18ead8f1cc2ed50c06998b8a2b0290372a9e78a81a5da6baec433e0c",
+      "data/nbi/s32028_NBI.csv": "54ad1c3d63c98b6773b81f49ff3b34443a8a3d35666f2310ccd5df760e0c08bc",
+      "data/nbi/s32030_NBI.csv": "7e3a2e042cfbad212d1c22f04485cdf185f7ec72613bebab6b8e3e245c268a30",
+      "data/nbi/s32031_NBI.csv": "803e1015aeae22f79e562d19755d2ae215650262dd818a5d3fe64797a5ce5390",
+      "data/nbi/s32032_NBI.csv": "20fe4fbb6e107990e197b6f6787e2339a16f0be8c6ac9984cf15bd255f4e2ada",
+      "data/nbi/s32035_NBI.csv": "4911f03a42cf1a93497d53fe6c038aeb958792b933754058888ae92ec0c37ff9",
+      "data/nbi/s32054_NBI.csv": "9815cfbb9f170aa16b353ec956c3c08d817b076fe7e8b41792dd85fa048ab442",
+      "data/nbi/s32061_NBI.csv": "595d7009f33fa7c9c2174446f10c1a75757616745678d71dc802215dda47edb2",
+      "data/nbi/s32065_NBI.csv": "73d91bc6987a2333a4f9cfa3a12d7fe56305801cf382472743766e4000134714",
+      "data/nbi/s32067_NBI.csv": "31e0982cfb621383de19947f93ac45ff762af19ef2c4da461e0e09265f611f43",
+      "data/nbi/s32073_NBI.csv": "7fbc9ca8f4669387d74d8a82be365825f5dcc17475582091fd93f412c1129533",
+      "data/nbi/s32074_NBI.csv": "24abf3587f18d69012f5a89b183c28a0c4536e3ffb0783fccb6b8e1c7e2c5879",
+      "data/nbi/s32076_NBI.csv": "1f7f1dde089e5c9c62d2cb8cb2c73f4b5adedb9f1173cc3082d356d09f98db54",
+      "data/nbi/s32082_NBI.csv": "66437005cd6d05e32947028253f19be0c0ed8bd52c792ba298e986ea1b67affd",
+      "data/nbi/s32087_NBI.csv": "2d5b93d65b051720d7e4ac401ae9a59f3d4c7d96d508455d63df99b3fcc57bc0",
+      "data/nbi/s32088_NBI.csv": "aba9b9e4acb61bb16359b78c9a1093e60d6769d3be4290af1db37f54860eef07",
+      "data/nbi/s32089_NBI.csv": "56d3171ebb29cdc750df3d61629273fb8c4727a668ec84684e8d1c4a6b0baeb3",
+      "data/nbi/s32090_NBI.csv": "2ea198e7910553b9cf765f2084998679692c18f33d23e98dc969e79ccfb140e0",
+      "data/nbi/s32092_NBI.csv": "5c010a5063cd2681fa702fe360d97fc70c3892ff986873e90f9d1c712e864720",
+      "data/nbi/s32093_NBI.csv": "34766669916622f07629cba1c6c5ce92c26c4294f91830b0b991af92686e6464",
+      "data/nbi/s32094_NBI.csv": "c28e1642bd3db96c6b661313c0c4f1d61e8ee0b351cbe10438381704f7756f00",
+      "data/nbi/s32096_NBI.csv": "77a9531af60a52a86c2cef53f7acadca36bca4faf42fd300f750d7526c0b4565",
+      "data/nbi/s32097_NBI.csv": "1b6b865dc2639589ed813752207253c25d52f76e3a1a787e33bc7033c5a694e1",
+      "data/nbi/s32098_NBI.csv": "f2ee5c726418f99e3ce4e3a6e634ddb74a7f664a2399177d1828a5b1dc388b43",
+      "data/nbi/s32099_NBI.csv": "c0a85558877649cd9bd97fa03a4b73d4ba8a07cda7fbad67c1d0e27b30af1fc0",
+      "data/nbi/s32101_NBI.csv": "3f0ce586fa4aff8b0e78ad9f3bd0bed4ae6796bab77a2a65870ed40427674161",
+      "data/nbi/s32103_NBI.csv": "333f01d0e3a25273212dc1e002cdb5924b51ffdb2877da438c50e9c509ae1656",
+      "data/nbi/s32104_NBI.csv": "8917601a520a3d78c27f8b9c2067d1783c7d826a42d1395ecab22b63e5972e12",
+      "data/nbi/s32106_NBI.csv": "d16084b365b646fd3d438a830181fd6e13c5fb5e36800f74bebde28b92831f5f",
+      "data/nbi/s32108_NBI.csv": "a0ec18e7e5e32459e57d4a283d18a532ae055d6199b38d61e8091ed94c12ad62",
+      "data/nbi/s32111_NBI.csv": "e0c78838d6d4706a670320656dfc33323a66a26bf847c3896260ff52054be598",
+      "data/nbi/s32112_NBI.csv": "421e0878c0619d31a98c35f0600aeaba9fb97be011f6319ba3cdd169f69a5ce4",
+      "data/nbi/s32113_NBI.csv": "d611a35a2b9969bfd952aec387b9a4aaa3a1c0694e5803d1bb29c6ebb3b80831",
+      "data/nbi/s32115_NBI.csv": "44789c828fac57fcbb448131dc5de9ebb23ed71cd97f7913c94bc6bc7a2d48b3",
+      "data/nbi/s32118_NBI.csv": "9067474b92ab983dedcbc6433478a52cd4352eb029c8b7c9e25288e90abebe7b",
+      "data/nbi/s32128_NBI.csv": "47448aeb2a9a21964270ae14b713744ad66f45456e37949d2917bc0e23e13f14",
+      "data/nbi/s32132_NBI.csv": "50687429bf94d4c4d0ef1743f82d873e41cff580b1696603bd7e3881470e8708",
+      "data/nbi/s32133_NBI.csv": "6cbd45fa588385e41ec3fe8a10d1b21bfb79813def4e3396e9a07d38c2489ca5",
+      "data/nbi/s32135_NBI.csv": "567cc4df8c9f7fafb3eef66d08d7e9b6c17f0994412c2491e35dfe6275149f94",
+      "data/nbi/s32136_NBI.csv": "deadcac3e55402642bdc84a9064c2b0c0703924b74ed42ef8b2e92caab1c6148",
+      "data/nbi/s32137_NBI.csv": "e797d14872a5feb53d64b09eaee2dc960531853584c277039b2f04101219b977",
+      "data/nbi/s32138_NBI.csv": "7389cdd0c7c67e8941151ed83261d358ff7b6d203f7f9767d0e5222998400ed1",
+      "data/nbi/s32139_NBI.csv": "a5854b0f8b44a036bc1916bf259b4a324b384659580c561b3536c067535e41ff",
+      "data/nbi/s32140_NBI.csv": "298756144330b9baca27e83720e9e7287a4370b4d8caa899d1a58bf6eebdad0f",
+      "data/nbi/s32141_NBI.csv": "02a3a7633f83aee3fb1bd5cc73f1b6fbe4ca72ca35efae031e4964b14b909583",
+      "data/nbi/s32142_NBI.csv": "11ec38564dde017a2113a9facba14ed6365587b1e4470d24a402be806733db0a",
+      "data/nbi/s32144_NBI.csv": "7ebc46e43c18b2ccc6d4526f21a6066ba463160d7fa91ff2e1385663a253b62b",
+      "data/nbi/s32145_NBI.csv": "ee9788151dbe4f7344eefce8bb7c90625e52df02f1f160c7a35639efb055caf1",
+      "data/nbi/s32147_NBI.csv": "17fa096e5e007c6ffb62e28465b5ec9414041609b504ed1d5ed2a5fe13f84342",
+      "data/nbi/s32149_NBI.csv": "7c707025912439224f6946b8f6a48b8b581442c794bc42f85ac123e3fc6d1e0d",
+      "data/nbi/s32150_NBI.csv": "b6f9cda053bf8dd792c60537cb85d0cb46091e65624c511aab6927001763e7a2",
+      "data/nbi/s32151_NBI.csv": "cd63488f5957808ffd400af3d53c1414cc594f9e2a33333e9774da62f7e7ad64",
+      "data/nbi/s32152_NBI.csv": "acd9d8c470e8218b321e0daf01ae530ccd0a6592f649c74aa1956875d3cbee97",
+      "data/nbi/s32154_NBI.csv": "e57302d277cd7d19aae78646b7b30077b24f908ffe8be5e46c8eed96191ff558",
+      "data/nbi/s32155_NBI.csv": "6c1829cf31961254f11614e17d58bf5b405bd744fbcf97bb0fedb2d0973c7211",
+      "data/nbi/s32156_NBI.csv": "c8e9cf8a65d7767fbdbcd266487fd7c3100200cd7d8c0a56b8a1de3da69ecb19",
+      "data/nbi/s32158_NBI.csv": "c6d490aadf9f1ece7dd2faac9acca3cc66a3feb62f9c5a64609b11d8a7388bd5",
+      "data/nbi/s32161_NBI.csv": "0aa83b865ce3a5d4cfb3585a199908af02c82987ed3fad3da0add629149ddc79",
+      "data/nbi/s32164_NBI.csv": "0c335c264155c4021a933e5630ff7e356a1589482e3ddf24a6f38eb3d03ea7d0",
+      "data/nbi/s32165_NBI.csv": "bb9262dadfc2cd21adb65978187729220c1716ec94a4fc8f395937e3283f8411",
+      "data/nbi/s32172_NBI.csv": "8a6348bc157717b90a8644b6335545e3b25fa46287504dbdddf60c7256b21eda",
+      "data/nbi/s32173_NBI.csv": "fa077cd0a7f35443aa19b0a48d820221c132d94969a99763bad8d18e72e27b12",
+      "data/nbi/s32174_NBI.csv": "c18f1d504735b2a461b70cfcbbfd90cd3341e8d9ed077842a373e897f3b1018c",
+      "data/nbi/s32175_NBI.csv": "0ac5eb34362a8dff72fe697629d9eaf68cb59cdaeec569efb18644cf5f187878",
+      "data/nbi/s32176_NBI.csv": "4d40be5c2c5466852c072b5e8fc8a0e3d6961895983d3df47b260f6630a85e52",
+      "data/nbi/s32179_NBI.csv": "f41ec077566163ff0582ec51015d2e8a3136c1fb89c9ffc09bb353f1007c3150",
+      "data/nbi/s32180_NBI.csv": "e48874082075c2aad2024dcfbdcca7fbfc7748dc9e10263d34ef6fcfca9997b4",
+      "data/nbi/s32181_NBI.csv": "e1f2ce8f874b4197492268305904e70b6c045c7ce6319ac1b61bce0ad3a08289",
+      "data/nbi/s32184_NBI.csv": "ead17cd4f406ebc30ff3788c69c7b3990fb2d20579b3b6c2d19838a63d0cd287",
+      "data/nbi/s32188_NBI.csv": "12aa4987102f1b74f7dfec1a928955b53fc793342edf165ebb8f8c88e7be5b6b",
+      "data/nbi/s32192_NBI.csv": "abd4eba993e6238f27ffa836784e5d401c6be88dd2d0193fc7eab971d8a70e3a",
+      "data/nbi/s32193_NBI.csv": "7c75880154e5a8d6b1535e31a34a1b0bcb4fe2badb278f89ee5a5bb9e1cc884b",
+      "data/nbi/s32212_NBI.csv": "619b6afcf783a9125ede59868f66ef20aeae1fc329ef3eb4c5cb7d60af50e6b4",
+      "data/nbi/s32214_NBI.csv": "90fdc61bdef4332c6ff844bcde0ec2a1bfd4686acbf3ce6d6a9f318348717ad2",
+      "data/nbi/s32218_NBI.csv": "d0f2a60590a12658c230e0b58f0791666170e9d2c8000590c1638ef23da76b01",
+      "data/nbi/s32219_NBI.csv": "ca2dbaf75fc3c5ce890fae53469b9187a3367af1810ff31c7679e702abae29a2",
+      "data/nbi/s32220_NBI.csv": "299f33347552d4170db4293bff07c41afac6105645548d8b7ef3da89f127e35e",
+      "data/nbi/s32221_NBI.csv": "c628305e114f7c3cba142fb71b42a569d634eb82bc533a09c0f24e8fb8bc8ffe",
+      "data/nbi/s32222_NBI.csv": "dead34e05fd3736e8b4445d1b8ceb70e8a2d9cc5fb30bd7c4b18bcb7d3872a1a",
+      "data/nbi/s32223_NBI.csv": "39f1582c38ac84d2c6682486c582b3c8d5044cb0fe2032b835d0ec686d702b14",
+      "data/nbi/s32224_NBI.csv": "880b5cf53e45fba21f756e4039d0e2851319e12fcb5781755af2d6552c47f2bf",
+      "data/nbi/s32291_NBI.csv": "03ea477e02761e00c0636f38b1a4e1b7e158ac7daecafe92c9fd57882aaf7d35",
+      "data/nbi/s32293_NBI.csv": "66629cbcfae71a34d8a00894d0d53a015d692091fce286007d8df7744d781113",
+      "data/nbi/s32294_NBI.csv": "834b3092446a56aba8c8e83ad2483d1d63a4207947285fb507f76fb94dca6ba1",
+      "data/nbi/s32295_NBI.csv": "8c0babbd883e4ced0421d032fb29581a8ccdb89da92b9b1b54877c529b208e4e",
+      "data/nbi/s32296_NBI.csv": "e08f6abf3a7d6fc0e393cb84b2722c2eed122fadae89452448f2d98a95d46c70",
+      "data/nbi/s32297_NBI.csv": "86487848abd72664b50b14bb8eaf8d4e2fb38b1c17e86d673784516e490a748f",
+      "data/nbi/s32298_NBI.csv": "3ae4ee5bb7a8eecad78ce3a2d7b7e5662d0b523e1d4dc5b75ffed3067cf3a215",
+      "data/nbi/s32301_NBI.csv": "c495aaeb2eb220ce3014b571a985f8a7b4b0ffaf5db7d81797385b0960d9f469",
+      "data/nbi/s32303_NBI.csv": "55b83794ae5971f0f170dc8e78235fc32a5e1a9f7075205127ee4fcf88874de0",
+      "data/nbi/s32304_NBI.csv": "0ce02615b8805a00f7dbfac57d39a0f61a20483a8cefe9b50428f660a4c3efcb",
+      "data/nbi/s32309_NBI.csv": "08df793905dfd200b3f2e77cba9357684c9872b96041bbacdf35c589c4a29626",
+      "data/nbi/s32310_NBI.csv": "eeba6e8e9b17ee2e09c76ee8964cacd134fb7e26e2220a30240dffdab8dd5de0",
+      "data/nbi/s32312_NBI.csv": "df1c2101418c28e7b9a24274968040ed6a8634cc93baf89b9c4c66c611aeef9b",
+      "data/nbi/s32324_NBI.csv": "e6830369d6019c3eb1e8873eaa217a0ec95182c5cfa4253c970841b267483112",
+      "data/nbi/s32326_NBI.csv": "da07fc5fa5ea71724e675e86d543b883162024a2c2e040a9b96601b49a0a2fe5",
+      "data/nbi/s32327_NBI.csv": "bfe8a5f8daebd39c109254d571558e1ed311ec6392fa5ff7ea81b5cbe96941f5",
+      "data/nbi/s32328_NBI.csv": "a8dee17d720f3bdaa854a30f9931f491bea0f3c352eae85f0f03cc88ae40856a",
+      "data/nbi/s32331_NBI.csv": "ae107ca254edf5804a65b2a82303242188312a53839c82ecf26df920b95d0336",
+      "data/nbi/s32332_NBI.csv": "c73080e9e954eae8cd7d4685d828642e5e742fe4f468d4d9891a681ce9ec7c8d",
+      "data/nbi/s32333_NBI.csv": "dbccdfce0ae3eda7258a85cd95a8466cdeba17660de107c7c6271fef3e2dca46",
+      "data/nbi/s32334_NBI.csv": "4c072f3e045dbe5a01f9b4b6ba49a8ee6d16575e5f355ad2744157a009b71901",
+      "data/nbi/s32336_NBI.csv": "f1bb9903a0f3e5840c978735eca4e1ce5e068603b1e033bfa4eaccff394bea2c",
+      "data/nbi/s32337_NBI.csv": "dbfc09794055874d1b32c4613177de745ff5a6a24aab2479f560e8625139b7ef",
+      "data/nbi/s32338_NBI.csv": "a39c3f5f6dec0cf3a60baf648428f867a50b00dcf88f88cc5879a67b90c0e73d",
+      "data/nbi/s32339_NBI.csv": "2749c899a8dda80b976a4b452b798e0f6e150e476a56459c13ed00e860082d21",
+      "data/nbi/s32374_NBI.csv": "e6875ac7298b12b26542af3c1c37f0a9c3d4a8b1c7f6324aa9d53c03b53d498f",
+      "data/nbi/s32377_NBI.csv": "d61feb5fea8eea5702f58bc0f53a93ba64df353f20369f1db51aef47d656a390",
+      "data/nbi/s32378_NBI.csv": "24152a9fbfc41d15defa47b69ce3a1ea542b38fad7d08d761bb0f631d8504aaf",
+      "data/nbi/s32385_NBI.csv": "f5ffbca90404f7b4419bcb15d2d0fb5921113bf5fe2decf4a0d5f44a99630844",
+      "data/nbi/s32386_NBI.csv": "81ff720963179df3e024fb2e958d8e4575940d17d2359cb4fc1d4eb5c3624ecc",
+      "data/nbi/s32388_NBI.csv": "debab51d73b94717a142c18e3c9f9f5f6bfda1fdc1aa06ea08a3551c0db3c50f",
+      "data/nbi/s32405_NBI.csv": "9b77f4af34f621506f8b1d7d91523b2fe099e99eb882e941003574a45edb5d79",
+      "data/nbi/s32406_NBI.csv": "f664dca79aea43ad6ae4d5048138f2ce6dbe86590858e2ed8b0ce52bdf96c754",
+      "data/nbi/s32407_NBI.csv": "7369f49bc8fe3cc9d222a4c74f209690d42a365033604ecef87975fdd34381f7",
+      "data/nbi/s32408_NBI.csv": "a2fe822069396ffd69eadf47ec33daeba10dd95308d801ac7e806e88926aaa5c",
+      "data/nbi/s32409_NBI.csv": "0822492784a3fd6d3401d626ab074d3f7dd5b31165a6cc8bd100e4f41c400b2e",
+      "data/nbi/s32410_NBI.csv": "e3e91b33c0545a46174b0711244e27d07a37aca8a7db3d55fc27448c364c04dd",
+      "data/nbi/s32412_NBI.csv": "131ff4113fec794508168739274a8c5d3aaea4468366aa65e085f346480259cf",
+      "data/nbi/s32419_NBI.csv": "64194424b74faaca4daa5627a2931dc975bebf318b33ea945786bc0e686fa3c2",
+      "data/nbi/s32423_NBI.csv": "715bfc84a691ebe548c91569f0c52f3ed7cbfd1507ca790bdde7598bbdd74a7f",
+      "data/nbi/s32424_NBI.csv": "3fee26e7850a70808c45e880c0ab9af766531d09cec69cabd16fc784672ff4c1",
+      "data/nbi/s32436_NBI.csv": "74474efaa7540d1875d267bb14234a7c064b98389c170a449b3556c82560d426",
+      "data/nbi/s32437_NBI.csv": "cb7b1fef1d175883d52ed57d63afd18d9102ef88af1ac3ea8b48743e2b406a85",
+      "data/nbi/s32438_NBI.csv": "ddea5566ba0ed5a21e7fc9578119e60b71e7d0c4c0b6af9f836ee10d24316733",
+      "data/nbi/s32441_NBI.csv": "58c1e39dbcf47cf53764a2724b2ed184aece174be41a76e5a0dbc3f492321c98",
+      "data/nbi/s32442_NBI.csv": "3ed9a5b6e015eb9a6b6b001dfece5ab851b697ffc811a923a0add9a82563e600",
+      "data/nbi/s32444_NBI.csv": "14a0a1c59c6bfad683d03a10744001feb58f70e8b1f913f2e5cab72ae6521da9",
+      "data/nbi/s32445_NBI.csv": "2430a5c42763a649eaeb34ffa9e1c0ddaa3c3c442bc3ba62e617a917e07f8b6a",
+      "data/nbi/s32447_NBI.csv": "a0c2a960aad25038186bf4aea62409bae6ba3f100780fdb7bf95c90b61682260",
+      "data/nbi/s32449_NBI.csv": "95a34e8543325fcd8edb2fa5bff3be95e673366ed9071813f7bf5f61c30c5de9",
+      "data/nbi/s32452_NBI.csv": "463794f5e807dcad66b7229047b1c1d7798b877f3c91425c7eb255196f3a365b",
+      "data/nbi/s32453_NBI.csv": "8ce3a4a0c05e3ba032796be671fbf183479d67aebed9de97044b0ce9a877940c",
+      "data/nbi/s32454_NBI.csv": "b5086f5f35dadf6bff98e5a5ad29dd0f3b951963f9d956e6699280967d9b9836",
+      "data/nbi/s32455_NBI.csv": "80e298854222861fd6d15a3b1bd9874db1d3bb3d73179ff844aca38298cd7a15",
+      "data/nbi/s32456_NBI.csv": "ceb13e450585afbf6ee2a70a15f223ddc82579fe8dc6c796b08247134b9958ef",
+      "data/nbi/s32463_NBI.csv": "115455c61f0e3f6ce1a7305d473842b028fe527ed60807543d1c785ea8329dfc",
+      "data/nbi/s32484_NBI.csv": "651f1cc56e5517e6f905c1fbeaf1aae93d4cd2fcd5b61631b137f0f1b8acd897",
+      "data/nbi/s32485_NBI.csv": "79da5adfb0470d28d26b2308b7c2b376f43318d0394ee2538c6551cf3c6de756",
+      "data/nbi/s32487_NBI.csv": "b7ab5061ebbaca9c98490ef09208e86a98cbcf626308bc5ca68d788300f2c5fb",
+      "data/nbi/s32488_NBI.csv": "990d97b869cfdbd054a4d414941c0579dddda423dfbd473d500ca90e6f0f743b",
+      "data/nbi/s32490_NBI.csv": "82757f703848cc038229a3b844bdd02fa476aa27c16863641cbd873e6bbae5aa",
+      "data/nbi/s32491_NBI.csv": "41825b14198cf5c8d0b5ace7a6a297970a6ed3b279ee99448a0afae054e85bca",
+      "data/nbi/s32493_NBI.csv": "9ca8cace8157047ba4d98b109ace01ae08fc54154c27a350b31aa0d8ae94af57",
+      "data/nbi/s32497_NBI.csv": "e856d2a1b69cf4008a2181c5544ed442120cb51813a4003f09352e280e4ebd49",
+      "data/nbi/s32521_NBI.csv": "0c00b852f67213d602cadfae4c421bf1b4d4b7074d3619c23bf5d8ba3f9abe9a",
+      "data/nbi/s32523_NBI.csv": "8accba2db907fc520a5d6aa2d446217485a073f0c4802b7c0e59c66087d1ffbe",
+      "data/nbi/s32524_NBI.csv": "8143f540a181c78e8f99bb08b2eafe17ff7bd863dba6a52b0b9c8b50fb1bde9c",
+      "data/nbi/s32597_NBI.csv": "5ea49d31e26f48ddb390bb6ec00aca5a05b55c653e6727b298aacd402fc67bd6",
+      "data/nbi/s32598_NBI.csv": "b8786955d06d4e9e93950ba0404e318f68b08b87fe28e813c97fc14ab7618852",
+      "data/nbi/s32612_NBI.csv": "88afbf0ac17f711bb610b6d1d4a4b570612edb567c5b684d228135b170024361",
+      "data/nbi/s32613_NBI.csv": "b62c52b38c571a3d056828bf559d4ad7981b7f78d8a4378200eb7836565c302e",
+      "data/nbi/s32615_NBI.csv": "a6d8da32e0168801df65da5da134301dcc9e5f4dd19f874f6a030d5c856fd5b8",
+      "data/nbi/s32623_NBI.csv": "f5bd16ff6c3757857545272539559a3df70397b2735e8ed03953eaa56d4f1a0a",
+      "data/nbi/s32653_NBI.csv": "9179b20ee9083e85abbb90d2c95a7bdecb57f3ccc4bf6efd3ad84998b8de3dce",
+      "data/nbi/s32654_NBI.csv": "8b1de8ab52f2e3c4f8cec776f0631c4893865b4059040ac66f85d2d0cf20a619",
+      "data/nbi/s32658_NBI.csv": "7d271dcbc0607c1f439fd70109f50b7dd53243ac43cb8c621d4207c95b809aca",
+      "data/nbi/s32661_NBI.csv": "1c07a7eb3878477f5809f4b773a16f98c168de6306efde086e92ebbfd774d041",
+      "data/nbi/s32663_NBI.csv": "211b9b2212934aaaa3f5f414ebb281e4331796dba0f6d43ecc4d7d14f6e2dfcc",
+      "data/nbi/s32669_NBI.csv": "1c7ec0c2a090779ef560829a2a88955c0b02e7ff048c061f551440f5746bffa9",
+      "data/nbi/s32715_NBI.csv": "98a7a649e0705d26556df906a4bf95d6b2b56c43c23649da58f0fb32e232a258",
+      "data/nbi/s32718_NBI.csv": "680685248ad467796691b09580b7f703379e03666f20e9638d3737bb135f4d49",
+      "data/nbi/s32745_NBI.csv": "501ae3f9e6598dc103e6e3b7d0c916f4ddf552b8040e382a561734ff32e49cd2",
+      "data/nbi/s32748_NBI.csv": "6d1e4b114e116747944bb3d5b54ae2a4faafd62a46b9b4bdf42c4eb9347fc6ee",
+      "data/nbi/s32751_NBI.csv": "36a8ba32e4aff91182ba8a78771cc0ed3d4badb549fb563f50608788b6a3a485"
+    },
+    "stats": {
+      "ti_mu": 624.2174782273394,
+      "ti_sd": 385.5117412119459
+    },
+    "support": "B122 common VAL restricted to retrospectively complete nonnegative-NBI segments; full eligible TRAIN labels",
+    "unit": "V1_r2_k0"
+  },
+  "next_gate": "Matched CUDA-vs-hybrid forward/parameter-gradient/stream/recovery equivalence and synchronized timing after exclusive GPU access; no automatic B125 replacement.",
+  "observed_targets": 658,
+  "optimizer_updates": 0,
+  "reports": {
+    "HybridModel": {
+      "CPU_full_forward_backward_seconds": [
+        0.2286190999984683,
+        0.23932039999999688,
+        0.2845287999989523
+      ],
+      "max_numpy_keV_difference": 2.6472972525226623e-07,
+      "median_seconds": 0.23932039999999688
+    },
+    "Model": {
+      "CPU_full_forward_backward_seconds": [
+        0.24955150000096182,
+        0.2337547999995877,
+        0.22856689999753144
+      ],
+      "max_numpy_keV_difference": 2.6472972525226623e-07,
+      "median_seconds": 0.2337547999995877
+    }
+  },
+  "scope": "CPU-only actual TRAIN timing and equations; no GPU/hybrid speedup claim",
+  "sources": {
+    "ces_prediction/dataset.py": "44c034d30e460eb7264fe12e0c7d629dafd055dc4def45cad92f56bbadf78782",
+    "ces_prediction/experiments/PREREGISTRATION_B105.md": "c53a9530156251c4f3446daa47225c3cf9b7876dc0766a57a917dc0a0b59dd88",
+    "ces_prediction/experiments/PREREGISTRATION_B123.md": "ecd9d80ba379773a866f6fe8ee523b5efff862504b3c3d4f2d40d64eb8fce3f3",
+    "ces_prediction/experiments/PREREGISTRATION_B124.md": "a09f96d8259118b60eff4aea4bfe3b17a9ee1341bef9ffb7f3550f6e4df9b75a",
+    "ces_prediction/experiments/PREREGISTRATION_B125.md": "dd4285d210cf533605862fb1b36fda9bf7220a78ca8fd748b0f3399eb3294cc4",
+    "ces_prediction/experiments/PREREGISTRATION_B127.md": "ac08e095c3919213e4e91c3db637ab83f3e39d2c47552ec00c92af9d6c0e3320",
+    "ces_prediction/experiments/PREREGISTRATION_B93.md": "dabf5b547e9f2c721ea49ee95ff32215f0f92bf58dd57271cf939f8957dadcd1",
+    "ces_prediction/experiments/PREREGISTRATION_B94.md": "263f5496e97525cc6e77043a920d8bb6b382e9d3d6192b548666583365109d29",
+    "ces_prediction/experiments/PREREGISTRATION_B94_ADDENDUM1.md": "54e4695af552e4126e5e71d7d5660d601a1f421067c5be7f582820056b5d6684",
+    "ces_prediction/experiments/b105_merit/audit105.py": "95be6615e399c6b7e2ebe4cf092d74610e550abe93391eb6252494adf210633b",
+    "ces_prediction/experiments/b105_merit/checks105.py": "f592a23658a60005c3d57ab37d7a4e8c882fb52687f0cdbb50e6c54d6d72ca54",
+    "ces_prediction/experiments/b105_merit/common105.py": "c5bf8a6aa36337ab3227b15332a4ce9b882410da7c865f41bdb20638b92d9f26",
+    "ces_prediction/experiments/b105_merit/evaluate105.py": "a8a2916503eb493f9960f3220a4936c4443b0d96990ea1a1465e09c6b5fb9a28",
+    "ces_prediction/experiments/b105_merit/model105.py": "b46bb698be6a604b8b71d5e270add047be2e887b8c62b021ef0646ea3f88f890",
+    "ces_prediction/experiments/b105_merit/pipeline105.py": "5f09bc9909cd03b7c5379f21291fe43cd2482ecbc09503b5696b19a29dbe4b72",
+    "ces_prediction/experiments/b105_merit/readout105.py": "3a2fef11a6351429d491f812bbda5b4212a4dcf7ffae6ee932ff91035e901aa3",
+    "ces_prediction/experiments/b105_merit/train105.py": "872da8926a9a4f5da68f8a68da06e249e85e0d13d4c286818b815691987b5737",
+    "ces_prediction/experiments/b105_merit/trees105.py": "9c7cb255cc43c4653d1587b05e68ef32221936c252111fb4075ef67aa599939e",
+    "ces_prediction/experiments/b105_merit/ui105.py": "a8813d7e2b0dd64fa32291c18d3818fd9ca1b4921489cbde61bbb7baa7e36e2f",
+    "ces_prediction/experiments/b105_merit/watch105.py": "959bb2be6e79e3f6b6becaab6c40d53dced946aff8b61ed0e3539868a27ffc32",
+    "ces_prediction/experiments/b123_causal_physics/audit123.py": "345e5380358dae3565f6e24d6282eee14c4790727a3e3ae5d749c147d2b541bf",
+    "ces_prediction/experiments/b123_causal_physics/common123.py": "9e0eadc3a1da9b53c4ef1efb8697f5cb5ab2d5facb28329c3100c291f9ef0385",
+    "ces_prediction/experiments/b123_causal_physics/data123.py": "81c809c51ae73a939af3d00e615383e7a61beea6b777a0b5d6fd222e1e833101",
+    "ces_prediction/experiments/b123_causal_physics/models123.py": "1bad846fb650ce71d8b64a8cb13cb7db3020c054e42f13ab1a987a28337282fd",
+    "ces_prediction/experiments/b123_causal_physics/queue123.py": "37bdf60a4680b98462c7f7323d47dbcad3abb4ea8ea569c7723d08f4036c9596",
+    "ces_prediction/experiments/b123_causal_physics/train123.py": "f944c3a99dce3c6d409c0a33c1fc1ee5ffd7e910de2d2802e725a4188e2d9b23",
+    "ces_prediction/experiments/b124_stable_observer/audit124.py": "ef9870b59e1987d5f4be7918ade7b1348544c2fa13b0d1680c48ae87456d60be",
+    "ces_prediction/experiments/b124_stable_observer/common124.py": "831585c0be55be98ef95583aa83f6ec1d8a26287848e2da084cbd7b2f4bc9d5a",
+    "ces_prediction/experiments/b124_stable_observer/data124.py": "3b3e439808ff88a9dbaf8cfe76d2e537cd8be483fed2a9d4bcea5946b5acc4b0",
+    "ces_prediction/experiments/b124_stable_observer/diagnose124.py": "02dd9ee172f208729a241ffa2af753f06381986cc5b587caba0fa07f11f89883",
+    "ces_prediction/experiments/b124_stable_observer/models124.py": "41b509045448091d35d6e9eabccc192c517cf0c915b833837733f1906df11f45",
+    "ces_prediction/experiments/b124_stable_observer/queue124.py": "ec34fa8e2282a21dda61fe4770118435de3262e00b3b46c34786f2c67ebbbafb",
+    "ces_prediction/experiments/b124_stable_observer/train124.py": "e92977aa8bfdd6c8448b5f820955b0785d9c9565c16a48c1fdaba27d52f41060",
+    "ces_prediction/experiments/b125_untried/audit125.py": "f2058fb27e54e093f7541d791c04aeed2de47a7015e0d064a0d6ff17a57d1bfd",
+    "ces_prediction/experiments/b125_untried/common125.py": "378ce081230bb6abf4244af55b9adda0fae9cc4f4f53dd06c0a2c1b789dec333",
+    "ces_prediction/experiments/b125_untried/data125.py": "a5bbb3a611d4c199b244b8459fc5cacd59db671bdf7436695945c92d5bac562b",
+    "ces_prediction/experiments/b125_untried/models125.py": "8ba2f65c36b71104e2def65738d3d459076336b824bcaf301ace03728280693d",
+    "ces_prediction/experiments/b125_untried/queue125.py": "53316623ba4ce161852f4c621918691604c6c91b821fd068ea1d6aee5bde1168",
+    "ces_prediction/experiments/b125_untried/train125.py": "6a98f2e0d5ec7824411f9b03c5999fbd3bdcbf28a0eae8f5b214619da0f31825",
+    "ces_prediction/experiments/b127_observer_runtime/hybrid127.py": "cb4371390fc0279fd5e4a7b9f30f1aff92a69fcfcdd9e9e465b2181e8d96c289",
+    "ces_prediction/experiments/b127_observer_runtime/probe127.py": "63466dcf3abf9c64047e2cfebfd61aee5181367241a8f00ebbe2f4bff127cf5c",
+    "ces_prediction/experiments/b73_targets/common.py": "5d63e579b1f24c560ba97b73bd76345ac8eae04a5b706a4670326d4ccc87555a",
+    "ces_prediction/experiments/b73_targets/designs.py": "06ef0874049ca8ced4a5f1059013e4e92631f46c887cff1cda799fecaac0a095",
+    "ces_prediction/experiments/b82_localize/boot82.py": "b8036aaa63aebe47fb709dd33d5ad8a3d721cd89b338e66321df8d01a4a63593",
+    "ces_prediction/experiments/b82_localize/common82.py": "bedaa2a0e6f5a0cf69f4d4e67c6a54f8a35d6741a2d195aaaf95fc231b1d576b",
+    "ces_prediction/experiments/b85_unified/common85.py": "33fe0dbc5381aceffbcb268daac5d67290c3d78fef2029ee4705a2fef6fa2360",
+    "ces_prediction/experiments/b85_unified/data85.py": "eb9af716bf7860a05eeb1015ee141e3eaff353d5ade493c6ccb91762f3141755",
+    "ces_prediction/experiments/b85_unified/model85.py": "2979353ce7b3945191be1a32f132c91b78a97f91b77fd084b7b6515533640456",
+    "ces_prediction/experiments/b85_unified/readout85.py": "b7f0f33706222c850a5d6a4f97c405a1e58bce29dd7024d878496db218f25a83",
+    "ces_prediction/experiments/b85_unified/train85.py": "c9fa94a17b21cff2d96e25b52498e1fdea552c6040fc8a6eed75638cf616ecde",
+    "ces_prediction/experiments/b88_anchor/adapter88.py": "368fe2325d34cbef8129aee59c9ae62d8510dd0883a01cf296da88b01447bd10",
+    "ces_prediction/experiments/b88_anchor/checks88.py": "9129356db67e89510b321cdd34a1d6b2618d2ae9c5bedc2ba0fdddb46130ef6f",
+    "ces_prediction/experiments/b88_anchor/common88.py": "588a9b02ccc238f82dec69f4acd0b41e1b4d37623ef640e81153201d05c5f31f",
+    "ces_prediction/experiments/b88_anchor/data88.py": "88e7d12872f3373b4e059e6e45cb8086a5a34ad4f8de0bfd7d18a9cc08eeaa63",
+    "ces_prediction/experiments/b88_anchor/frozen_b85_sources.json": "e198f7d4202f5e9547d6705f30cbd7289108ca42428e42ee3109f20b022de1c2",
+    "ces_prediction/experiments/b88_anchor/model88.py": "ebbb4d4cb464047486618e238de64686f8bc415605c50af5b1d598810be36371",
+    "ces_prediction/experiments/b88_anchor/predict88.py": "922f8c9647ffca346e4d2e2c75d412929a32c219b0ce48630343efe2a2e0a4a9",
+    "ces_prediction/experiments/b88_anchor/queue88.py": "ea16acaec2e037b8c25673a1819fb1801f65bfd62d0ac24be6a66c3474e94d7c",
+    "ces_prediction/experiments/b88_anchor/readout88.py": "c98a4897eeaa9c47477914cf23894ad8d07fa8126245427622de1376bb218bbc",
+    "ces_prediction/experiments/b88_anchor/run88.py": "28268346d30bf82d35b166b654740abd70aece37affb2d6f1fb1559e078c8e7d",
+    "ces_prediction/experiments/b88_anchor/train88.py": "8156511200fa3e36902de3f45c1ea09f5e641a4265934b5492298ef930abe2f8",
+    "ces_prediction/experiments/b90_methods/models90.py": "8c1b7b228aff58e3e9655afffa062d9e0ea97a7ac39b5c772b01f340fd3ef4ea",
+    "ces_prediction/experiments/b91_fast/probe91.py": "22c6d0075887f01edc8153f63bb84f7e659d77929ce89020848f9b945393b681",
+    "ces_prediction/experiments/b91_fast/runtime91.py": "b102df311a5010bd0b3683ad224ea13796f64ee6c89d6b0a6313edd90661a67f",
+    "ces_prediction/experiments/b91_fast/validation91.py": "c41abbd60598e6be13f3b9bfda375f12d345c5c17bfed27abbdb0aa10b7f9109",
+    "ces_prediction/experiments/b92_reduced/checks92.py": "a9ef7a45fc5da3fd855fcd9d46ad5fdf44abce8c6a055f8f231320446e0b3e5d",
+    "ces_prediction/experiments/b92_reduced/common92.py": "53133944d7d351262ea41eb949bc13de193d055d23b65f4a9a71a6cc72320669",
+    "ces_prediction/experiments/b92_reduced/frozen_sources92.json": "20c931bcc88027d8e7b43011d4dfba22e84bc913d251cba0c54b21ba386772b3",
+    "ces_prediction/experiments/b92_reduced/model92.py": "64951153796374940ec82e0a341d106397045dc2234bdd3c37ee9eec5af113d5",
+    "ces_prediction/experiments/b92_reduced/predict92.py": "603cd85e6ddde7f005558361b36604c6cb8e930277d5d9acd1d1ec2c8ac0285c",
+    "ces_prediction/experiments/b92_reduced/prepare92.py": "a955ece8b7a02e449a94fd5f0d850cef6975db919010bb5f76a6392ce79b01d8",
+    "ces_prediction/experiments/b92_reduced/queue92.py": "9bc53cf8f4a5f273c7c90280ddf637038cd4c27ff93d53cb119c9eb08dfcb12e",
+    "ces_prediction/experiments/b92_reduced/readout92.py": "5a5950235a56b2b27a743a0fd17425247e6e1bcffe6bb70e05caa321ca8492e9",
+    "ces_prediction/experiments/b92_reduced/run92.py": "cda460f872981c2c405c43e3bb68da0a79f4b164b8446b75f3ef4fbf0d69d33a",
+    "ces_prediction/experiments/b92_reduced/runtime92.py": "e3346a0c96b7695c431adf760bc1d4033d6e943abcf0ca37cc197bb0f349f446",
+    "ces_prediction/experiments/b92_reduced/select92.py": "dae81bcd1279a7b5cee090014d6aac41fe3dfac4597ed5559e9c987ff71193c0",
+    "ces_prediction/experiments/b92_reduced/train92.py": "1d00454c3dfa3f376662055db115449a324b132a497a8916e9cb35457f986e21",
+    "ces_prediction/experiments/b93_gpu/atomic93.py": "1840a71d233b8c87b5da9ce0251e7aa8c763cd261a44166e639af4256caf9afc",
+    "ces_prediction/experiments/b93_gpu/durable93.py": "f07bd60409d8a929f738a458026db09045be70228dc86bee76f1826d421e368e",
+    "ces_prediction/experiments/b93_gpu/lead_checks/probe_atomic93.py": "c12381c708f4b5daf94631ee3e89d94f0714f22f3e27fe4ac876fdcc295b7a7e",
+    "ces_prediction/experiments/b93_gpu/lead_checks/verify93.py": "44368e82eed03d586a0cbd9e307a5d9d4186d49ce1df5dd456cf985b143bfd88",
+    "ces_prediction/experiments/b93_gpu/profile93.py": "afac7e9b41d2ccb1843a3cfed9e8fbea9e7fc8d176c078608e6f5328983eb938",
+    "ces_prediction/experiments/b93_gpu/status93.py": "230932fc96cad3b7d68eb985c532f5f60021e601b97592f2778bd5040ea55333",
+    "ces_prediction/experiments/b93_gpu/worker93.py": "dd22dab4ccb737f13d6a199126ac812276630b2a127c8787c0cf2fa3f25e66e3",
+    "ces_prediction/experiments/b94_parallel/adapter94.py": "b19e90c6dee52d61ca5152239b8bbec067e5cdf2a4af5b12aa228f3ebd27be58",
+    "ces_prediction/experiments/b94_parallel/bootstrap94.py": "1742954cae721ea748f4a76a9709a40db0efc9fa435803fac459b92b3cb4a007",
+    "ces_prediction/experiments/b94_parallel/common94.py": "fceab272a4e189cbf126fc7e0614f5fa1990dde7503b50b18c8e49243356882d",
+    "ces_prediction/experiments/b94_parallel/lead_checks/audit94.py": "f17815ce488047624fddcdda5646d14dc6a8ac3070c15185a7d6b0c2d857a897",
+    "ces_prediction/experiments/b94_parallel/lead_checks/output_audit94.py": "02d01274345d503e0f6b8c690b296d0e151c4589f7535d6c54238420325900fb",
+    "ces_prediction/experiments/b94_parallel/lead_checks/runtime_audit94.py": "006f1f7ff7ab500d9a828fe2dec252f5ffef2aeabb2b0cfed21db5690a36bc1f",
+    "ces_prediction/experiments/b94_parallel/runtime94.py": "1dca7cdee1d5ed4d956386a155ad32579277dc959966a52fa4b7c2b076f61b82",
+    "ces_prediction/experiments/b94_parallel/scheduler94.py": "4126759810d45cc6ed2a550904f5ea1671c2be5802fded9fa6893d208df93b49",
+    "ces_prediction/experiments/seq/model_seq_v2.py": "4ecba72554169ba6365f8528d583bc475199c0ce60ad3854e2e7bf798a4d4929",
+    "ces_prediction/experiments/seq/seq_data.py": "60f1a43cce460c5653d12dcf704228d13ab4ea072187fd1e7a486bb70cb49038",
+    "ces_prediction/research/review_b105.py": "95233e5deadf81911755ebd473471fbe232116f96a36c0b6c2e23120800f3824",
+    "docs/paper/b121_feasibility.json": "cd0fe4a85b90010b9fac73070392c45ad3473ea76151fe237c6821f2e3f5f84f",
+    "docs/paper/b122_pinn.json": "e56ec02070325bc9f819408fe13c2e609fcb296d6d7122ca762abfbbfc5c36b0",
+    "docs/paper/b123_causal_physics.json": "408348a5fd45275fc759d974eb9efa38e2048ac0d09fabf73ca7a868285576cf",
+    "docs/paper/b124_design.md": "84717559a174d92613ce387cbb2cdd0ddcd4b14ee889cdaff76c3c6ce633843b",
+    "docs/paper/b124_observer.json": "b8aa716d11da72d004a15b27d09414da716847b180e45ffcc26c16831a5534db",
+    "docs/paper/b125_plan.md": "8bc0cfe6612459351c0798f035947177803db8f31c1a7fb66d26c7effbb4e769",
+    "docs/paper/pinn_literature_design_20261129.md": "28c0d5840e362db8f65f868a3119f893470fe4768c5217175291312c1da2954a"
+  }
+}

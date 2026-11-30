@@ -761,3 +761,7 @@ B125 RUNNING (2026-11-30): registration/source78438c4 committed and pushed befor
 ## B127 observer runtime preparation
 
 B127 PREPARED (2026-11-30): author requested a remedy for the continuous-observer runtime bottleneck. PREREGISTRATION_B127.md -> b127_observer_runtime/hybrid127.py (opt-in bulk CPU state recursion, unchanged equations/autograd) -> probe127.py (CPU-only actual TRAIN checkpoint/timing/NumPy and gradient qualification) -> b127_cpu_probe.json/md. No GPU benchmark or speedup claim in this phase; no optimizer updates, VAL/TEST scores, source modification, migration or interruption of active B125. Matched exclusive-GPU qualification is required before future adoption.
+
+## B127 CPU-only runtime qualification
+
+B127 CPU PHASE COMPLETE (2026-11-30): actual TRAIN batch CPU forward/backward timing, independent NumPy means and original-vs-candidate parameter gradients passed. Report docs/paper/b127_cpu_probe.json/md. Opt-in bulk CPU-recursion candidate implemented; CUDA transfer timing/equivalence is still unmeasured and no speedup is established. Active B125 continues unchanged; no production adoption, optimizer updates, VAL/TEST score or GPU interruption. Concurrent B126 kernel registration restored byte-for-byte before the B127 probe; no history rewrite.
