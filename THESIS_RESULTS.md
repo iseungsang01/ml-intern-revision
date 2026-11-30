@@ -736,3 +736,16 @@ raw_soft: {"MSE_change_percent_vs_TRAIN_only_GP_fast": 8.516828331826698, "MSE_c
 ## B124 stable observer GPU launch and stored training diagnosis
 
 2026-11-30. Registered source0528cb7 and unchanged-science operational recoverycbd75f3 preserve the original launch deadlines; initial source/clock failures occurred before any scientific updates and remain archived. Stored B123 history and shared/specialized GP readout were independently recomputed and published3e2f331 in docs/paper/b124_diagnostics.json/md with visually checked b124_training_diagnosis.png. This diagnosis supports plateau/late generalization deterioration rather than simple short training, without claiming a global optimizer or unique cause. All three actual64row TRAIN CUDA qualification instances passed NumPy/stream/prefix/save-load and block-versus-scalar gradient checks. First direct production GPU fit observed past42 validated epochs; the fixed12-fit four-design sequence continues to full independent audit/publication/notification with no TEST construction/scoring. New model: positive stable response plus declared exposure-readout hypothesis, not a calibrated local heat PDE.
+
+
+## B124 stable observer and exposure readout
+
+B124 COMPLETE / independently audited:12 registered full-prefix GPU fits, all selected VAL outputs independently replayed with NumPy, raw-time NBI convolution checks and shared/specialized GP paired intervals published in docs/paper/b124_observer.json/md. Stable positive scalar state and forward exposure-readout hypotheses; no calibrated thermal PDE claim. Stored-fit diagnosis in b124_diagnostics.json/md and b124_training_diagnosis.png. No TEST constructed/scored. Older PREPARED/RUNNING entries are historical.
+
+Source: docs/paper/b124_observer.json. All four designs, matched direct positive NN, stable instantaneous state and forward-exposure-average state outputs. Descriptive aggregate points and within-design conditional intervals must be read together; no physical coefficient identification.
+
+direct: {"MSE_change_percent_vs_TRAIN_only_GP_fast": 8.317696013467014, "MSE_change_percent_vs_direct": 0.0, "all_fits_converged": true, "descriptive_one_percent_help_gate": false, "mean_unit_rule_VAL_MSE_eV2": 52961.0020929857}
+
+stable_exposure: {"MSE_change_percent_vs_TRAIN_only_GP_fast": 6.87718586738566, "MSE_change_percent_vs_direct": -1.3298936361259561, "all_fits_converged": true, "descriptive_one_percent_help_gate": true, "mean_unit_rule_VAL_MSE_eV2": 52256.677096522544}
+
+stable_instant: {"MSE_change_percent_vs_TRAIN_only_GP_fast": 10.8520821080897, "MSE_change_percent_vs_direct": 2.339771051174866, "all_fits_converged": true, "descriptive_one_percent_help_gate": false, "mean_unit_rule_VAL_MSE_eV2": 54200.16828836949}

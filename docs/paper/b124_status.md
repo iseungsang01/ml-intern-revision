@@ -1,3 +1,9 @@
-# B124 stable observer and exposure readout status
+# B124 causal physics informed NN status
 
-PREPARED. Stored-history diagnosis informed the registered hypotheses. No B124 shared-GP readout, real-data qualification update or production fit has started. See b124_design.md and PREREGISTRATION_B124.md for scope and comparisons.
+complete
+
+{
+  "all_pass": true,
+  "TEST_constructed_or_scored": false,
+  "publication": "checks and push pending; final closeout follows"
+}

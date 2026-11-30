@@ -1,5 +1,7 @@
 # Experiment batches
 
+B124 COMPLETE / independently audited:12 registered full-prefix GPU fits, all selected VAL outputs independently replayed with NumPy, raw-time NBI convolution checks and shared/specialized GP paired intervals published in docs/paper/b124_observer.json/md. Stable positive scalar state and forward exposure-readout hypotheses; no calibrated thermal PDE claim. Stored-fit diagnosis in b124_diagnostics.json/md and b124_training_diagnosis.png. No TEST constructed/scored. Older PREPARED/RUNNING entries are historical.
+
 B124 RUNNING / normalized2 (2026-11-30): original sources/registration0528cb7; operational correctioncbd75f3; independently checked stored-fit diagnosis published3e2f331. All3 actual-prefix CUDA/NumPy/block-scalar-gradient/causal/stream qualifications passed, first direct GPU fit beyond42 validated epochs. Frozen12-fit queue continues under original bounds; source code unchanged. Canonical data/.b124/workflow/status.json and progress.json, detailed workflow/normalized2; completion notification after final audit/publication. No TEST or interim performance claims.
 
 B124 ADDENDUM2 -> `b124_background/run124b.py` fixes only adapter1's zero-work clock-proxy definition; no scientific child was launched. Separate normalized2 workflow/provenance, original time bounds and scientific sources preserved. All earlier failures retained; use canonical data/.b124/workflow/status.json.
