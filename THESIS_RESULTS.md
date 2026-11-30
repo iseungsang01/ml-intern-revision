@@ -773,3 +773,7 @@ B125 STOPPED BY AUTHOR (2026-11-30): hidden supervisor and its owned active trai
 ## B125 resume1 preparation
 
 B125 RESUME1 PREPARED (2026-11-30): author requested continuation after explicit stop. PREREGISTRATION_B125_ADDENDUM1.md -> b125_resume/common_resume125.py,resume_train125.py,queue_resume125.py,audit_resume125.py. Five completed fits preserved; partial V1 continuous observer resumes validated113 at114 with exact optimizer/scheduler/allRNG/history/counters, prior active work charged against original7200second fit cap. Only author pause excluded from original wall deadlines; no fresh fit or B127 hybrid adoption. Frozen original sources untouched. Separate resume1 archive/provenance and canonical status; original full VAL audit plus independent continuation/preservation checks before publication.
+
+## B125 exact-state GPU continuation observed
+
+B125 RESUME1 RUNNING (2026-11-30): registration aeb5248 and prelaunch Windows/clock correction fda59b5 pushed before optimization. Independent read-only review,101tests, frozen five-fit/checkpoint preflight and selected-best VAL replay passed. Live GPU restoration verified exact model/optimizer/scheduler/allRNG state and next epoch114; prior6198.03seconds charged against original7200second fit cap. Five completed fits remain unchanged. Hidden resume queue continues original allocation/audit/publication; no B127 hybrid adoption, no new fit or TEST. Canonical data/.b125/workflow/status.json and progress.json; resume1 logs/provenance/archive preserved.
