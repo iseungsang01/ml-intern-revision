@@ -749,3 +749,7 @@ direct: {"MSE_change_percent_vs_TRAIN_only_GP_fast": 8.317696013467014, "MSE_cha
 stable_exposure: {"MSE_change_percent_vs_TRAIN_only_GP_fast": 6.87718586738566, "MSE_change_percent_vs_direct": -1.3298936361259561, "all_fits_converged": true, "descriptive_one_percent_help_gate": true, "mean_unit_rule_VAL_MSE_eV2": 52256.677096522544}
 
 stable_instant: {"MSE_change_percent_vs_TRAIN_only_GP_fast": 10.8520821080897, "MSE_change_percent_vs_direct": 2.339771051174866, "all_fits_converged": true, "descriptive_one_percent_help_gate": false, "mean_unit_rule_VAL_MSE_eV2": 54200.16828836949}
+
+## B125 previously untried candidate preparation
+
+B125 PREPARED (2026-11-30): author requested previously untried candidates and GPU execution. `docs/paper/b125_plan.md` inventories completed vs pending earlier directions; `PREREGISTRATION_B125.md` -> `b125_untried/` common125/data125/models125/train125/queue125/audit125. Five untried loss/head/latent-observer directions plus matched MSE GRU, four designs/one seed,24 full-prefix fits. Frozen B124 causal inputs/support and specialized/shared causal GP+fast references, pure MSE VAL selection, sufficient-learning stop, independent full VAL NumPy/filter/statistical audit -> b125_untried.json/md. Hidden single-start sequential queue, live b125_status.md and ignored data/.b125/. No TEST construction/scoring; B124 complete and untouched.
