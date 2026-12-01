@@ -1114,6 +1114,22 @@ all7은 이전 일곱 조건 점수를 유지한다. all8은 고정 B78 지원 �
 
 독립 경로는 TRAIN 척도, 원 지원 행과 공통 행, 모든 VAL 트리/출력/점수·구간·판정을 확인했다. K10 과거 관측과 원 GP는 등록한 실제 표본에서 따로 재구성했다. 기존 fast-feature 정의와 HGB 훈련 최적화 자체를 독립 재구현한 것은 아니다. 미사용 관측에서 같은 척도와 정보·예산을 고정한 비교가 이 결과를 뒤집을 수 있다. 원고 추정기와 본문 수치를 자동 변경하지 않는다.
 
+## 4.92 B133: frozen recursive operation
+
+Exploratory reused VAL; frozen full-prefix recursive operation; F/L5 report-derived targets; no TEST or model updates.
+
+Four validation designs reported; no model fit or new TEST. Sources: docs/paper/b133_recursive.json/md and b133_checks.md.
+The following fixed contrast is LSTM feedback versus GPfast feedback, F, free3000/all; negative is smaller MSE.
+
+| Design | MSE change % | 95% interval | Excludes zero |
+|---|---:|---|---|
+| V1_r2_k0 | -50.9192 | [-68.5117, -26.2657] | True |
+| V2_s1_k0 | -61.3922 | [-78.7593, -31.7185] | True |
+| V3_q3 | -77.1305 | [-87.6239, -50.3493] | True |
+| V4a | -69.2075 | [-72.0860, -60.8367] | True |
+
+All scenarios, targets, policies, hybrids, exceptions and intervals remain in the report. No automatic model replacement, physical-truth, full-family, equality or formal stability claim. Fixed-fit intervals omit selection and refit uncertainty. Negative results can be challenged by a separately registered TRAIN-only rollout-trained candidate on the same causal support.
+
 ## 5. 코드와 산출물
 
 배선과 디렉터리의 역할은 `README.md`, 캐시를 다시 만드는 순서와 원고 빌드는 `HANDOVER.md` 4절과 7절, 배치 목록은 `ces_prediction/experiments/README.md`에 있다. 자주 쓰는 것만 적는다.

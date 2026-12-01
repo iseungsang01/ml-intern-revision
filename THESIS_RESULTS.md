@@ -1051,3 +1051,21 @@ all7은 이전 일곱 조건 점수를 유지한다. all8은 고정 B78 지원 �
 많은 트리의 공유 모델은 기존 전문가들의 명목상 총 트리 수 대조이며 계산량·함수 공간까지 같다는 뜻이 아니다. 척도는 관측 잡음이나 수송 법칙의 측정값이 아닌 경험적 학습/출력 전처리다. 구간은 동결 학습과 반복 사용한 VAL에 조건부이며 재학습·척도 추정·선택 불확실도와 다중 비교 보정을 포함하지 않는다. TEST와 L5는 NOT RUN이다.
 
 독립 경로는 TRAIN 척도, 원 지원 행과 공통 행, 모든 VAL 트리/출력/점수·구간·판정을 확인했다. K10 과거 관측과 원 GP는 등록한 실제 표본에서 따로 재구성했다. 기존 fast-feature 정의와 HGB 훈련 최적화 자체를 독립 재구현한 것은 아니다. 미사용 관측에서 같은 척도와 정보·예산을 고정한 비교가 이 결과를 뒤집을 수 있다. 원고 추정기와 본문 수치를 자동 변경하지 않는다.
+
+
+## 4.92 B133: frozen recursive operation
+
+Exploratory reused VAL; frozen full-prefix recursive operation; F/L5 report-derived targets; no TEST or model updates.
+
+Four validation designs reported; no model fit or new TEST. Sources: docs/paper/b133_recursive.json/md and b133_checks.md.
+The following fixed contrast is LSTM feedback versus GPfast feedback, F, free3000/all; negative is smaller MSE.
+
+| Design | MSE change % | 95% interval | Excludes zero |
+|---|---:|---|---|
+| V1_r2_k0 | -50.9192 | [-68.5117, -26.2657] | True |
+| V2_s1_k0 | -61.3922 | [-78.7593, -31.7185] | True |
+| V3_q3 | -77.1305 | [-87.6239, -50.3493] | True |
+| V4a | -69.2075 | [-72.0860, -60.8367] | True |
+
+All scenarios, targets, policies, hybrids, exceptions and intervals remain in the report. No automatic model replacement, physical-truth, full-family, equality or formal stability claim. Fixed-fit intervals omit selection and refit uncertainty. Negative results can be challenged by a separately registered TRAIN-only rollout-trained candidate on the same causal support.
+

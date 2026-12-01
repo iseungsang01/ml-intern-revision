@@ -26,6 +26,7 @@ sys.stdout = io.TextIOWrapper(sys.stdout.buffer, encoding="utf-8")
 ROOT = Path(__file__).resolve().parents[1]
 RECORDS = ("PROJECT_KNOWLEDGE.md", "PAPER_DESIGN.md")
 SOURCES = (
+    "docs/paper/b133_recursive.md",
     "docs/paper/b132_scenario_scale.md",
     "docs/paper/b131_residual_gate.md",
     "docs/paper/b130_activity_clock.md",

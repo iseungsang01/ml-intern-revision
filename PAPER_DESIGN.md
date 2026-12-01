@@ -211,3 +211,6 @@ boosted regression은 `HistGradientBoostingRegressor(random_state=20261116)`, �
 | 2026-11-21 | 9절 논문 지도의 4.5절에 MAST의 반경 전체(B.86)를 넣음: 대역별 표는 보충 자료, 본문은 문단 하나; 고찰의 범위 문단이 그 절을 가리킨다 | B.86(`PROJECT_KNOWLEDGE.md` 4.71절): 저자의 물음(안쪽까지 되는 구조인가)에 MAST로 답함 |
 
 | 2026-11-26 | 모델 탐색의 평균 오차와 입력으로 정의한 실패 조건을 명시; 모든 구간에서 우세할 필요는 없다는 저자 지시를 기록 | GP 대비 평균적으로 더 잘 맞추고 틀리는 구간의 특성을 파악하며 모델 구조도 바꾸어 시험하라는 지시. 기존 등록 결과와 논문 목적은 보존 |
+
+
+B133: frozen GP+fast/LSTM/TCN ordinary causal replay and own-output recursive operation; actual/pseudo source tracking, recovery and fixed causal hybrids; all four designs, exploratory reused VAL, no TEST or fits. Results b133_recursive.json/md; independent scope b133_checks.md.
