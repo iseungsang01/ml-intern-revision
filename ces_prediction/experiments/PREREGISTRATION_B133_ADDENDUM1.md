@@ -1,0 +1,7 @@
+# B133 Addendum1: focused-checkpoint receipt schema adapter
+
+Initial queue stopped in qualification before any replay call, score, fit or production started marker. data133.models expects params['best_sha256']; B117/B119 store the same checkpoint digest at params['files']['best.npz']. Original failure/stderr and frozen sources are preserved. No model family, checkpoint, data, tolerance, scenario, policy, statistic or budget changes.
+
+New b133_schema/adapter133.py supplies the alias in memory only for these two focused params files, after verifying params and checkpoint digests against the original fit_complete files receipts. Original source files and params remain unchanged. This adapter applies to qualification, producer and independent auditor consistently and binds its source plus this addendum to every source receipt. New schema1 workflow preserves initial logs and absence of original production/qualification outputs, uses new logs and explicit original-attempt receipt, and mirrors canonical workflow/status.json. Publisher logically reads this attempt's publication-base receipt while the original workflow/started.json remains preserved. No automatic retry after another failure.
+
+Commit/push before corrective qualification. Rerun all original qualification, complete frozen replay, readout, independent checks and generated publication. Prior attempt performed no numerical qualification or scientific update to reuse.

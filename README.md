@@ -1,3 +1,5 @@
+B133 SCHEMA1: ADDENDUM1 -> b133_schema/adapter133.py qualifies original focused-checkpoint receipt alias only, then original complete suite; original failure preserved, no numerical work preceded it. Live data/.b133/workflow/schema1; canonical status/heartbeat mirrored.
+
 B133 REGISTERED / NOT RUN: PREREGISTRATION_B133.md -> b133_recursive/{common,data,engine,qualify,run,report,audit,queue,publish}133.py; plan docs/paper/b133_plan.md. Frozen GP+fast/LSTM/TCN ordinary and own-output recursive VAL, actual-source age/purge and causal own-output hybrids, four designs; focused LSTM V1 only. Outputs docs/paper/b133_recursive.json/md,b133_checks.md; ignored data/.b133 workflow/progress. Real TRAIN noninterference and original normal replay before readout; independent buffer/equation/statistical audit and generated records before commit/push. No fits/TEST or B125/B128 resume.
 
 # KSTAR CES nowcasting — pedestal top

@@ -9,3 +9,5 @@
 실행: 등록과 전체 새 코드/배선을 커밋·push한 뒤 `py -m pytest -q`, `py ces_prediction/check_records.py`, 숨긴 `py ces_prediction/experiments/b133_recursive/queue133.py`. 각 child는 명시한 CES_* 환경으로 실행한다. source/실제 TRAIN 비간섭/정상 원 결과 재현 실패 시 정지하고 원인을 보존한다. 임의 수정·자동 재실행 금지. 완료 시 독립 입력/방정식/통계 검산, JSON 생성 기록, 전체 검사, 결과 커밋·push가 이어진다.
 
 진행: `data/.b133/progress.json`, `data/.b133/workflow/status.json`, `heartbeat.json`, child별 stdout/stderr. 결과: `docs/paper/b133_recursive.json/md`, `b133_checks.md`. API 인증 실패 기록은 보존하며 이번 설계를 Claude 승인으로 표시하지 않는다. 일반 운용 정확도와 재귀 적용 근거를 따로 보고하고 새로운 수학적/물리적 성질을 가정하지 않는다.
+
+초기 qualification은 focused params의 best_sha256 키 차이로 모델 로딩 중 종료됐다. numerical qualification/replay/fit은 시작되지 않았다. ADDENDUM1 -> `b133_schema/adapter133.py`는 원 fit_complete와 params의 files/best.npz 해시를 교차 검증해 메모리 alias만 제공한다. 원본·실패 로그는 보존하고 새 `workflow/schema1`에서 전체 검사와 실행을 다시 시작한다. canonical status/heartbeat를 함께 갱신하며 새 실패 뒤 자동 반복하지 않는다.
