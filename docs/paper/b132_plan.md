@@ -25,4 +25,6 @@ B131의 사후 잔차 축소와 달리, 잔차 모델 학습 자체의 조건 �
 
 ## 실행 관측
 
+검산 통과 이후의 기록 생성·전체 시험·배선 분리 stage·결과 및 기록 커밋·push도 숨긴 `data/.b132_operator/closeout.py`가 이어서 처리한다. 감독은 `closeout_status.json`에 남긴다. 과학 단계 실패, 입력/결과 hash 불일치, 기존 stage나 기록 문서의 다른 변경, 시험·commit·push 실패가 있으면 결과를 강제로 게시하지 않고 중단한다. 다른 변경을 restore하거나 과학 fit을 재시도하지 않는다. 이 후처리 추가는 과학 코드·등록·판정·평가를 바꾸지 않는다.
+
 B132 RUNNING: registration/source0d538e7 pushed before actual calculations. Original pooled100frozen VAL replay and K10 TRAIN allowed-history qualification passed for the first design; observed completed fits 11/28. Same CPU HGB engine, original seven-condition score unchanged, added held-condition K10 and matched-row8scenario scores; raw/weighted/normalized targets and100/700tree capacity controls all fixed. No final performance statement; all fits, fixed readout and independent profile/tree/K10/interval audit follow automatically. Sources/registration frozen; no TEST/L5, no B125/B128 resume. Live data/.b132/progress.json and data/.b132_operator/status.json, plan docs/paper/b132_plan.md. Preserve other sessions changes; no automatic scientific retry.
