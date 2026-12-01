@@ -28,7 +28,7 @@ def dense_w(t,q,ell,noise):
 def main():
     C.env();sources=C.sources();result=C.P.load_json(C.DOC);assert sources==result['sources']
     for rel,h in result['inputs_sha256'].items():assert C.sha(C.ROOT/rel)==h,'Input drift: '+rel
-    import common75 as K
+    nb,ne=C.channel_counts()
     G=dict(np.load(C.P.GRID_NPZ,allow_pickle=False));R=dict(np.load(C.P.ROWS_NPZ,allow_pickle=False))
     checks=[];maxpred=0.;maxclock=0.
     data={}
@@ -38,10 +38,10 @@ def main():
         assert manifest['train']==norm['TRAIN_files'] and not (set(manifest['train'])&set(manifest['val']))
         prov=C.P.load_json(C.ROOT/'data/.b105/provenance.json')
         assert C.hashlib.sha256(json.dumps(manifest,sort_keys=True,separators=(',',':')).encode()).hexdigest()==prov['prepared'][unit]['manifest_hash']
-        fit=G['fast'][train,:K.C.NB+K.C.NE].astype('float64')
+        fit=G['fast'][train,:nb+ne].astype('float64')
         mu=np.sum(fit,axis=0)/len(fit);sd=np.sqrt(np.sum((fit-mu)**2,axis=0)/len(fit));sd=np.where(sd>1e-12,sd,1.)
         assert np.allclose(mu,norm['mu'],atol=1e-12,rtol=1e-10) and np.allclose(sd,norm['sd'],atol=1e-12,rtol=1e-10)
-        phi,tc,ta=independent_clock(G,norm,K.C.NB,K.C.NE)
+        phi,tc,ta=independent_clock(G,norm,nb,ne)
         clock=np.load(C.OUT/f'{unit}_clock.npz',allow_pickle=False)
         for key,x in [('phi',phi),('constant',tc),('activity',ta)]:
             err=float(np.max(np.abs(x-clock[key])));maxclock=max(maxclock,err)
@@ -49,12 +49,12 @@ def main():
         # Independent raw-prefix replay, with normalization held fixed as at deployment.
         end=int(result['normalization_and_qualification'][unit]['real_prefix_rows'])
         prefix={k:v[:end] for k,v in G.items() if k in ('fast','time','fidx','seg')}
-        pp,pc,pa=independent_clock(prefix,norm,K.C.NB,K.C.NE)
+        pp,pc,pa=independent_clock(prefix,norm,nb,ne)
         assert np.array_equal(pp,phi[:end]) and np.array_equal(pc,tc[:end]) and np.array_equal(pa,ta[:end])
         same=np.r_[False,(G['fidx'][1:]==G['fidx'][:-1])&(G['seg'][1:]==G['seg'][:-1])]
         # Recover the unclipped positive increment scale on TRAIN, without invoking producer normalization.
-        z=(G['fast'][:,:K.C.NB+K.C.NE].astype('float64')-mu)/sd
-        lv=np.c_[z[:,:K.C.NB].mean(1),z[:,K.C.NB:K.C.NB+K.C.NE].mean(1)]
+        z=(G['fast'][:,:nb+ne].astype('float64')-mu)/sd
+        lv=np.c_[z[:,:nb].mean(1),z[:,nb:nb+ne].mean(1)]
         raw=np.zeros(len(z));ix=np.flatnonzero(same)
         raw[ix]=np.abs(lv[ix]-lv[ix-1]).mean(1)*.01/(G['time'][ix]-G['time'][ix-1])
         scale=float(np.median(raw[train&same&(raw>1e-12)]))

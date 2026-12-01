@@ -12,8 +12,7 @@ def main():
     R=dict(np.load(C.P.ROWS_NPZ,allow_pickle=False));G=dict(np.load(C.P.GRID_NPZ,allow_pickle=False))
     G['row_gi']=R['gi']
     # Read channel counts from the frozen data contract, not from feature-value guesses.
-    import common75 as K
-    nb,ne=K.C.NB,K.C.NE
+    nb,ne=C.channel_counts()
     inputs={str(p.relative_to(C.ROOT)):C.sha(p) for p in (C.P.ROWS_NPZ,C.P.GRID_NPZ,C.P.CHECKS_MD,C.P.ANA_JSON)}
     provenance=C.ROOT/'data/.b105/provenance.json'
     prov=C.P.load_json(provenance);inputs[provenance.relative_to(C.ROOT).as_posix()]=C.sha(provenance)

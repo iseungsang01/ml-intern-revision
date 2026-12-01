@@ -1,5 +1,5 @@
 """Fixed activity-clock diagnostic, not a learned transport-time model."""
-import hashlib,json,os,subprocess,sys,time,zlib
+import ast,hashlib,json,os,subprocess,sys,time,zlib
 from pathlib import Path
 for key in ('OMP_NUM_THREADS','OPENBLAS_NUM_THREADS','MKL_NUM_THREADS'):os.environ[key]='2'
 os.environ['CUDA_VISIBLE_DEVICES']='-1'
@@ -17,6 +17,14 @@ PINS={'CES_B130_SCOPE':'F_VAL_FIXED_ACTIVITY_CLOCK','CES_DROP_STUCK_TARGETS':'1'
       'CES_TI_SPIKE_CUT_EV':'3000','CES_PER_SHOT_NORM':'0'}
 NOMINAL=.010;CAP=5.;EPS=1e-12;DRAWS=20000;SEED=130
 sha=P.sha256;save=P.save_json
+def channel_counts():
+    # Importing common73 would overwrite the pinned CUDA visibility environment.
+    tree=ast.parse((ROOT/'ces_prediction/experiments/b73_targets/common.py').read_text(encoding='utf8'))
+    for node in tree.body:
+        if isinstance(node,ast.Assign) and isinstance(node.targets[0],ast.Tuple):
+            if [getattr(v,'id',None) for v in node.targets[0].elts]==['NB','NE']:
+                nb,ne=ast.literal_eval(node.value);return int(nb),int(ne)
+    raise RuntimeError('Missing frozen channel-count definition')
 def sources():
     deps=('ces_prediction/experiments/b129_gp_anatomy/common129.py',
           'ces_prediction/experiments/b129_gp_anatomy/anatomy129.py',
