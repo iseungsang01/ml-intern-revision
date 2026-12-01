@@ -789,3 +789,7 @@ B125 RESUME2 PREPARED (2026-12-01): author resumed after second stop. PREREGISTR
 ## B127 CUDA qualification preparation
 
 B127 CUDA QUALIFICATION PREPARED (2026-12-01): author conditionally authorized acceleration. PREREGISTRATION_B127_ADDENDUM1.md -> b127_observer_runtime/gpu_probe127.py -> exclusive actual TRAIN matched original-CUDA/hybrid output, gradient, AdamW-step, stream/prefix/padding/save-load/NumPy and synchronized timing across three fixed cases -> b127_cuda_probe.json/md. No production updates; B125 remains stopped until qualification and conditional operational registration. Numerical equivalence has finite tolerances, not bitwise or long-training identity.
+
+## B127 corrected CUDA qualification preparation
+
+B127 CUDA2 PREPARED (2026-12-01): independent review stopped cuda1 before eligibility due possible shared optimizer step-state aliasing and incomplete state/deadline checks. ADDENDUM2 -> new gpu_probe2_127.py deep-copies each diagnostic optimizer state, compares full/stream/two-prefix final states, and enforces owned one-hour boundary. Original source and interruption receipt preserved; no production fit/update or result adopted. Same fixed three actual TRAIN cases, numerical tolerances and >=1.20 all-case speed gate. Artifacts data/.b127/cuda2; final b127_cuda_probe.json/md only after corrected clean exit.
