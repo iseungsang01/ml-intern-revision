@@ -76,3 +76,24 @@ B.87 완료 후에만 동일 회귀기의 지연-오차 비교를 덧붙인다. 
 지금 우선 채택할 학습 방향은 이름이 더 큰 네트워크를 추가하는 것보다 **현재 GP의 인과 이력 처리를 고정하고 NN이 그 잔차만 배우게 하는 B128**이다. 이미 코드와 판정 규칙이 있고, “GP가 하는 적응을 NN이 처음부터 다시 배워야 하는가”라는 비교를 직접 만든다는 이유다. 개선은 미확인이다. GP 자체를 바꾸는 후보는 B129의 네 설계·규칙별 구간과 원래 GP+fast 대비를 확인한 뒤에 고른다. 후보 GP를 바꾼다면 잔차 모델도 해당 새 기준선에서 다시 학습해야 하므로, 두 변경을 한 실험에서 동시에 성공 원인으로 해석하지 않는다.
 
 표적 견고성과 사건 감시는 별도의 미등록 작업으로 유지한다. 전자는 보고값·계측 조건 민감도, 후자는 같은 거짓 경보 부담에서의 유용성 평가이며, 둘 다 NN 구조 변경이나 B129의 일부가 아니다. Transformer/SSM, 잡음 likelihood, 물리장 제약은 이번 인계만으로 추가 학습하지 않는다. 새 방향에는 실제 입력 충족 여부, 동일한 causal 비교군, 충분한 학습량과 네 설계의 판정 규칙을 먼저 등록해야 한다.
+
+## 사용자 제시 문헌의 원문 대조와 반영 (2026-12-01)
+
+공개 저자 원문·기관 기록과 기존 로컬 원문 독서 기록을 대조했다. 이 절은 새 문헌 조사와 적용 판단이며, 외부 모델/API에 연구 자료를 보내거나 학습·채점을 실행한 기록이 아니다. 기존 GPU 큐·동결 과학 코드·등록문을 변경하지 않았다. 아래에서 논문이 실제로 수행한 일과 우리 입력에서의 적용 가설을 구분한다. 외부 논문의 모델 점수를 우리 GP+fast 대비 성능으로 옮기지 않는다.
+
+| 원천과 확인 위치 | 확인한 방법·범위 | 우리 연구에 반영할 판단 |
+|---|---|---|
+| [Kim 등, 2024, NF 64 106052](https://doi.org/10.1088/1741-4326/ad7304), 기존 로컬 `Kim2024KineticProfile.pdf`와 `docs/reference/ces_accuracy_literature_2026-11-18.md`의 본문 확인 기록 | SVMR 이상치 탐지와 GPR 공간 프로파일 추론 | 여러 반경의 측정·기하를 사용하는 공간 문제다. 단일 측정선의 causal 시간 이력 GP와 같은 과제로 취급하지 않는다. |
+| [Kim 등, arXiv:2607.14142v1](https://arxiv.org/html/2607.14142v1), 초록·II–III절 | mtanh 매개화와 good/bad Gaussian 혼합 우도, MCMC로 공간 프로파일·채널 이상치 확률 추론 | **GP 논문이 아니다.** 관측 신뢰도와 상태를 구분하는 동기로 참고할 수 있으나, 우리 단일 chord에서 mtanh pedestal 모양이나 실제 계측 오차를 식별했다고 주장할 수 없다. |
+| [Abbate 등, 2021](https://doi.org/10.1088/1741-4326/abe08d), 저자 기관 초록·기존 로컬 `Abbate2021DatadrivenProfile.pdf`; [Char 등, 2024](https://arxiv.org/html/2404.12416v1), III절·IV절 | 전자는 actuator trajectory와 상태 이력에 조건부인 미래 프로파일 모델. Char는 ramp-up과 flat-top을 포함하고, 빔 전력·토크 및 미래 actuator 설정을 입력으로 다음 상태 변화를 예측한다. GRU Gaussian과 LSTM 등을 비교한다. | 전부 flat-top·20ms·LSTM이라고 묶을 수 없다. Char는 25ms 격자를 사용한다. 계획된 미래 제어입력이 알려진 forecasting과, 현재 이후 관측을 배제하는 우리 nowcasting의 입력 계약을 구분한다. |
+| [Sonker 등, arXiv:2605.05857v2](https://arxiv.org/html/2605.05857v2), 3.2–3.3절·5절·부록6.1 | flat-top의 20ms 상태 전이. 전력·토크·가스·ECH 등 actuator와 프로파일을 사용하고, Zipfit으로 동역학을 학습해 RTCAKENN 입력의 정책을 DIII-D에서 운용한다. MSE 평균 학습 후 logvariance만 NLL 학습하는 두 단계와 bootstrap ensemble을 사용한다. | **평균 보존 분산 학습**을 별도 후보로 채택한다. 현재 B125 Gaussian joint NLL과 동일한 실험이 아니다. 분산만 학습하면 고정된 평균의 point MSE 자체는 바뀌지 않는다. 본문에서 확인한 것은 신호 분포 차이에 따른 sim-to-real gap이며, RTCAKENN 학습 수렴 실패 때문에 Zipfit으로 교체했다는 단정은 확인하지 못했다. |
+| [Shousha 등, RTCAKENN](https://doi.org/10.1088/1741-4326/ad142f), 로컬 전문 독서 기록 `fable_deep_review/05_completed_fusion_evidence.md`; [2025년 배포 논문 기관 기록](https://cau.scholarworks.kr/item/5c7b1f60-95da-46d3-b45b-bc37eb7f0c86) | 원 논문은 현재/최근 유효 CER를 포함한 다중 진단으로 CAKE 프로파일을 추정하고 DIII-D PCS 배포를 다룬다. 후속 기관 초록은 DIII-D·KSTAR 배포를 언급한다. | 가상 센서와 진단 결측 대응은 이미 선행연구에 있다. 원 논문과 후속 버전의 결측 시험·추론 시간·제어 사용 증거를 섞지 않는다. 원 논문의 무기억 현재-프로파일 모델은 과거 이력·나이를 사용하는 우리 조건과 다르지만, 그 차이만으로 독창성이나 미개척을 확정하지 않는다. |
+| [Wang 등, arXiv:2610.00243v1](https://arxiv.org/html/2610.00243v1), III–IV절 | 거시 진단 encoder, spectral CNN, attention 융합, Ti/Te 이중 head. 반경32점 출력과 spectrum 없는 대조를 제시한다. | 우리에게 직접 대응되는 부분은 진단별 특징 추출·융합 대조다. BES/ECEI encoder와 같은 용량의 concat 대조를 먼저 설계할 수 있다. 반경 token Transformer를 단일 chord에 그대로 복제하거나, 논문의 공간 프로파일 물리 제약을 적용하지 않는다. |
+| [Seo 등, 2022, NF 62 086049](https://doi.org/10.1088/1741-4326/ac79be), 2.1절 | 제어량에서 100ms 뒤의 0D 상태를 예측하는 LSTM 기반 KSTAR simulator | 이 결과를 pedestal-top Ti·회전 프로파일 nowcast 검증으로 쓰지 않는다. |
+| [Lee 등, NN-CES](https://doi.org/10.1016/j.fusengdes.2025.115518), 로컬 전문·`docs/reference/nnces_source.md` | 현재 원시 CES spectrum의 Doppler 폭·이동을 읽는 상류 판독기. 가장자리 오차와 기존 fit 표적의 오류 상속, batch 평균 추론 시간을 논의한다. | spectrum 입력과 보고값 nowcasting을 구분한다. “beam-off에서는 광자가 전혀 없다”나 “모든 스펙트럼 모델은 beam-off 불가”로 확대하지 않는다. 유효 active-CX 정보 부족과 간접 진단을 통한 상태 추정 가능성은 서로 다른 문제다. |
+
+**특히 인용에서 제외할 혼합 주장.** 사용자가 전달한 요약 중 “KSTAR R=2.198m, BES/ECEI, LSTM+boosting이 offline GP를 유의하게 능가한 최근 연구”는 독립 외부 논문의 제목·저자·DOI가 주어지지 않았고, 우리 프로젝트의 조건·과거 방법 설명과 겹친다. 외부 선행 성과로 재인용하지 않는다. 현재 원고 estimator는 causal GP에 잔차 boosting을 더한 TX이며, LSTM은 비교 대상이다. 기존 offline 비교도 검증 설계·표적·측정량별 원래 결과 범위에서만 쓴다. 미래 기준선의 과거 표는 참고이며, 현재 새 모델의 직접 개선 목표인 causal GP+fast와 섞지 않는다.
+
+**회전 예측의 한계는 가설로 남긴다.** 토크가 회전에 중요한 구동 입력이라는 것은 위 동역학·제어 원문과 맞는다. 하지만 해당 입력을 넣은 성공 사례만으로 “토크가 없으면 BES/ECEI 기반 회전 추정은 물리적으로 불가능하다”는 결론은 나오지 않는다. 원문도 ECH·가스와 신호 분포 차이, 설명되지 않은 transient를 다룬다. 우리 자료의 토크·각운동량·기하 부족, 회전 보고값의 반복·결측 품질과 간접 진단의 추가 예측 가치는 구분해 점검해야 한다. BES/ECEI 전압을 보정된 전자 밀도·온도로 놓고 열교환식을 직접 강제하지 않는다.
+
+**후속 우선순위 반영.** 현재의 B125를 바꾸거나 문헌 구조를 추가로 무등록 학습하지 않는다. 다음 평균 오차 비교는 여전히 등록된 B128의 동일-support 진단과 GP 기준 잔차 LSTM이 우선이다. 이후 문헌 기반 후보는 (a) 평균을 고정한 분산 head/구간점수 대조, (b) BES/ECEI 진단별 encoder와 concat 대조, (c) B129 해부 결과에 따른 causal GP 평균·관측 우도 변경 순으로 구체화한다. (a)는 uncertainty와 point prediction을 분리하는 질문이며 평균 MSE 개선 실험으로 세지 않는다. (b)는 정보·모델 용량·과거 창을 맞추며, (c)는 공간 프로파일 기법을 단일 chord에 적용할 수 있는 입력이 실제로 있는지부터 확인한다. 어느 경우도 본 문헌 검토가 KSTAR 성능 개선이나 새 GPU 실행을 의미하지 않는다.
