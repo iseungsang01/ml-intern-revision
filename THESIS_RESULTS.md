@@ -781,3 +781,7 @@ B125 RESUME1 RUNNING (2026-11-30): registration aeb5248 and prelaunch Windows/cl
 ## B125 resume1 author stop
 
 B125 RESUME1 STOPPED BY AUTHOR: explicit stop; owned supervisor and active trainer exited, no B125 process remains, no automatic restart. Preserved16completed fits and V3_q3/observer_discrete validated epoch16 checkpoint. Stop/process/artifact hashes: data/.b125/workflow/resume1/author_stop_resume1.json; original stop and continuation receipts retained. No final audit or GP-relative conclusion.
+
+## B125 resume2 preparation
+
+B125 RESUME2 PREPARED (2026-12-01): author resumed after second stop. PREREGISTRATION_B125_ADDENDUM2.md -> new b125_resume2/common_resume125.py,resume_train125.py,queue_resume125.py,audit_resume125.py. Preserve16completed fits; restore V3 discrete observer validated16 at17 with full optimizer/scheduler/allRNG/history and prior time charged from original log creation through stop receipt. Original scientific sources and resume1 remain unchanged; no hybrid adoption. Both continuation proofs and original full VAL independent audit required before publication. Live resume2 workflow mirrors canonical status; no TEST or additional scientific fits.
