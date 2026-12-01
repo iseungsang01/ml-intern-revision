@@ -973,3 +973,8 @@ B131 RUNNING / actual qualified GPU GP stage: registration820bf07 pushed before 
 원 GP 분산은 보정된 관측 잡음이나 참 온도 불확실도가 아니라 게이트 입력이다. 나이와 이력 분산의 대조를 함께 읽어 변동 폭·계수 수 증가와 구분하며, 상수만 효과가 있으면 불확실성 결합의 효과라고 부르지 않는다. 두 regime은 별도 기준선이며 서로의 학습 예산이 같은 모델이라고 해석하지 않는다. 구간은 고정한 학습·선택에 조건부이고 재학습·게이트 추정·선택 불확실도와 다중 비교 보정을 포함하지 않는다.
 
 독립 검산은 저장 게이트 식·구간·판정을 다시 계산하고 전체 VAL의 실제 HGB 노드를 별도 순회했다. OOF 트리와 원 GP 분산은 등록된 실제 표본에서 대조했고, producer의 원 GP 평균 재현은 필요한 전체 행을 확인했다. 기존 fast-feature 정의는 재사용해 독립 재구현하지 않았다. 교차 학습 모델과 전체 TRAIN 모델의 보정 분포가 다를 수 있고 반복 사용한 VAL의 탐색적 결과다. 사전 고정한 보정 절차를 사용하지 않은 관측에 적용한 대조가 이 결과를 뒤집을 수 있다.
+
+
+## B132 registered scenario-risk training started
+
+B132 RUNNING: registration/source0d538e7 pushed before actual calculations. Original pooled100frozen VAL replay and K10 TRAIN allowed-history qualification passed for the first design; observed completed fits 11/28. Same CPU HGB engine, original seven-condition score unchanged, added held-condition K10 and matched-row8scenario scores; raw/weighted/normalized targets and100/700tree capacity controls all fixed. No final performance statement; all fits, fixed readout and independent profile/tree/K10/interval audit follow automatically. Sources/registration frozen; no TEST/L5, no B125/B128 resume. Live data/.b132/progress.json and data/.b132_operator/status.json, plan docs/paper/b132_plan.md. Preserve other sessions changes; no automatic scientific retry.

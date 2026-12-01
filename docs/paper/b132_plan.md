@@ -21,3 +21,8 @@ B131의 사후 잔차 축소와 달리, 잔차 모델 학습 자체의 조건 �
 각 unit에 pooled100 재현, K10 specialist100, pooled700, weighted100/700, normalized100/700을 새로 학습한다. 트리 수만으로 학습 계산량이 같은 비교라고 주장하지 않고 행 수와 시간을 함께 기록한다. 모든 변형을 보고하며 VAL에서 최선의 예산이나 평가 집합을 고르지 않는다.
 
 진행: `data/.b132/progress.json`, 감독: `data/.b132_operator/status.json`. 입력·모델·척도·원 지원 행과 공통 행을 `data/.b132/`에 보존한다. 출력은 `docs/paper/b132_scenario_scale.json/md`, `b132_checks.md`다. API 검토는 마지막 인증 실패 이후 갱신 증거가 없어 재호출하지 않았고, 검토 승인을 받은 것으로 쓰지 않는다.
+
+
+## 실행 관측
+
+B132 RUNNING: registration/source0d538e7 pushed before actual calculations. Original pooled100frozen VAL replay and K10 TRAIN allowed-history qualification passed for the first design; observed completed fits 11/28. Same CPU HGB engine, original seven-condition score unchanged, added held-condition K10 and matched-row8scenario scores; raw/weighted/normalized targets and100/700tree capacity controls all fixed. No final performance statement; all fits, fixed readout and independent profile/tree/K10/interval audit follow automatically. Sources/registration frozen; no TEST/L5, no B125/B128 resume. Live data/.b132/progress.json and data/.b132_operator/status.json, plan docs/paper/b132_plan.md. Preserve other sessions changes; no automatic scientific retry.
