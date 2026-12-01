@@ -64,6 +64,8 @@ def preflight(archive=False):
         assert hashes(W/'archive/partial_fit')==report['partial_files']
         shutil.copy2(C.OUT/'workflow/resume1/author_stop_resume1.json',W/'archive/author_stop.json')
         shutil.copy2(C.OUT/'progress.json',W/'archive/progress.json')
+        shutil.copy2(C.OUT/'workflow/author_stop.json',W/'archive/first_author_stop.json')
+        shutil.copy2(C.OUT/'workflow/resume1/archive/progress.json',W/'archive/first_pause_progress.json')
         C.save(W/'preflight.json',report)
     return report
 

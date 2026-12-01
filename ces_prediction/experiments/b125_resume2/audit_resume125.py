@@ -13,6 +13,8 @@ def main():
     assert restored['all_pass'] and restored['model_optimizer_scheduler_all_rng_equal']
     assert restored['checkpoint_sha256']==pre['partial_files']['latest.pt']
     assert C.sha(C.OUT/'workflow/resume1/author_stop_resume1.json')==pre['pause_sha256']
+    original_log=C.OUT/'workflow/resume1/V3_q3_observer_discrete.stdout.log'
+    assert original_log.stat().st_birthtime==pre['prior_log_created'] and C.sha(original_log)==pre['prior_log_sha256']
     for rel,expected in pre['completed_fits'].items():assert R.hashes(C.OUT/rel)==expected
     old=C.read(R.W/'archive/partial_fit/history.json');new=C.read(R.FIT/'history.json')
     assert len(old)==16 and new[:16]==old and len(new)>16
