@@ -173,3 +173,14 @@ specialized의 등록 진행 조건: {"D10_one_percent_noninferiority": true, "M
 mixture의 등록 진행 조건: {"D10_one_percent_noninferiority": true, "MSE_vs_raw": false, "continue_candidate": false, "variance_increment_over_age": false, "variance_increment_over_dispersion": true}.
 
 두 regime 모두 등록한 전체 진행 조건을 충족하지 못해 이번 게이트를 채택하지 않는다. 개별 설계의 점·구간·영 제외 여부는 원 보고서에서 함께 읽으며, 상수 축소 효과·관측 나이 효과·GP 분산의 추가 효과를 섞지 않는다. 이는 고정한 OOF·bin·정규화·축소 범위에서의 결과이며 모든 불확실성 결합이나 GP 심화 가설의 폐기가 아니다. 기존 논문 추정기는 인과 GP+fast로 유지하고 새 fit을 자동 시작하지 않는다. B125 중단과 B128 미실행 상태도 유지한다.
+
+
+## B132: 시나리오 위험 척도를 반영한 재학습 판독
+
+B131의 사후 축소와 달리, 원 GP를 유지한 잔차 모델의 학습 자체를 TRAIN 위험 척도로 바꿨다. 손실 가중과 표적/출력 정규화, 두 용량, 기존 조건별 기준을 모두 고정해 비교했다. 기존 일곱 조건 점수를 유지하고 학습에서 제외한 K10 및 여덟 조건 공통 행을 함께 평가했다. 다른 시나리오나 더 쉬운 채점 행으로 점수를 바꾼 개선이라고 해석하지 않는다. 결과의 점·구간·영 제외 여부와 모든 설계는 b132_scenario_scale.json/md를 따른다.
+
+normalized100의 등록 진행 조건: {"D10_one_percent_noninferiority": false, "K10_transfer_improvement": false, "continue_candidate": false, "improves_original_specialists": false, "improves_same_budget_shared": true}.
+
+normalized700의 등록 진행 조건: {"D10_one_percent_noninferiority": false, "K10_transfer_improvement": false, "continue_candidate": false, "improves_original_specialists": false, "improves_same_budget_shared": true}.
+
+조건 충족 여부는 후보 후속 검증에 대한 것이며 원고 채택·물리적 독창성·실시간성의 자동 판정이 아니다. 손실 가중만 또는 단순 용량 증가로 설명되면 정규화의 독립 기여라고 주장하지 않는다. 실패해도 모든 시나리오 조건화나 GP 심화 가설을 폐기하지 않는다. 새 fit과 B125/B128 재개는 자동 시작하지 않는다.

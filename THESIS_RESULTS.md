@@ -978,3 +978,76 @@ B131 RUNNING / actual qualified GPU GP stage: registration820bf07 pushed before 
 ## B132 registered scenario-risk training started
 
 B132 RUNNING: registration/source0d538e7 pushed before actual calculations. Original pooled100frozen VAL replay and K10 TRAIN allowed-history qualification passed for the first design; observed completed fits 11/28. Same CPU HGB engine, original seven-condition score unchanged, added held-condition K10 and matched-row8scenario scores; raw/weighted/normalized targets and100/700tree capacity controls all fixed. No final performance statement; all fits, fixed readout and independent profile/tree/K10/interval audit follow automatically. Sources/registration frozen; no TEST/L5, no B125/B128 resume. Live data/.b132/progress.json and data/.b132_operator/status.json, plan docs/paper/b132_plan.md. Preserve other sessions changes; no automatic scientific retry.
+
+
+## B132 scenario-risk residual training, independently checked
+
+### 4.91 시나리오 위험 척도를 반영한 GP 잔차 재학습 (B.132; `docs/paper/b132_scenario_scale.md`)
+
+기존 GP와 입력·자료 처리를 유지하고 TRAIN에서만 관측 나이별 GP 잔차 위험을 구했다. 원 학습, 손실 가중, 표적/출력 정규화를 고정한 두 트리 예산에서 비교했다. 원래 공유 모델 재학습은 원 저장 VAL을 재현해야 했다. 모든 설계를 동등하게 보고하며, 다음 수치는 결과 JSON에서 생성한 MSE 변화율이다. 음수는 감소·양수는 증가다.
+
+| Scope | Contrast | MSE 변화 % | 95% 구간 | 영 제외 |
+|---|---|---:|---|---|
+| all7 | normalized100_vs_mixture100 | -0.5361 | [-1.4402, -0.0635] | yes |
+| all7 | normalized700_vs_mixture700 | -1.0297 | [-2.3353, -0.4239] | yes |
+| all7 | normalized100_vs_specialized100 | +1.4231 | [-2.0152, +3.2356] | no |
+| all7 | normalized700_vs_specialized100 | +0.9549 | [-3.0343, +3.1798] | no |
+| all8 | normalized100_vs_mixture100 | -0.5227 | [-1.3348, -0.0735] | yes |
+| all8 | normalized700_vs_mixture700 | -1.0232 | [-2.2483, -0.4657] | yes |
+| all8 | normalized100_vs_specialized100 | +2.4243 | [-1.0508, +5.1649] | no |
+| all8 | normalized700_vs_specialized100 | +2.2139 | [-1.9858, +5.0028] | no |
+| matched8 | normalized100_vs_mixture100 | -0.6425 | [-1.7419, -0.0781] | yes |
+| matched8 | normalized700_vs_mixture700 | -0.9141 | [-2.0482, -0.2495] | yes |
+| matched8 | normalized100_vs_specialized100 | +0.4150 | [-2.4636, +3.5294] | no |
+| matched8 | normalized700_vs_specialized100 | +0.4759 | [-3.3615, +3.6894] | no |
+| K10 | normalized100_vs_mixture100 | -0.4182 | [-1.6404, +0.7097] | no |
+| K10 | normalized700_vs_mixture700 | -0.9737 | [-2.7406, +0.1809] | no |
+| K10 | normalized100_vs_specialized100 | +10.8904 | [+0.3639, +30.2527] | yes |
+| K10 | normalized700_vs_specialized100 | +12.8608 | [+0.4942, +34.6988] | yes |
+| D10 | normalized100_vs_mixture100 | -2.8816 | [-3.6281, -1.4807] | yes |
+| D10 | normalized700_vs_mixture700 | -4.9913 | [-6.0354, -3.1883] | yes |
+| D10 | normalized100_vs_specialized100 | +2.1084 | [-1.8136, +4.8458] | no |
+| D10 | normalized700_vs_specialized100 | +0.9747 | [-1.9355, +2.8294] | no |
+| V1_r2_k0_7 | normalized100_vs_mixture100 | -0.0416 | [-1.0967, +0.7807] | no |
+| V1_r2_k0_7 | normalized700_vs_mixture700 | -0.4106 | [-2.1832, +0.8730] | no |
+| V1_r2_k0_7 | normalized100_vs_specialized100 | +1.4411 | [-1.1361, +4.0807] | no |
+| V1_r2_k0_7 | normalized700_vs_specialized100 | -1.8748 | [-5.5001, +1.1916] | no |
+| V2_s1_k0_7 | normalized100_vs_mixture100 | -0.1228 | [-0.7649, +0.6175] | no |
+| V2_s1_k0_7 | normalized700_vs_mixture700 | +0.0739 | [-1.1480, +1.5699] | no |
+| V2_s1_k0_7 | normalized100_vs_specialized100 | +2.9493 | [+0.2885, +5.5062] | yes |
+| V2_s1_k0_7 | normalized700_vs_specialized100 | -1.7176 | [-4.5040, +1.8703] | no |
+| V3_q3_7 | normalized100_vs_mixture100 | -2.5916 | [-4.5071, -0.5250] | yes |
+| V3_q3_7 | normalized700_vs_mixture700 | -3.9510 | [-7.6513, -2.6177] | yes |
+| V3_q3_7 | normalized100_vs_specialized100 | -0.0117 | [-5.0205, +1.8325] | no |
+| V3_q3_7 | normalized700_vs_specialized100 | +3.7115 | [-2.3299, +5.5216] | no |
+| V4a_7 | normalized100_vs_mixture100 | +0.4659 | [-1.4204, +1.3338] | no |
+| V4a_7 | normalized700_vs_mixture700 | +0.2572 | [-1.6947, +0.9980] | no |
+| V4a_7 | normalized100_vs_specialized100 | +1.5165 | [-3.1280, +5.2420] | no |
+| V4a_7 | normalized700_vs_specialized100 | +2.2172 | [-4.8474, +7.2310] | no |
+| V1_r2_k0|K10 | normalized100_vs_mixture100 | +0.5907 | [-1.4586, +2.3255] | no |
+| V1_r2_k0|K10 | normalized700_vs_mixture700 | -0.8202 | [-3.2777, +1.2035] | no |
+| V1_r2_k0|K10 | normalized100_vs_specialized100 | +15.6870 | [-3.0270, +47.4272] | no |
+| V1_r2_k0|K10 | normalized700_vs_specialized100 | +18.5456 | [-3.7786, +56.9838] | no |
+| V2_s1_k0|K10 | normalized100_vs_mixture100 | +0.7118 | [-1.1290, +2.0317] | no |
+| V2_s1_k0|K10 | normalized700_vs_mixture700 | +1.6336 | [-1.5007, +4.9518] | no |
+| V2_s1_k0|K10 | normalized100_vs_specialized100 | +26.0436 | [-2.1373, +68.4621] | no |
+| V2_s1_k0|K10 | normalized700_vs_specialized100 | +30.0429 | [-2.3371, +79.0226] | no |
+| V3_q3|K10 | normalized100_vs_mixture100 | +0.1738 | [-1.6723, +2.2075] | no |
+| V3_q3|K10 | normalized700_vs_mixture700 | -1.5257 | [-5.8434, -0.3529] | yes |
+| V3_q3|K10 | normalized100_vs_specialized100 | +5.3757 | [-2.0463, +29.4741] | no |
+| V3_q3|K10 | normalized700_vs_specialized100 | +9.0081 | [+2.2605, +31.5480] | yes |
+| V4a|K10 | normalized100_vs_mixture100 | -2.2728 | [-3.2471, -0.9861] | yes |
+| V4a|K10 | normalized700_vs_mixture700 | -2.7633 | [-4.2500, -1.6735] | yes |
+| V4a|K10 | normalized100_vs_specialized100 | +2.3012 | [-0.8954, +16.8430] | no |
+| V4a|K10 | normalized700_vs_specialized100 | +1.3503 | [-5.6108, +19.3092] | no |
+
+등록한 진행 조건:
+
+- normalized100: {"D10_one_percent_noninferiority": false, "K10_transfer_improvement": false, "continue_candidate": false, "improves_original_specialists": false, "improves_same_budget_shared": true}
+- normalized700: {"D10_one_percent_noninferiority": false, "K10_transfer_improvement": false, "continue_candidate": false, "improves_original_specialists": false, "improves_same_budget_shared": true}
+
+all7은 이전 일곱 조건 점수를 유지한다. all8은 고정 B78 지원 행의 K10을 추가한 다른 조건 평균이므로 이전 점수의 개선으로 직접 읽지 않는다. matched8은 각 설계 안에서 여덟 조건의 공통 행을 사용한다. K10은 공유 후보와 척도 학습에서 제외했으며, K10으로 별도 학습한 specialist 참고 모델과 구분한다. 조건별·같은 예산의 공유 모델·손실 가중만의 대조와 모든 원 지원 행/공통 행 결과는 원 보고서에 함께 싣는다.
+
+많은 트리의 공유 모델은 기존 전문가들의 명목상 총 트리 수 대조이며 계산량·함수 공간까지 같다는 뜻이 아니다. 척도는 관측 잡음이나 수송 법칙의 측정값이 아닌 경험적 학습/출력 전처리다. 구간은 동결 학습과 반복 사용한 VAL에 조건부이며 재학습·척도 추정·선택 불확실도와 다중 비교 보정을 포함하지 않는다. TEST와 L5는 NOT RUN이다.
+
+독립 경로는 TRAIN 척도, 원 지원 행과 공통 행, 모든 VAL 트리/출력/점수·구간·판정을 확인했다. K10 과거 관측과 원 GP는 등록한 실제 표본에서 따로 재구성했다. 기존 fast-feature 정의와 HGB 훈련 최적화 자체를 독립 재구현한 것은 아니다. 미사용 관측에서 같은 척도와 정보·예산을 고정한 비교가 이 결과를 뒤집을 수 있다. 원고 추정기와 본문 수치를 자동 변경하지 않는다.
