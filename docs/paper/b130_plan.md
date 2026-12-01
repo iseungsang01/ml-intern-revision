@@ -31,4 +31,6 @@ if ($LASTEXITCODE -ne 0) { throw 'B130 independent replay failed; stop' }
 
 ## 입출력과 진행 확인
 
+첫 producer는 완료했으나 독립 verifier가 첫 설계의 전체 규칙 확인 뒤 다음 설계에서 변수명 충돌로 멈췄다. 채널 수 nb를 이웃 행 배열 nb가 덮어쓴 구현 오류이며, 수치 불일치가 검출된 것은 아니다. `PREREGISTRATION_B130_ADDENDUM1.md` 등록 후 `b130_check_fix/verify_fix130.py`의 별도 검산만 실행한다. 원래 세 과학 코드·등록·producer 결과·예측·구간은 바꾸거나 다시 실행하지 않는다. 원 실패 로그는 보존하고 교정 시도는 별도 기록한다. producer JSON의 PENDING 필드는 그대로 보존되며, 통과 여부는 그 파일 해시에 결합한 별도 `b130_checks.md`와 `data/.b130/independent_audit.json`에서 확인한다.
+
 실행 코드 `b130_activity_clock/model130.py` → `run130.py` → `verify130.py`. 입력은 기존 그리드·행, 내부 TRAIN/VAL manifest, B129 가중치 캐시·검산, B105 저장 VAL 예측이다. 출력은 `data/.b130/`의 정규화·clock·예측·진행, `docs/paper/b130_activity_clock.json`, 생성 보고서 `b130_activity_clock.md`, 검산 `b130_checks.md`다. 새 데이터나 모의 관측은 만들지 않는다. 실행 시간이 알려진 것처럼 약속하지 않으며, 진행은 `data/.b130/progress.json` 및 `data/.b130_operator/status.json`에서 확인한다.
