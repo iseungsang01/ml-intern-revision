@@ -1,0 +1,597 @@
+{
+  "batch": "B129",
+  "part": "K",
+  "registration": "ces_prediction/experiments/PREREGISTRATION_B129.md",
+  "label": "exploratory: B126 selection-VAL rows already read",
+  "validation_designs": "validation designs V1-V4: NOT RUN (single W2 selection-VAL population)",
+  "env": {
+    "CES_B129_PART": "K",
+    "CES_DROP_STUCK_TARGETS": "1",
+    "CES_MAX_SAMPLES_PER_FILE": "500",
+    "CES_MAX_VAL_SAMPLES": "40000",
+    "CES_PER_SHOT_NORM": "0",
+    "CES_SEED": "42",
+    "CES_SPLIT_TAG": "val",
+    "CES_TI_SPIKE_CUT_EV": "3000",
+    "CES_WINDOW_SIZE": "2",
+    "CUDA_VISIBLE_DEVICES": "-1"
+  },
+  "env_checked_against_b126": {
+    "CES_WINDOW_SIZE": "2",
+    "CES_DROP_STUCK_TARGETS": "1",
+    "CES_TI_SPIKE_CUT_EV": "3000",
+    "CES_MAX_SAMPLES_PER_FILE": "500",
+    "CES_PER_SHOT_NORM": "0",
+    "CES_SEED": "42",
+    "CES_MAX_VAL_SAMPLES": "40000",
+    "CES_SPLIT_TAG": "val"
+  },
+  "inputs_sha256": {
+    "docs/paper/b126_kernel.json": "cfa5461f622f9820145f705316ad253398e28c5216a957b64958463f204459bc",
+    "data/.b126/kernel_errors_val.npz": "a37763065711b0d80fc4ae774cbbff9da5314533a027b135b31102928f46742f"
+  },
+  "gate": {
+    "CES_TI": {
+      "n": 38466,
+      "n_shots": 127,
+      "skill_point_checks": {
+        "matern52_vs_matern32": {
+          "recomputed": -0.012700407059233143,
+          "b126_json": -0.012700407059233143,
+          "abs_diff": 0.0,
+          "tolerance": 1e-12
+        },
+        "matern32_plus_matern52_vs_matern32": {
+          "recomputed": -0.032886327783626434,
+          "b126_json": -0.032886327783626434,
+          "abs_diff": 0.0,
+          "tolerance": 1e-12
+        }
+      }
+    },
+    "CES_VT": {
+      "n": 12232,
+      "n_shots": 79,
+      "skill_point_checks": {
+        "matern52_vs_matern32": {
+          "recomputed": -0.05842388159492762,
+          "b126_json": -0.05842388159492762,
+          "abs_diff": 0.0,
+          "tolerance": 1e-12
+        },
+        "matern32_plus_matern52_vs_matern32": {
+          "recomputed": -0.0912505650325528,
+          "b126_json": -0.0912505650325528,
+          "abs_diff": 0.0,
+          "tolerance": 1e-12
+        }
+      }
+    }
+  },
+  "bins": {
+    "edges_ms": [
+      15.0,
+      25.0,
+      35.0,
+      55.0,
+      105.0
+    ],
+    "closed": "right (lo,ub], final open bin",
+    "min_rows": 200,
+    "min_shots": 20
+  },
+  "bootstrap": {
+    "per_bin": "bootstrap_compare._bootstrap, one rng default_rng(12345) consumed target -> contrast -> bin",
+    "B": 10000,
+    "cluster": "discharge",
+    "difference": "joint discharge resampling of both bins, default_rng([12346, crc32(T + contrast)])"
+  },
+  "arms": [
+    "matern32",
+    "matern52",
+    "matern32_plus_matern52"
+  ],
+  "contrasts": [
+    "matern52_vs_matern32",
+    "matern32_plus_matern52_vs_matern32"
+  ],
+  "per_target": {
+    "CES_TI": {
+      "n": 38466,
+      "bins": [
+        "(0,15]",
+        "(15,25]",
+        "(25,35]",
+        "(35,55]",
+        "(55,105]",
+        "(105,inf)"
+      ],
+      "contrasts": {
+        "matern52_vs_matern32": [
+          {
+            "bin_ms": "(0,15]",
+            "n_rows": 37680,
+            "n_shots": 127,
+            "rmse": {
+              "matern32": 158.96830282237792,
+              "matern52": 159.88301746095178,
+              "matern32_plus_matern52": 161.3674814116478
+            },
+            "readable": true,
+            "bootstrap": {
+              "n_shots": 127,
+              "skill_point": -0.011541248010061622,
+              "skill_ci95": [
+                -0.01709149438548211,
+                -0.006374839179446525
+              ],
+              "paired_diff_point": 291.65797019175346,
+              "paired_diff_ci95": [
+                156.42961844235342,
+                453.5436063307379
+              ],
+              "pass": false,
+              "excludes_zero": true
+            }
+          },
+          {
+            "bin_ms": "(15,25]",
+            "n_rows": 475,
+            "n_shots": 97,
+            "rmse": {
+              "matern32": 399.09658946486024,
+              "matern52": 399.2248041339075,
+              "matern32_plus_matern52": 409.1427198218773
+            },
+            "readable": true,
+            "bootstrap": {
+              "n_shots": 97,
+              "skill_point": -0.0006426277131852398,
+              "skill_ci95": [
+                -0.010958530869505451,
+                0.011115300434545188
+              ],
+              "paired_diff_point": 102.35651327362186,
+              "paired_diff_ci95": [
+                -1707.727593592052,
+                1806.6048959695843
+              ],
+              "pass": false,
+              "excludes_zero": false
+            }
+          },
+          {
+            "bin_ms": "(25,35]",
+            "n_rows": 106,
+            "n_shots": 34,
+            "rmse": {
+              "matern32": 561.3439259772405,
+              "matern52": 569.8930521389963,
+              "matern32_plus_matern52": 586.0461811614676
+            },
+            "readable": false,
+            "bootstrap": "NOT READ"
+          },
+          {
+            "bin_ms": "(35,55]",
+            "n_rows": 101,
+            "n_shots": 34,
+            "rmse": {
+              "matern32": 529.1014667081004,
+              "matern52": 536.1958051996359,
+              "matern32_plus_matern52": 533.5975144979408
+            },
+            "readable": false,
+            "bootstrap": "NOT READ"
+          },
+          {
+            "bin_ms": "(55,105]",
+            "n_rows": 44,
+            "n_shots": 26,
+            "rmse": {
+              "matern32": 577.0677436746945,
+              "matern52": 598.4003697838027,
+              "matern32_plus_matern52": 576.5796831331272
+            },
+            "readable": false,
+            "bootstrap": "NOT READ"
+          },
+          {
+            "bin_ms": "(105,inf)",
+            "n_rows": 60,
+            "n_shots": 29,
+            "rmse": {
+              "matern32": 620.1803700598377,
+              "matern52": 625.3551904860157,
+              "matern32_plus_matern52": 630.7604780149384
+            },
+            "readable": false,
+            "bootstrap": "NOT READ"
+          }
+        ],
+        "matern32_plus_matern52_vs_matern32": [
+          {
+            "bin_ms": "(0,15]",
+            "n_rows": 37680,
+            "n_shots": 127,
+            "rmse": {
+              "matern32": 158.96830282237792,
+              "matern52": 159.88301746095178,
+              "matern32_plus_matern52": 161.3674814116478
+            },
+            "readable": true,
+            "bootstrap": {
+              "n_shots": 127,
+              "skill_point": -0.030412138351421758,
+              "skill_ci95": [
+                -0.04515660580467569,
+                -0.015130122330223468
+              ],
+              "paired_diff_point": 768.5427549112279,
+              "paired_diff_ci95": [
+                348.2679637379213,
+                1276.6890801754278
+              ],
+              "pass": false,
+              "excludes_zero": true
+            }
+          },
+          {
+            "bin_ms": "(15,25]",
+            "n_rows": 475,
+            "n_shots": 97,
+            "rmse": {
+              "matern32": 399.09658946486024,
+              "matern52": 399.2248041339075,
+              "matern32_plus_matern52": 409.1427198218773
+            },
+            "readable": true,
+            "bootstrap": {
+              "n_shots": 97,
+              "skill_point": -0.050977994379912905,
+              "skill_ci95": [
+                -0.14310649678475346,
+                0.02578511341820739
+              ],
+              "paired_diff_point": 8119.677460760035,
+              "paired_diff_ci95": [
+                -4033.831454301456,
+                22793.869896200813
+              ],
+              "pass": false,
+              "excludes_zero": false
+            }
+          },
+          {
+            "bin_ms": "(25,35]",
+            "n_rows": 106,
+            "n_shots": 34,
+            "rmse": {
+              "matern32": 561.3439259772405,
+              "matern52": 569.8930521389963,
+              "matern32_plus_matern52": 586.0461811614676
+            },
+            "readable": false,
+            "bootstrap": "NOT READ"
+          },
+          {
+            "bin_ms": "(35,55]",
+            "n_rows": 101,
+            "n_shots": 34,
+            "rmse": {
+              "matern32": 529.1014667081004,
+              "matern52": 536.1958051996359,
+              "matern32_plus_matern52": 533.5975144979408
+            },
+            "readable": false,
+            "bootstrap": "NOT READ"
+          },
+          {
+            "bin_ms": "(55,105]",
+            "n_rows": 44,
+            "n_shots": 26,
+            "rmse": {
+              "matern32": 577.0677436746945,
+              "matern52": 598.4003697838027,
+              "matern32_plus_matern52": 576.5796831331272
+            },
+            "readable": false,
+            "bootstrap": "NOT READ"
+          },
+          {
+            "bin_ms": "(105,inf)",
+            "n_rows": 60,
+            "n_shots": 29,
+            "rmse": {
+              "matern32": 620.1803700598377,
+              "matern52": 625.3551904860157,
+              "matern32_plus_matern52": 630.7604780149384
+            },
+            "readable": false,
+            "bootstrap": "NOT READ"
+          }
+        ]
+      }
+    },
+    "CES_VT": {
+      "n": 12232,
+      "bins": [
+        "(0,15]",
+        "(15,25]",
+        "(25,35]",
+        "(35,55]",
+        "(55,105]",
+        "(105,inf)"
+      ],
+      "contrasts": {
+        "matern52_vs_matern32": [
+          {
+            "bin_ms": "(0,15]",
+            "n_rows": 12115,
+            "n_shots": 79,
+            "rmse": {
+              "matern32": 31.52046938124692,
+              "matern52": 32.363498551581046,
+              "matern32_plus_matern52": 32.95354941469141
+            },
+            "readable": true,
+            "bootstrap": {
+              "n_shots": 79,
+              "skill_point": -0.054206221214405215,
+              "skill_ci95": [
+                -0.10018990363152566,
+                -0.004892593881608629
+              ],
+              "paired_diff_point": 53.85604848406357,
+              "paired_diff_ci95": [
+                3.6245669360624313,
+                148.86119284376096
+              ],
+              "pass": false,
+              "excludes_zero": true
+            }
+          },
+          {
+            "bin_ms": "(15,25]",
+            "n_rows": 100,
+            "n_shots": 40,
+            "rmse": {
+              "matern32": 45.14373116504902,
+              "matern52": 45.15767477357404,
+              "matern32_plus_matern52": 44.43484655155592
+            },
+            "readable": false,
+            "bootstrap": "NOT READ"
+          },
+          {
+            "bin_ms": "(25,35]",
+            "n_rows": 4,
+            "n_shots": 3,
+            "rmse": {
+              "matern32": 34.89663391393007,
+              "matern52": 34.96684723973577,
+              "matern32_plus_matern52": 35.41844119409241
+            },
+            "readable": false,
+            "bootstrap": "NOT READ"
+          },
+          {
+            "bin_ms": "(35,55]",
+            "n_rows": 10,
+            "n_shots": 6,
+            "rmse": {
+              "matern32": 20.304330757777613,
+              "matern52": 81.97476318126459,
+              "matern32_plus_matern52": 29.595200801176343
+            },
+            "readable": false,
+            "bootstrap": "NOT READ"
+          },
+          {
+            "bin_ms": "(55,105]",
+            "n_rows": 1,
+            "n_shots": 1,
+            "rmse": {
+              "matern32": 3.5177094533740743,
+              "matern52": 3.6400328964228734,
+              "matern32_plus_matern52": 3.2255062157274352
+            },
+            "readable": false,
+            "bootstrap": "NOT READ"
+          },
+          {
+            "bin_ms": "(105,inf)",
+            "n_rows": 2,
+            "n_shots": 2,
+            "rmse": {
+              "matern32": 13.17068410304852,
+              "matern52": 13.122661353482846,
+              "matern32_plus_matern52": 13.083978441767858
+            },
+            "readable": false,
+            "bootstrap": "NOT READ"
+          }
+        ],
+        "matern32_plus_matern52_vs_matern32": [
+          {
+            "bin_ms": "(0,15]",
+            "n_rows": 12115,
+            "n_shots": 79,
+            "rmse": {
+              "matern32": 31.52046938124692,
+              "matern52": 32.363498551581046,
+              "matern32_plus_matern52": 32.95354941469141
+            },
+            "readable": true,
+            "bootstrap": {
+              "n_shots": 79,
+              "skill_point": -0.09299719180007049,
+              "skill_ci95": [
+                -0.14669713747754481,
+                -0.04763755497204114
+              ],
+              "paired_diff_point": 92.39642901238372,
+              "paired_diff_ci95": [
+                28.101504640854003,
+                182.57827761171325
+              ],
+              "pass": false,
+              "excludes_zero": true
+            }
+          },
+          {
+            "bin_ms": "(15,25]",
+            "n_rows": 100,
+            "n_shots": 40,
+            "rmse": {
+              "matern32": 45.14373116504902,
+              "matern52": 45.15767477357404,
+              "matern32_plus_matern52": 44.43484655155592
+            },
+            "readable": false,
+            "bootstrap": "NOT READ"
+          },
+          {
+            "bin_ms": "(25,35]",
+            "n_rows": 4,
+            "n_shots": 3,
+            "rmse": {
+              "matern32": 34.89663391393007,
+              "matern52": 34.96684723973577,
+              "matern32_plus_matern52": 35.41844119409241
+            },
+            "readable": false,
+            "bootstrap": "NOT READ"
+          },
+          {
+            "bin_ms": "(35,55]",
+            "n_rows": 10,
+            "n_shots": 6,
+            "rmse": {
+              "matern32": 20.304330757777613,
+              "matern52": 81.97476318126459,
+              "matern32_plus_matern52": 29.595200801176343
+            },
+            "readable": false,
+            "bootstrap": "NOT READ"
+          },
+          {
+            "bin_ms": "(55,105]",
+            "n_rows": 1,
+            "n_shots": 1,
+            "rmse": {
+              "matern32": 3.5177094533740743,
+              "matern52": 3.6400328964228734,
+              "matern32_plus_matern52": 3.2255062157274352
+            },
+            "readable": false,
+            "bootstrap": "NOT READ"
+          },
+          {
+            "bin_ms": "(105,inf)",
+            "n_rows": 2,
+            "n_shots": 2,
+            "rmse": {
+              "matern32": 13.17068410304852,
+              "matern52": 13.122661353482846,
+              "matern32_plus_matern52": 13.083978441767858
+            },
+            "readable": false,
+            "bootstrap": "NOT READ"
+          }
+        ]
+      }
+    }
+  },
+  "statements": {
+    "K1": {
+      "target": "CES_TI",
+      "contrast": "matern52_vs_matern32",
+      "quantity": "skill(last readable bin) - skill(bin (0,15])",
+      "first_bin": "(0,15]",
+      "first_bin_readable": true,
+      "last_bin": "(15,25]",
+      "B": 10000,
+      "rng": [
+        12346,
+        1370595274
+      ],
+      "cluster": "discharge (B126 npz holds the file id only)",
+      "prediction": "D < 0 (the deficit of the variant grows with dt)",
+      "point": 0.010898620296876382,
+      "ci95": [
+        0.0017103601345125452,
+        0.022274889409242125
+      ],
+      "n_rows": 38155,
+      "n_shots": 127,
+      "excludes_zero": true,
+      "n_nonfinite_draws_dropped": 0,
+      "status": "DOES NOT HOLD"
+    },
+    "K2": {
+      "target": "CES_VT",
+      "contrast": "matern52_vs_matern32",
+      "quantity": "skill(last readable bin) - skill(bin (0,15])",
+      "first_bin": "(0,15]",
+      "first_bin_readable": true,
+      "last_bin": null,
+      "B": 10000,
+      "rng": [
+        12346,
+        2631191285
+      ],
+      "cluster": "discharge (B126 npz holds the file id only)",
+      "prediction": "D < 0 (the deficit of the variant grows with dt)",
+      "point": null,
+      "ci95": null,
+      "excludes_zero": null,
+      "status": "NOT READ"
+    },
+    "K3": {
+      "target": "CES_TI",
+      "contrast": "matern32_plus_matern52_vs_matern32",
+      "quantity": "skill(last readable bin) - skill(bin (0,15])",
+      "first_bin": "(0,15]",
+      "first_bin_readable": true,
+      "last_bin": "(15,25]",
+      "B": 10000,
+      "rng": [
+        12346,
+        1845220567
+      ],
+      "cluster": "discharge (B126 npz holds the file id only)",
+      "prediction": "D < 0 (the deficit of the variant grows with dt)",
+      "point": -0.020565856028491147,
+      "ci95": [
+        -0.11506318306787156,
+        0.057570124165933115
+      ],
+      "n_rows": 38155,
+      "n_shots": 127,
+      "excludes_zero": false,
+      "n_nonfinite_draws_dropped": 0,
+      "status": "NULL"
+    },
+    "K4": {
+      "target": "CES_VT",
+      "contrast": "matern32_plus_matern52_vs_matern32",
+      "quantity": "skill(last readable bin) - skill(bin (0,15])",
+      "first_bin": "(0,15]",
+      "first_bin_readable": true,
+      "last_bin": null,
+      "B": 10000,
+      "rng": [
+        12346,
+        1590745752
+      ],
+      "cluster": "discharge (B126 npz holds the file id only)",
+      "prediction": "D < 0 (the deficit of the variant grows with dt)",
+      "point": null,
+      "ci95": null,
+      "excludes_zero": null,
+      "status": "NOT READ"
+    }
+  },
+  "elapsed_s": 0.4219398498535156
+}
