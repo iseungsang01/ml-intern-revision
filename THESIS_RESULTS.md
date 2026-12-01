@@ -801,3 +801,53 @@ B125 QUALIFIED HYBRID PREPARED (2026-12-01): author requested applying numerical
 ## B125 qualified hybrid GPU continuation observed
 
 B125 QUALIFIED HYBRID RUNNING (2026-12-01): ADDENDUM3/source7d42bd8 and prelaunch raw/canonical-report correction7d5c5bc pushed before production updates. Actual three-case CUDA/CPU-recursion qualification clean exit0, original all-case20percent speed gate remains false; user-authorized post-timing adoption explicitly registered. Live restored model/optimizer/scheduler/allRNG equality passed for V3 discrete checkpoint16, next17;16completed fits preserved, hidden remaining8-fit queue running. Observed synchronized batch speedups1.65/1.17/1.99 are not whole-fit promises or bitwise-long-trajectory guarantees. Original/full independent NumPy and two continuation audits plus backend provenance required before publication. Live canonical workflow/status.json and progress.json, detailed workflow/hybrid_resume1. No TEST.
+
+
+## B129 audited causal GP anatomy
+
+### 4.88 인과 GP 평균과 고속 보정의 저장 결과 해부 (B.129; `docs/paper/b129_gp_anatomy.md`)
+
+같은 허용 CES 이웃과 저장 VAL 행에서 GP 평균의 되돌림·기울기 성분, 고정 가중치의 평균 변형, 고속 보정 및 저장 LSTM 예측을 분리했다. 새 모델 fit이나 TEST 예측·채점은 없다. 아래 수치와 판정은 결과 JSON에서 생성했다. 네 설계를 동등하게 보고하며, 표본 문턱 미달은 NOT READ로 남긴다. Part K는 기존 단일 selection-VAL 모집단이라 네 검증 설계는 NOT RUN이고, LSTM 서술은 저장 예측이 있는 무작위 설계만 가능해 다른 설계는 NOT RUN이다.
+
+| 진술 | 설계 | 점추정 | 95% 구간 | 영 제외 | 상태 |
+|---|---|---:|---|---|---|
+| C1 | V1_r2_k0 | +16.9793 | [+6.0597, +26.5729] | yes | HOLDS |
+| C1 | V2_s1_k0 | +5.4627 | [-6.6223, +15.6070] | no | NULL |
+| C1 | V3_q3 | - | - | - | NOT READ |
+| C1 | V4a | - | - | - | NOT READ |
+| C2 | V1_r2_k0 | -6.1179 | [-13.5137, +3.5464] | no | NULL |
+| C2 | V2_s1_k0 | -4.3350 | [-9.5531, +1.1845] | no | NULL |
+| C2 | V3_q3 | - | - | - | NOT READ |
+| C2 | V4a | - | - | - | NOT READ |
+| C3 | V1_r2_k0 | +62.8712 | [+38.5202, +96.7843] | yes | HOLDS |
+| C3 | V2_s1_k0 | +74.3737 | [+42.0151, +119.4205] | yes | HOLDS |
+| C3 | V3_q3 | - | - | - | NOT READ |
+| C3 | V4a | - | - | - | NOT READ |
+| C4 | V1_r2_k0 | -0.2592 | [-0.3099, -0.2132] | yes | GRID_BEYOND_TX |
+| C4 | V2_s1_k0 | -0.2752 | [-0.3329, -0.2155] | yes | GRID_BEYOND_TX |
+| C4 | V3_q3 | -0.3418 | [-0.4016, -0.2187] | yes | GRID_BEYOND_TX |
+| C4 | V4a | -0.2789 | [-0.3435, -0.2030] | yes | GRID_BEYOND_TX |
+| C5 | V1_r2_k0 | -0.4761 | [-0.6129, -0.3199] | yes | DOES NOT HOLD |
+| C5 | V2_s1_k0 | -0.5685 | [-0.7398, -0.3965] | yes | DOES NOT HOLD |
+| C5 | V3_q3 | -0.4864 | [-0.5680, -0.2656] | yes | DOES NOT HOLD |
+| C5 | V4a | -0.5813 | [-0.6534, -0.4846] | yes | DOES NOT HOLD |
+| C6 | V1_r2_k0 | -0.0030 | [-0.0073, +0.0018] | no | NULL |
+| C6 | V2_s1_k0 | -0.0026 | [-0.0055, +0.0017] | no | NULL |
+| C6 | V3_q3 | -0.0041 | [-0.0094, +0.0090] | no | NULL |
+| C6 | V4a | -0.0049 | [-0.0083, +0.0029] | no | NULL |
+| C5_D300 | V1_r2_k0 | -0.4442 | [-0.6836, -0.2479] | yes | DOES NOT HOLD |
+| C5_D300 | V2_s1_k0 | -0.2767 | [-0.5089, -0.1404] | yes | DOES NOT HOLD |
+| C5_D300 | V3_q3 | -0.3793 | [-0.6356, -0.0827] | yes | DOES NOT HOLD |
+| C5_D300 | V4a | -0.6018 | [-0.6804, -0.5419] | yes | DOES NOT HOLD |
+| C6_D300 | V1_r2_k0 | -0.0021 | [-0.0264, +0.0169] | no | NULL |
+| C6_D300 | V2_s1_k0 | +0.0184 | [+0.0028, +0.0378] | yes | HOLDS |
+| C6_D300 | V3_q3 | +0.0192 | [+0.0020, +0.0457] | yes | HOLDS |
+| C6_D300 | V4a | +0.0040 | [-0.0035, +0.0212] | no | NULL |
+
+C1은 국소 평균 쪽 당김 방향의 오차, C2는 그 행에서 TX 보정의 부호, C3은 기울기 연장 방향의 오차다. C4는 정답을 이용한 행별 격자 사후 선택과 TX의 차이이며, 온라인에서 달성한 성능이 아니다. C5와 C6은 각각 마지막 관측값을 사전 평균으로 놓는 변형과 GLS 평균 변형의 원 GP 대비 skill이다. 평균 변형은 원래 길이척도·잡음·가중치를 고정한 서술이며 새 평균 아래 likelihood를 다시 최적화한 모델이 아니다. TX 대비 결과와 커널별 dt 판독, LSTM 층별 표는 원 보고서에서 함께 읽는다.
+
+독립 검산은 공개한 범위의 가중치 산술·성분 항등식·점추정·일부 구간 및 저장 LSTM 행 대응을 확인했다. 이웃 선택·행별 모수 선택은 동결 캐시와 원래 저장 GP의 재현 gate에 의존하고 모든 구간을 독립 재계산한 것은 아니다. 재사용 VAL에 조건부인 탐색 결과이며, 학습 부족·과적합·물리적 진단 원인 하나로 전체 오차를 설명하지 않는다. 다른 캠페인에서 사전 고정한 인과 선택이나 새 평균 아래 재최적화한 모델의 독립 대조가 이 해석을 바꿀 수 있다.
+
+## B125 author stop before direction revision
+
+Operational receipt only; full independent model audit NOT RUN. Complete fits: 23/24. Validated partial epoch: 1. All saved checkpoints and source receipts retained, no automatic restart. See docs/paper/b125_status.md.
