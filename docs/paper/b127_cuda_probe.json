@@ -1,0 +1,224 @@
+{
+  "VAL_TEST_scored": false,
+  "all_pass": true,
+  "cases": {
+    "V2_s1_k0_observer_continuous": {
+      "all_numerical_checks": true,
+      "batch_shape": [
+        16,
+        746,
+        39
+      ],
+      "checkpoint": "data\\.b125\\fits\\V2_s1_k0\\observer_continuous\\best.pt",
+      "runtimes": {
+        "HybridModel": {
+          "max_numpy_difference_keV": 1.0157502527974316e-06,
+          "max_reference_gradient_difference": 0.0,
+          "max_reference_output_difference_keV": 0.0,
+          "median_seconds": 1.5604333999945084,
+          "seconds": [
+            1.5327127000055043,
+            1.5604333999945084,
+            1.6575546999956714
+          ]
+        },
+        "Model": {
+          "max_numpy_difference_keV": 1.0157502527974316e-06,
+          "max_reference_gradient_difference": 0.0,
+          "max_reference_output_difference_keV": 0.0,
+          "median_seconds": 1.8276213000062853,
+          "seconds": [
+            1.8295538000093075,
+            1.8276213000062853,
+            1.7435105000040494
+          ]
+        }
+      },
+      "speedup": 1.1712267245835146
+    },
+    "V2_s1_k0_observer_discrete": {
+      "all_numerical_checks": true,
+      "batch_shape": [
+        16,
+        746,
+        39
+      ],
+      "checkpoint": "data\\.b125\\fits\\V2_s1_k0\\observer_discrete\\best.pt",
+      "runtimes": {
+        "HybridModel": {
+          "max_numpy_difference_keV": 8.818565360169117e-07,
+          "max_reference_gradient_difference": 2.7939677238464355e-09,
+          "max_reference_output_difference_keV": 0.0,
+          "median_seconds": 1.1967177000042284,
+          "seconds": [
+            1.2494608999986667,
+            1.1967177000042284,
+            1.1919922000088263
+          ]
+        },
+        "Model": {
+          "max_numpy_difference_keV": 8.818565360169117e-07,
+          "max_reference_gradient_difference": 0.0,
+          "max_reference_output_difference_keV": 0.0,
+          "median_seconds": 1.977521799999522,
+          "seconds": [
+            2.001759899998433,
+            1.977521799999522,
+            1.8701075999997556
+          ]
+        }
+      },
+      "speedup": 1.652454710072839
+    },
+    "V3_q3_observer_discrete": {
+      "all_numerical_checks": true,
+      "batch_shape": [
+        16,
+        589,
+        39
+      ],
+      "checkpoint": "data\\.b125\\fits\\V3_q3\\observer_discrete\\latest.pt",
+      "runtimes": {
+        "HybridModel": {
+          "max_numpy_difference_keV": 3.0659648264652617e-07,
+          "max_reference_gradient_difference": 9.313225746154785e-10,
+          "max_reference_output_difference_keV": 0.0,
+          "median_seconds": 0.7314780000015162,
+          "seconds": [
+            0.7618821999931242,
+            0.7125395000039134,
+            0.7314780000015162
+          ]
+        },
+        "Model": {
+          "max_numpy_difference_keV": 3.0659648264652617e-07,
+          "max_reference_gradient_difference": 0.0,
+          "max_reference_output_difference_keV": 0.0,
+          "median_seconds": 1.4591641000006348,
+          "seconds": [
+            1.3396049000002677,
+            1.4748685999948066,
+            1.4591641000006348
+          ]
+        }
+      },
+      "speedup": 1.9948161120329118
+    }
+  },
+  "eligible": false,
+  "limits": "Numerical equivalence within registered tolerances; not bitwise identity or a guarantee of identical long-training trajectories.",
+  "optimizer_steps_production": 0,
+  "production_checkpoint_hashes_unchanged": {
+    "data\\.b125\\fits\\V2_s1_k0\\observer_continuous\\best.pt": "e8ae6621b697d1ed7a176679e37dc24ca60e17e6f0caf650d0c1aa19f37cdf04",
+    "data\\.b125\\fits\\V2_s1_k0\\observer_discrete\\best.pt": "b58e7b84a3130397a6808ab1a1ed3d48722bc543f57268acfd507b634ae0d363",
+    "data\\.b125\\fits\\V3_q3\\observer_discrete\\latest.pt": "e91d211aa603985fa68fbea8d84eba38129cdaf2087b08f9fa0ba0456bf2f466"
+  },
+  "sources": {
+    "ces_prediction/dataset.py": "44c034d30e460eb7264fe12e0c7d629dafd055dc4def45cad92f56bbadf78782",
+    "ces_prediction/experiments/PREREGISTRATION_B105.md": "c53a9530156251c4f3446daa47225c3cf9b7876dc0766a57a917dc0a0b59dd88",
+    "ces_prediction/experiments/PREREGISTRATION_B123.md": "ecd9d80ba379773a866f6fe8ee523b5efff862504b3c3d4f2d40d64eb8fce3f3",
+    "ces_prediction/experiments/PREREGISTRATION_B124.md": "a09f96d8259118b60eff4aea4bfe3b17a9ee1341bef9ffb7f3550f6e4df9b75a",
+    "ces_prediction/experiments/PREREGISTRATION_B125.md": "dd4285d210cf533605862fb1b36fda9bf7220a78ca8fd748b0f3399eb3294cc4",
+    "ces_prediction/experiments/PREREGISTRATION_B127.md": "ac08e095c3919213e4e91c3db637ab83f3e39d2c47552ec00c92af9d6c0e3320",
+    "ces_prediction/experiments/PREREGISTRATION_B127_ADDENDUM1.md": "16d542eac66cfde66e001b1c89de976d773c8ca540231111029471a350de5042",
+    "ces_prediction/experiments/PREREGISTRATION_B127_ADDENDUM2.md": "a0e5a139316b97abb84d582c5270da47c599515dbb110b3cd624b184a0e0c449",
+    "ces_prediction/experiments/PREREGISTRATION_B93.md": "dabf5b547e9f2c721ea49ee95ff32215f0f92bf58dd57271cf939f8957dadcd1",
+    "ces_prediction/experiments/PREREGISTRATION_B94.md": "263f5496e97525cc6e77043a920d8bb6b382e9d3d6192b548666583365109d29",
+    "ces_prediction/experiments/PREREGISTRATION_B94_ADDENDUM1.md": "54e4695af552e4126e5e71d7d5660d601a1f421067c5be7f582820056b5d6684",
+    "ces_prediction/experiments/b105_merit/audit105.py": "95be6615e399c6b7e2ebe4cf092d74610e550abe93391eb6252494adf210633b",
+    "ces_prediction/experiments/b105_merit/checks105.py": "f592a23658a60005c3d57ab37d7a4e8c882fb52687f0cdbb50e6c54d6d72ca54",
+    "ces_prediction/experiments/b105_merit/common105.py": "c5bf8a6aa36337ab3227b15332a4ce9b882410da7c865f41bdb20638b92d9f26",
+    "ces_prediction/experiments/b105_merit/evaluate105.py": "a8a2916503eb493f9960f3220a4936c4443b0d96990ea1a1465e09c6b5fb9a28",
+    "ces_prediction/experiments/b105_merit/model105.py": "b46bb698be6a604b8b71d5e270add047be2e887b8c62b021ef0646ea3f88f890",
+    "ces_prediction/experiments/b105_merit/pipeline105.py": "5f09bc9909cd03b7c5379f21291fe43cd2482ecbc09503b5696b19a29dbe4b72",
+    "ces_prediction/experiments/b105_merit/readout105.py": "3a2fef11a6351429d491f812bbda5b4212a4dcf7ffae6ee932ff91035e901aa3",
+    "ces_prediction/experiments/b105_merit/train105.py": "872da8926a9a4f5da68f8a68da06e249e85e0d13d4c286818b815691987b5737",
+    "ces_prediction/experiments/b105_merit/trees105.py": "9c7cb255cc43c4653d1587b05e68ef32221936c252111fb4075ef67aa599939e",
+    "ces_prediction/experiments/b105_merit/ui105.py": "a8813d7e2b0dd64fa32291c18d3818fd9ca1b4921489cbde61bbb7baa7e36e2f",
+    "ces_prediction/experiments/b105_merit/watch105.py": "959bb2be6e79e3f6b6becaab6c40d53dced946aff8b61ed0e3539868a27ffc32",
+    "ces_prediction/experiments/b123_causal_physics/audit123.py": "345e5380358dae3565f6e24d6282eee14c4790727a3e3ae5d749c147d2b541bf",
+    "ces_prediction/experiments/b123_causal_physics/common123.py": "9e0eadc3a1da9b53c4ef1efb8697f5cb5ab2d5facb28329c3100c291f9ef0385",
+    "ces_prediction/experiments/b123_causal_physics/data123.py": "81c809c51ae73a939af3d00e615383e7a61beea6b777a0b5d6fd222e1e833101",
+    "ces_prediction/experiments/b123_causal_physics/models123.py": "1bad846fb650ce71d8b64a8cb13cb7db3020c054e42f13ab1a987a28337282fd",
+    "ces_prediction/experiments/b123_causal_physics/queue123.py": "37bdf60a4680b98462c7f7323d47dbcad3abb4ea8ea569c7723d08f4036c9596",
+    "ces_prediction/experiments/b123_causal_physics/train123.py": "f944c3a99dce3c6d409c0a33c1fc1ee5ffd7e910de2d2802e725a4188e2d9b23",
+    "ces_prediction/experiments/b124_stable_observer/audit124.py": "ef9870b59e1987d5f4be7918ade7b1348544c2fa13b0d1680c48ae87456d60be",
+    "ces_prediction/experiments/b124_stable_observer/common124.py": "831585c0be55be98ef95583aa83f6ec1d8a26287848e2da084cbd7b2f4bc9d5a",
+    "ces_prediction/experiments/b124_stable_observer/data124.py": "3b3e439808ff88a9dbaf8cfe76d2e537cd8be483fed2a9d4bcea5946b5acc4b0",
+    "ces_prediction/experiments/b124_stable_observer/diagnose124.py": "02dd9ee172f208729a241ffa2af753f06381986cc5b587caba0fa07f11f89883",
+    "ces_prediction/experiments/b124_stable_observer/models124.py": "41b509045448091d35d6e9eabccc192c517cf0c915b833837733f1906df11f45",
+    "ces_prediction/experiments/b124_stable_observer/queue124.py": "ec34fa8e2282a21dda61fe4770118435de3262e00b3b46c34786f2c67ebbbafb",
+    "ces_prediction/experiments/b124_stable_observer/train124.py": "e92977aa8bfdd6c8448b5f820955b0785d9c9565c16a48c1fdaba27d52f41060",
+    "ces_prediction/experiments/b125_untried/audit125.py": "f2058fb27e54e093f7541d791c04aeed2de47a7015e0d064a0d6ff17a57d1bfd",
+    "ces_prediction/experiments/b125_untried/common125.py": "378ce081230bb6abf4244af55b9adda0fae9cc4f4f53dd06c0a2c1b789dec333",
+    "ces_prediction/experiments/b125_untried/data125.py": "a5bbb3a611d4c199b244b8459fc5cacd59db671bdf7436695945c92d5bac562b",
+    "ces_prediction/experiments/b125_untried/models125.py": "8ba2f65c36b71104e2def65738d3d459076336b824bcaf301ace03728280693d",
+    "ces_prediction/experiments/b125_untried/queue125.py": "53316623ba4ce161852f4c621918691604c6c91b821fd068ea1d6aee5bde1168",
+    "ces_prediction/experiments/b125_untried/train125.py": "6a98f2e0d5ec7824411f9b03c5999fbd3bdcbf28a0eae8f5b214619da0f31825",
+    "ces_prediction/experiments/b127_observer_runtime/gpu_probe127.py": "d379da02b36f6365c83c48de0737212e6041334e6f2c4f567b21123cb6e13ac7",
+    "ces_prediction/experiments/b127_observer_runtime/gpu_probe2_127.py": "b45f0d5eac92250776cc2ee2465d6d554921c9599424786748108403dc2c1e3d",
+    "ces_prediction/experiments/b127_observer_runtime/hybrid127.py": "cb4371390fc0279fd5e4a7b9f30f1aff92a69fcfcdd9e9e465b2181e8d96c289",
+    "ces_prediction/experiments/b127_observer_runtime/probe127.py": "63466dcf3abf9c64047e2cfebfd61aee5181367241a8f00ebbe2f4bff127cf5c",
+    "ces_prediction/experiments/b73_targets/common.py": "5d63e579b1f24c560ba97b73bd76345ac8eae04a5b706a4670326d4ccc87555a",
+    "ces_prediction/experiments/b73_targets/designs.py": "06ef0874049ca8ced4a5f1059013e4e92631f46c887cff1cda799fecaac0a095",
+    "ces_prediction/experiments/b82_localize/boot82.py": "b8036aaa63aebe47fb709dd33d5ad8a3d721cd89b338e66321df8d01a4a63593",
+    "ces_prediction/experiments/b82_localize/common82.py": "bedaa2a0e6f5a0cf69f4d4e67c6a54f8a35d6741a2d195aaaf95fc231b1d576b",
+    "ces_prediction/experiments/b85_unified/common85.py": "33fe0dbc5381aceffbcb268daac5d67290c3d78fef2029ee4705a2fef6fa2360",
+    "ces_prediction/experiments/b85_unified/data85.py": "eb9af716bf7860a05eeb1015ee141e3eaff353d5ade493c6ccb91762f3141755",
+    "ces_prediction/experiments/b85_unified/model85.py": "2979353ce7b3945191be1a32f132c91b78a97f91b77fd084b7b6515533640456",
+    "ces_prediction/experiments/b85_unified/readout85.py": "b7f0f33706222c850a5d6a4f97c405a1e58bce29dd7024d878496db218f25a83",
+    "ces_prediction/experiments/b85_unified/train85.py": "c9fa94a17b21cff2d96e25b52498e1fdea552c6040fc8a6eed75638cf616ecde",
+    "ces_prediction/experiments/b88_anchor/adapter88.py": "368fe2325d34cbef8129aee59c9ae62d8510dd0883a01cf296da88b01447bd10",
+    "ces_prediction/experiments/b88_anchor/checks88.py": "9129356db67e89510b321cdd34a1d6b2618d2ae9c5bedc2ba0fdddb46130ef6f",
+    "ces_prediction/experiments/b88_anchor/common88.py": "588a9b02ccc238f82dec69f4acd0b41e1b4d37623ef640e81153201d05c5f31f",
+    "ces_prediction/experiments/b88_anchor/data88.py": "88e7d12872f3373b4e059e6e45cb8086a5a34ad4f8de0bfd7d18a9cc08eeaa63",
+    "ces_prediction/experiments/b88_anchor/frozen_b85_sources.json": "e198f7d4202f5e9547d6705f30cbd7289108ca42428e42ee3109f20b022de1c2",
+    "ces_prediction/experiments/b88_anchor/model88.py": "ebbb4d4cb464047486618e238de64686f8bc415605c50af5b1d598810be36371",
+    "ces_prediction/experiments/b88_anchor/predict88.py": "922f8c9647ffca346e4d2e2c75d412929a32c219b0ce48630343efe2a2e0a4a9",
+    "ces_prediction/experiments/b88_anchor/queue88.py": "ea16acaec2e037b8c25673a1819fb1801f65bfd62d0ac24be6a66c3474e94d7c",
+    "ces_prediction/experiments/b88_anchor/readout88.py": "c98a4897eeaa9c47477914cf23894ad8d07fa8126245427622de1376bb218bbc",
+    "ces_prediction/experiments/b88_anchor/run88.py": "28268346d30bf82d35b166b654740abd70aece37affb2d6f1fb1559e078c8e7d",
+    "ces_prediction/experiments/b88_anchor/train88.py": "8156511200fa3e36902de3f45c1ea09f5e641a4265934b5492298ef930abe2f8",
+    "ces_prediction/experiments/b90_methods/models90.py": "8c1b7b228aff58e3e9655afffa062d9e0ea97a7ac39b5c772b01f340fd3ef4ea",
+    "ces_prediction/experiments/b91_fast/probe91.py": "22c6d0075887f01edc8153f63bb84f7e659d77929ce89020848f9b945393b681",
+    "ces_prediction/experiments/b91_fast/runtime91.py": "b102df311a5010bd0b3683ad224ea13796f64ee6c89d6b0a6313edd90661a67f",
+    "ces_prediction/experiments/b91_fast/validation91.py": "c41abbd60598e6be13f3b9bfda375f12d345c5c17bfed27abbdb0aa10b7f9109",
+    "ces_prediction/experiments/b92_reduced/checks92.py": "a9ef7a45fc5da3fd855fcd9d46ad5fdf44abce8c6a055f8f231320446e0b3e5d",
+    "ces_prediction/experiments/b92_reduced/common92.py": "53133944d7d351262ea41eb949bc13de193d055d23b65f4a9a71a6cc72320669",
+    "ces_prediction/experiments/b92_reduced/frozen_sources92.json": "20c931bcc88027d8e7b43011d4dfba22e84bc913d251cba0c54b21ba386772b3",
+    "ces_prediction/experiments/b92_reduced/model92.py": "64951153796374940ec82e0a341d106397045dc2234bdd3c37ee9eec5af113d5",
+    "ces_prediction/experiments/b92_reduced/predict92.py": "603cd85e6ddde7f005558361b36604c6cb8e930277d5d9acd1d1ec2c8ac0285c",
+    "ces_prediction/experiments/b92_reduced/prepare92.py": "a955ece8b7a02e449a94fd5f0d850cef6975db919010bb5f76a6392ce79b01d8",
+    "ces_prediction/experiments/b92_reduced/queue92.py": "9bc53cf8f4a5f273c7c90280ddf637038cd4c27ff93d53cb119c9eb08dfcb12e",
+    "ces_prediction/experiments/b92_reduced/readout92.py": "5a5950235a56b2b27a743a0fd17425247e6e1bcffe6bb70e05caa321ca8492e9",
+    "ces_prediction/experiments/b92_reduced/run92.py": "cda460f872981c2c405c43e3bb68da0a79f4b164b8446b75f3ef4fbf0d69d33a",
+    "ces_prediction/experiments/b92_reduced/runtime92.py": "e3346a0c96b7695c431adf760bc1d4033d6e943abcf0ca37cc197bb0f349f446",
+    "ces_prediction/experiments/b92_reduced/select92.py": "dae81bcd1279a7b5cee090014d6aac41fe3dfac4597ed5559e9c987ff71193c0",
+    "ces_prediction/experiments/b92_reduced/train92.py": "1d00454c3dfa3f376662055db115449a324b132a497a8916e9cb35457f986e21",
+    "ces_prediction/experiments/b93_gpu/atomic93.py": "1840a71d233b8c87b5da9ce0251e7aa8c763cd261a44166e639af4256caf9afc",
+    "ces_prediction/experiments/b93_gpu/durable93.py": "f07bd60409d8a929f738a458026db09045be70228dc86bee76f1826d421e368e",
+    "ces_prediction/experiments/b93_gpu/lead_checks/probe_atomic93.py": "c12381c708f4b5daf94631ee3e89d94f0714f22f3e27fe4ac876fdcc295b7a7e",
+    "ces_prediction/experiments/b93_gpu/lead_checks/verify93.py": "44368e82eed03d586a0cbd9e307a5d9d4186d49ce1df5dd456cf985b143bfd88",
+    "ces_prediction/experiments/b93_gpu/profile93.py": "afac7e9b41d2ccb1843a3cfed9e8fbea9e7fc8d176c078608e6f5328983eb938",
+    "ces_prediction/experiments/b93_gpu/status93.py": "230932fc96cad3b7d68eb985c532f5f60021e601b97592f2778bd5040ea55333",
+    "ces_prediction/experiments/b93_gpu/worker93.py": "dd22dab4ccb737f13d6a199126ac812276630b2a127c8787c0cf2fa3f25e66e3",
+    "ces_prediction/experiments/b94_parallel/adapter94.py": "b19e90c6dee52d61ca5152239b8bbec067e5cdf2a4af5b12aa228f3ebd27be58",
+    "ces_prediction/experiments/b94_parallel/bootstrap94.py": "1742954cae721ea748f4a76a9709a40db0efc9fa435803fac459b92b3cb4a007",
+    "ces_prediction/experiments/b94_parallel/common94.py": "fceab272a4e189cbf126fc7e0614f5fa1990dde7503b50b18c8e49243356882d",
+    "ces_prediction/experiments/b94_parallel/lead_checks/audit94.py": "f17815ce488047624fddcdda5646d14dc6a8ac3070c15185a7d6b0c2d857a897",
+    "ces_prediction/experiments/b94_parallel/lead_checks/output_audit94.py": "02d01274345d503e0f6b8c690b296d0e151c4589f7535d6c54238420325900fb",
+    "ces_prediction/experiments/b94_parallel/lead_checks/runtime_audit94.py": "006f1f7ff7ab500d9a828fe2dec252f5ffef2aeabb2b0cfed21db5690a36bc1f",
+    "ces_prediction/experiments/b94_parallel/runtime94.py": "1dca7cdee1d5ed4d956386a155ad32579277dc959966a52fa4b7c2b076f61b82",
+    "ces_prediction/experiments/b94_parallel/scheduler94.py": "4126759810d45cc6ed2a550904f5ea1671c2be5802fded9fa6893d208df93b49",
+    "ces_prediction/experiments/seq/model_seq_v2.py": "4ecba72554169ba6365f8528d583bc475199c0ce60ad3854e2e7bf798a4d4929",
+    "ces_prediction/experiments/seq/seq_data.py": "60f1a43cce460c5653d12dcf704228d13ab4ea072187fd1e7a486bb70cb49038",
+    "ces_prediction/research/review_b105.py": "95233e5deadf81911755ebd473471fbe232116f96a36c0b6c2e23120800f3824",
+    "docs/paper/b121_feasibility.json": "cd0fe4a85b90010b9fac73070392c45ad3473ea76151fe237c6821f2e3f5f84f",
+    "docs/paper/b122_pinn.json": "e56ec02070325bc9f819408fe13c2e609fcb296d6d7122ca762abfbbfc5c36b0",
+    "docs/paper/b123_causal_physics.json": "408348a5fd45275fc759d974eb9efa38e2048ac0d09fabf73ca7a868285576cf",
+    "docs/paper/b124_design.md": "84717559a174d92613ce387cbb2cdd0ddcd4b14ee889cdaff76c3c6ce633843b",
+    "docs/paper/b124_observer.json": "b8aa716d11da72d004a15b27d09414da716847b180e45ffcc26c16831a5534db",
+    "docs/paper/b125_plan.md": "8bc0cfe6612459351c0798f035947177803db8f31c1a7fb66d26c7effbb4e769",
+    "docs/paper/pinn_literature_design_20261129.md": "28c0d5840e362db8f65f868a3119f893470fe4768c5217175291312c1da2954a"
+  }
+}
