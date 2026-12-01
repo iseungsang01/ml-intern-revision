@@ -1,0 +1,7 @@
+# B133 Addendum3: resume additive readout after Windows status-file replacement error
+
+Original706 replays, numerical/statistical audit and publication completed and remain immutable. Addendum2 consumer failed while waiting for publication, before any additive scope calculation, because Windows denied atomic replacement of its status.json. Preserve original failed reference workflow and artifacts. No replay, fit, source-data or statistical change.
+
+New b134_recovery/{atomic134,resume134}.py invokes original compare133.run with a new reference_recovery1 namespace and a bounded filesystem-write wrapper. At most20 PermissionError retries50ms apart for the SAME value, never repeated scientific computation. Exhausted display-only status/progress/heartbeat/child writes go to an append-only per-process journal; they cannot be used as scientific success. Checkpoints, result JSON, source receipts, audit/publication markers still fail closed if bounded persistence fails. No change to interval/selection/numeric tolerances.
+
+This readout may execute alongside already-locked B134 TRAIN-only learning; it does not determine any B134 fit/data/hyperparameter/selection decision. Both independent audits are required before final B134 publication. The completed original B133 and failed original readout remain preserved; published additional outputs and full Addendum2 comparisons are unchanged. Commit/push recovery sources and this addendum before resumed readout. No automatic fit retry.

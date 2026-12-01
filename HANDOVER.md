@@ -1,3 +1,5 @@
+B134 RECOVERY REGISTERED / NOT RUN: B133 ADDENDUM3 + B134 ADDENDUM1 -> b134_recovery/{atomic134,resume134}.py; Windows status-write failure preserved, prior B133706replays and B134 smoke reused. Bounded same-write retry/journal for display metadata; result/checkpoint writes mandatory. Original frozen numerical recipes unchanged; GP returned metadata serialization repaired in adapter. Locked TRAIN production and pure reference readout parallel, both audits before publication. Live data/.b134/workflow/recovery1 and data/.b133/reference_recovery1.
+
 B133 COMPLETE / independently checked within b133_checks.md scope. Frozen ordinary and recursive GP+fast/LSTM/TCN, source-aware/purge policies and own-output hybrids; four designs, no new fits/TEST. Results docs/paper/b133_recursive.json/md. No automatic B125/B128 resume.
 
 B133 SCHEMA1: ADDENDUM1 -> b133_schema/adapter133.py qualifies original focused-checkpoint receipt alias only, then original complete suite; original failure preserved, no numerical work preceded it. Live data/.b133/workflow/schema1; canonical status/heartbeat mirrored.
