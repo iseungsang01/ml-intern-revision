@@ -17,7 +17,8 @@ def guard():
     exit_receipt=C.read(ROOT/'data/.b127/cuda2/process_exit.json')
     assert probe['all_pass'] and exit_receipt['returncode']==0
     assert len(probe['cases'])==3 and all(v['all_numerical_checks'] and v['speedup']>1 for v in probe['cases'].values())
-    assert exit_receipt['audit_sha256']==C.sha(ROOT/'data/.b127/cuda2/audit.json')==C.sha(ROOT/'docs/paper/b127_cuda_probe.json')
+    assert exit_receipt['audit_sha256']==C.sha(ROOT/'data/.b127/cuda2/audit.json')
+    assert C.read(ROOT/'data/.b127/cuda2/audit.json')==probe,'Published qualification content mismatch'
     for rel,h in probe['sources'].items():assert C.sha(ROOT/rel)==h,'Qualification source drift: '+rel
     operational={}
     for p in [*sorted(HERE.glob('*.py')),HERE.parent/'PREREGISTRATION_B125_ADDENDUM3.md',ROOT/'docs/paper/b127_cuda_probe.json']:

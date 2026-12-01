@@ -34,7 +34,9 @@ def main():
     C.save(R.W/'earlier_continuation_audit.json',{'all_pass':True,'first_resumed_epoch':114,'preserved_prefix_epochs':113})
     expected={(u,k) for u in ('V3_q3','V4a') for k in ('observer_discrete','observer_continuous')}
     records=[C.read(p) for p in (R.W/'backend_fits').glob('*.json')]
+    assert len(records)==4
     assert {(r['unit'],r['kind']) for r in records}==expected
+    assert all(r['resumed']==((r['unit'],r['kind'])==('V3_q3','observer_discrete')) for r in records)
     operational=R.guard()[1]
     assert all(r['backend']=='hybrid127' and r['sources']==operational for r in records)
     report=C.read(C.OUT/'audit.json')
