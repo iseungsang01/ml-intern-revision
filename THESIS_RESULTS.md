@@ -903,3 +903,8 @@ G0/Gc/Ga는 원래 국소 평균 아래 원 시간·상수 시간·활동도 시
 두 활동도 후보 모두 등록한 전체 진행 조건을 충족하지 못해 기존 TX를 교체하지 않는다. 상수 시간 대비 감소만으로 원 GP나 TX 대비 감소라고 읽지 않는다. 고정 모수·고정 활동도 강도의 단독 GP 실험이며, 새 좌표에서 모수를 다시 선택하거나 보정 트리를 다시 학습한 모델의 결과가 아니다. 같은 활동도 요약을 제공한 트리 대조도 NOT RUN이다. 따라서 전체 비정상 GP 계열·물리 법칙의 한계나 방법론적 독창성을 판정하지 않는다. 사용하지 않은 자료에서 사전 고정한 활동도와 모수·잔차 통제를 갖춘 대조가 이 한정을 바꿀 수 있다.
 
 첫 독립 검산은 채널 수 변수를 이웃 배열로 덮어쓴 구현 오류로 중단됐다. 원래 결과·예측·구간과 실패 로그를 보존하고 추가 등록한 변수명 교정 어댑터로 전체 행을 다시 검산했다. 독립 경로는 정규화·clock·전체 VAL 예측·MSE 점추정을 확인했지만 bootstrap 구간·진행 gate 및 원 이웃·모수 선택 자체를 독립 재계산하지 않았다. producer JSON의 PENDING 표시는 원본 보존을 위해 유지하며 별도 검산 기록의 원본 hash 결합으로 전체 통과를 확인한다.
+
+
+## B131 registered GPU qualification and launch
+
+B131 RUNNING / actual qualified GPU GP stage: registration820bf07 pushed before qualification. Real TRAIN512queries: exact selected grid indices, CPU/GPU mean max difference2.16005e-12eV, variance max difference1.81899e-10eV2; batch median speed ratio1.68891. Timing is qualification-batch only, not full-workflow speed. Frozen causal GP mean replay and raw variance are running on the authorized GPU; the GPU child exits before96CPU HGB OOF fits. No final MSE claim; independent tree/gate/all-interval audit follows. No TEST, no B125/B128 resume, no automatic retry/follow-up. Live data/.b131/progress.json and data/.b131_operator/status.json; scientific sources and registrations frozen. Claude review request returned HTTP401, no advice received.

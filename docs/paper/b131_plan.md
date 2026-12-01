@@ -19,3 +19,8 @@
 `common131.py`(등록 상수·게이트·구간) → `run131.py` → `variance131.py`와 `gp131.py`(GPU 적격성·GP 평균/분산) → 원형 그대로의 CPU HGB OOF 학습·게이트 적용 → `audit131.py`(별도 수치·구간 검산). 입력은 기존 실제 grid/rows·가용성 입력·mask·내부 manifest·B105 체크포인트와 저장 VAL이다. `data/.b131/`에 증거를 보존하고 `docs/paper/b131_residual_gate.json/md`, `b131_checks.md`를 생성한다.
 
 Claude API 설계 검토는 익명 방법 요약으로 한 번 시도했지만 HTTP401로 답변을 받지 못했다. 승인받은 설계라고 쓰지 않는다. 자체 구현 검사와 독립 수치 검산의 범위를 명시한다.
+
+
+## 실행 관측
+
+B131 RUNNING / actual qualified GPU GP stage: registration820bf07 pushed before qualification. Real TRAIN512queries: exact selected grid indices, CPU/GPU mean max difference2.16005e-12eV, variance max difference1.81899e-10eV2; batch median speed ratio1.68891. Timing is qualification-batch only, not full-workflow speed. Frozen causal GP mean replay and raw variance are running on the authorized GPU; the GPU child exits before96CPU HGB OOF fits. No final MSE claim; independent tree/gate/all-interval audit follows. No TEST, no B125/B128 resume, no automatic retry/follow-up. Live data/.b131/progress.json and data/.b131_operator/status.json; scientific sources and registrations frozen. Claude review request returned HTTP401, no advice received.
