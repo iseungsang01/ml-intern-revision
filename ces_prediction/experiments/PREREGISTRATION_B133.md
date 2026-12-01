@@ -1,0 +1,47 @@
+# B133: ordinary and recursive operation of frozen GP+fast, LSTM and TCN
+
+Registered before real-data qualification, replay or readout. Author authorized ordinary and within-shot own-output recursive tests, improvement of each model family, and causal switching/fusion. This batch is the frozen-model diagnostic stage; later family-specific learning requires its own prospectively committed protocol, not an unregistered automatic search. Earlier B132 decisions remain unchanged. No B125/B128 resume. No new fitting or TEST access here; existing reused VAL, exploratory.
+
+## Data and comparators
+
+Original D1 grid/rows and internal TRAIN/VAL manifests of B105/B116. Four units V1_r2_k0, V2_s1_k0, V3_q3, V4a reported equally. All original VAL segments, chronological prefix from original boundary. Fast channels remain observed through current query; missingness applies to CES only. Targets F and L5, each original common target support from B75 and finite target, restricted by registered time phase; native target counts reported, no selection by error. Fitted predictions are F outputs even when scored on L5. No physical truth or beam-off-label claim.
+
+Frozen families: hold, causal Matérn3/2 GP (latest16), B105 D10 GP+fast100, B105 shared100, B132 C700 and D700, B116 single-layer width64 LSTM seed1701 per unit, B105 TCN35 per unit. B116 LSTM checkpoints are budget-limited stored fits, not the long-trained family optimum. Add B117 focused direct LSTM and B119 anchored LSTM in V1 only, all other designs explicitly NOT RUN for these variants. Check exact saved checkpoint receipts and source/data hashes. Normal full VAL replay must reproduce original outputs within1e-6eV/1e-10relative for GP/trees and0.1eV/1e-4relative for neural outputs; no relaxed tolerance after readout. Failure halts with logs; no hidden scientific retry.
+
+## Scenarios and causal execution
+
+Normal: every actual past CES allowed, fresh full-prefix replay. K10: existing original B78 frame phase, retain every tenth nominal frame, entire segment, no per-gap reset. Gaps100/500/1000ms: block starts1s after original segment start, source stamps inside block hidden; replay from segment start through block end plus310ms. Each is one separate prospective replay of that fixed cut, no truth reset during the gap. Free3000: hide all source stamps from1s, replay at most4s from segment start. Segments shorter than a requested horizon contribute only available rows; counts and missing scopes reported. No fabricated targets or resampled physics; masking real observations and feedback of model outputs only.
+
+At query j consume only previously stamped permitted actual CES, otherwise insert preceding own output when policy requires and at least one real CES was seen. No current CES, hidden truth or future mask schedule is given to predictor. Original segment timestep/fast channels maintained at every row, including rows without score labels. Distinct real and working buffers; working buffer latest16 entries. No numeric clipping or suppression of failed paths. Nonfinite predictions halt the batch and are retained as a failure, not scored after deletion. Source tags do not claim independent measurement information.
+
+Policies: observed(actual only), feedback(pseudo treated as observed), purge(feedback but reconstruct working buffer from retained latest16 actual observations whenever an actual source arrives), aware(purge plus real-observation-based age and fast anchor features; H and local statistics still use working buffer). Aware is an input-semantics intervention on frozen models and may be outside training distribution. No new feature slots. C training weights are frozen; D scales use mixed age for feedback/purge, true real age for aware. Scale bins fixed by B132, not scenario labels.
+
+Normal only observed policy, K10/free3000 observed/feedback/aware, gap cases all four policies. Purge versus feedback must be identical until the first consumed real return after any shared preceding history; no claim if preceding natural-missingness histories differed. Recovery is aligned to the first query that consumes an actually restored finite source; report first~50ms,50-100ms,100-300ms, full recovery and blackout separately. Coarse phase bins are not an exactly-five-frame statistic on irregular grids. Free-run bins0-100,100-500,500-1000,1000-3000ms from scheduled cut plus all, with actual observation age recorded.
+
+Three additional hybrids, aware policy on stress scenarios: GP-to-LSTM, reverse LSTM-to-GP, constant half blend. Use D10 GP+fast and B116 LSTM with dedicated hybrid buffer and neural state. LSTM weight clip((actual_age_seconds-.1)/.4,0,1); reverse uses one minus this, half uses.5. No selected threshold or scenario-label input. Both components stay active, no cold-start at switching. Feed each hybrid's final output into its own subsequent trajectory; never stitch separately run family predictions after evaluation.
+
+## Qualification, statistics and checks
+
+Before production two actual TRAIN streams qualify hidden-actual-label permutation noninterference across GP+fast/LSTM/TCN/hybrid and observed/feedback/aware, without optimization. Scalar versus batched GP checked on real actual histories within1e-6eV. This is an input-information test, not training on altered data.
+
+No scores before source/qualification/reference replay checks pass. Each unit/scenario/phase/target uses exactly matching row support for all candidates. Report MSE/RMSE and MSE95% intervals. Compare every candidate to its observed/feedback/purge-policy counterparts when present, same-policy GP+fast, shared GP+fast and LSTM when present. Fixed pointwise20,000 cluster bootstrap draws, seed133+CRC32scope; shared multiplicities across candidates. Each scope within one fixed design; no claim over all splits/initializations. Two clusters and30rows minimum, otherwise NOT READ. No multiplicity/refitting/checkpoint-selection uncertainty adjustment and no untouched confirmation. Do not infer equivalence from zero inclusion. No single K10 veto or overall all-conditions-win gate.
+
+Independent code reconstructs every-row source/buffer ages and pseudo counts. First two actual segments of length>=150 per replay: independent functional LSTM gate equations/TCN convolution equations, sampled scalar GP and numeric tree traversal; hybrids check component formula across these sampled segments. All reported supports/points/intervals independently recalculated. Fast rolling-feature builder reused; no whole-pipeline independent implementation claim. Timing is recorded batch compute only, not single-query deployment latency.
+
+## Registered questions, expectations and paper sentences
+
+S1: recursive versus observed policy changes MSE; evaluated separately per fixed scope, contrast95% interval excluding zero. Expect long-feedback costs possible, no directional acceptance filter. Either outcome: report measured cost/gain with interval and tested horizon, no formal stability claim.
+
+S2: aware/purge costs versus naive feedback, and aware versus purge, use the direct fixed contrasts above. Aware and purge are not assumed equivalent. Expect return-policy dependence possible. Either outcome: name measured recovery range; absence of interval exclusion is not recovered/equivalent.
+
+S3: LSTM/TCN versus GP+fast under the SAME policy; identical support/cluster draws. Expect ordering may change with missing duration; cannot infer that a whole family is inferior from one checkpoint. Either outcome: report conditional model ordering using point/interval/zero exclusion, not a new physical mechanism.
+
+S4: fixed hybrids versus GP+fast-aware and LSTM-aware, same support. Expect unknown; no best-hybrid selection. Either outcome: report fixed mixed trajectory effect and interval; follow-up learned gating remains separate.
+
+Core ordinary nowcasting accuracy and recursive scenario applicability are separate conclusions. Successful recursive behavior does not require displacing ordinary GP+fast and does not establish control stability. Negative finding can be challenged by a prospectively registered TRAIN-only rollout-aware model, evaluated on the same causal support. Do not present masking as measured hardware latency.
+
+## Execution, outputs and next development
+
+CPU inference only, two threads, pinned CES_* in common133.PINS; queue clears inherited CES variables and sets them before child imports. Models and existing numerical sources remain unchanged. No GPU process interruption. queue133 -> qualify133 -> run133 -> report133 -> audit133 -> publish133, hidden process with progress/heartbeat and preserved failures, no automatic replay/fit retry. Sources common/data/engine/run/report/audit/qualify/queue/publish133.py; plan docs/paper/b133_plan.md. Outputs ignored data/.b133, published docs/paper/b133_recursive.json/md,b133_checks.md; publisher generates record numbers from JSON, runs full pytest/check_records, exact named stage/commit/push, stops on concurrent record edit or foreign staged work. No PR/force/hooks bypass/data commit.
+
+Author's further-development scope is retained: each GP+fast/LSTM/TCN may receive TRAIN-only rollout-exposure learning, ordinary-versus-recursive matched controls and information-matched fast-removal twin; fusion can be learned only from TRAIN/inner split. A later protocol must fix those recipes before fits; no automatic choice of the lowest VAL error here. Existing Claude API record is HTTP401/no_retry; authentication recovery not evidenced, no new API approval claimed.
