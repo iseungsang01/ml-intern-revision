@@ -162,3 +162,14 @@ B129는 저장 GP의 산술·행 대응·등록한 범위의 독립 검산을 �
 이어 등록한 B130은 시간 좌표와 사전 평균을 분리한 고정 GP 대조를 실제 실행했다. 두 활동도 후보 모두 등록 진행 조건을 충족하지 못해 채택하지 않으며 gamma나 NN 구조 탐색을 자동 확대하지 않는다. 상수 배율보다 작은 오차는 원 GP 및 기존 GP+fast보다 작은 오차와 다르다. 정확한 점·구간은 b130_activity_clock.json/md에 있고 수송 시간의 물리적 식별이나 논문 방법론으로의 승격 근거는 아니다. 원 모수 고정의 단독 GP pilot이므로 warped GP 아래 잔차 트리를 다시 학습한 모델을 시험했다고 쓰지 않는다. 첫 검산의 변수명 오류와 교정 추가 등록·전체 재검산은 b130_plan.md 및 b130_checks.md에 공개했다.
 
 현재 추정기는 기존 인과 GP+fast를 유지한다. B125는 저자 중단, B128은 등록 후 미실행 상태다. 남은 후속 후보는 불확실성 기반 잔차 축소이며 아직 미등록·미실행이다. 구체화한다면 원 TX와 공유 규칙 TX의 구분, 상수 축소 및 관측 나이만의 gate, TRAIN 방전 단위 OOF 보정, 같은 residual predictor와 정보량을 맞춘 통제를 먼저 고정한다. 독립 Gaussian expert를 가정한 Bayesian IDA라는 이름부터 붙이지 않는다. 수식 이름이나 더 많은 학습으로 PPCF 적합성이 개선됐다고 주장하지 않으며 저자의 원래 nowcasting 질문을 유지한다. Claude API의 기존 인증 실패 때문에 이 구현에 대한 Claude 승인도 받지 않았다.
+
+
+## B131 실행 후: 잔차 게이트의 통제 판독
+
+기존 GP+fast를 없애지 않고 조건별 모델과 공유 규칙 모델을 각각 유지한 상태에서 TRAIN 군집 교차 예측으로 잔차 축소를 학습했다. 상수·나이·분산·이력 분산 대조와 모든 검증 설계·조건의 결과를 b131_residual_gate.json/md에 공개했다. GPU는 수치·속도를 실제 확인한 GP 분산 계산에만 적용했고, 원 부스팅 구현은 유지했다. 전체 워크플로 가속이나 새 물리·Bayesian IDA의 검증으로 읽지 않는다.
+
+specialized의 등록 진행 조건: {"D10_one_percent_noninferiority": true, "MSE_vs_raw": false, "continue_candidate": false, "variance_increment_over_age": false, "variance_increment_over_dispersion": false}.
+
+mixture의 등록 진행 조건: {"D10_one_percent_noninferiority": true, "MSE_vs_raw": false, "continue_candidate": false, "variance_increment_over_age": false, "variance_increment_over_dispersion": true}.
+
+두 regime 모두 등록한 전체 진행 조건을 충족하지 못해 이번 게이트를 채택하지 않는다. 개별 설계의 점·구간·영 제외 여부는 원 보고서에서 함께 읽으며, 상수 축소 효과·관측 나이 효과·GP 분산의 추가 효과를 섞지 않는다. 이는 고정한 OOF·bin·정규화·축소 범위에서의 결과이며 모든 불확실성 결합이나 GP 심화 가설의 폐기가 아니다. 기존 논문 추정기는 인과 GP+fast로 유지하고 새 fit을 자동 시작하지 않는다. B125 중단과 B128 미실행 상태도 유지한다.

@@ -908,3 +908,68 @@ G0/Gc/Ga는 원래 국소 평균 아래 원 시간·상수 시간·활동도 시
 ## B131 registered GPU qualification and launch
 
 B131 RUNNING / actual qualified GPU GP stage: registration820bf07 pushed before qualification. Real TRAIN512queries: exact selected grid indices, CPU/GPU mean max difference2.16005e-12eV, variance max difference1.81899e-10eV2; batch median speed ratio1.68891. Timing is qualification-batch only, not full-workflow speed. Frozen causal GP mean replay and raw variance are running on the authorized GPU; the GPU child exits before96CPU HGB OOF fits. No final MSE claim; independent tree/gate/all-interval audit follows. No TEST, no B125/B128 resume, no automatic retry/follow-up. Live data/.b131/progress.json and data/.b131_operator/status.json; scientific sources and registrations frozen. Claude review request returned HTTP401, no advice received.
+
+
+## B131 TRAIN-cluster OOF residual gates, independently checked
+
+### 4.90 TRAIN 교차 예측 기반 GP+fast 잔차 게이트 (B.131; `docs/paper/b131_residual_gate.md`)
+
+조건별 및 공유 규칙 GP+fast를 각각 동결하고 원 모델 재현, 상수 축소, 관측 나이, 원 GP 잠재분산, 나이와 이력 분산, 나이와 GP 분산 게이트를 비교했다. 게이트는 내부 TRAIN 군집 교차 예측으로만 구했고 VAL에서 고르지 않았다. 기존 부스팅 모수와 입력 정의는 유지했다. 다음 표는 결과 JSON에서 생성한 MSE 변화율이며 음수는 감소·양수는 증가다. 모든 설계·조건 및 다른 대조는 원 보고서에 싣고 K10·L5·TEST는 NOT RUN이다.
+
+| Regime | Scope | Contrast | MSE 변화 % | 95% 구간 | 영 제외 |
+|---|---|---|---:|---|---|
+| specialized | all | constant_vs_raw | -0.7401 | [-2.0463, +1.9549] | no |
+| specialized | all | age_vs_raw | -0.6706 | [-1.9309, +1.9955] | no |
+| specialized | all | age_vs_constant | +0.0700 | [-0.0319, +0.1589] | no |
+| specialized | all | variance_vs_raw | -0.4443 | [-1.5064, +1.7181] | no |
+| specialized | all | age_variance_vs_raw | -0.4872 | [-1.5465, +1.7703] | no |
+| specialized | all | variance_vs_age | +0.2278 | [-0.3962, +0.4873] | no |
+| specialized | all | age_variance_vs_age | +0.1846 | [-0.3459, +0.4315] | no |
+| specialized | all | age_variance_vs_age_dispersion | -0.0300 | [-0.0759, +0.0068] | no |
+| specialized | all | age_variance_vs_constant | +0.2548 | [-0.3335, +0.5382] | no |
+| specialized | all | raw_vs_GP | -31.9127 | [-46.6419, -22.3272] | yes |
+| specialized | all_D10 | age_variance_vs_raw | +0.1835 | [-0.1370, +0.8822] | no |
+| specialized | V1_r2_k0 | age_variance_vs_raw | +0.5967 | [-0.2677, +1.4845] | no |
+| specialized | V1_r2_k0 | age_variance_vs_age | +0.1717 | [-0.1463, +0.4667] | no |
+| specialized | V1_r2_k0 | age_variance_vs_age_dispersion | +0.0052 | [-0.0302, +0.0414] | no |
+| specialized | V2_s1_k0 | age_variance_vs_raw | +2.5402 | [+0.8653, +4.2961] | yes |
+| specialized | V2_s1_k0 | age_variance_vs_age | -0.0548 | [-0.3167, +0.2007] | no |
+| specialized | V2_s1_k0 | age_variance_vs_age_dispersion | -0.1145 | [-0.2432, +0.0244] | no |
+| specialized | V3_q3 | age_variance_vs_raw | -2.1070 | [-3.7549, +3.0532] | no |
+| specialized | V3_q3 | age_variance_vs_age | +0.5373 | [-0.6674, +0.9877] | no |
+| specialized | V3_q3 | age_variance_vs_age_dispersion | +0.0076 | [-0.0680, +0.0394] | no |
+| specialized | V4a | age_variance_vs_raw | -1.8166 | [-3.5846, +0.5829] | no |
+| specialized | V4a | age_variance_vs_age | +0.0900 | [-0.4032, +0.4937] | no |
+| specialized | V4a | age_variance_vs_age_dispersion | -0.0230 | [-0.0645, +0.0098] | no |
+| mixture | all | constant_vs_raw | -1.0766 | [-2.3702, +1.3918] | no |
+| mixture | all | age_vs_raw | -0.9620 | [-2.2264, +1.4368] | no |
+| mixture | all | age_vs_constant | +0.1158 | [+0.0123, +0.3140] | yes |
+| mixture | all | variance_vs_raw | -1.0951 | [-2.3739, +1.4023] | no |
+| mixture | all | age_variance_vs_raw | -1.1026 | [-2.3472, +1.3595] | no |
+| mixture | all | variance_vs_age | -0.1344 | [-0.3223, +0.0455] | no |
+| mixture | all | age_variance_vs_age | -0.1420 | [-0.2348, +0.0031] | no |
+| mixture | all | age_variance_vs_age_dispersion | -0.0685 | [-0.1047, -0.0233] | yes |
+| mixture | all | age_variance_vs_constant | -0.0263 | [-0.1729, +0.2836] | no |
+| mixture | all | raw_vs_GP | -30.5715 | [-46.8648, -20.6669] | yes |
+| mixture | all_D10 | age_variance_vs_raw | -0.3856 | [-1.1561, +0.8404] | no |
+| mixture | V1_r2_k0 | age_variance_vs_raw | +0.2997 | [-0.4179, +0.8948] | no |
+| mixture | V1_r2_k0 | age_variance_vs_age | +0.0568 | [-0.2710, +0.3306] | no |
+| mixture | V1_r2_k0 | age_variance_vs_age_dispersion | -0.0095 | [-0.0353, +0.0137] | no |
+| mixture | V2_s1_k0 | age_variance_vs_raw | +2.3749 | [+0.8463, +3.9607] | yes |
+| mixture | V2_s1_k0 | age_variance_vs_age | -0.0342 | [-0.3372, +0.3045] | no |
+| mixture | V2_s1_k0 | age_variance_vs_age_dispersion | -0.0920 | [-0.2333, +0.0361] | no |
+| mixture | V3_q3 | age_variance_vs_raw | -2.6054 | [-3.9263, +1.4104] | no |
+| mixture | V3_q3 | age_variance_vs_age | -0.2572 | [-0.4583, +0.4978] | no |
+| mixture | V3_q3 | age_variance_vs_age_dispersion | -0.0028 | [-0.0498, +0.0437] | no |
+| mixture | V4a | age_variance_vs_raw | -3.0159 | [-5.7088, +0.8418] | no |
+| mixture | V4a | age_variance_vs_age | -0.2459 | [-0.3776, -0.1365] | yes |
+| mixture | V4a | age_variance_vs_age_dispersion | -0.1375 | [-0.2061, -0.0428] | yes |
+
+등록한 전체 진행 조건:
+
+- specialized: {"D10_one_percent_noninferiority": true, "MSE_vs_raw": false, "continue_candidate": false, "variance_increment_over_age": false, "variance_increment_over_dispersion": false}
+- mixture: {"D10_one_percent_noninferiority": true, "MSE_vs_raw": false, "continue_candidate": false, "variance_increment_over_age": false, "variance_increment_over_dispersion": true}
+
+원 GP 분산은 보정된 관측 잡음이나 참 온도 불확실도가 아니라 게이트 입력이다. 나이와 이력 분산의 대조를 함께 읽어 변동 폭·계수 수 증가와 구분하며, 상수만 효과가 있으면 불확실성 결합의 효과라고 부르지 않는다. 두 regime은 별도 기준선이며 서로의 학습 예산이 같은 모델이라고 해석하지 않는다. 구간은 고정한 학습·선택에 조건부이고 재학습·게이트 추정·선택 불확실도와 다중 비교 보정을 포함하지 않는다.
+
+독립 검산은 저장 게이트 식·구간·판정을 다시 계산하고 전체 VAL의 실제 HGB 노드를 별도 순회했다. OOF 트리와 원 GP 분산은 등록된 실제 표본에서 대조했고, producer의 원 GP 평균 재현은 필요한 전체 행을 확인했다. 기존 fast-feature 정의는 재사용해 독립 재구현하지 않았다. 교차 학습 모델과 전체 TRAIN 모델의 보정 분포가 다를 수 있고 반복 사용한 VAL의 탐색적 결과다. 사전 고정한 보정 절차를 사용하지 않은 관측에 적용한 대조가 이 결과를 뒤집을 수 있다.
