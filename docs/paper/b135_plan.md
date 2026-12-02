@@ -1,0 +1,7 @@
+# B135 execution: zero-CES, F only
+
+User-authorized missing experiment, registration PREREGISTRATION_B135.md. The runner reads original prepared TRAIN/VAL and audited B134 neural checkpoints. It creates four TRAIN-only absolute fast HGB fits and sixteen paired native zero/feedback fits, then full stored VAL segment trajectories. First-second and single-anchor conditions are explicitly oracle controls; neither licenses a no-CES deployment claim. Pure empty-history GP is unavailable, not renamed a mean fallback.
+
+Commands from repository root, after registration/source commit: `py ces_prediction/experiments/b135_zero_ces/run135.py`. Launch with a hidden detached Windows process and redirected operator logs. Scientific state: `data/.b135/progress.json`, `workflow/status.json`, `workflow/heartbeat.json`. No wall-time training cutoff; eight epochs per native fit, batch checkpoints. Other GPU processes are untouched; record/pin available device. Any failure stops, no automatic scientific retry.
+
+Four internal VAL designs, F only, common causal-fast/finite-F support without history filtering. Full segments and fixed time bins, same-budget fast HGB/TRAIN mean references; shared GP+fast reference only with equal supplied oracle initialization. Final results b135_zero_ces.json/md, checks b135_checks.json. No untouched TEST, synthetic targets, L5, hidden current-shot CES or automatic hybrid selection. Real TRAIN invariance and independent slots/tree/statistics/source auditing precede publication.
