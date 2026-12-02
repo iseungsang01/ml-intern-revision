@@ -214,3 +214,6 @@ boosted regressionÏùÄ `HistGradientBoostingRegressor(random_state=20261116)`, Í∏
 
 
 B133: frozen GP+fast/LSTM/TCN ordinary causal replay and own-output recursive operation; actual/pseudo source tracking, recovery and fixed causal hybrids; all four designs, exploratory reused VAL, no TEST or fits. Results b133_recursive.json/md; independent scope b133_checks.md.
+
+
+B134: matched native LSTM/TCN continuation and GP residual-tree refits under observed versus own-feedback exposure, TRAIN-only closed-loop blend selection. All four designs, reused VAL, no new TEST or formal stability/latency claim. Results b134_overnight.json/md; checks b134_checks.json.

@@ -1069,3 +1069,20 @@ The following fixed contrast is LSTM feedback versus GPfast feedback, F, free300
 
 All scenarios, targets, policies, hybrids, exceptions and intervals remain in the report. No automatic model replacement, physical-truth, full-family, equality or formal stability claim. Fixed-fit intervals omit selection and refit uncertainty. Negative results can be challenged by a separately registered TRAIN-only rollout-trained candidate on the same causal support.
 
+
+
+## 4.93 B134: matched ordinary-history and recursive-exposure learning
+
+Exploratory reused VAL: actual native LSTM/TCN fine-tuning and GP residual-tree refits; matched observed/own-feedback training; TRAIN-only full-trajectory blend selection. No new TEST.
+
+Source: docs/paper/b134_overnight.json/md; audit b134_checks.json. The table fixes free3000/F/all, GPfast recursive-trained versus observed-trained, both evaluated with own feedback.
+
+| Design | MSE change % | 95% interval | Excludes zero |
+|---|---:|---|---|
+| V1_r2_k0 | -99.8929 | [-99.9431, -99.7050] | True |
+| V2_s1_k0 | +226.3073 | [+2.7151, +1827.4762] | True |
+| V3_q3 | -93.8574 | [-97.0113, -62.3227] | True |
+| V4a | +65.6366 | [-89.4764, +14038.6759] | False |
+
+All families, direct-observation references, TRAIN-selected mixture, scenarios, targets and pointwise intervals are retained in the complete report. No automatic replacement or deployment claim. Subsequent registered longer/further-initialization training on independently obtained data could overturn the fixed-budget findings.
+
