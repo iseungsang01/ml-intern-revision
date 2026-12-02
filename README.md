@@ -1,3 +1,5 @@
+B134 AUTHOR BATCH RESUME: PREREGISTRATION_B134_ADDENDUM4.md -> b134_stream_resume/resume_stream134.py; verifies/reuses completed units, paired batch state and locked GP/mixture; original native arithmetic, qualified backend, budgets and final audit/publication retained. Fresh stream_resumeN logs and preservation inventory; no B125/B128/TEST or completed fit repeat.
+
 B133 SHARED REFERENCE: PREREGISTRATION_B133_ADDENDUM4.md -> b133_shared_reference/compare_shared133.py; existing frozen predictions, all four designs/scenarios/F-L5/phases/policies versus shared|observed only. Paired cluster intervals independently recomputed -> docs/paper/b133_shared_reference.json/md,b133_shared_checks.json -> research brief. No fit, replay, TEST, active-source change or automatic model adoption.
 
 RESEARCH BRIEF: docs/paper/build_research_brief.py reads cached audited aggregate result JSONs and time-stamped B134 status -> docs/paper/research_brief_current.html (self-contained Korean offline report with four-design scenario comparisons) + research_brief_sources.json (input/output hashes). Presentation only; no new fits, scoring, contrasts or live-source edits.
