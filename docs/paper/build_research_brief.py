@@ -3,6 +3,59 @@ from pathlib import Path
 import json,hashlib,html,datetime,time,ctypes,os
 ROOT=Path(__file__).resolve().parents[2];HERE=Path(__file__).resolve().parent
 OUTPUT=HERE/'research_brief_current.html';MANIFEST=HERE/'research_brief_sources.json';INPUTS={}
+
+METHOD_EXPLANATION='''
+<section id="validation"><h2>V1–V4: 무엇을 분리해 검증하는가</h2>
+<p>네 설계는 모델 네 종류가 아니라 <b>학습·평가 방전을 나누는 네 방식</b>이다. 같은 방전 안의 행을 무작위로 섞어 학습·평가하지 않는다. 어느 설계도 주 설계로 지정하지 않는다.</p>
+<div class="scroll"><table><thead><tr><th>설계</th><th>원래 외부 평가의 분리 방식</th><th>답하려는 질문과 한계</th><th>현재 저장 모델의 단위</th></tr></thead><tbody>
+<tr><th>V1 · 방전 무작위 분할</th><td>방전을 다섯 fold로 나누고 한 fold를 평가한다. 원 설계는 재분할 r2–r4를 사용한다.</td><td>같은 캠페인 분포에서 다른 방전에 적용되는가? 서로 가까운 방전이 양쪽에 있을 수 있어 캠페인 미래 전이와는 다르다.</td><td><code>V1_r2_k0</code></td></tr>
+<tr><th>V2 · shot 군집 차단</th><td>이어진 shot 번호 차가 3 이하인 방전들을 군집으로 묶고, 군집 전체를 같은 fold에 배치한다. 원 설계는 세 배정의 5-fold다.</td><td>서로 유사할 수 있는 인접 방전을 외부 학습·평가에 나누지 않아도 성립하는가? 군집은 시간·운전 유사성의 대리 규칙이다.</td><td><code>V2_s1_k0</code></td></tr>
+<tr><th>V3 · rolling origin</th><td>방전을 shot 순 다섯 구간으로 나누고, 앞 구간들로 학습해 바로 다음 구간을 평가한다. 학습 범위를 넓히며 반복한다.</td><td>이전 캠페인 이력으로 이후 구간에 일반화되는가? 각 단계의 학습 방전 수와 운전 분포가 함께 달라진다.</td><td><code>V3_q3</code>: 원 외부 설계의 앞 세 구간 fit / 넷째 구간 평가 단위</td></tr>
+<tr><th>V4 · 고정 시간순 분할</th><td>V4a는 shot 31991까지 fit, 32312부터 외부 평가한다. 원 설계의 V4b는 fit 상한을 32310으로 바꾼 민감도 대조다.</td><td>캠페인 앞부분에서 만든 모델을 후반부에 적용할 수 있는가? 분포 이동과 학습 규모의 영향을 구분해 해석해야 한다.</td><td><code>V4a</code>; 현재 추가 비교에 V4b는 포함되지 않음</td></tr>
+</tbody></table></div>
+<div class="note"><b>현재 HTML의 숫자는 원 설계 전체의 외부 TEST 성적이 아니다.</b> B133 추가 비교는 위 네 저장 단위의 <b>내부 VAL</b>에서 한 저장 fit씩 채점했다. 원 외부 fit 방전에서 약 15%를 VAL로 분리하며, V1/V2는 방전 무작위, V3/V4는 뒤쪽 방전을 사용한다. 따라서 현재 V2 내부 VAL까지 군집이 완전히 차단됐다고 하거나, 현재 V4 열을 shot 32312 이후 외부 TEST 성적으로 읽으면 안 된다. 전체 fold·재분할·초기화의 변동도 현재 구간에 포함되지 않는다.</div>
+<p class="source">원 설계: PAPER_DESIGN.md §7, b73_targets/designs.py. 현재 TRAIN/VAL/TEST 정의: b85_unified/common85.py의 make_val_split, data85.py의 unit_manifest; 저장 단위: b105_merit/common105.py. 현재 결과는 재사용 VAL 탐색이며 새 미오염 검증이 아니다.</p></section>
+
+<section id="gp-logic"><h2>현재 GP + gradient boosting의 실제 로직</h2>
+<p>현재 비교 기준은 <b>7조건 공유 GP+fast / 실제 CES 이력만</b>이다. 국소 GP를 먼저 계산하고, TRAIN에서 학습해 고정한 HGB 잔차 모델을 더한다. GP 공분산과 트리를 공동 최적화하는 GPBoost와는 다르다.</p>
+<div class="flow"><b>허용된 실제 CES 수신</b><span>→</span><b>최근 최대 16개로 국소 GP</b><span>→</span><b>현재까지의 특징 구성</b><span>→</span><b>고정 잔차 HGB 보정</b><span>→</span><b>현재 출력</b></div>
+<h3>1. 입력과 허용 이력</h3><p>현재 query 시각을 q, CES 가용 규칙을 r이라 한다. 같은 방전·연속 구간에서 r이 허용하고 q보다 이른 실제 CES 중 최근 최대 16개를 H(q) = {(tᵢ, yᵢ)}로 선택한다. 현재 채점 CES와 미래 CES는 입력에서 제외한다. 장비 결측·held·상한 제외값은 유효 관측으로 넣지 않는다.</p>
+<p>‘실제 CES 이력만’에서는 결측 중에도 출력은 매 시점 만들지만 추정값을 H(q)에 넣지 않는다. 마지막 실제 관측 시각을 a라 하면 관측 나이는 age(q) = q − a로 계속 증가한다. CES가 복귀하면 허용되는 시점부터 새 실제 값을 사용한다.</p>
+<h3>2. GP의 평균: 관측 산술평균과 예측 평균은 다르다</h3>
+<div class="formula">n = |H(q)| ≤ 16<br>ȳ = (1/n) Σᵢ yᵢ &nbsp;;&nbsp; sᵧ² = (1/n) Σᵢ (yᵢ − ȳ)² &nbsp;;&nbsp; zᵢ = (yᵢ − ȳ)/sᵧ</div>
+<p>ȳ는 허용 관측의 단순 산술평균이고, sᵧ는 같은 관측들로 구한 표준편차다. 코드의 분산 분모는 n이다. 이를 사용해 국소 목표값을 표준화한다.</p>
+<div class="formula">kℓ(t,t′) = (1 + √3 |t − t′|/ℓ) exp(−√3 |t − t′|/ℓ)<br>A = Kℓ + (η + ε)I &nbsp;;&nbsp; [Kℓ]ᵢⱼ = kℓ(tᵢ,tⱼ) &nbsp;;&nbsp; [kq]ᵢ = kℓ(q,tᵢ)<br><b>μGP(q) = ȳ + sᵧ kqᵀ A⁻¹ z</b><br>동일한 식: μGP(q) = ȳ + Σᵢ wᵢ(q)(yᵢ − ȳ), &nbsp; w(q) = A⁻¹kq</div>
+<p>커널은 Matérn 3/2다. wᵢ는 단순 평균의 동일 가중치가 아니며, 합이 1이거나 각 가중치가 양수일 필요도 없다. 관측과 q의 시간 거리·관측 간 배치·잡음 후보에 따라 정해진다. 따라서 μGP는 최근 값들의 단순 평균과 같지 않다.</p>
+<div class="formula">(ℓ*,η*) = argmax [−½ zᵀ A⁻¹z − ½ log|A| − (n/2)log(2π)]<br>ℓ ∈ {0.005, 0.01, 0.02, 0.04, 0.08} s<br>η ∈ {10⁻⁴, 10⁻³, 10⁻², 10⁻¹} &nbsp;;&nbsp; ε = 10⁻⁸</div>
+<p>길이척도와 정규화 잡음 분산은 query마다 이 국소 허용 관측만으로 후보 중 선택한다. η는 표준편차가 아니라 A의 대각에 더하는 분산 항이다. 이력이 한 개이거나 값의 분산이 0이면 평균을 사용하고, 이력이 없으면 GP 출력을 만들지 않는다. 현재 경로는 선형 기울기를 별도로 연장하는 평균 함수를 더하지 않는다.</p>
+<h3>3. 보정 트리가 읽는 24개 특징</h3>
+<div class="scroll"><table><thead><tr><th>묶음</th><th>내용</th></tr></thead><tbody>
+<tr><th>CES/GP 이력 10개</th><td>격자 시간 간격, 실제 관측 나이, 마지막 허용 CES, GP−마지막 CES, 그 절댓값, 최근 최대 10개 허용 CES의 평균·표준편차·마지막 값−평균·최근 두 값 차이·개수.</td></tr>
+<tr><th>현재 fast 8개</th><td>BES/ECEI 각각 TRAIN 통계로 채널별 표준화한 배열 평균을 만들고, 현재 수준·직전 10행 평균과의 차이·그 10행의 표준편차·직전 행과의 차이를 사용한다.</td></tr>
+<tr><th>anchor 비교 6개</th><td>BES/ECEI 각각 마지막 실제 CES 시점의 이동평균 수준, 현재 이동평균−anchor 이동평균, 양수인 원신호 이동평균끼리의 log 비율. 미래 창이나 현재 CES 정답을 읽지 않는다.</td></tr>
+</tbody></table></div>
+<div class="formula">z_c(t) = [x_c(t) − μc,TRAIN] / [sc,TRAIN + 10⁻¹²]<br>b(t) = (1/C) Σc z_c(t)<br>b̄past(t) = (1/10) Σⱼ₌₁¹⁰ b(t−j)<br>fast 4개 = [b(t), b(t)−b̄past(t), √{(1/10)Σⱼ₌₁¹⁰[b(t−j)−b̄past(t)]²}, b(t)−b(t−1)]</div>
+<p>위 식은 BES 또는 ECEI 배열에 각각 적용한다. t−j는 같은 연속 구간의 j개 전 행이다. fast 특징의 직전 10행 평균은 현재 행을 제외한다. anchor 비교에 쓰는 이동평균은 현재 행을 포함한 최근 최대 10행이고, 유효 창이 다섯 행보다 짧으면 결측 처리한다. CES 이력 평균은 최근 최대 10개 ‘허용 관측’의 평균이므로, fast의 10개 격자 행 평균과 다르다.</p>
+<h3>4. TRAIN에서 일곱 조건을 동일 가중해 잔차 학습</h3>
+<div class="formula">R = {D10, D50, D100, D300, D650, D1000, S}<br>eᵣᵢ = yᵣᵢ − μGP,r(qᵢ) &nbsp;;&nbsp; N = Σᵣ nᵣ &nbsp;;&nbsp; ωᵣᵢ = N/(7nᵣ)<br><b>f̂ ≈ argminf (1/N) Σᵣ Σᵢ ωᵣᵢ [eᵣᵢ − f(xᵣᵢ)]²</b><br>동일한 식: (1/7) Σᵣ [(1/nᵣ) Σᵢ (eᵣᵢ − f(xᵣᵢ))²]</div>
+<p>행 수가 많은 조건이 학습을 지배하지 않도록 각 조건의 총 가중치를 같게 한다. 같은 원래 query라도 조건별 GP·age·anchor 특징과 잔차는 다를 수 있다. HistGradientBoostingRegressor의 boosting 반복은 100회이고 early stopping은 끈다. 조건 라벨을 특징으로 주지 않고, K10은 이 공유 모델의 학습에 넣지 않는다. 각 검증 단위마다 보정 모델 하나가 있고, 일곱 모델을 평균하는 구조는 아니다.</p>
+<h3>5. 추론: 고정한 보정을 GP에 더한다</h3>
+<div class="formula"><b>ŷ(q) = μGP(q) + f̂(xhistory(q), xfast(q), xanchor(q))</b></div>
+<p>GP는 현재 허용된 국소 이력으로 다시 계산하고, HGB는 TRAIN에서 고정한 모델을 호출한다. 실제 관측이 없는 동안 보정은 계속 계산하되, 이 공유 기준의 CES 버퍼에는 출력 ŷ를 되먹이지 않는다. F를 학습한 현재 고정 모델을 F와 L5에 각각 채점하는 것이며, L5 채점 때문에 추론 때 미래 CES를 사용하는 것은 아니다.</p>
+<p class="source">구현 근거: b131_residual_gate/gp131.py, b133_recursive/engine133.py·data133.py, b105_merit/trees105.py, b73_targets/stage_trees.py·common.py, b75_availability/common75.py. 실제 파일 해시는 생성 manifest에 기록한다.</p></section>
+
+<section id="averages"><h2>결과표의 평균과 95% 구간을 구하는 식</h2>
+<h3>한 설계·시나리오·표적·구간의 MSE</h3>
+<div class="formula">MSEm = (1/n) Σᵢ₌₁ⁿ [ŷm(qᵢ) − y(qᵢ)]² &nbsp;;&nbsp; RMSEm = √MSEm<br><b>ΔMSE(%) = 100 × [MSE후보 / MSE공유GP+fast − 1]</b><br>감소율(%) = −ΔMSE(%)</div>
+<p>현재 비교표는 동일한 채점 행에서 계산한 <b>행 단위 평균</b>이다. 방전별 MSE를 동일 가중해 평균한 값이 아니므로, 적격 행이 많은 방전은 점추정에 더 많이 기여한다. ‘all’은 해당 시나리오의 적격 채점 구간 전체이며, 여섯 시나리오나 네 설계의 평균이라는 뜻이 아니다. 현재 표에는 네 설계를 한 점수로 합친 평균을 새로 만들지 않았다.</p>
+<h3>과거 부록 B132의 ‘네 설계 × 일곱 조건 평균’</h3>
+<div class="formula">MSĒm = (1/28) Σᵥ₌₁⁴ Σᵣ∈R MSEm,v,r<br>ΔMSE평균(%) = 100 × [MSĒ후보 / MSĒ당시등록기준 − 1]</div>
+<p>먼저 각 설계·조건 안에서 MSE를 구하고, 그 셀들을 동일 가중 평균한 뒤 비율을 구한다. <b>조건별 개선율 28개의 산술평균과는 다르다.</b> 부록의 당시 등록 기준은 각 대조 이름에 적혀 있으며, 현재의 공유 기준으로 소급해 바꾸지 않는다.</p>
+<h3>군집 bootstrap</h3>
+<div class="formula">Sg,m = Σᵢ∈g [ŷm(qᵢ)−y(qᵢ)]² &nbsp;;&nbsp; ng = 군집 g의 채점 행 수<br>(B₁,…,BG) ∼ Multinomial(G; 1/G,…,1/G)<br>MSEm* = [Σg Bg Sg,m] / [Σg Bg ng]<br>Δ* = 100 × [MSE후보* / MSE기준* − 1]<br>95% 구간 = [Q0.025(Δ*), Q0.975(Δ*)], &nbsp; 20,000회</div>
+<p>같은 재표집 가중치를 후보와 기준에 함께 적용한다. 점추정은 원본 채점 행에서 계산하고, 구간의 중앙값으로 바꾸지 않는다. 군집은 앞서 설명한 shot 군집이며, 개별 행을 독립 표본처럼 다시 뽑지 않는다. 부록의 다중 셀 평균은 각 draw에서도 셀별 MSE를 먼저 구해 같은 동일 가중 평균 규칙을 적용한다. 현재 구간은 고정 저장 모델의 점별 탐색 구간이며, 재학습·전체 fold·모델 선택·다중 비교 불확실도까지 포함한 구간은 아니다.</p>
+<p class="source">현재 점수/구간: b133_shared_reference/compare_shared133.py. 과거 B132 평균: b131_residual_gate/common131.py의 bootstrap, b132_scenario_scale/run132.py의 all7 셀 선택. 표적 L5는 이후 다섯 행의 중앙값으로, 산술평균이 아니다.</p></section>
+'''
 def load(rel,optional=False):
     p=ROOT/rel
     if optional and not p.exists():return None
@@ -29,6 +82,15 @@ def effect(v):
     cls='lower' if excluded and hi<0 else 'higher' if excluded else 'uncertain'
     return f'<span class="estimate {cls}">{p:+.2f}%</span><small>[{lo:+.2f}, {hi:+.2f}] · 0 {"제외" if excluded else "포함"}</small>'
 def main():
+    for rel in (
+        'ces_prediction/experiments/b73_targets/designs.py','ces_prediction/experiments/b85_unified/common85.py',
+        'ces_prediction/experiments/b85_unified/data85.py','ces_prediction/experiments/b105_merit/common105.py',
+        'ces_prediction/experiments/b105_merit/trees105.py','ces_prediction/experiments/b131_residual_gate/gp131.py',
+        'ces_prediction/experiments/b133_recursive/engine133.py','ces_prediction/experiments/b133_recursive/data133.py',
+        'ces_prediction/experiments/b73_targets/stage_trees.py','ces_prediction/experiments/b73_targets/common.py',
+        'ces_prediction/experiments/b75_availability/common75.py','ces_prediction/experiments/b131_residual_gate/common131.py',
+        'ces_prediction/experiments/b132_scenario_scale/run132.py','ces_prediction/experiments/b133_shared_reference/compare_shared133.py'):
+        raw=(ROOT/rel).read_bytes();INPUTS[rel]={'sha256':hashlib.sha256(raw).hexdigest(),'bytes':len(raw),'role':'Read-only implementation source for explanatory formulas; never imported or executed by this presentation generator.'}
     original=load('docs/paper/b133_recursive.json');reference=load('docs/paper/b133_direct_reference.json')
     shared=load('docs/paper/b133_shared_reference.json');shared_audit=load('docs/paper/b133_shared_checks.json')
     assert shared_audit['all_pass'] and shared_audit['result_sha256']==INPUTS['docs/paper/b133_shared_reference.json']['sha256']
@@ -48,7 +110,7 @@ def main():
     fits=sum(2 if 'epochs' in a['info'] else sum(isinstance(v,dict) and 'model_sha256' in v for v in a['info'].values()) for a in complete)
     parent_live=live(status['pid']) if 'pid' in status else False
     child_live=live(status['child_pid']) if 'child_pid' in status else False
-    units=('V1_r2_k0','V2_s1_k0','V3_q3','V4a');unit_labels=('V1 무작위','V2 군집 차단','V3 rolling origin','V4 시간순')
+    units=('V1_r2_k0','V2_s1_k0','V3_q3','V4a');unit_labels=('V1 계열 · 내부 VAL','V2 계열 · 내부 VAL','V3 계열 · 내부 VAL','V4 계열 · 내부 VAL')
     model_labels={
       'GPfast|observed':'GP+fast · D10 학습 / 실제 CES만', 'shared|observed':'GP+fast · 7조건 공유 학습 / 실제 CES만',
       'C|observed':'C 손실 가중 · 실제 CES만','D|observed':'D 잔차 정규화 · 실제 CES만',
@@ -134,6 +196,9 @@ for(const [model,label] of Object.entries(data.models)){out+='<tr><th>'+safe(lab
 $('resultTable').innerHTML=out+'</tbody>';$('explainer').textContent=target+' / '+$('scenario').selectedOptions[0].textContent+' / '+(phases[phase]||phase)+' — '+(absolute?'절대 MSE와 모델별 구간. 모델 차이의 구간은 상대 변화율 화면에서 확인.':'음수 = 기준보다 작은 MSE. 구간은 해당 paired contrast의 점별 95% 군집 구간.');}
 for(const id of ['target','scenario'])$(id).addEventListener('change',options);for(const id of ['phase','reference','metric'])$(id).addEventListener('change',render);options();
 </script></body></html>'''
+    document=document.replace('<a href="#evidence">핵심 비교</a>', '<a href="#validation">V1–V4</a><a href="#gp-logic">GP·부스팅 로직</a><a href="#averages">평균 식</a><a href="#evidence">핵심 비교</a>')
+    document=document.replace('</style>', '.formula{background:#f3f7f8;border:1px solid #dce4e8;border-radius:8px;padding:16px 18px;margin:14px 0;font-family:"Cambria Math","Malgun Gothic",serif;font-size:16px;line-height:1.95;overflow-x:auto;overflow-wrap:anywhere}section{scroll-margin-top:130px}</style>')
+    document=document.replace('<section id="evidence">', METHOD_EXPLANATION+'<section id="evidence">')
     document=document.replace('<section id="models"><h2>무엇을 비교하는가</h2>', '<section id="models"><h2>무엇을 비교하는가</h2><div class="note good"><b>공유 기준의 수식</b>: ŷ(q) = μ_GP(q; 실제 허용 CES 최대 16개) + f_HGB(x_history, x_fast, x_anchor).<br>f_HGB는 GP의 TRAIN 잔차 y − μ_GP를 학습한 HistGradientBoostingRegressor이며, 공유 기준은 100회 boosting이다. TRAIN에서 일곱 가용 규칙에 동일 총 가중을 준다. GP를 먼저 계산하고 보정 트리를 따로 학습하는 2단계 구조이며, 공분산과 트리를 공동 최적화하는 GPBoost는 아니다. 공유 기준은 B132의 700회 비교 모델과도 다르다.</div>')
     document=document.replace('<h3>고정한 방법론 대조의 수치</h3>', '<details><summary>과거 등록 결과 원문: 당시 기준을 보존한 별도 부록</summary><p>이 부록은 새 공유 기준 비교표가 아니다. 과거 배치의 고정한 기준·용량·평균을 그대로 보존한다. 현재 모든 모델의 공유 기준 비교는 위 조건별 표에서 확인한다.</p><h3>당시 고정한 방법론 대조의 수치</h3>')
     document=document.replace('세부 설계별 수치는 원 보고서에 있다.</p></section>', '세부 설계별 수치는 원 보고서에 있다.</p></details></section>')

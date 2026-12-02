@@ -1,7 +1,77 @@
 {
-  "generated": "2026-12-02T13:11:08+09:00",
+  "generated": "2026-12-02T13:20:24+09:00",
   "scope": "Presentation only; cached audited aggregate results, no new scoring/fits/contrasts. Current job status is a time-stamped snapshot.",
   "inputs": {
+    "ces_prediction/experiments/b73_targets/designs.py": {
+      "sha256": "06ef0874049ca8ced4a5f1059013e4e92631f46c887cff1cda799fecaac0a095",
+      "bytes": 4244,
+      "role": "Read-only implementation source for explanatory formulas; never imported or executed by this presentation generator."
+    },
+    "ces_prediction/experiments/b85_unified/common85.py": {
+      "sha256": "33fe0dbc5381aceffbcb268daac5d67290c3d78fef2029ee4705a2fef6fa2360",
+      "bytes": 5261,
+      "role": "Read-only implementation source for explanatory formulas; never imported or executed by this presentation generator."
+    },
+    "ces_prediction/experiments/b85_unified/data85.py": {
+      "sha256": "eb9af716bf7860a05eeb1015ee141e3eaff353d5ade493c6ccb91762f3141755",
+      "bytes": 9726,
+      "role": "Read-only implementation source for explanatory formulas; never imported or executed by this presentation generator."
+    },
+    "ces_prediction/experiments/b105_merit/common105.py": {
+      "sha256": "c5bf8a6aa36337ab3227b15332a4ce9b882410da7c865f41bdb20638b92d9f26",
+      "bytes": 5613,
+      "role": "Read-only implementation source for explanatory formulas; never imported or executed by this presentation generator."
+    },
+    "ces_prediction/experiments/b105_merit/trees105.py": {
+      "sha256": "9c7cb255cc43c4653d1587b05e68ef32221936c252111fb4075ef67aa599939e",
+      "bytes": 5155,
+      "role": "Read-only implementation source for explanatory formulas; never imported or executed by this presentation generator."
+    },
+    "ces_prediction/experiments/b131_residual_gate/gp131.py": {
+      "sha256": "091f59ec34e6badb6ecacaff43e74fb994eb380e933453421e1c0d2a46f4d919",
+      "bytes": 6560,
+      "role": "Read-only implementation source for explanatory formulas; never imported or executed by this presentation generator."
+    },
+    "ces_prediction/experiments/b133_recursive/engine133.py": {
+      "sha256": "669c52418beea16f1130efd74f4d3101bd2c4168a7f5da525ff2176b5ba95a25",
+      "bytes": 5249,
+      "role": "Read-only implementation source for explanatory formulas; never imported or executed by this presentation generator."
+    },
+    "ces_prediction/experiments/b133_recursive/data133.py": {
+      "sha256": "d5d3476be0c48caeced089b3b9b0560d782c093d1a09869f6290b06c3f932817",
+      "bytes": 4886,
+      "role": "Read-only implementation source for explanatory formulas; never imported or executed by this presentation generator."
+    },
+    "ces_prediction/experiments/b73_targets/stage_trees.py": {
+      "sha256": "091d308664902edbdc6b6fda322324d97a4b3a154bb9870c66bb2e2ff6ca02b3",
+      "bytes": 7948,
+      "role": "Read-only implementation source for explanatory formulas; never imported or executed by this presentation generator."
+    },
+    "ces_prediction/experiments/b73_targets/common.py": {
+      "sha256": "5d63e579b1f24c560ba97b73bd76345ac8eae04a5b706a4670326d4ccc87555a",
+      "bytes": 7050,
+      "role": "Read-only implementation source for explanatory formulas; never imported or executed by this presentation generator."
+    },
+    "ces_prediction/experiments/b75_availability/common75.py": {
+      "sha256": "935841cbe84a45c37571e0d0f2cb12074640265774cf036c1dba1ef71400ae85",
+      "bytes": 8030,
+      "role": "Read-only implementation source for explanatory formulas; never imported or executed by this presentation generator."
+    },
+    "ces_prediction/experiments/b131_residual_gate/common131.py": {
+      "sha256": "c533fe3e70903476dacc54681ba98c00d7df40a59b32afe7efda25f06b7172f4",
+      "bytes": 6571,
+      "role": "Read-only implementation source for explanatory formulas; never imported or executed by this presentation generator."
+    },
+    "ces_prediction/experiments/b132_scenario_scale/run132.py": {
+      "sha256": "f4cab492486d87a700f0d6f4c1c76f7aafbad1cef492576d5989f331b208e90e",
+      "bytes": 9786,
+      "role": "Read-only implementation source for explanatory formulas; never imported or executed by this presentation generator."
+    },
+    "ces_prediction/experiments/b133_shared_reference/compare_shared133.py": {
+      "sha256": "def7592343936d072e737ca058177180f42cab70eaadd8a4f3deccdf4e9c7e7a",
+      "bytes": 6623,
+      "role": "Read-only implementation source for explanatory formulas; never imported or executed by this presentation generator."
+    },
     "docs/paper/b133_recursive.json": {
       "sha256": "122f337ded0f8d194cf17f9fb3132ffca4255f29a549e87f4c8ffb00bcb963d8",
       "bytes": 7563245
@@ -63,8 +133,8 @@
       "bytes": 143
     },
     "data/.b134/progress.json": {
-      "sha256": "aee48439f1def3eb0064a039ca14477fe1456ac9b7dbd651b29cb75ca9e53b34",
-      "bytes": 276
+      "sha256": "9ad202ce3d6d6e82838d112510bc12d53ae2928c5758d4ecb59827df986772da",
+      "bytes": 179
     },
     "data/.b134/workflow/started.json": {
       "sha256": "d91a3cbfc72cd6784c4941b58142c99a0b67ce9c49ceb72f76cfe55cf0124f92",
@@ -89,10 +159,14 @@
     "data/.b134/fits/V2_s1_k0/LSTM/complete.json": {
       "sha256": "600e11f3d08062fa2eda86a4c53fe02724be1058c0d363c68911d4e6100c476f",
       "bytes": 677
+    },
+    "data/.b134/fits/V2_s1_k0/TCN/complete.json": {
+      "sha256": "89fa42a92f56eebff7eeede7f599e449bf15ceb272e8060f5b6111e660aaa4f7",
+      "bytes": 678
     }
   },
-  "output_sha256": "41f7ea60cacef52356103d9966688d1b10c525650b9878ac4a8127e7f3e10b4e",
-  "output_bytes": 3160458,
+  "output_sha256": "83f933f8ac9d147687edd5bd318b624d38aa31918bba95256f5f3b00b4b2f692",
+  "output_bytes": 3173106,
   "checks": {
     "B133_original_audit_passed": true,
     "B133_reference_audit_passed": true,
