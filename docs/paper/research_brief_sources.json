@@ -1,0 +1,101 @@
+{
+  "generated": "2026-12-02T12:38:10+09:00",
+  "scope": "Presentation only; cached audited aggregate results, no new scoring/fits/contrasts. Current job status is a time-stamped snapshot.",
+  "inputs": {
+    "docs/paper/b133_recursive.json": {
+      "sha256": "122f337ded0f8d194cf17f9fb3132ffca4255f29a549e87f4c8ffb00bcb963d8",
+      "bytes": 7563245
+    },
+    "docs/paper/b133_direct_reference.json": {
+      "sha256": "8477ad09258fdc68813eaad840ef16620a4740cccd1820a756338e1f252c0518",
+      "bytes": 5146860
+    },
+    "data/.b133/audit.json": {
+      "sha256": "3bb876ce9a3ed622c3794ab7c812d2d971a45a6cb610c3fee2c89ac5d40864a2",
+      "bytes": 130484
+    },
+    "docs/paper/b133_reference_checks.json": {
+      "sha256": "45e25fa1a349c1ad31d67ce85592662bb74075bdcff13ff35cab3e19ea545ac6",
+      "bytes": 252
+    },
+    "data/.b133/readout.json": {
+      "sha256": "122f337ded0f8d194cf17f9fb3132ffca4255f29a549e87f4c8ffb00bcb963d8",
+      "bytes": 7563245
+    },
+    "data/.b133/replay_complete.json": {
+      "sha256": "9657e47863807b4d397f037c4c81ff6344b66a1ab68bb5cd01acc71514adf4ed",
+      "bytes": 375789
+    },
+    "docs/paper/b130_activity_clock.json": {
+      "sha256": "89b991ed1581ad7ccf0484b182e6d9f1836b91893bd2440eb1fcbc7144a42486",
+      "bytes": 59810
+    },
+    "docs/paper/b131_residual_gate.json": {
+      "sha256": "3ca5e66020cc8266b22adab54460adb67d8a32bd57562a7459a31efe70f0687c",
+      "bytes": 316050
+    },
+    "docs/paper/b132_scenario_scale.json": {
+      "sha256": "c87a693a010d580dc267d800e22d758a41b7dafd12ff46159970a9df261172b1",
+      "bytes": 228100
+    },
+    "docs/paper/file_rules.json": {
+      "sha256": "e248bd1e86a9ba461652665281d0a231acb1a830b7a71e4ba477d7d424cee3ac",
+      "bytes": 51089
+    },
+    "docs/paper/ppcf/fig_missing.json": {
+      "sha256": "3c9f7b5d7520740e8adbed5d6671c1005330f3a2612f4a5b2de3a3197d902d8e",
+      "bytes": 830
+    },
+    "docs/paper/b70_d1.json": {
+      "sha256": "def86296b7f9d71ba0795f1b1277b22a7c60c441bba5a5b10e9a55639fd15884",
+      "bytes": 190132
+    },
+    "data/.b134/workflow/status.json": {
+      "sha256": "e1bd2ef6d2c3a0cf7f8d6e3b87bbf458911cf2e0c1f72bbdd9fdcd9c5f19afd3",
+      "bytes": 143
+    },
+    "data/.b134/progress.json": {
+      "sha256": "88e1d5c2b47568fc6dd58ac945c91a5eb2b98e1c7833bdb95572032d27f10939",
+      "bytes": 173
+    },
+    "data/.b134/workflow/started.json": {
+      "sha256": "d91a3cbfc72cd6784c4941b58142c99a0b67ce9c49ceb72f76cfe55cf0124f92",
+      "bytes": 12162
+    },
+    "data/.b134/workflow/stream1/qualification.json": {
+      "sha256": "b7b76b243ccdc09e8ea2f3bbe453e5dee027efa20d5ccb9b9ba16f97ea0cd5b8",
+      "bytes": 14053
+    },
+    "data/.b134/fits/V1_r2_k0/GPfast/complete.json": {
+      "sha256": "ac9398b60058bd1773a0c4353a0080f3ff38c060e48fd1f72db2631f88671bc3",
+      "bytes": 531
+    },
+    "data/.b134/fits/V1_r2_k0/LSTM/complete.json": {
+      "sha256": "8c4e6a9e091ccfe24a3f11e3a541210868b82183046c3587e9390efd2c49d616",
+      "bytes": 376
+    },
+    "data/.b134/fits/V1_r2_k0/TCN/complete.json": {
+      "sha256": "424475ec58bbac030f35030459abec6a0137cb9f3bbc269c73c5a0d22219d5eb",
+      "bytes": 693
+    }
+  },
+  "output_sha256": "a60653d91d9e85d76813f30f4b730c81a722888cd4d510441aabb6888b5c2c2a",
+  "output_bytes": 1465941,
+  "checks": {
+    "B133_original_audit_passed": true,
+    "B133_reference_audit_passed": true,
+    "original_published_JSON_equals_audited_readout": true,
+    "all_four_designs": [
+      "V1_r2_k0",
+      "V2_s1_k0",
+      "V3_q3",
+      "V4a"
+    ],
+    "existing_result_scopes": 176,
+    "missing_contrasts_display": "NOT RUN; never inferred from separate model intervals",
+    "original_grid_denominator": 245925,
+    "no_private_raw_observations_embedded": true,
+    "parent_active_at_build": true,
+    "child_active_at_build": true
+  }
+}
