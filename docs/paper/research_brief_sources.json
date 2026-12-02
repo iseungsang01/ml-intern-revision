@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-02T12:38:10+09:00",
+  "generated": "2026-12-02T13:11:08+09:00",
   "scope": "Presentation only; cached audited aggregate results, no new scoring/fits/contrasts. Current job status is a time-stamped snapshot.",
   "inputs": {
     "docs/paper/b133_recursive.json": {
@@ -9,6 +9,14 @@
     "docs/paper/b133_direct_reference.json": {
       "sha256": "8477ad09258fdc68813eaad840ef16620a4740cccd1820a756338e1f252c0518",
       "bytes": 5146860
+    },
+    "docs/paper/b133_shared_reference.json": {
+      "sha256": "07e593fef8216b03e9688041b656fe0c168171c1f4c615ade363646433c2ca19",
+      "bytes": 1377870
+    },
+    "docs/paper/b133_shared_checks.json": {
+      "sha256": "7b48a5a29b07f38b3b8547bad81922dc8a5863ede3096ca91b61046e96c3c43a",
+      "bytes": 251
     },
     "data/.b133/audit.json": {
       "sha256": "3bb876ce9a3ed622c3794ab7c812d2d971a45a6cb610c3fee2c89ac5d40864a2",
@@ -55,8 +63,8 @@
       "bytes": 143
     },
     "data/.b134/progress.json": {
-      "sha256": "88e1d5c2b47568fc6dd58ac945c91a5eb2b98e1c7833bdb95572032d27f10939",
-      "bytes": 173
+      "sha256": "aee48439f1def3eb0064a039ca14477fe1456ac9b7dbd651b29cb75ca9e53b34",
+      "bytes": 276
     },
     "data/.b134/workflow/started.json": {
       "sha256": "d91a3cbfc72cd6784c4941b58142c99a0b67ce9c49ceb72f76cfe55cf0124f92",
@@ -77,13 +85,19 @@
     "data/.b134/fits/V1_r2_k0/TCN/complete.json": {
       "sha256": "424475ec58bbac030f35030459abec6a0137cb9f3bbc269c73c5a0d22219d5eb",
       "bytes": 693
+    },
+    "data/.b134/fits/V2_s1_k0/LSTM/complete.json": {
+      "sha256": "600e11f3d08062fa2eda86a4c53fe02724be1058c0d363c68911d4e6100c476f",
+      "bytes": 677
     }
   },
-  "output_sha256": "a60653d91d9e85d76813f30f4b730c81a722888cd4d510441aabb6888b5c2c2a",
-  "output_bytes": 1465941,
+  "output_sha256": "41f7ea60cacef52356103d9966688d1b10c525650b9878ac4a8127e7f3e10b4e",
+  "output_bytes": 3160458,
   "checks": {
     "B133_original_audit_passed": true,
     "B133_reference_audit_passed": true,
+    "B133_shared_reference_audit_passed": true,
+    "default_reference": "shared|observed",
     "original_published_JSON_equals_audited_readout": true,
     "all_four_designs": [
       "V1_r2_k0",
