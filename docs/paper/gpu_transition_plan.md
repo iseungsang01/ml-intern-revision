@@ -1,0 +1,7 @@
+# GPU execution transition
+
+Author requested GPU for current B135 and queued B136/B137. Shared immutable code: experiments/gpu_transition/{qualify_gpu,runtime_gpu,queue_gpu}.py; amendments B135_ADDENDUM3, B136_ADDENDUM1, B137_ADDENDUM1 committed before numerical qualification/migration. Existing producers stay unchanged.
+
+The new hidden queue supersedes the old owned waiting queue. B135 CPU production continues during real TRAIN GPU qualification; after passing, stop only the verified owned CPU PID, preserve its latest paired checkpoint, and restore numerical states to CUDA. Preserve completed CPU models and predictions. The migrated stochastic future is not bitwise identical; every future paired batch still shares original seeds and data. Checkpoint carries GPU kernel metadata. B136/B137 wait for predecessor audits and use qualified GPU family kernels; HGB stays CPU. Unrelated GPU jobs are untouched. Original CPU kernels are restored for inference/audit.
+
+Operational state is data/.gpu_research_queue/status.json and each batch workflow/gpu1. GPU busy means wait, qualification failure stops without killing current CPU production. New CPU/GPU timing probes are local real-TRAIN engineering checks; project completion ETA must be updated from actual resumed training throughput, not GPU model name or nominal FLOPS. Original source/optimizer/gradient audits and fixed scientific epoch budgets remain. No new TEST/L5 or auto-retry. CPU estimate of roughly65h included both added experiments; it is not a GPU ETA.
