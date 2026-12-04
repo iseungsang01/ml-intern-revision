@@ -1,0 +1,11 @@
+{
+  "interim_statistics_passed": true,
+  "full_B135_audit": "PENDING",
+  "intervals": 804,
+  "result_sha256": "fcad37c6a66554a6fc97021f20d4d1e8623c814be42d49db88cd94be38a8e673",
+  "checks": [
+    "artifact hashes and matched rows",
+    "zero actual CES counts",
+    "independent sums/raw points/bootstrap intervals"
+  ]
+}
