@@ -6,13 +6,13 @@ sys.path.insert(0,str(HERE.parent/'elice_cache'));import entry as E
 sys.path.insert(0,str(HERE.parent/'elice_block'));import probe as B
 P=E.P;G=E.G;O=E.O;R=P.R
 BASE_CHOOSE=P.choose
-REGS=('PREREGISTRATION_B140.md','PREREGISTRATION_B141.md','PREREGISTRATION_B136_ADDENDUM10.md','PREREGISTRATION_B137_ADDENDUM10.md')
+REGS=('PREREGISTRATION_B140.md','PREREGISTRATION_B141.md','PREREGISTRATION_B136_ADDENDUM10.md','PREREGISTRATION_B137_ADDENDUM10.md','PREREGISTRATION_B142.md','PREREGISTRATION_B141_ADDENDUM1.md','PREREGISTRATION_B137_ADDENDUM11.md')
 
 
 @functools.lru_cache(maxsize=1)
 def execution_sources():
     result={}
-    for p in [*HERE.glob('*.py'),*(HERE.parent/'elice_block').glob('*.py'),*[HERE.parent/n for n in REGS]]:
+    for p in [*HERE.glob('*.py'),*(HERE.parent/'elice_block').glob('*.py'),*(HERE.parent/'elice_exogenous').glob('*.py'),*[HERE.parent/n for n in REGS]]:
         rel=p.relative_to(ROOT).as_posix();raw=p.read_bytes();old=O.subprocess.check_output(['git','show','HEAD:'+rel],cwd=ROOT)
         assert raw.replace(b'\r\n',b'\n')==old.replace(b'\r\n',b'\n');result[rel]=O.sha(p)
     return result
@@ -23,12 +23,18 @@ def choose(ctx,initial,segments,dev):
     if path.exists():
         saved=O.load(path);assert saved['execution_sources']==execution_sources();return saved
     prior=BASE_CHOOSE(ctx,initial,segments,dev)
-    proof=ROOT/'data/.elice_block/probe1/result.json';global_result=O.load(proof)['families'].get(family,{})
-    choice={'packed':prior,'block':{'all_pass':False,'use_packed':False,'reason':'Global family gate not met'},'execution_sources':execution_sources(),'B140_evidence_sha256':O.sha(proof)}
+    base_proof=ROOT/'data/.elice_block/probe1/result.json'
+    proof=ROOT/'data/.elice_exogenous/probe1/result.json' if O.OUT.name=='.b137' else base_proof
+    global_result=O.load(proof)['families'].get(family,{}) if proof.exists() else {}
+    choice={'packed':prior,'block':{'all_pass':False,'use_packed':False,'reason':'Global family gate not met'},'execution_sources':execution_sources(),'B140_evidence_sha256':O.sha(base_proof),'workload_timing_evidence_sha256':O.sha(proof) if proof.exists() else None,'workload':'both_exogenous' if O.OUT.name=='.b137' else 'mixed_feedback'}
     if prior.get('use_packed') and global_result.get('all_pass') and global_result.get('use_packed'):
         ns=dict(E.namespace);ns.update(block_transform=B.ops.transform,chunk_forward=B.ops.chunk_forward)
         try:
-            exec(compile(B.source(),'<registered per-unit causal block qualifier>','exec'),ns)
+            code=B.source()
+            if O.OUT.name=='.b137':
+                old='timings = [run(fast, True, True, i)[3]';assert code.count(old)==1
+                code=code.replace(old,'timings = [run(fast, False, True, i)[3]')
+            exec(compile(code,'<registered per-unit causal block qualifier>','exec'),ns)
             G.PACKED_QUALIFIED={};choice['block']=ns['qualify'](ctx,initial,segments,dev,G)
         except (AssertionError,RuntimeError) as exc:
             if type(exc).__name__=='OutOfMemoryError':raise

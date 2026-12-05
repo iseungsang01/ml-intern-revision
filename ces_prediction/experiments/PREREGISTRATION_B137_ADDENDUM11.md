@@ -1,0 +1,3 @@
+# B137 Addendum11: gate the already-fixed both-exogenous workload
+
+B137 has never used temperature-output feedback in either arm. Apply B142's both-exogenous warmed timing gate and B141_ADDENDUM1 source/receipt controls for pending B137 native workers. Numerical gates and B140 model execution unchanged; at least5percent lower per-unit median required. B136 and all running native jobs unchanged. No change in any fit, target, count, seed, AdamW setting, OOF construction, epoch, support, audit or model selection. Retain and report original B140 mixed-feedback measurements separately; do not treat them as B137 timings.
