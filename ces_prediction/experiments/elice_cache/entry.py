@@ -38,4 +38,16 @@ if __name__=='__main__':
         if Path(path).name=='resource.json':value={**value,'cache':K.metrics()}
         return original_save(path,value)
     P.R.save=save
-    exec(compile(path.read_text(),'<exclusive worker with cached input adapter>','exec'),{'__name__':'__main__','__file__':str(Path(__file__))})
+    original_write=Path.write_bytes
+    baseline=(O.ROOT/'data/.b135/fits').resolve()
+    def immutable_baseline(path,data):
+        resolved=Path(path).resolve()
+        if resolved.is_relative_to(baseline):
+            # Both families share the audited baseline. Verify existing raw
+            # bridge bytes, without transient truncation during peer reads.
+            assert resolved.is_file() and O.sha(resolved)==O.hashlib.sha256(data).hexdigest()
+            return len(data)
+        return original_write(path,data)
+    Path.write_bytes=immutable_baseline
+    try:exec(compile(path.read_text(),'<exclusive worker with cached input adapter>','exec'),{'__name__':'__main__','__file__':str(Path(__file__))})
+    finally:Path.write_bytes=original_write
