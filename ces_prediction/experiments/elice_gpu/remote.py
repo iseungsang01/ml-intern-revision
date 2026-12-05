@@ -26,7 +26,8 @@ def save(path, value):
 
 def memory():
     text = subprocess.check_output(['nvidia-smi'], text=True)
-    found = re.findall(r'(\d+)MiB\s*/\s*(\d+)MiB', text)
+    # Match the four-ID MIG compute-memory row, not its second BAR1-memory row.
+    found = re.findall(r'\|\s*\d+\s+\d+\s+\d+\s+\d+\s*\|\s*(\d+)MiB\s*/\s*(\d+)MiB', text)
     assert len(found) == 1, 'Ambiguous MIG memory inventory'
     used, total = map(int, found[0]);return used, total
 
