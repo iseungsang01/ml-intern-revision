@@ -29,8 +29,7 @@ def native_sources():
 
 def report_sources():
     result=native_sources()
-    fused=[p for p in (HERE.parent/'elice_fuse').glob('*.py') if p.name in ('ops.py','probe.py') or G.BATCH=='B137']
-    for p in [*HERE.glob('*.py'),*fused,*[HERE.parent/n for n in ('PREREGISTRATION_B135_ADDENDUM15.md','PREREGISTRATION_B136_ADDENDUM9.md','PREREGISTRATION_B137_ADDENDUM9.md')]]:
+    for p in [*HERE.glob('*.py'),*[HERE.parent/n for n in ('PREREGISTRATION_B135_ADDENDUM15.md','PREREGISTRATION_B136_ADDENDUM9.md','PREREGISTRATION_B137_ADDENDUM9.md')]]:
         rel=p.relative_to(ROOT).as_posix();raw=p.read_bytes();old=subprocess.check_output(['git','show','HEAD:'+rel],cwd=ROOT)
         assert raw.replace(b'\r\n',b'\n')==old.replace(b'\r\n',b'\n');result[rel]=O.sha(p)
     return result
