@@ -1,0 +1,3 @@
+# B136 Addendum7: exclusive instance and paired-family concurrency
+
+Apply B135_ADDENDUM13 exclusive instance budget and elice_exclusive runtime. Two independent family jobs per unit may overlap; each retains its exact B135 bridge/paired policies/fixed extra16epochs/order/batch16/TBPTT32/AdamW/dropout/seed/qualified GPU math. Separate workers and RNG, no statistical minibatch change. Await both before the original four-design F-only evaluation/audit and next unit. No additional fit, new selection or local PC dependency. B135 audited artifact prerequisite unchanged; allocator45percent per worker, one CPU thread each, no foreign-stage yield while STOP is set, physical low-memory guard retained.

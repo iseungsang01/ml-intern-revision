@@ -1,0 +1,3 @@
+# B137 Addendum7: exclusive instance and paired-family concurrency
+
+Apply B135_ADDENDUM13 and exclusive runtime. After original TRAIN cluster-OOF preparation for a unit, LSTM and TCN native jobs may overlap in separate interpreters/RNG; keep both matched reset arms, no CES/own-temperature feedback, same OOF offset/batch/order/fixed16epochs/AdamW/seeds and qualified packing/original fallback. Original inference/audits await both completed families before next unit. No altered fit count/fold/support or selection. B136 audited artifact prerequisite and full Elice residency remain. At most two one-CPU-thread native workers share90percent allocator budget, normal priority, physical memory guards preserved; no physical MIG reset or other-slice access.
