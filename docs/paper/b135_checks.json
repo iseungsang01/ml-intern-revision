@@ -1,0 +1,24 @@
+{
+  "all_pass": true,
+  "report_sha256": "ebae95d4dba7bfc5937edc98db22d53272df011a360200fda0f87bc796e71959",
+  "units": [
+    "V1_r2_k0",
+    "V2_s1_k0",
+    "V3_q3",
+    "V4a"
+  ],
+  "independent_intervals": 2256,
+  "checks": [
+    "source/model/TRAIN-array hashes",
+    "TRAIN-only absolute fast tree and independent numeric tree",
+    "paired native counts/updates/history",
+    "ZERO and PRIOR_LOOP zero actual source counts",
+    "identical full common supports",
+    "independent final neural input-slot/prefix reproduction",
+    "independent all grouped points and bootstrap intervals"
+  ],
+  "limits": [
+    "TRAIN optimization was not independently rerun.",
+    "Neural functional audit covers prefixes, not independent full-network equations."
+  ]
+}
