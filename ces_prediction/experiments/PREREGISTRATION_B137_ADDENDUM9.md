@@ -1,0 +1,3 @@
+# B137 Addendum9: fill two native slots across independent units
+
+Apply B135_ADDENDUM15 after independently audited B136 artifact. Original per-unit TRAIN cluster-OOF offsets and matched reset heads prepared/frozen in RAM, same16epoch direct-versus-residual fits, no temperature/CES feedback, original batch/order/TBPTT/AdamW/seeds. Two independent native slots may span different units; all fits precede validation/hidden-label mutation, original four-design supports and audits unchanged. Native implementation source identity and additional scheduler provenance reported separately. No new fit, fold, estimator selection, TEST scoring or unqualified compiler production use.
