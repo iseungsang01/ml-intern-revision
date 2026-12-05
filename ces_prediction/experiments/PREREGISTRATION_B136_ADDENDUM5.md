@@ -1,0 +1,3 @@
+# B136 Addendum5: Elice-resident entire batch
+
+Apply B135_ADDENDUM11 and elice_full/cloud.py. All orchestration, original16additional native epochs through24, model/AdamW/RNG bridge, evaluation and independent four-design F-only audit occur on Elice with original scientific schedule and all shared-resource/device/source checks. No local PC job. B135 audited artifact/hash completion prerequisite remains mandatory. Exact report commit persists privately on server; GitHub synchronization deferred and truthfully labeled. Native workers remain independently preemptible, while controller has no SSH dependency.

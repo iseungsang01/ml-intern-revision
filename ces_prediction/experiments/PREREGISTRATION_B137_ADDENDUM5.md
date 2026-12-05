@@ -1,0 +1,3 @@
+# B137 Addendum5: Elice-resident entire batch
+
+Apply B135_ADDENDUM11 and elice_full/cloud.py. Move original CPU TRAIN cluster-OOF HGB, fixed matched16epoch direct/reset versus fast/residual learning, evaluation and independent four-design F-only audit to Elice with one CPU thread/lower scheduling priority. No altered folds/targets/epochs/hyperparameters, whole-pipeline OOF claim or TEST scoring. B136 audited artifact/hash completion prerequisite remains mandatory. Shared resource/source/device checks unchanged; no local PC job or remote GitHub credential copy. Reports privately committed on server, external sync deferred.
