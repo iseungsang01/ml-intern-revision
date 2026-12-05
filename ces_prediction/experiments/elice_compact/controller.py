@@ -12,7 +12,7 @@ def install():
     # Capture the original function before installing the wrapper.
     def setup():
         base();command=T.C.local_command
-        T.C.local_command=lambda code,capture=False:command(code.replace('/elice_cache/entry.py','/elice_compact/entry.py'),capture)
+        T.C.local_command=lambda code,capture=False:command(code.replace('/elice_gpu/remote.py','/elice_compact/entry.py').replace('/elice_cache/entry.py','/elice_compact/entry.py'),capture)
     T.B.configure=setup
     old_report=T.report_sources
     T.report_sources=lambda:{**old_report(),**A.execution_sources()}
