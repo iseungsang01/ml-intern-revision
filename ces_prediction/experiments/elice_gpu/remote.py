@@ -149,7 +149,34 @@ def worker(packet):
         save(folder/'resource.json',{'used_MiB':used,'total_MiB':total,'own_peak_allocated_MiB':torch.cuda.max_memory_allocated()/2**20,'own_reserved_MiB':torch.cuda.memory_reserved()/2**20,'updated':time.time()})
         if total-used<768 or stage()!=os.environ['ELICE_PARENT_STAGE']:raise SystemExit(75)
     ns['resource_boundary']=boundary
-    code=job['native_code'];marker="binary(folder/'batch_resume.pt',snapshot);progress("
+    code=job['native_code']
+    if job['batch']!='B135':
+        # Shared-resource yields must continue the already-started pair, rather
+        # than reapply the initial B135 bridge or restart a B137 arm.
+        original_bridge=ns['bridge']
+        def restore_or_bridge(folder,ctx,unit,family,dev,models,opts):
+            if (folder/'batch_resume.pt').exists():
+                return G.restore_gpu(folder,ctx,unit,family,dev,models,opts)
+            if job['batch']=='B136':
+                history,updates,seconds=original_bridge(folder,ctx,unit,family,dev,models,opts)
+                return history,updates,8,0,None,seconds
+            return [],{p:0 for p in O.POLICIES},0,0,None,0.
+        ns['restore_or_bridge']=restore_or_bridge
+        code=code.replace('folder.mkdir(parents=True);','folder.mkdir(parents=True,exist_ok=True);')
+        if job['batch']=='B136':
+            old='history,updates,prior_seconds=bridge(folder,ctx,unit,family,dev,models,opts)'
+            assert code.count(old)==1
+            code=code.replace(old,'history,updates,epoch0,offset0,carried,elapsed0=restore_or_bridge(folder,ctx,unit,family,dev,models,opts)')
+            code=code.replace('for epoch in range(8,24):','for epoch in range(epoch0,24):').replace('prior_seconds+time.monotonic()-started','elapsed0+time.monotonic()-started')
+        else:
+            old="source_receipt=load(OUT/'started.json')['sources']"
+            assert code.count(old)==1
+            code=code.replace(old,old+';history,updates,epoch0,offset0,carried,elapsed0=restore_or_bridge(folder,ctx,unit,family,dev,models,opts)')
+            code=code.replace('for epoch in range(16):','for epoch in range(epoch0,16):').replace('time.monotonic()-started','elapsed0+time.monotonic()-started')
+        old='for start in range(0,len(order),16):'
+        assert code.count(old)==1
+        code=code.replace(old,"if carried is not None and epoch==epoch0:counts=carried['counts'];losses=carried['losses']\n        for start in range(offset0 if epoch==epoch0 else 0,len(order),16):")
+    marker="binary(folder/'batch_resume.pt',snapshot);progress("
     assert code.count(marker)==1
     code=code.replace(marker,"binary(folder/'batch_resume.pt',snapshot);resource_boundary();progress(")
     exec(compile(code,'<Elice frozen native math, checkpoint resource hook>','exec'),ns)
