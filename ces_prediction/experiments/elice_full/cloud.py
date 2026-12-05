@@ -36,13 +36,17 @@ def sources():
             assert O.sha(ROOT/rel)==h,'Source ancestor changed '+rel
             if rel in result:assert result[rel]==h
             result[rel]=h
-    for p in [Path(__file__),*[HERE.parent/n for n in ('PREREGISTRATION_B135_ADDENDUM11.md','PREREGISTRATION_B136_ADDENDUM5.md','PREREGISTRATION_B137_ADDENDUM5.md')]]:
+    for p in [*HERE.glob('*.py'),*[HERE.parent/n for n in ('PREREGISTRATION_B135_ADDENDUM11.md','PREREGISTRATION_B136_ADDENDUM5.md','PREREGISTRATION_B137_ADDENDUM5.md','PREREGISTRATION_B135_ADDENDUM12.md','PREREGISTRATION_B136_ADDENDUM6.md','PREREGISTRATION_B137_ADDENDUM6.md')]]:
         rel=p.relative_to(ROOT).as_posix();raw=p.read_bytes();old=subprocess.check_output(['git','show','HEAD:'+rel],cwd=ROOT)
         assert raw.replace(b'\r\n',b'\n')==old.replace(b'\r\n',b'\n');result[rel]=O.sha(p)
     return result
 
 
 def local_command(command,capture=False):
+    if command.startswith('tmux new-session '):
+        parts=shlex.split(command)
+        parts[-1]='exec nice -n 10 bash -c '+shlex.quote(parts[-1].replace('/elice_gpu/remote.py','/elice_full/packed_entry.py'))
+        command=shlex.join(parts)
     if capture:return subprocess.check_output(['bash','-lc',command],cwd=ROOT,text=True)
     return ORIGINAL_RUN(['bash','-lc',command],cwd=ROOT,check=True)
 

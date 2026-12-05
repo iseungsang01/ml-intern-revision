@@ -1,0 +1,3 @@
+# B137 Addendum6: prospectively qualified Elice GPU packing
+
+Apply B135_ADDENDUM12 and packed_entry.py after B136 independently audited server artifact completion. Preserve TRAIN cluster-OOF fast offset, matched reset heads, no own-temperature/CES feedback in either arm and fixed16epoch schedule. Same packing numeric/RNG/timing gate or original-path fallback; retain scalar eligible-TRAIN target/OOF subtraction equality before production. No new fit count, fold, batch, target or TEST selection. Entire preparation/OOF/training/evaluation/audit remains server-resident under unchanged shared-resource rules.
