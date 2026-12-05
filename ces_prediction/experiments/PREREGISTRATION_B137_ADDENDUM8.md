@@ -1,0 +1,3 @@
+# B137 Addendum8: immutable data caching
+
+Apply B135_ADDENDUM14 cache and real-discarded-state hash repair, preserving original TRAIN cluster-OOF offsets and matched reset/direct versus fast/residual design. No CES/temperature feedback in either arm, same16epochs/batch/order/TBPTT/AdamW/seeds and all four F-only evaluation/audits. Separate native processes retain individual RNG/state; original versus cached tensors/targets/indices exact on first batch, scalar OOF normalization check and unchanged discarded numeric/timing gate remain required. B136 independently audited artifact prerequisite; exclusive server-only execution, physical memory guards and private artifact commits unchanged. No new fit, fold, target selection or TEST scoring.
