@@ -1,0 +1,84 @@
+"""Build the compact paper view from audited aggregates; never fit or rescore."""
+from pathlib import Path
+import hashlib,json,math
+
+ROOT=Path(__file__).resolve().parents[1];HERE=Path(__file__).resolve().parent
+UNITS=('V1_r2_k0','V2_s1_k0','V3_q3','V4a')
+NAMES=dict(zip(UNITS,('V1','V2','V3','V4')))
+
+
+def digest(raw):return hashlib.sha256(raw).hexdigest()
+def load(p):return json.loads(p.read_text(encoding='utf8'))
+
+
+def audited(stem,check):
+    p=ROOT/'docs/paper'/f'{stem}.json';raw=p.read_bytes();a=load(ROOT/'docs/paper'/f'{check}.json')
+    assert a['all_pass'] and a['report_sha256'] in (digest(raw),digest(raw.replace(b'\r\n',b'\n'))),stem
+    return load(p),{'report':p.relative_to(ROOT).as_posix(),'audit':f'docs/paper/{check}.json','audited_sha256':a['report_sha256'],'checkout_CRLF_normalization_only':digest(raw)!=a['report_sha256']}
+
+
+def show(v):
+    point=v['MSE_change_percent'];lo,hi=v['ci95'];assert v['excludes_zero']==bool(lo>0 or hi<0)
+    return f"{point:+.2f}% [{lo:+.2f}, {hi:+.2f}]; "+('0 배제' if v['excludes_zero'] else '0 포함')
+
+
+def main():
+    t,ts=audited('b136_enhance','b136_checks');r,rs=audited('b147_rtstyle','b147_checks')
+    assert tuple(t['designs'])==tuple(r['designs'])==UNITS
+    e=es=None;epath=ROOT/'docs/paper/b144_epicl.json';apath=ROOT/'docs/paper/b144_checks.json'
+    if epath.exists() and apath.exists():
+        e,es=audited('b144_epicl','b144_checks');assert tuple(e['designs'])==UNITS
+    summary={'scope':'Zero current-shot CES, Ti main; four stored internal validation units; existing retained segments, no temperature feedback','designs':list(UNITS),'sources':[ts,rs]+([es] if es else []),'new_fit_prediction_scoring_or_bootstrap':False,'velocity_same_condition':'NOT RUN','EpICL_status':'AUDITED' if e else 'PENDING AUDIT','results':{},'latency':{}}
+    lines=['# Ti 무CES 추정: 현재 결과','',
+           '현재 방전의 CES 초기값과 후속 측정값을 입력하지 않는 조건이다. CES는 학습·채점용 보고값 F이며 독립 물리 참값이 아니다. 새 학습·채점·재표집 없이 검증된 집계 JSON에서 이 표를 생성했다.','',
+           '## 최소 모델 비교','',
+           '각 칸: MSE 변화율 점추정 [95% 방전 군집 구간], 0 포함 여부. 변화율 = 100 × (후보 MSE / 대조 MSE − 1). 음수는 후보 오차가 작다는 뜻이다. 열마다 비교 방향을 확인한다.','',
+           '| 검증 설계 | TCN / fast-only 부스팅 | RTCAKENN식 앙상블 / TCN | EpICL / TCN |','|---|---|---|---|']
+    for unit in UNITS:
+        base=t['results'][unit+'|ZERO|all'];rt=r['results'][unit+'|all']
+        assert math.isclose(base['metrics']['TCN_extended']['MSE_eV2'],rt['metrics']['TCN_extended']['MSE_eV2'],rel_tol=1e-12)
+        tc=base['contrasts']['TCN_extended_vs_fast_HGB'];rc=rt['contrasts']['RTstyle_ensemble10_vs_TCN_extended'];ec=None
+        if e:
+            ep=e['results'][unit+'|all'];key='b136|ZERO|TCN_extended'
+            assert math.isclose(base['metrics']['TCN_extended']['MSE_eV2'],ep['metrics'][key]['MSE_eV2'],rel_tol=1e-12)
+            ec=ep['EpICL_contrasts'][key]
+        summary['results'][unit]={'TCN_vs_HGB':tc,'RTstyle_vs_TCN':rc,'EpICL_vs_TCN':ec}
+        summary['latency'][unit]=r['single_query_CPU_latency'][unit]['B136_TCN']
+        lines.append(f"| {NAMES[unit]} | {show(tc)} | {show(rc)} | {show(ec) if ec else 'NOT READ'} |")
+    lines+=['','- TCN의 부스팅 대비 변화 점추정은 모든 설계에서 음수지만 일부 구간은 0을 포함한다. 설계 전체를 성공/실패로 이분하지 않는다.',
+            '- RTCAKENN식 적용판의 TCN 대비 변화 점추정은 모두 양수지만 모든 구간이 0을 포함한다. 이 적용판으로 교체할 개선 근거가 확인되지 않았다는 뜻이며, 원 RTCAKENN 논문의 정확도나 타당성을 반박하지 않는다.',
+            '- EpICL은 사전학습 small 모델·고정 TRAIN 문맥·단일 추정기 설정의 결과다. 원래 방법 전체의 성능 상한은 아니다. 이 표의 감사 상태: '+summary['EpICL_status']+'.',
+            '- 같은 센서 계열을 사용하지만 입력 표현·사전학습·학습 예산·앙상블 수가 다르다. 이 비교만으로 시간 기억의 순수 효과를 분리했다고 주장하지 않는다.','',
+            '## LSTM과 단순 기준의 확인','',
+            '각 칸은 같은 행의 RMSE 점추정 [95% 구간], 단위 eV이다. 구간은 저장된 MSE 구간에 제곱근을 적용한 것이며 새 재표집은 없다. 상대 차이의 판정은 위 표 및 원천 보고서를 따른다. 기존 LSTM 체크포인트도 함께 남겨 특정 모델이 모든 설계에서 최저 오차라고 오해하지 않게 한다.','',
+            '| 설계 | TCN | LSTM 추가학습 | 기존 LSTM 체크포인트 | fast-only 부스팅 | TRAIN 평균 |','|---|---:|---:|---:|---:|---:|']
+    for unit in UNITS:
+        m=t['results'][unit+'|ZERO|all']['metrics'];a=r['results'][unit+'|all']['metrics'];keys=('TCN_extended','LSTM_extended','LSTM_B134','fast_HGB','TRAIN_mean')
+        cells=[];summary['results'][unit]['stored_RMSE_eV']={}
+        for k in keys:
+            assert math.isclose(m[k]['MSE_eV2'],a[k]['MSE_eV2'],rel_tol=1e-12)
+            ci=[math.sqrt(v) for v in a[k]['MSE_ci95']]
+            summary['results'][unit]['stored_RMSE_eV'][k]={'point':m[k]['RMSE_eV'],'ci95':ci,'interval_transform':'sqrt of audited MSE interval'}
+            cells.append(f"{m[k]['RMSE_eV']:.1f} [{ci[0]:.1f}, {ci[1]:.1f}]")
+        lines.append('| '+NAMES[unit]+' | '+' | '.join(cells)+' |')
+    lines+=['','TCN은 현재 대표 후보이며 모든 설계에서 최저 오차인 모델로 확정하지 않는다. 체크포인트/설정 선택의 불확실성과 내부 VAL 재사용을 명시한다.','',
+            '## 처리 시간','',
+            '서버 CPU 한 스레드의 단일 질의 입력 정규화·포장 및 TCN 실행 시간이다. 센서 획득·전송과 PCS 운용은 포함하지 않는다. 중앙값/p99는 지연 분포이며 정확도 효과의 신뢰구간이 아니다.','',
+            '| 설계 | 중앙값 ms | p99 ms |','|---|---:|---:|']
+    for unit in UNITS:
+        z=summary['latency'][unit];lines.append(f"| {NAMES[unit]} | {z['p50_ms']:.3f} | {z['p99_ms']:.3f} |")
+    lines+=['','## 현재 주장의 경계','',
+            '- 네 설계의 전체 평가 행을 보고한다. 각 그림의 방전 하나로 해당 설계 전체를 판정하지 않는다.',
+            '- 기존 연속 구간의 시작부터 CES 없이 재생한 결과다. 큰 시간 공백의 상태 초기화가 있어 방전 전체 무중단 운용의 입증은 아직 아니다.',
+            '- 내부 VAL을 반복 사용한 탐색 결과이며, 손대지 않은 새 TEST나 실제 결측 위치의 알려지지 않은 물리 정답에 대한 검증은 아니다.',
+            '- Ti가 본문 표적이다. 같은 무CES 조건의 회전 예측은 NOT RUN이다. 과거 이력 입력 조건의 회전 결과를 이 조건의 실패로 옮겨 쓰지 않는다.',
+            '- 실패 원인은 아직 분리하지 않았다. CES 산포, 센서 범위 이동, 모델 편향을 근거 없이 하나의 원인으로 확정하지 않는다.','',
+            '## 그림과 원천','',
+            '- 그림: [네 설계의 예시](../data/.b146/tcn_zero_overview.png), [시작 구간 확대](../data/.b146/tcn_zero_detail.png). 로컬 ignored 데이터이며 원자료 관측 추적을 공개 저장소에 복사하지 않는다.',
+            '- 상세 출처를 확인할 때만 [SOURCES.md](SOURCES.md) 및 [summary.json](summary.json)을 연다. 기본 독서는 이 결과와 [README.md](README.md), [NEXT.md](NEXT.md)로 충분하다.','']
+    (HERE/'RESULTS.md').write_text('\n'.join(lines),encoding='utf8')
+    (HERE/'summary.json').write_text(json.dumps(summary,indent=2,ensure_ascii=False)+'\n',encoding='utf8')
+    print('Generated compact paper results; audited existing aggregates only')
+
+
+if __name__=='__main__':main()

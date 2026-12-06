@@ -1,15 +1,8 @@
-# docs/ 색인
+# 근거 자료와 과거 원고
 
-2026-11-21 정리 뒤의 상태다. 여기 있는 것은 모두 지금 줄기가 쓰거나, 지금 줄기의 코드가 읽는 것이다. 배선은 저장소 루트의 `README.md`에 있다.
+현재 논문 작업은 [paper/README.md](../paper/README.md)에서 시작한다. 이 트리 전체를 기본 문맥으로 읽지 않는다.
 
-| 위치 | 내용 |
-|---|---|
-| `paper/ppcf/` | 원고(`main_ppcf.tex`, `supp_ppcf.tex`와 PDF), 표와 수치 매크로(`make_tables_v2.py` → `gen_v2.tex`), 그림(`fig_v2.py` → `figv2_*`), 검사(`check_numbers_v2.py`). `earlier_line/`은 2026-11-19까지의 원고를 얼려 둔 것으로, 보충 자료의 자료 절(`make_supp_fragment.py`)이 거기서 온다. `fig_paper.py`는 보충 자료의 그림 둘(`fig_geometry`, `fig_rows`)과 포스터 그림을 만든다 |
-| `paper/b70_*` … `paper/b86_*` (`.md`, `.json`, `_checks.md`, `_lead_checks.md`) | 지금 줄기의 등록 배치 결과. 목록은 `HANDOVER.md` 6절 |
-| `paper/b27*` … `paper/b68*`, `paper/mast_*` | 이어받은 배치의 결과 파일. 지금 줄기의 코드나 발표 그림이 읽는다. 수치는 D1의 판독(`PROJECT_KNOWLEDGE.md` 4.48절, 4.50절)이 대체하므로 인용하지 않는다 |
-| `paper/file_rules.md`, `nbi_files.md`, `dataset_ledger.md` | 자료 사실: 10 ms 파일과 원시 자료의 관계, NBI 파일, D1의 행과 방전 수 |
-| `paper/prior_work_missing_ti.md`, `validation_methods.md` | 선행 연구 검토, 다른 논문의 검증 방식 |
-| `paper/review_loop/` | 2026-11-20의 비판 넷과 그 점검 코드, 독립 채점 기록(16–18차), 고정 채점 지시문 `GRADER_PROMPT.md` |
-| `presentation/` | 2026-11-19 판의 발표 덱·포스터와 그 빌더(`README.md` 참조) |
-| `reference/ces_accuracy_literature_2026-11-18.md` | CES 정확도에 관한 문헌 노트(`PAPER_DESIGN.md`가 가리킨다) |
-| `졸논 정리.pptx` | 발표 덱의 배경 틀(`presentation/build_deck_ppcf.py`가 읽는다) |
+- `paper/` 아래의 기존 결과 JSON·독립 감사·LaTeX/PDF는 출처 경로와 해시를 보존하기 위해 원래 위치에 유지한다. 기존 LaTeX는 최신 무CES Ti 범위로 전면 개정되지 않은 초안이다.
+- `reference/`는 문헌 근거이다. 특정 논문 확인 때만 해당 파일을 연다.
+- 현재 필요한 출처만 [paper/SOURCES.md](../paper/SOURCES.md)에서 찾는다.
+- 과거 대형 진입 문서와 연구 기록은 [보관 색인](../archive/research_history/README.md)에 있다.

@@ -1,0 +1,31 @@
+# Default text searches follow the current paper workspace. This is NOT gitignore.
+# Explicit file reads and rg --no-ignore remain available for provenance/reproduction.
+/archive/
+/data/
+/docs/
+/formal/
+/.agents/
+/.claude/
+/.kiro/
+/.idea/
+/hwp_*/
+/rendered_chapters/
+/build_chapters.py
+/format_tables.py
+/ces_prediction/*
+!/ces_prediction/check_records.py
+!/ces_prediction/experiments/
+/ces_prediction/experiments/*
+!/ces_prediction/experiments/README.md
+!/ces_prediction/experiments/b135_zero_ces/
+!/ces_prediction/experiments/b136_enhance/
+!/ces_prediction/experiments/b144_epicl/
+!/ces_prediction/experiments/b147_rtstyle/
+!/ces_prediction/experiments/b146_figures/
+!/ces_prediction/experiments/elice_epicl_import/
+!/ces_prediction/experiments/PREREGISTRATION_B135.md
+!/ces_prediction/experiments/PREREGISTRATION_B136.md
+!/ces_prediction/experiments/PREREGISTRATION_B144.md
+!/ces_prediction/experiments/PREREGISTRATION_B147.md
+/tests/
+# Tests are still run normally by pytest; search them explicitly when editing code.

@@ -1,0 +1,91 @@
+{
+  "origin_commit": "1007d70c3e11bbdfc2cd6a4133526ea0f08120a3",
+  "date": "2026-12-07",
+  "source": "exact committed git blobs; original working README separately preserved",
+  "files": [
+    {
+      "original_path": "README.md",
+      "archive_path": "archive/research_history/2026-12-07/README.md",
+      "sha256": "55f0fdbb238e352d74f8e5317d4d20498a233276c686c12e9b9e4c6eb2aa1088",
+      "bytes": 126819,
+      "lines": 573
+    },
+    {
+      "original_path": "HANDOVER.md",
+      "archive_path": "archive/research_history/2026-12-07/HANDOVER.md",
+      "sha256": "7bc927f851875992662bb5c6ef2c54b39acba88b02248f5ee2425a9a407784a1",
+      "bytes": 155830,
+      "lines": 559
+    },
+    {
+      "original_path": "PAPER_DESIGN.md",
+      "archive_path": "archive/research_history/2026-12-07/PAPER_DESIGN.md",
+      "sha256": "f3dce2e31b98b60f17866795f9a4e988f6b2ab2d65514402c0a79cca4b3bc4e3",
+      "bytes": 36233,
+      "lines": 222
+    },
+    {
+      "original_path": "PROJECT_KNOWLEDGE.md",
+      "archive_path": "archive/research_history/2026-12-07/PROJECT_KNOWLEDGE.md",
+      "sha256": "ae29e4617a48c0968a77e1d45d1b40f7ae670ed350f6810e1fba3ac5278315d4",
+      "bytes": 160088,
+      "lines": 1213
+    },
+    {
+      "original_path": "THESIS_RESULTS.md",
+      "archive_path": "archive/research_history/2026-12-07/THESIS_RESULTS.md",
+      "sha256": "6effd11fd1fbafc4a3d0a29951d0bd5c30a94858a1bf6339cb6d7ba464c7e65f",
+      "bytes": 159220,
+      "lines": 1088
+    },
+    {
+      "original_path": "AGENTS.md",
+      "archive_path": "archive/research_history/2026-12-07/AGENTS.md",
+      "sha256": "c8fd6cfca4865f9d3c7eabd530bebeeb9a16060063efa5f54f84f1397ed7ce79",
+      "bytes": 6454,
+      "lines": 54
+    },
+    {
+      "original_path": "CLAUDE.md",
+      "archive_path": "archive/research_history/2026-12-07/CLAUDE.md",
+      "sha256": "3e679cfacd258a3521916a495f83070526ff7ad7283f3bccfdcd87da7a8a19e6",
+      "bytes": 12857,
+      "lines": 169
+    },
+    {
+      "original_path": "ces_prediction/experiments/README.md",
+      "archive_path": "archive/research_history/2026-12-07/ces_prediction/experiments/README.md",
+      "sha256": "272b3b4601ee90525ac18445789973838e0b05ae20a9a4895ca66730c3f9816e",
+      "bytes": 89617,
+      "lines": 353
+    },
+    {
+      "original_path": "docs/paper/research_focus/SUMMARY.md",
+      "archive_path": "archive/research_history/2026-12-07/docs/paper/research_focus/SUMMARY.md",
+      "sha256": "de53cac12e53300dcc46f0a4d8db72fd1a2ce82ee12138d42791903d720b4fb4",
+      "bytes": 7039,
+      "lines": 69
+    },
+    {
+      "original_path": "docs/paper/research_focus/summary.json",
+      "archive_path": "archive/research_history/2026-12-07/docs/paper/research_focus/summary.json",
+      "sha256": "c9d769d8804a8f9bb80ec57083d610ff0c98d499fe2c10431fda771d135cb5ea",
+      "bytes": 4247,
+      "lines": 145
+    },
+    {
+      "original_path": "docs/paper/research_focus/build_focus.py",
+      "archive_path": "archive/research_history/2026-12-07/docs/paper/research_focus/build_focus.py",
+      "sha256": "cc4609279ec3dae9a131a5ece2ae59d3e9b8cc7268749c84b5ab830cd53e9222",
+      "bytes": 10225,
+      "lines": 85
+    },
+    {
+      "original_path": "docs/README.md",
+      "archive_path": "archive/research_history/2026-12-07/docs/README.md",
+      "sha256": "be018a3ff500a5ed3e05988ade969f5c81fe7338fcb694b8e76ff9edef5d9a7a",
+      "bytes": 1844,
+      "lines": 15
+    }
+  ]
+}

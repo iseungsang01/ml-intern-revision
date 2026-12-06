@@ -1,0 +1,3 @@
+# Exact historical git blobs: keep their bytes on Windows and Linux checkouts.
+# Original EOF blank lines are part of the snapshot; its full bytes are hash-checked.
+2026-12-07/** -text whitespace=-blank-at-eof
