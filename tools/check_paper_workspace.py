@@ -1,12 +1,23 @@
 """Check compact entrypoints, immutable archive bytes and audited paper sources."""
 from pathlib import Path
-import hashlib,importlib.util,json,subprocess
+import argparse,hashlib,importlib.util,json,shutil,subprocess
 
 ROOT=Path(__file__).resolve().parents[1]
 sha=lambda b:hashlib.sha256(b).hexdigest()
 
 
-def main():
+def searchable_files(backend):
+    if backend=='auto':backend='rg' if shutil.which('rg') else 'git'
+    if backend=='rg':return subprocess.check_output(['rg','--files'],cwd=ROOT,text=True).splitlines(),'rg'
+    # Git's wildmatch engine can validate .rgignore even on a server without rg.
+    # --exclude-* does not remove tracked files, so subtract their ignored set.
+    options=['--exclude-standard','--exclude-from=.rgignore']
+    all_files=subprocess.check_output(['git','ls-files','--cached','--others',*options],cwd=ROOT,text=True).splitlines()
+    ignored=set(subprocess.check_output(['git','ls-files','--cached','--ignored',*options],cwd=ROOT,text=True).splitlines())
+    return [p for p in all_files if p not in ignored],'git-wildmatch (.rgignore validation)'
+
+
+def main(backend='auto'):
     manifest=json.loads((ROOT/'archive/research_history/archive_manifest.json').read_text(encoding='utf8'))
     archived={}
     for item in manifest['files']:
@@ -24,7 +35,7 @@ def main():
     summary=json.loads((ROOT/'paper/summary.json').read_text(encoding='utf8'))
     assert summary['EpICL_status']=='AUDITED' and not summary['new_fit_prediction_scoring_or_bootstrap']
     assert set(summary['results'])==set(module.UNITS)
-    default=subprocess.check_output(['rg','--files'],cwd=ROOT,text=True).splitlines()
+    default,backend=searchable_files(backend)
     normalized=[s.replace('\\','/') for s in default]
     assert 'paper/RESULTS.md' in normalized and not any(s.startswith(('archive/','data/','docs/')) for s in normalized),'Default search exposes history'
     assert (ROOT/'ces_prediction/experiments/PREREGISTRATION_B147.md').is_file()
@@ -40,7 +51,9 @@ def main():
     old_default=['AGENTS.md','CLAUDE.md','README.md','HANDOVER.md','PAPER_DESIGN.md','PROJECT_KNOWLEDGE.md','ces_prediction/experiments/README.md']
     current=['AGENTS.md','CLAUDE.md','README.md','paper/README.md','paper/RESULTS.md','paper/NEXT.md']
     before=sum(archived[r]['bytes'] for r in old_default);after=sum((ROOT/r).stat().st_size for r in current)
-    print(json.dumps({'all_pass':True,'archive_snapshots_verified':len(archived),'audited_reports':3,'default_search_history_excluded':True,'old_required_document_bytes':before,'current_default_document_bytes':after,'document_byte_reduction_percent':100*(1-after/before),'note':'UTF-8 file bytes, not a tokenizer/context measurement; user unstaged README row included'}))
+    print(json.dumps({'all_pass':True,'archive_snapshots_verified':len(archived),'audited_reports':3,'default_search_history_excluded':True,'search_filter_backend':backend,'old_required_document_bytes':before,'current_default_document_bytes':after,'document_byte_reduction_percent':100*(1-after/before),'note':'UTF-8 file bytes, not a tokenizer/context measurement; user unstaged README row included if present'}))
 
 
-if __name__=='__main__':main()
+if __name__=='__main__':
+    parser=argparse.ArgumentParser();parser.add_argument('--search-backend',choices=('auto','rg','git'),default='auto')
+    main(parser.parse_args().search_backend)
