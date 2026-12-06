@@ -21,6 +21,8 @@
 
 장기 학습 B149는 `PREREGISTRATION_B149.md`와 `b149_neural/{common149,run149,verify149}.py`를 따른다(실험 루트 아래). TCN 일반·균형·현재 센서 보조·느린 센서 보조와 LSTM 상태 유지 일반·균형 경로를 네 설계에서 학습하고, 미리 정한 학습 경과 체크포인트를 모두 보고한다. B148 검증 실패 시 대기 큐도 중단한다.
 
+추가 B150은 `PREREGISTRATION_B150.md`, `b150_mixer/{common150,run150,verify150}.py`의 TSMixer형 학습이며, B151은 `PREREGISTRATION_B151.md`, `b151_fusion/{common151,run151,verify151}.py`의 TCN＋α 규칙/신경망 융합이다(실험 루트 아래). B149→B150→B151 순서로 서버에서 독립 대기·검증하며, all-CES는 현재 정답을 제외한 과거 CES 가용 조건이다. 집계 결과와 감사의 예정 경로는 SOURCES에 있다.
+
 ## 본문에 남길 내용
 
 - 문제: CES가 현재 방전에서 입력되지 않는 조건의 Ti 추정.
