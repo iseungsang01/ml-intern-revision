@@ -1,0 +1,81 @@
+{
+  "rows": [
+    {
+      "unit": "V1_r2_k0",
+      "family": "LSTM",
+      "packed": true,
+      "block": true,
+      "fit_complete": true,
+      "final_arm_parameters_identical": true
+    },
+    {
+      "unit": "V1_r2_k0",
+      "family": "TCN",
+      "packed": true,
+      "block": true,
+      "fit_complete": true,
+      "final_arm_parameters_identical": true
+    },
+    {
+      "unit": "V2_s1_k0",
+      "family": "LSTM",
+      "packed": true,
+      "block": true,
+      "fit_complete": true,
+      "final_arm_parameters_identical": true
+    },
+    {
+      "unit": "V2_s1_k0",
+      "family": "TCN",
+      "packed": true,
+      "block": true,
+      "fit_complete": true,
+      "final_arm_parameters_identical": true
+    },
+    {
+      "unit": "V3_q3",
+      "family": "LSTM",
+      "packed": false,
+      "block": false,
+      "fit_complete": true,
+      "final_arm_parameters_identical": false
+    },
+    {
+      "unit": "V3_q3",
+      "family": "TCN",
+      "packed": true,
+      "block": true,
+      "fit_complete": true,
+      "final_arm_parameters_identical": true
+    },
+    {
+      "unit": "V4a",
+      "family": "LSTM",
+      "packed": true,
+      "block": true,
+      "fit_complete": true,
+      "final_arm_parameters_identical": true
+    },
+    {
+      "unit": "V4a",
+      "family": "TCN",
+      "packed": true,
+      "block": true,
+      "fit_complete": false
+    }
+  ],
+  "packet_OOF_finite_rows": 150582,
+  "reason": "OOF array exists in execution globals, packed call queries function locals and receives None; cache normalizes both policy targets against TRAIN mean.",
+  "status": "INTEGRITY HOLD; NOT A VALID COMPLETED B137 COMPARISON",
+  "discovered_KST": "2026-12-06 18:32",
+  "B136": "Completed and independently audited; source docs/paper/b136_checks.json, private artifact commit e505e989 retrieved without refit.",
+  "cause": "gpu_packed.transform passes locals().get(offset), but run_enhance.trainer_source places the actual OOF offset in the execution namespace globals. The packed builder receives None and uses TRAIN target mean for both arms.",
+  "affected": "Packed B137 residual arms only; no validation score or paper claim from them. The completed original/unpacked V3 LSTM residual is a preserved candidate for independently registered reuse. Completed direct arms and OOF artifacts retained; unfinished V4 TCN checkpoint retained.",
+  "action": "Agent integrity hold, not an author stop instruction. Verified owned B137 parent/controller/native supervisor/worker stopped; B138 dependency queue stopped before EpICL inference. No running frozen source edited and no automatic scientific restart.",
+  "next_required": "Preregister repair and reuse policy. Test actual B137 direct and OOF-residual normalized target arrays against independent CPU equations with real offsets before optimization; use per-arm lineage/mask/count tests, not only generic B135-prefix equivalence. Refit only affected arms after audit; qualify retained artifacts before reuse. No completion ETA until repair path is qualified.",
+  "source_files": {
+    "ces_prediction/experiments/gpu_packed/packed.py": "2ec95ee0e0cca2fa5d63997f070300660ae76251c3e142e6af7898e1c73e6f9a",
+    "ces_prediction/experiments/b136_enhance/run_enhance.py": "f7ac6b688087e07c91071a899c40aecb3a394bf14165d446467a6807b2eda363",
+    "ces_prediction/experiments/elice_cache/cache.py": "40ac67d7e683d643db91d46575338878fce66114e6b619f9f45efdf7671cce3b"
+  }
+}
