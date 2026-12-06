@@ -1,0 +1,85 @@
+{
+  "all_pass": true,
+  "report_sha256": "bbbd11e6e94e417a674165ea1d23ab8d757dde20ad791fa832603ffa77b9adfb",
+  "units": {
+    "V1_r2_k0": {
+      "all_pass": true,
+      "full_VAL_numpy_max_normalized_differences": [
+        4.286408174181133e-06,
+        1.4249840038615957e-05,
+        6.52663400657616e-06,
+        5.172579429224555e-06,
+        7.869645108016243e-06,
+        5.3017880135008966e-06,
+        3.6127631575233465e-06,
+        6.8014526983795065e-06,
+        5.023079753030402e-06,
+        1.0608884353835446e-05
+      ],
+      "all_members_complete_before_readout": true,
+      "same_supports": true,
+      "TRAIN_calibration_cluster_exclusion": true,
+      "real_CES_inputs": 0
+    },
+    "V2_s1_k0": {
+      "all_pass": true,
+      "full_VAL_numpy_max_normalized_differences": [
+        4.614189045959449e-06,
+        6.12476315087207e-06,
+        4.513383927928771e-06,
+        9.862407448935073e-06,
+        9.967344636763187e-06,
+        3.5687243180593242e-06,
+        6.4250374656182885e-06,
+        7.151320676856976e-06,
+        2.9292784908818703e-06,
+        5.733446387046204e-06
+      ],
+      "all_members_complete_before_readout": true,
+      "same_supports": true,
+      "TRAIN_calibration_cluster_exclusion": true,
+      "real_CES_inputs": 0
+    },
+    "V3_q3": {
+      "all_pass": true,
+      "full_VAL_numpy_max_normalized_differences": [
+        9.377647162800429e-06,
+        7.502207831855401e-06,
+        5.5323348613356416e-06,
+        6.845457000470567e-06,
+        7.329882362405726e-06,
+        6.849570155509355e-06,
+        7.514773377348405e-06,
+        7.067221093559617e-06,
+        6.756753825776229e-06,
+        7.86354102011444e-06
+      ],
+      "all_members_complete_before_readout": true,
+      "same_supports": true,
+      "TRAIN_calibration_cluster_exclusion": true,
+      "real_CES_inputs": 0
+    },
+    "V4a": {
+      "all_pass": true,
+      "full_VAL_numpy_max_normalized_differences": [
+        2.6101621095619976e-06,
+        5.084517670894684e-06,
+        1.1223121376247036e-05,
+        2.9809169059813456e-06,
+        1.0576857812472085e-05,
+        1.5981972715906068e-05,
+        1.012076044215604e-05,
+        5.018792130329075e-06,
+        5.676868953363723e-06,
+        8.533374894703627e-06
+      ],
+      "all_members_complete_before_readout": true,
+      "same_supports": true,
+      "TRAIN_calibration_cluster_exclusion": true,
+      "real_CES_inputs": 0
+    }
+  },
+  "limits": [
+    "Optimization not independently rerun; NumPy equations independently replay all VAL predictions."
+  ]
+}
