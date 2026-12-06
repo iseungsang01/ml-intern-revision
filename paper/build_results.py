@@ -12,9 +12,9 @@ def load(p):return json.loads(p.read_text(encoding='utf8'))
 
 
 def audited(stem,check):
-    p=ROOT/'docs/paper'/f'{stem}.json';raw=p.read_bytes();a=load(ROOT/'docs/paper'/f'{check}.json')
+    p=HERE/'evidence'/f'{stem}.json';raw=p.read_bytes();a=load(HERE/'evidence'/f'{check}.json')
     assert a['all_pass'] and a['report_sha256'] in (digest(raw),digest(raw.replace(b'\r\n',b'\n'))),stem
-    return load(p),{'report':p.relative_to(ROOT).as_posix(),'audit':f'docs/paper/{check}.json','audited_sha256':a['report_sha256'],'checkout_CRLF_normalization_only':digest(raw)!=a['report_sha256']}
+    return load(p),{'report':p.relative_to(ROOT).as_posix(),'audit':f'paper/evidence/{check}.json','audited_sha256':a['report_sha256'],'checkout_CRLF_normalization_only':digest(raw)!=a['report_sha256']}
 
 
 def show(v):
@@ -25,7 +25,7 @@ def show(v):
 def main():
     t,ts=audited('b136_enhance','b136_checks');r,rs=audited('b147_rtstyle','b147_checks')
     assert tuple(t['designs'])==tuple(r['designs'])==UNITS
-    e=es=None;epath=ROOT/'docs/paper/b144_epicl.json';apath=ROOT/'docs/paper/b144_checks.json'
+    e=es=None;epath=HERE/'evidence/b144_epicl.json';apath=HERE/'evidence/b144_checks.json'
     if epath.exists() and apath.exists():
         e,es=audited('b144_epicl','b144_checks');assert tuple(e['designs'])==UNITS
     summary={'scope':'Zero current-shot CES, Ti main; four stored internal validation units; existing retained segments, no temperature feedback','designs':list(UNITS),'sources':[ts,rs]+([es] if es else []),'new_fit_prediction_scoring_or_bootstrap':False,'velocity_same_condition':'NOT RUN','EpICL_status':'AUDITED' if e else 'PENDING AUDIT','results':{},'latency':{}}

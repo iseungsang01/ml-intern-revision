@@ -4,6 +4,11 @@
 /data/
 /docs/
 /formal/
+/paper/evidence/
+/paper/references/
+/paper/data/
+/paper/admin/
+/paper/summary.json
 /.agents/
 /.claude/
 /.kiro/

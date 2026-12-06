@@ -11,6 +11,6 @@
 - 회전의 같은 무CES 조건 평가는 미실행이다. 실패로 서술하지 않는다.
 - CES 산포와 모델의 지속적 편향 원인은 분리 확인 전까지 확정하지 않는다.
 
-자료 처리 사실이 필요하면 `docs/paper/dataset_ledger.md`, `file_rules.md`와 해당 등록만 연다. 문헌 원문 보유 상태는 `docs/reference/nnces_source.md` 및 로컬 문헌 색인을 먼저 확인한다.
+자료 처리 사실이 필요하면 `paper/data/dataset_ledger.md`, `file_rules.md`와 해당 등록만 연다. 문헌 원문 보유 상태는 `paper/references/nnces_source.md` 및 로컬 문헌 색인을 먼저 확인한다.
 
 전체 과거 수치·배치별 판정·발견 이력은 `archive/research_history/2026-12-07/PROJECT_KNOWLEDGE.md`에 원문과 해시를 보존했다. 이전 줄기 수치를 현재 과제의 근거로 자동 전용하지 않는다.

@@ -17,7 +17,7 @@
 
 ## 원래 위치에서 보관하는 의존성
 
-`ces_prediction/experiments/`의 기존 코드·변경 불가 사전등록, `docs/paper/`의 결과 JSON·감사·과거 원고, `docs/reference/`의 문헌 근거는 원래 경로를 유지한다. 실행 코드의 상대 import와 출처 해시를 보존하기 위해서다. 이 파일들도 기본 독서 대상에서는 제외하며, 필요한 원천은 [paper/SOURCES.md](../../paper/SOURCES.md)에서만 찾아간다.
+현재 결과에 묶인 코드·등록은 원래 경로를 유지한다. 그 밖의 비활성 코드와 이전 docs 트리는 실제로 `archive/` 아래로 옮겼다. 현재 결과·문헌·자료 정의는 `paper/`에 있다. 새 경로는 [paper/SOURCES.md](../../paper/SOURCES.md)와 [이동 manifest](../layout_manifest.json)에서 확인한다. 원문 안의 옛 상대 경로는 당시 저장소 루트 기준이며 지금의 기본 실행 경로가 아니다.
 
 루트 `.rgignore`는 일반 `rg` 탐색에서 보관 자료를 제외한다. Git에는 그대로 남고, 필요하면 `rg --no-ignore`와 명시 경로로 확인할 수 있다. 별도 언급이 없는 과거 상태·실험 계획은 현재 지시가 아니다.
 

@@ -39,3 +39,6 @@ docs/presentation/.preview_*.pptx
 # packaging / build artifacts
 *.egg-info/
 formal/**/.lake/
+**/.lake/
+# Private drafts, render outputs and local helper scripts physically archived.
+archive/local_work/

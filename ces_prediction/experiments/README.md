@@ -4,9 +4,9 @@
 
 | 내용 | 구현·등록 | 결과·감사 |
 |---|---|---|
-| 무CES TCN/LSTM·fast-only 부스팅 | `b135_zero_ces/`, `b136_enhance/`, 해당 PREREGISTRATION | `docs/paper/b136_enhance.json`, `b136_checks.json` |
-| RTCAKENN식 적용판 | `b147_rtstyle/`, `PREREGISTRATION_B147.md` | `docs/paper/b147_rtstyle.json`, `b147_checks.json` |
-| EpICL | `b144_epicl/`, `elice_epicl_import/`, 해당 등록·부록 | `docs/paper/b144_epicl.json`, `b144_checks.json` |
+| 무CES TCN/LSTM·fast-only 부스팅 | `b135_zero_ces/`, `b136_enhance/`, 해당 PREREGISTRATION | `paper/evidence/b136_enhance.json`, `b136_checks.json` |
+| RTCAKENN식 적용판 | `b147_rtstyle/`, `PREREGISTRATION_B147.md` | `paper/evidence/b147_rtstyle.json`, `b147_checks.json` |
+| EpICL | `b144_epicl/`, `elice_epicl_import/`, 해당 등록·부록 | `paper/evidence/b144_epicl.json`, `b144_checks.json` |
 | 저장된 시나리오 그림 | `b146_figures/`, 해당 등록 | 로컬 `data/.b146/` |
 
 위 비교는 모두 완료·독립 감사됐다. 원래 코드·등록·결과 경로는 해시와 상대 import를 보존하기 위해 유지한다. 공통 지원 코드가 필요하면 import 또는 원천 기록을 따라 해당 파일만 연다. 기타 배치를 자동 재개하지 않는다.

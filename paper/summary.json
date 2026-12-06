@@ -8,20 +8,20 @@
   ],
   "sources": [
     {
-      "report": "docs/paper/b136_enhance.json",
-      "audit": "docs/paper/b136_checks.json",
+      "report": "paper/evidence/b136_enhance.json",
+      "audit": "paper/evidence/b136_checks.json",
       "audited_sha256": "929572c342a869d407e66b9e41f0a8de3bd1c65d762f42f70f4b69a4c2833ee9",
       "checkout_CRLF_normalization_only": true
     },
     {
-      "report": "docs/paper/b147_rtstyle.json",
-      "audit": "docs/paper/b147_checks.json",
+      "report": "paper/evidence/b147_rtstyle.json",
+      "audit": "paper/evidence/b147_checks.json",
       "audited_sha256": "bbbd11e6e94e417a674165ea1d23ab8d757dde20ad791fa832603ffa77b9adfb",
       "checkout_CRLF_normalization_only": true
     },
     {
-      "report": "docs/paper/b144_epicl.json",
-      "audit": "docs/paper/b144_checks.json",
+      "report": "paper/evidence/b144_epicl.json",
+      "audit": "paper/evidence/b144_checks.json",
       "audited_sha256": "729304bfcc5edeed5d9fe94bef3ee2b658b3ed1c50e53a472574707d283a3660",
       "checkout_CRLF_normalization_only": true
     }

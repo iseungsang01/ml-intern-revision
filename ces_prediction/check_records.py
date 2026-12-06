@@ -24,7 +24,24 @@ from pathlib import Path
 
 sys.stdout = io.TextIOWrapper(sys.stdout.buffer, encoding="utf-8")
 ROOT = Path(__file__).resolve().parents[1]
-RECORDS = ("PROJECT_KNOWLEDGE.md", "PAPER_DESIGN.md")
+LAYOUT = json.loads((ROOT / "archive/layout_manifest.json").read_text(encoding="utf-8"))
+MOVED = {item["old"]: item["new"] for item in LAYOUT["files"]}
+
+
+def source_path(rel):
+    """Read the same evidence after the author's physical folder migration."""
+    if rel in MOVED:
+        return ROOT / MOVED[rel]
+    p = ROOT / rel
+    if p.exists():
+        return p
+    for op in sorted(LAYOUT["operations"], key=lambda v: -len(v["old"])):
+        if op["kind"] == "directory" and rel.startswith(op["old"] + "/"):
+            return ROOT / (op["new"] + rel[len(op["old"]):])
+    return p
+
+
+RECORDS = ("paper/admin/PROJECT_KNOWLEDGE.md", "paper/admin/PAPER_DESIGN.md")
 SOURCES = (
     "paper/RESULTS.md",
     "docs/paper/research_focus/SUMMARY.md",
@@ -155,19 +172,19 @@ def found(t, h, habs):
 
 
 def main():
-    t1 = [(ROOT / p).read_text(encoding="utf-8") for p in SOURCES]
-    fm = json.loads((ROOT / "docs/paper/ppcf/fig_missing.json").read_text(encoding="utf-8"))
+    t1 = [source_path(p).read_text(encoding="utf-8") for p in SOURCES]
+    fm = json.loads(source_path("docs/paper/ppcf/fig_missing.json").read_text(encoding="utf-8"))
     extra = [f"{fm['n_rows']:,}"]
     for k in ("CES_TI", "CES_VT"):
         extra += ["%.1f" % fm[k][q] for q in ("missing_pct", "held_pct_of_grid", "independent_pct", "held_pct_of_observed")]
         extra += ["%.1f" % (100 * fm[k]["gap_le_50ms_share"]), f"{fm[k]['n_gaps']:,}"]
-    kl = json.loads((ROOT / "docs/paper/ppcf/kstar_level.json").read_text(encoding="utf-8"))
+    kl = json.loads(source_path("docs/paper/ppcf/kstar_level.json").read_text(encoding="utf-8"))
     extra += ["%.0f" % kl["median_of_medians_eV"], "%.0f" % kl["p10_eV"], f"{kl['p90_eV']:,.0f}", str(kl["n_discharges"])]
-    kr = json.loads((ROOT / "docs/paper/ppcf/kstar_regime.json").read_text(encoding="utf-8"))
+    kr = json.loads(source_path("docs/paper/ppcf/kstar_regime.json").read_text(encoding="utf-8"))
     for k in ("T_i", "V_rot"):
         extra += ["%+.3f" % v for v in [kr[k]["median"], *kr[k]["ci95"]]] + [str(kr[k]["n_discharges"])]
     h1, a1 = have(t1 + [" ".join(extra)])
-    h2, a2 = have([(ROOT / "THESIS_RESULTS.md").read_text(encoding="utf-8"),
+    h2, a2 = have([source_path("THESIS_RESULTS.md").read_text(encoding="utf-8"),
                    (ROOT / "ces_prediction/experiments/README.md").read_text(encoding="utf-8")])
     bad = 0
     for rec in RECORDS:
