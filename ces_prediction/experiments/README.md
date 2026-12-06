@@ -15,4 +15,6 @@
 
 B148: `PREREGISTRATION_B148.md`, `b148_targeted/common148.py`, `run148.py`, `verify148.py`. 기존 TCN을 고정한 TRAIN 전용 출력 보정·느린 센서 상태·군집 균형과 ridge 시간/센서 정보 대조. 등록 커밋 뒤 Elice에서 실행한다. 결과는 검증 후 `paper/evidence/b148_targeted.json`, `b148_checks.json`, `paper/b148_targeted.md`에 생성한다. 현재 수치에 대한 완료·감사 판정은 새 결과의 검증 기록을 따른다.
 
+B149: `PREREGISTRATION_B149.md`, `b149_neural/common149.py`, `run149.py`, `verify149.py`. 저자 요청 장기 TCN/LSTM 여섯 학습 경로, 네 설계, 고정 학습 경과 체크포인트. B148 검증 완료 뒤 Elice에서 실행하며 결과는 `paper/evidence/b149_neural.json`, `b149_checks.json`, `paper/b149_neural.md`로 생성한다. 로컬 학습이나 과거 중단 배치 재개는 하지 않는다.
+
 전체 옛 배선과 배치 상태 목록은 `archive/research_history/2026-12-07/ces_prediction/experiments/README.md`에 보관했다. 이 문서의 경로는 저장소 루트 기준이다.

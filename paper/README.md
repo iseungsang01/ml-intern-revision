@@ -19,6 +19,8 @@
 
 후속 B148은 `ces_prediction/experiments/PREREGISTRATION_B148.md`와 `b148_targeted/{common148,run148,verify148}.py`를 따른다. 기존 TCN을 고정한 출력 보정·느린 센서 상태·군집 균형 보정 및 같은 ridge 계열의 시간/센서 제거 대조다. 실행 후의 집계·독립 감사·생성 결과 경로는 [SOURCES.md](SOURCES.md)에 등록했다. 실행 상태와 완료된 논문 결과를 혼동하지 않는다.
 
+장기 학습 B149는 `PREREGISTRATION_B149.md`와 `b149_neural/{common149,run149,verify149}.py`를 따른다(실험 루트 아래). TCN 일반·균형·현재 센서 보조·느린 센서 보조와 LSTM 상태 유지 일반·균형 경로를 네 설계에서 학습하고, 미리 정한 학습 경과 체크포인트를 모두 보고한다. B148 검증 실패 시 대기 큐도 중단한다.
+
 ## 본문에 남길 내용
 
 - 문제: CES가 현재 방전에서 입력되지 않는 조건의 Ti 추정.
