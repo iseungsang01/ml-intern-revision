@@ -10,6 +10,7 @@
 | 자료 처리 | `paper/data/dataset_ledger.md`, `file_rules.md` | 원래 처리 계약 및 각 등록의 명시 CES 환경 |
 | 현재 문헌 비교 | `paper/references/realtime_ion_comparison_20261206.md` | 원문 및 로컬 문헌 색인 |
 | 논문 프레이밍·실패 분석 설계 | `paper/references/framing_review_20261207.md` | RTCAKENN 및 AI 논문 원문 확인, 독립 에이전트 검토; 새 과학 실행 없음 |
+| 무CES 표적 보정·정보 제거 대조 B148 | 실행 후 `paper/evidence/b148_targeted.json`, `b148_checks.json`, `paper/b148_targeted.md` | `PREREGISTRATION_B148.md`, `b148_targeted/common148.py`, `run148.py`, `verify148.py` (실험 루트 아래); 기존 TCN 고정·서버 GPU 실행 |
 | NN-CES 원문 | `paper/references/nnces_source.md` 및 `.json` | 로컬 `data/literature/Lee2026NeuralNetworkbased.pdf` |
 | 시나리오 그림 | 로컬 `data/current/figures/manifest.json`, `tcn_zero_overview.png`, `tcn_zero_detail.png` | `ces_prediction/experiments/b146_figures/plot.py` |
 

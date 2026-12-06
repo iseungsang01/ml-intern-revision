@@ -17,6 +17,8 @@
 
 영문 원고는 `py paper/build_manuscript.py`로 생성한다. `manuscript.template.md`가 문장·구조 원본이며, 생성된 `manuscript.md`와 `manuscript_provenance.json`은 감사된 보고서의 수치·해시를 따른다. 생성기는 새 학습·추론·채점·재표집을 하지 않는다. 로컬 그림은 ignored data를 참조하며 원자료 관측을 Git에 복사하지 않는다. 저자·소속·연구비 등 투고 메타데이터는 확인 후 추가한다.
 
+후속 B148은 `ces_prediction/experiments/PREREGISTRATION_B148.md`와 `b148_targeted/{common148,run148,verify148}.py`를 따른다. 기존 TCN을 고정한 출력 보정·느린 센서 상태·군집 균형 보정 및 같은 ridge 계열의 시간/센서 제거 대조다. 실행 후의 집계·독립 감사·생성 결과 경로는 [SOURCES.md](SOURCES.md)에 등록했다. 실행 상태와 완료된 논문 결과를 혼동하지 않는다.
+
 ## 본문에 남길 내용
 
 - 문제: CES가 현재 방전에서 입력되지 않는 조건의 Ti 추정.

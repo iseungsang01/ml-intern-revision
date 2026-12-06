@@ -11,4 +11,8 @@
 
 위 비교는 모두 완료·독립 감사됐다. 원래 코드·등록·결과 경로는 해시와 상대 import를 보존하기 위해 유지한다. 공통 지원 코드가 필요하면 import 또는 원천 기록을 따라 해당 파일만 연다. 기타 배치를 자동 재개하지 않는다.
 
+## 저자 요청 후속 실행
+
+B148: `PREREGISTRATION_B148.md`, `b148_targeted/common148.py`, `run148.py`, `verify148.py`. 기존 TCN을 고정한 TRAIN 전용 출력 보정·느린 센서 상태·군집 균형과 ridge 시간/센서 정보 대조. 등록 커밋 뒤 Elice에서 실행한다. 결과는 검증 후 `paper/evidence/b148_targeted.json`, `b148_checks.json`, `paper/b148_targeted.md`에 생성한다. 현재 수치에 대한 완료·감사 판정은 새 결과의 검증 기록을 따른다.
+
 전체 옛 배선과 배치 상태 목록은 `archive/research_history/2026-12-07/ces_prediction/experiments/README.md`에 보관했다. 이 문서의 경로는 저장소 루트 기준이다.
