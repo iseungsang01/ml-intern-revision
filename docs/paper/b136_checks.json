@@ -1,0 +1,8 @@
+{
+  "all_pass": true,
+  "report_sha256": "929572c342a869d407e66b9e41f0a8de3bd1c65d762f42f70f4b69a4c2833ee9",
+  "independent_intervals": 288,
+  "limits": [
+    "Optimization not independently rerun; neural prefix/slot checks, not independent full-network equations."
+  ]
+}
