@@ -42,3 +42,10 @@ formal/**/.lake/
 **/.lake/
 # Private drafts, render outputs and local helper scripts physically archived.
 archive/local_work/
+
+# Local editor/agent state and disposable test cache are not research inputs.
+/.idea/
+/.kiro/
+/.claude/
+/.agents/
+/.pytest_cache/

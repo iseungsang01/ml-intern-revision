@@ -74,7 +74,7 @@ def main():
             '- Ti가 본문 표적이다. 같은 무CES 조건의 회전 예측은 NOT RUN이다. 과거 이력 입력 조건의 회전 결과를 이 조건의 실패로 옮겨 쓰지 않는다.',
             '- 실패 원인은 아직 분리하지 않았다. CES 산포, 센서 범위 이동, 모델 편향을 근거 없이 하나의 원인으로 확정하지 않는다.','',
             '## 그림과 원천','',
-            '- 그림: [네 설계의 예시](../data/.b146/tcn_zero_overview.png), [시작 구간 확대](../data/.b146/tcn_zero_detail.png). 로컬 ignored 데이터이며 원자료 관측 추적을 공개 저장소에 복사하지 않는다.',
+            '- 그림: [네 설계의 예시](../data/current/figures/tcn_zero_overview.png), [시작 구간 확대](../data/current/figures/tcn_zero_detail.png). 로컬 ignored 데이터이며 원자료 관측 추적을 공개 저장소에 복사하지 않는다.',
             '- 상세 출처를 확인할 때만 [SOURCES.md](SOURCES.md) 및 [summary.json](summary.json)을 연다. 기본 독서는 이 결과와 [README.md](README.md), [NEXT.md](NEXT.md)로 충분하다.','']
     (HERE/'RESULTS.md').write_text('\n'.join(lines),encoding='utf8')
     (HERE/'summary.json').write_text(json.dumps(summary,indent=2,ensure_ascii=False)+'\n',encoding='utf8')

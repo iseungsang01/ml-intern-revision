@@ -52,5 +52,5 @@ TCN은 현재 대표 후보이며 모든 설계에서 최저 오차인 모델로
 
 ## 그림과 원천
 
-- 그림: [네 설계의 예시](../data/.b146/tcn_zero_overview.png), [시작 구간 확대](../data/.b146/tcn_zero_detail.png). 로컬 ignored 데이터이며 원자료 관측 추적을 공개 저장소에 복사하지 않는다.
+- 그림: [네 설계의 예시](../data/current/figures/tcn_zero_overview.png), [시작 구간 확대](../data/current/figures/tcn_zero_detail.png). 로컬 ignored 데이터이며 원자료 관측 추적을 공개 저장소에 복사하지 않는다.
 - 상세 출처를 확인할 때만 [SOURCES.md](SOURCES.md) 및 [summary.json](summary.json)을 연다. 기본 독서는 이 결과와 [README.md](README.md), [NEXT.md](NEXT.md)로 충분하다.

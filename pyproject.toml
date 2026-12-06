@@ -30,3 +30,4 @@ include = ["ces_prediction*"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
+cache_dir = "data/maintenance/test_cache"

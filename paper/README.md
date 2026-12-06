@@ -9,6 +9,7 @@
 | 결과 확인 | [RESULTS.md](RESULTS.md) | 완료된 정확도·구간·처리 시간, 예시 그림 |
 | 다음 작업 | [NEXT.md](NEXT.md) | 논문 완성에 필요한 최소 확인 |
 | 방법 작성 시 | [METHODS.md](METHODS.md) | 입력·표적·모델·검증·서술 계약 |
+| 데이터 위치 확인 시 | [DATA.md](DATA.md) | 실제 로컬 폴더 구조와 옛 경로 호환 실행 |
 
 출처나 재현을 확인할 때만 [SOURCES.md](SOURCES.md)를 열고 필요한 파일 한두 개를 따라간다. 결과 문서는 `py paper/build_results.py`로 검증된 집계 JSON에서 생성한다.
 

@@ -12,6 +12,7 @@
 | `AGENTS.md`, `CLAUDE.md` | 짧은 현재 작업 지침 |
 | `paper/admin/` | 현재 상태·연구 계약·인수인계 |
 | `paper/evidence/`, `paper/references/`, `paper/data/` | 현재 결과·감사, 문헌, 자료 정의 |
+| `data/` | [로컬 데이터 구조·이전 경로 호환](paper/DATA.md): 원자료·현재 자료·과거 실험·문헌·분할·관리·전송 |
 | `ces_prediction/`, `tests/`, `tools/` | 현재 의존 코드·등록·검사 도구 |
 | `archive/` | 옛 원고·발표·연구 도구·분리한 실험·작업 산출물 |
 

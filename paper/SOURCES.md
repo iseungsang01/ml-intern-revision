@@ -10,8 +10,10 @@
 | 자료 처리 | `paper/data/dataset_ledger.md`, `file_rules.md` | 원래 처리 계약 및 각 등록의 명시 CES 환경 |
 | 현재 문헌 비교 | `paper/references/realtime_ion_comparison_20261206.md` | 원문 및 로컬 문헌 색인 |
 | NN-CES 원문 | `paper/references/nnces_source.md` 및 `.json` | 로컬 `data/literature/Lee2026NeuralNetworkbased.pdf` |
-| 시나리오 그림 | 로컬 `data/.b146/manifest.json`, `tcn_zero_overview.png`, `tcn_zero_detail.png` | `ces_prediction/experiments/b146_figures/plot.py` |
+| 시나리오 그림 | 로컬 `data/current/figures/manifest.json`, `tcn_zero_overview.png`, `tcn_zero_detail.png` | `ces_prediction/experiments/b146_figures/plot.py` |
 
 원천 경로와 해시는 `summary.json`에 생성한다. 현재 결과·감사는 `paper/evidence/`, 문헌 근거는 `paper/references/`, 자료 정의는 `paper/data/`에 실제로 이동했다. 현재 결과에 묶인 고정 코드·등록 경로는 유지했다. 비활성 코드·등록·이전 문서는 `archive/`로 옮겼고 바뀐 경로는 `archive/layout_manifest.json`에 있다. 과거 전체 실행은 기록된 정리 직전 커밋과 원자료로 재현한다.
 
 이전 거대한 README·인수인계·연구 기록·이전 정리 문서는 [보관 색인](../archive/research_history/README.md)으로 이동했다. 현재 과제의 근거와 옛 과제를 혼합하지 않는다.
+
+로컬 원자료·체크포인트·이전 data 경로는 [DATA.md](DATA.md)와 ignored `data/layout_manifest.json`에서 확인한다. 서버 자료가 모두 로컬에 있다는 뜻은 아니다.
