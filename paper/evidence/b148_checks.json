@@ -1,0 +1,43 @@
+{
+  "all_pass": true,
+  "report_sha256": "d1269b86afc27aa9313c7499fa71a2543b701d9e75fc5b692dfd12a2a3eb51ba",
+  "units": {
+    "V1_r2_k0": {
+      "all_pass": true,
+      "independent_numpy_solve_and_full_VAL_corrections": true,
+      "TRAIN_selected": "TCN_offset",
+      "same_scoring_support": true,
+      "current_shot_CES_inputs": 0,
+      "TRAIN_rows": 150582
+    },
+    "V2_s1_k0": {
+      "all_pass": true,
+      "independent_numpy_solve_and_full_VAL_corrections": true,
+      "TRAIN_selected": "TCN_offset",
+      "same_scoring_support": true,
+      "current_shot_CES_inputs": 0,
+      "TRAIN_rows": 140602
+    },
+    "V3_q3": {
+      "all_pass": true,
+      "independent_numpy_solve_and_full_VAL_corrections": true,
+      "TRAIN_selected": "TCN_slow",
+      "same_scoring_support": true,
+      "current_shot_CES_inputs": 0,
+      "TRAIN_rows": 125635
+    },
+    "V4a": {
+      "all_pass": true,
+      "independent_numpy_solve_and_full_VAL_corrections": true,
+      "TRAIN_selected": "TCN_current",
+      "same_scoring_support": true,
+      "current_shot_CES_inputs": 0,
+      "TRAIN_rows": 136667
+    }
+  },
+  "independently_verified_contrasts": 552,
+  "limits": [
+    "Frozen TCN full equations/optimization not independently reimplemented.",
+    "Conditional correction calibration reused a backbone learned on all outer TRAIN."
+  ]
+}
