@@ -9,6 +9,7 @@
 | EpICL | `paper/evidence/b144_epicl.json`, `b144_checks.json` | `ces_prediction/experiments/b144_epicl/`, `elice_epicl_import/`, 해당 등록·부록 |
 | 자료 처리 | `paper/data/dataset_ledger.md`, `file_rules.md` | 원래 처리 계약 및 각 등록의 명시 CES 환경 |
 | 현재 문헌 비교 | `paper/references/realtime_ion_comparison_20261206.md` | 원문 및 로컬 문헌 색인 |
+| 논문 프레이밍·실패 분석 설계 | `paper/references/framing_review_20261207.md` | RTCAKENN 및 AI 논문 원문 확인, 독립 에이전트 검토; 새 과학 실행 없음 |
 | NN-CES 원문 | `paper/references/nnces_source.md` 및 `.json` | 로컬 `data/literature/Lee2026NeuralNetworkbased.pdf` |
 | 시나리오 그림 | 로컬 `data/current/figures/manifest.json`, `tcn_zero_overview.png`, `tcn_zero_detail.png` | `ces_prediction/experiments/b146_figures/plot.py` |
 
