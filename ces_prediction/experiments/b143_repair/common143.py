@@ -1,4 +1,4 @@
-"""Source-bound real B137 artifacts and explicit loss-target contract."""
+"""Source-bound real B137 artifacts; unique module avoids legacy common imports."""
 from pathlib import Path
 import sys,os,subprocess,hashlib,json
 HERE=Path(__file__).resolve().parent;ROOT=HERE.parents[2]
@@ -16,7 +16,7 @@ def sources():
     job=ROOT.parent/'jobs/compact1_B137_V1_r2_k0_LSTM/execution.json'
     result.update(O.load(job)['execution_sources'])
     for rel,h in result.items():assert O.sha(ROOT/rel)==h,rel
-    for p in [*HERE.glob('*.py'),HERE.parent/'PREREGISTRATION_B143.md']:
+    for p in [*HERE.glob('*.py'),HERE.parent/'PREREGISTRATION_B143.md',HERE.parent/'PREREGISTRATION_B143_ADDENDUM1.md']:
         rel=p.relative_to(ROOT).as_posix();raw=p.read_bytes();head=subprocess.check_output(['git','show','HEAD:'+rel],cwd=ROOT)
         assert raw.replace(b'\r\n',b'\n')==head.replace(b'\r\n',b'\n');result[rel]=O.sha(p)
     return result

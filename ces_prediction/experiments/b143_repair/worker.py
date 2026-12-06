@@ -1,7 +1,7 @@
 """Single repaired component; actual OOF targets checked before GPU updates."""
 import os
 for k in ('OMP_NUM_THREADS','MKL_NUM_THREADS','OPENBLAS_NUM_THREADS'):os.environ[k]='1'
-import common as C
+import common143 as C
 from pathlib import Path
 import argparse,types,copy,time,math,traceback
 O=C.O;np=C.np;torch=C.torch

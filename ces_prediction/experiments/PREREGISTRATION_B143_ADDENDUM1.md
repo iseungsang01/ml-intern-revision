@@ -1,0 +1,3 @@
+# B143 Addendum1: unique import name before any qualification or fit
+
+Initial source-import preflight stopped before optimizer qualification/production because the new generic common module name shadowed the frozen b73 common module. Preserve the failure in the operator log. Rename only the new adapter module common.py -> common143.py, update its two imports, retain all scientific controls and rerun source/import/tests before launch. README's B143 directory description now uses common143. No B143 started receipt, optimizer step or model existed at this preflight failure. Include this addendum in source receipts; no old frozen source change.
