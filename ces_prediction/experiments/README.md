@@ -18,6 +18,8 @@ Start at `docs/paper/README.md`, `RESULTS.md`, `NEXT.md`. Open this index only f
 | Ensemble numeric precision | `b152_precision/readout.py`, `PREREGISTRATION_B152_A3_PRECISION.md` | same B152 audit |
 | Sensor/feedback/delay controls | `b153_sensor_feedback/` | b153_sensor_feedback |
 | Frozen V1-V4 TCN ensemble | `b154_cross_design/` | b154_cross_design |
+| Fresh common chronological evaluation | `b155_validation/`, `PREREGISTRATION_B155.md` | b155_validation |
+| Matched TCN past-sensor removal | `b156_current_tcn/{models156,run156,verify156}.py`, `PREREGISTRATION_B156.md`, `tests/test_b156_design.py` | b156_current_tcn |
 
 Each batch follows `PREREGISTRATION_B{number}.md`. B148-B153 directories contain `common{number}.py`, `run{number}.py`, `verify{number}.py`; B152 also has `data152.py`, `preflight152.py`. Full wiring: `docs/paper/SOURCES.md`.
 
