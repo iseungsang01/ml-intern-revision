@@ -6,6 +6,7 @@
 
 | 읽는 순서 | 파일 | 내용 |
 |---|---|---|
+| 논문 PDF | [영문 v1](pdf/v1.pdf) · [한국어 v1](pdf/v1_ko.pdf) | 로컬 생성 PDF. 보충은 `pdf/v1_supp.pdf`, `pdf/v1_supp_ko.pdf` |
 | 영문 원고 | [manuscript.tex](manuscript.tex) · [보충](supplement.tex) | PPCF용 LaTeX 본문·보충. B152까지 감사 수치 자동 생성 |
 | 한국어 열람본 | [manuscript_ko.tex](manuscript_ko.tex) · [보충](supplement_ko.tex) | 영문판과 같은 감사 수치·표·그림을 사용한 한국어판 |
 | 결과 확인 | [RESULTS.md](RESULTS.md) | 완료된 정확도·구간·처리 시간, 예시 그림 |
@@ -17,7 +18,7 @@
 
 출처나 재현을 확인할 때만 [SOURCES.md](SOURCES.md)를 열고 필요한 파일 한두 개를 따라간다. 결과 문서는 `py docs/paper/build_results.py`로 검증된 집계 JSON에서 생성한다.
 
-영문 원고는 `py docs/paper/build_latex.py`로 생성한다. 저장소 루트에서 `pdflatex docs/paper/manuscript.tex`, `pdflatex docs/paper/supplement.tex`로 컴파일한다. 문장 원본과 중간 Markdown은 재생성용이며 저자용 산출물은 LaTeX이다. `manuscript_provenance.json`은 감사된 수치와 원천 해시를 보존한다. 생성기는 새 학습·추론·채점·재표집을 하지 않는다. 로컬 그림은 ignored data를 참조한다. 저자·소속·연구비는 확인 후 추가한다.
+영문 원고는 `py docs/paper/build_latex.py`, 한국어는 `py docs/paper/build_korean.py`로 생성한다. LaTeX 본문·보충을 컴파일한 최종본은 `pdf/`에 버전별로 보존한다. 문장 원본과 중간 Markdown은 재생성용이다. `manuscript_provenance.json`은 감사 수치·원천 해시를 보존한다. 생성기는 새 학습·추론·채점·재표집을 하지 않는다. 저자·소속·연구비는 확인 후 추가한다.
 
 ## 본문에 남길 내용
 

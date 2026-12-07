@@ -10,6 +10,9 @@
 \usepackage{xcolor}
 \usepackage[hidelinks]{hyperref}
 \definecolor{sectionblue}{RGB}{23,54,78}
+\definecolor{effectneg}{HTML}{00796B}
+\definecolor{effectpos}{HTML}{B5472B}
+\definecolor{effectzero}{HTML}{626A73}
 \setlength{\parindent}{0pt}
 \setlength{\parskip}{6pt}
 \setlength{\emergencystretch}{3em}
@@ -22,6 +25,9 @@
 {\small PPCF용 영문 원고의 한국어 열람본. 결과·평가 범위는 영문판과 동일함.}\par
 
 \section*{S1. 범위와 재현성}
+
+\textbf{구간 색상:} \textcolor{effectneg}{구간 전체 음수}; \textcolor{effectpos}{구간 전체 양수}; \textcolor{effectzero}{0 포함}.
+
 
 이 보충 자료는 현재 방전의 CES를 전혀 입력하지 않는 본문의 과제를 다룬다. 모든 표는 감사된 집계 보고에서 생성한다. 원고 생성은 학습·추론·관측 재채점·bootstrap을 실행하지 않는다. 네 저장 검증 단위를 동등하게 보고하며, 설계 이름이 해당 설계의 모든 fold나 origin을 재실행했다는 뜻은 아니다. 정규화·적격 조건·구간 경계는 고정 구현을 따른다. ZERO에서 CES는 지도·채점 기준이며 입력이 아니다.
 
@@ -42,11 +48,11 @@ B148--B152는 이전 내부 검증 결과를 확인한 뒤 각각 실행 전에 
 \toprule
 \textbf{모델 / 구간} & \textbf{V1} & \textbf{V2} & \textbf{V3} & \textbf{V4} \\
 \midrule
-상수 보정 & -0.07\% [-0.27, +0.19]\newline 0 포함 & -0.13\% [-0.85, +1.00]\newline 0 포함 & +0.08\% [-0.06, +0.15]\newline 0 포함 & +0.25\% [-0.76, +0.87]\newline 0 포함 \\
-잔차 출력층 & -0.24\% [-1.26, +0.59]\newline 0 포함 & -1.62\% [-2.71, +0.04]\newline 0 포함 & +3.78\% [+1.41, +7.46]\newline 0 배제 & +2.01\% [-1.33, +5.98]\newline 0 포함 \\
-출력층 + 느린 상태 & -0.56\% [-1.60, +0.38]\newline 0 포함 & -1.68\% [-2.97, +0.20]\newline 0 포함 & -3.27\% [-5.55, +1.04]\newline 0 포함 & +1.09\% [-2.56, +5.84]\newline 0 포함 \\
-균등 출력층 & -0.70\% [-3.42, +1.59]\newline 0 포함 & +0.23\% [-1.43, +2.73]\newline 0 포함 & -1.29\% [-2.38, +8.54]\newline 0 포함 & +1.15\% [-0.87, +3.22]\newline 0 포함 \\
-TRAIN 선택 & -0.07\% [-0.27, +0.19]\newline 0 포함 & -0.13\% [-0.85, +1.00]\newline 0 포함 & -3.27\% [-5.55, +1.04]\newline 0 포함 & +0.00\% [+0.00, +0.00]\newline 0 포함 \\
+상수 보정 & \textcolor{effectzero}{-0.07\% [-0.27, +0.19]} & \textcolor{effectzero}{-0.13\% [-0.85, +1.00]} & \textcolor{effectzero}{+0.08\% [-0.06, +0.15]} & \textcolor{effectzero}{+0.25\% [-0.76, +0.87]} \\
+잔차 출력층 & \textcolor{effectzero}{-0.24\% [-1.26, +0.59]} & \textcolor{effectzero}{-1.62\% [-2.71, +0.04]} & \textcolor{effectpos}{+3.78\% [+1.41, +7.46]} & \textcolor{effectzero}{+2.01\% [-1.33, +5.98]} \\
+출력층 + 느린 상태 & \textcolor{effectzero}{-0.56\% [-1.60, +0.38]} & \textcolor{effectzero}{-1.68\% [-2.97, +0.20]} & \textcolor{effectzero}{-3.27\% [-5.55, +1.04]} & \textcolor{effectzero}{+1.09\% [-2.56, +5.84]} \\
+균등 출력층 & \textcolor{effectzero}{-0.70\% [-3.42, +1.59]} & \textcolor{effectzero}{+0.23\% [-1.43, +2.73]} & \textcolor{effectzero}{-1.29\% [-2.38, +8.54]} & \textcolor{effectzero}{+1.15\% [-0.87, +3.22]} \\
+TRAIN 선택 & \textcolor{effectzero}{-0.07\% [-0.27, +0.19]} & \textcolor{effectzero}{-0.13\% [-0.85, +1.00]} & \textcolor{effectzero}{-3.27\% [-5.55, +1.04]} & \textcolor{effectzero}{+0.00\% [+0.00, +0.00]} \\
 \bottomrule\end{tabular}}\end{minipage}\par
 
 
@@ -176,10 +182,10 @@ ALL\_CES 융합은 GP+fast 전문가 대비 개선을 확립하지 못했다. �
 \toprule
 \textbf{설계} & \textbf{BE 폭 (eV)} & \textbf{BE+Mirnov 폭 (eV)} & \textbf{폭 차이 (eV)} & \textbf{앙상블 포함률 (\%)} \\
 \midrule
-V1 & 730.20 [638.26, 881.83] & 728.90 [637.24, 880.06] & -1.29 [-2.35, -0.51]\newline 0 배제 & 90.11 [84.88, 94.25] \\
-V2 & 719.28 [630.82, 835.71] & 719.64 [631.00, 836.20] & 0.37 [-0.40, 1.14]\newline 0 포함 & 88.54 [83.69, 92.31] \\
-V3 & 917.12 [844.88, 1167.15] & 914.09 [840.06, 1190.11] & -3.03 [-10.88, 28.00]\newline 0 포함 & 76.79 [70.28, 90.72] \\
-V4 & 672.05 [649.22, 699.03] & 721.20 [696.17, 749.05] & 49.15 [46.95, 50.22]\newline 0 배제 & 85.46 [78.68, 89.05] \\
+V1 & 730.20 [638.26, 881.83] & 728.90 [637.24, 880.06] & \textcolor{effectneg}{-1.29 [-2.35, -0.51]} & 90.11 [84.88, 94.25] \\
+V2 & 719.28 [630.82, 835.71] & 719.64 [631.00, 836.20] & \textcolor{effectzero}{0.37 [-0.40, 1.14]} & 88.54 [83.69, 92.31] \\
+V3 & 917.12 [844.88, 1167.15] & 914.09 [840.06, 1190.11] & \textcolor{effectzero}{-3.03 [-10.88, 28.00]} & 76.79 [70.28, 90.72] \\
+V4 & 672.05 [649.22, 699.03] & 721.20 [696.17, 749.05] & \textcolor{effectpos}{49.15 [46.95, 50.22]} & 85.46 [78.68, 89.05] \\
 \bottomrule\end{tabular}}\end{minipage}\par
 
 
@@ -228,5 +234,98 @@ B154는 아직 본 초안의 완료 결과가 아니다. 기존 B136 ZERO TCN의
 
 
 기존 실험은 분할 명세가 달라 한 모델의 TEST가 다른 모델의 TRAIN일 수 있다. 따라서 모든 TRAIN의 합집합에서 제외된 공통 방전을 식별자로 정의한다. 주 집합은 모든 VAL까지 제외하고, 보조 집합은 TRAIN만 제외한다. 두 집합 모두 과거 연구 전체에서 한 번도 사용하지 않은 자료라고 보증하지 않는다. 정답·오차로 집합을 고르지 않으며 앙상블과 모든 구성원을 같은 행에서 대응 군집 구간으로 비교한다. 새 공통 집합 결과를 원래 네 검증 설계로 바꿔 부르지 않고, 독립 감사 전에는 개선을 주장하지 않는다.
+
+
+
+\section*{S8. 추가 비교와 운용 시간별 결과}
+
+RTCAKENN식 스칼라 모델은 BES/ECEI별 인코더, 배치 정규화 및 MLP 출력층을 사용한다. TRAIN 군집 보정에서 학습 길이를 정한 뒤 외부 TRAIN으로 재적합하고 앙상블을 사후 선택하지 않는다. EpICL은 고정 small 사전학습 모델, TRAIN 문맥과 단일 질의 추론을 사용한다. 시간 신경망은 센서 이력을 사용하므로 구현 시스템의 표현·예산 차이가 있다.
+
+
+\par\medskip\noindent\begin{minipage}{\linewidth}
+\textbf{표 S7.} 저장 TCN 대비 MSE 변화율, 점추정 [95\% 구간].
+
+
+{\small\setlength{\tabcolsep}{2pt}\begin{tabular}{@{}>{\raggedright\arraybackslash}p{12.00mm}>{\raggedright\arraybackslash}p{73.58mm}>{\raggedright\arraybackslash}p{73.58mm}@{}}
+\toprule
+\textbf{설계} & \textbf{RT-style ensemble / TCN} & \textbf{EpICL / TCN} \\
+\midrule
+V1 & \textcolor{effectzero}{+10.11\% [-6.67, +25.91]} & \textcolor{effectpos}{+60.83\% [+35.24, +89.55]} \\
+V2 & \textcolor{effectzero}{+11.81\% [-0.43, +23.94]} & \textcolor{effectpos}{+74.21\% [+34.71, +133.41]} \\
+V3 & \textcolor{effectzero}{+17.35\% [-5.41, +76.28]} & \textcolor{effectzero}{+38.90\% [-5.92, +161.95]} \\
+V4 & \textcolor{effectzero}{+24.48\% [-9.40, +48.31]} & \textcolor{effectzero}{+46.28\% [-2.83, +85.57]} \\
+\bottomrule\end{tabular}}\end{minipage}\par
+
+
+RT-style·EpICL의 변화 점추정은 모든 설계에서 양수다. 다른 문맥 구성, 맞춘 예산 또는 독립 캠페인 평가는 이 결과를 바꿀 수 있다.
+
+
+\par\medskip\noindent\begin{minipage}{\linewidth}
+\textbf{표 S8.} 초기 무CES TCN 대비 추가 학습의 MSE 변화율, 점추정 [95\% 대응 구간]. 학습률 일정을 포함한 등록 연장 규약을 비교한다.
+
+
+{\small\setlength{\tabcolsep}{2pt}\begin{tabular}{@{}>{\raggedright\arraybackslash}p{12.00mm}>{\raggedright\arraybackslash}p{148.58mm}@{}}
+\toprule
+\textbf{설계} & \textbf{Continued / initial no-CES TCN MSE change} \\
+\midrule
+V1 & \textcolor{effectneg}{-24.72\% [-40.33, -7.20]} \\
+V2 & \textcolor{effectneg}{-20.55\% [-29.16, -7.48]} \\
+V3 & \textcolor{effectzero}{-29.00\% [-52.02, +2.59]} \\
+V4 & \textcolor{effectzero}{-13.93\% [-24.09, +9.15]} \\
+\bottomrule\end{tabular}}\end{minipage}\par
+
+
+\par\medskip\noindent\begin{minipage}{\linewidth}
+\textbf{표 S9.} 원래 구간 시작 후 시간대별 TCN RMSE(eV), 점추정 [95\% 구간]. 괄호는 채점 행 수이며 보고 구간 사이에도 상태는 이어진다.
+
+
+{\small\setlength{\tabcolsep}{2pt}\begin{tabular}{@{}>{\raggedright\arraybackslash}p{34.00mm}>{\raggedright\arraybackslash}p{30.58mm}>{\raggedright\arraybackslash}p{30.58mm}>{\raggedright\arraybackslash}p{30.58mm}>{\raggedright\arraybackslash}p{30.58mm}@{}}
+\toprule
+\textbf{모델 / 구간} & \textbf{V1} & \textbf{V2} & \textbf{V3} & \textbf{V4} \\
+\midrule
+0--100 ms & 177.4 [134.8, 214.2] (39) & 296.1 [138.4, 489.3] (43) & 287.8 [226.7, 306.5] (43) & 298.2 [193.4, 327.5] (30) \\
+100--500 ms & 204.9 [173.3, 243.0] (2,395) & 304.5 [197.8, 412.9] (2,387) & 335.5 [303.5, 379.8] (2,038) & 310.9 [282.2, 352.4] (2,286) \\
+500--1000 ms & 245.5 [188.5, 312.6] (3,244) & 270.8 [193.4, 365.4] (3,365) & 342.8 [230.1, 374.0] (2,774) & 316.8 [269.4, 382.6] (2,869) \\
+1000--3000 ms & 297.2 [243.5, 358.3] (10,125) & 303.4 [237.3, 377.7] (10,276) & 392.8 [305.5, 420.5] (9,867) & 326.9 [304.2, 369.2] (9,602) \\
+>= 3000 ms & 261.8 [187.6, 357.1] (13,984) & 257.2 [187.6, 345.4] (10,390) & 441.7 [269.7, 458.9] (13,726) & 309.1 [273.5, 369.9] (13,309) \\
+\bottomrule\end{tabular}}\end{minipage}\par
+
+
+V1·V2·V4의 시간대별 RMSE 점추정은 단조 증가하지 않는다. V3에서는 후기 TCN 점추정이 크고 초기 LSTM의 후기 점추정은 더 작다(전체 집계 비교는 표 2). 시간대별 평가 집단이 다르고 구간이 겹치므로 이 집계만으로 누적 표류나 원인을 식별할 수 없다.
+
+
+\begin{center}\includegraphics[width=\linewidth,height=.72\textheight,keepaspectratio]{data/current/figures/tcn_zero_detail.png}\end{center}
+
+\textbf{그림 S2.} V1 방전 31094의 보존 구간 전체(위)와 초기 확대(아래). 실측 온도로 초기화하지 않는다.
+
+
+\par\medskip\noindent\begin{minipage}{\linewidth}
+\textbf{표 S10.} CPU 단일 스레드의 순차 특징·모델 실행 시간. 취득·전송·PCS 통합은 벤치마크에서 제외한다.
+
+
+{\small\setlength{\tabcolsep}{2pt}\begin{tabular}{@{}>{\raggedright\arraybackslash}p{12.00mm}>{\raggedright\arraybackslash}p{73.58mm}>{\raggedright\arraybackslash}p{73.58mm}@{}}
+\toprule
+\textbf{설계} & \textbf{중앙값 (ms)} & \textbf{p99 (ms)} \\
+\midrule
+V1 & 2.363 & 2.436 \\
+V2 & 2.347 & 2.437 \\
+V3 & 2.362 & 2.494 \\
+V4 & 2.343 & 2.473 \\
+\bottomrule\end{tabular}}\end{minipage}\par
+
+
+\par\medskip\noindent\begin{minipage}{\linewidth}
+\textbf{표 S11.} 평균 고정 분산 대조의 Mirnov 추가 NLL 차이 및 명목 예측구간 포함률(\%), 점추정 [95\% 군집 구간].
+
+
+{\small\setlength{\tabcolsep}{2pt}\begin{tabular}{@{}>{\raggedright\arraybackslash}p{12.00mm}>{\raggedright\arraybackslash}p{48.58mm}>{\raggedright\arraybackslash}p{48.58mm}>{\raggedright\arraybackslash}p{48.58mm}@{}}
+\toprule
+\textbf{설계} & \textbf{Mirnov 추가 NLL 차이} & \textbf{BE 포함률 (\%)} & \textbf{BE+Mirnov 포함률 (\%)} \\
+\midrule
+V1 & \textcolor{effectpos}{0.018 [0.003, 0.046]} & 86.82 [79.76, 92.44] & 86.78 [79.71, 92.39] \\
+V2 & \textcolor{effectzero}{0.046 [-0.002, 0.160]} & 87.82 [82.84, 91.64] & 87.79 [82.83, 91.63] \\
+V3 & \textcolor{effectpos}{1.274 [0.060, 4.224]} & 72.51 [63.07, 90.77] & 71.94 [61.12, 90.93] \\
+V4 & \textcolor{effectneg}{-0.192 [-0.227, -0.126]} & 77.79 [71.22, 83.96] & 80.05 [73.93, 85.51] \\
+\bottomrule\end{tabular}}\end{minipage}\par
 
 \end{document}

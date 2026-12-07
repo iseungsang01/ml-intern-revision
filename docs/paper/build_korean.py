@@ -21,6 +21,9 @@ PREAMBLE_KO = r'''\documentclass[11pt,a4paper]{article}
 \usepackage{xcolor}
 \usepackage[hidelinks]{hyperref}
 \definecolor{sectionblue}{RGB}{23,54,78}
+\definecolor{effectneg}{HTML}{00796B}
+\definecolor{effectpos}{HTML}{B5472B}
+\definecolor{effectzero}{HTML}{626A73}
 \setlength{\parindent}{0pt}
 \setlength{\parskip}{6pt}
 \setlength{\emergencystretch}{3em}
@@ -36,6 +39,7 @@ LABELS = {
     'Design': '설계', 'Scored rows': '채점 행', 'Discharges': '방전 수',
     'Resampling clusters': '재표집 군집', 'Earlier LSTM': '초기 LSTM',
     'Continued LSTM': '추가 학습 LSTM', 'Fast-feature boosting': '고속 특징 부스팅',
+    'TCN / boosting MSE change': 'TCN / 부스팅 MSE 변화',
     'Interval': '구간', 'Median (ms)': '중앙값 (ms)',
     'excludes zero': '0 배제', 'includes zero': '0 포함',
     'History / snapshot': '이력 / 순간값', 'Both / BES': '결합 / BES',

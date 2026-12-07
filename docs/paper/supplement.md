@@ -2,6 +2,8 @@
 
 ## S1. Scope and reproducibility
 
+**Interval colours:** negative throughout; positive throughout; includes zero.
+
 This supplement accompanies the main article's zero-current-discharge-CES task. All tables are generated from audited aggregate reports. No model is fitted, prediction generated, observation rescored or bootstrap repeated by the manuscript build. Four stored validation units are reported equally. The broader design labels do not imply that every fold or rolling origin was rerun. Training, normalization, score eligibility and segment boundaries follow the frozen implementation. CES reports are supervision and scoring references, never inputs in the ZERO regime.
 
 Scientific batches B148 through B152 were preregistered before their own execution, after earlier internal-validation findings were available. Their reports preserve source hashes and independent recomputation checks. This procedural registration does not make reused validation data an untouched confirmatory sample. All intervals are conditional on fitted models and observed validation groups; model-selection, refitting and multiplicity uncertainty are not included.
@@ -143,3 +145,61 @@ This extension is registered as B154 and is not a completed result in the presen
 **Figure S1.** Existing cross-design models form the ensemble members. Shared causal sensor samples pass through member-specific normalization and TCNs; absolute eV outputs are averaged with fixed equal weights. This is not a same-split seed ensemble, an average of four validation scores, or an average of differently normalized outputs. The resulting bundle retains all frozen weights and transformations.
 
 Because the original experiments use different split manifests, an original TEST discharge can be in another member's TRAIN. Evaluation therefore uses the identifier-defined common cohort excluded from the union of all TRAIN sets. The primary cohort also excludes every member's VAL; a larger secondary cohort excludes TRAIN only. Neither cohort is certified untouched across all earlier research. No target or error is used to select cohort membership. The ensemble and every member are scored on identical rows with paired cluster intervals. These new common-cohort results cannot be relabelled as the original four validation designs, and no improvement is asserted until independent verification passes.
+
+
+## S8. Additional comparisons and operating-time readouts
+
+The scalar RTCAKENN-style model uses separate BES/ECEI encoders, batch normalization and an MLP readout. Internal TRAIN-cluster calibration fixes each member's training duration before refitting on outer TRAIN. The ensemble is unselected. EpICL uses the fixed small pretrained model, TRAIN-only context and single-query inference. The temporal networks instead receive sensor histories; representations and budgets differ between these implemented systems.
+
+**Table S7.** MSE change (%) relative to the stored TCN, point [95% interval].
+
+| Design | RT-style ensemble / TCN | EpICL / TCN |
+|---|---|---|
+| V1 | +10.11% [-6.67, +25.91]; includes zero | +60.83% [+35.24, +89.55]; excludes zero |
+| V2 | +11.81% [-0.43, +23.94]; includes zero | +74.21% [+34.71, +133.41]; excludes zero |
+| V3 | +17.35% [-5.41, +76.28]; includes zero | +38.90% [-5.92, +161.95]; includes zero |
+| V4 | +24.48% [-9.40, +48.31]; includes zero | +46.28% [-2.83, +85.57]; includes zero |
+
+The RT-style and EpICL change point estimates are positive across designs. Alternative context construction, matched training budgets or independent campaign evaluation could revise these findings.
+
+**Table S8.** TCN continuation relative to its initial no-CES checkpoint. MSE change (%) with 95% paired intervals. This compares the registered continuation recipe, including its learning-rate schedule.
+
+| Design | Continued / initial no-CES TCN MSE change | Interval |
+|---|---|---|
+| V1 | -24.72% [-40.33, -7.20] | excludes zero |
+| V2 | -20.55% [-29.16, -7.48] | excludes zero |
+| V3 | -29.00% [-52.02, +2.59] | includes zero |
+| V4 | -13.93% [-24.09, +9.15] | includes zero |
+
+**Table S9.** TCN RMSE (eV), point [95% interval], by elapsed time since original segment initialization. Parentheses give scored rows. State continues between reporting bins.
+
+| Design | 0–100 ms | 100–500 ms | 500–1000 ms | 1000–3000 ms | >= 3000 ms |
+|---|---|---|---|---|---|
+| V1 | 177.4 [134.8, 214.2] (39) | 204.9 [173.3, 243.0] (2,395) | 245.5 [188.5, 312.6] (3,244) | 297.2 [243.5, 358.3] (10,125) | 261.8 [187.6, 357.1] (13,984) |
+| V2 | 296.1 [138.4, 489.3] (43) | 304.5 [197.8, 412.9] (2,387) | 270.8 [193.4, 365.4] (3,365) | 303.4 [237.3, 377.7] (10,276) | 257.2 [187.6, 345.4] (10,390) |
+| V3 | 287.8 [226.7, 306.5] (43) | 335.5 [303.5, 379.8] (2,038) | 342.8 [230.1, 374.0] (2,774) | 392.8 [305.5, 420.5] (9,867) | 441.7 [269.7, 458.9] (13,726) |
+| V4 | 298.2 [193.4, 327.5] (30) | 310.9 [282.2, 352.4] (2,286) | 316.8 [269.4, 382.6] (2,869) | 326.9 [304.2, 369.2] (9,602) | 309.1 [273.5, 369.9] (13,309) |
+
+V1, V2 and V4 do not show a monotone increase in the binned RMSE point estimates. In V3 the late-time TCN point estimate is larger, while the earlier LSTM retains a smaller late-time point estimate (the aggregate comparison is also shown in table 2). Because supports differ between bins and their intervals overlap, these summaries do not by themselves identify accumulated drift or its cause.
+
+![V1 full segment and startup](../../data/current/figures/tcn_zero_detail.png)
+
+**Figure S2.** V1 discharge 31094: retained segment above and startup enlargement below. No measured temperature initialization is provided.
+
+**Table S10.** Sequential single-thread CPU feature/model latency. Acquisition, transport and PCS integration are outside the benchmark.
+
+| Design | Median (ms) | p99 (ms) |
+|---|---|---|
+| V1 | 2.363 | 2.436 |
+| V2 | 2.347 | 2.437 |
+| V3 | 2.362 | 2.494 |
+| V4 | 2.343 | 2.473 |
+
+**Table S11.** Fixed-mean predictive variance: Mirnov-minus-BE NLL and nominal predictive-interval coverage (%), point [95% cluster interval].
+
+| Design | Mirnov minus BE NLL | BE coverage (%) | BE+Mirnov coverage (%) |
+|---|---|---|---|
+| V1 | 0.018 [0.003, 0.046]; yes | 86.82 [79.76, 92.44] | 86.78 [79.71, 92.39] |
+| V2 | 0.046 [-0.002, 0.160]; no | 87.82 [82.84, 91.64] | 87.79 [82.83, 91.63] |
+| V3 | 1.274 [0.060, 4.224]; yes | 72.51 [63.07, 90.77] | 71.94 [61.12, 90.93] |
+| V4 | -0.192 [-0.227, -0.126]; yes | 77.79 [71.22, 83.96] | 80.05 [73.93, 85.51] |

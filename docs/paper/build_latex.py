@@ -22,6 +22,16 @@ def escape(s):
 
 
 def inline(s):
+    if s.startswith('**Interval colours:**'):
+        return (r'\textbf{Interval colours:} '
+                r'\textcolor{effectneg}{negative throughout}; '
+                r'\textcolor{effectpos}{positive throughout}; '
+                r'\textcolor{effectzero}{includes zero}.')
+    if s.startswith('**구간 색상:**'):
+        return (r'\textbf{구간 색상:} '
+                r'\textcolor{effectneg}{구간 전체 음수}; '
+                r'\textcolor{effectpos}{구간 전체 양수}; '
+                r'\textcolor{effectzero}{0 포함}.')
     protected = []
 
     def keep(match):
@@ -48,6 +58,33 @@ def inline(s):
     return s
 
 
+def table_cell(s):
+    flag=re.search(r';\s*(excludes zero|includes zero|yes|no|0 배제|0 포함)\s*$',s)
+    if not flag:return inline(s)
+    core=s[:flag.start()]
+    bounds=re.findall(r'\[\s*([-+]?\d+(?:\.\d+)?)\s*,\s*([-+]?\d+(?:\.\d+)?)\s*\]',core)
+    assert bounds,'Missing interval for colour-coded contrast'
+    lo,hi=map(float,bounds[-1]);excluded=flag[1] in ('excludes zero','yes','0 배제')
+    assert excluded==(hi<0 or lo>0),'Rounded interval conflicts with zero status'
+    color='effectneg' if hi<0 else 'effectpos' if lo>0 else 'effectzero'
+    return r'\textcolor{'+color+'}{'+inline(core)+'}'
+
+
+def keep_small_tables(text):
+    pattern=(r'(?P<caption>\\textbf\{(?:Table |표 )[^\n]*\n\s*)?'
+             r'(?P<style>\{\\small\\setlength\{\\tabcolsep\}\{2pt\})'
+             r'\\begin\{longtable\}(?P<spec>[^\n]+)\n\\toprule\n'
+             r'(?P<header>[^\n]+)\n\\midrule\\endfirsthead\n\\toprule\n'
+             r'[^\n]+\n\\midrule\\endhead\n\\bottomrule\\endfoot\n'
+             r'(?P<body>.*?)\\end\{longtable\}\}')
+    def box(m):
+        if m['body'].count(r'\\')>10:return m[0]
+        return (r'\par\medskip\noindent\begin{minipage}{\linewidth}'+'\n'+(m['caption'] or '')
+                +m['style']+r'\begin{tabular}'+m['spec']+'\n'+r'\toprule'+'\n'+m['header']+'\n'
+                +r'\midrule'+'\n'+m['body']+r'\bottomrule\end{tabular}}\end{minipage}\par'+'\n')
+    return re.sub(pattern,box,text,flags=re.DOTALL)
+
+
 PREAMBLE = r'''\documentclass[11pt,a4paper]{article}
 \usepackage[utf8]{inputenc}
 \usepackage[T1]{fontenc}
@@ -58,6 +95,9 @@ PREAMBLE = r'''\documentclass[11pt,a4paper]{article}
 \usepackage[hidelinks]{hyperref}
 \usepackage{microtype}
 \definecolor{sectionblue}{RGB}{23,54,78}
+\definecolor{effectneg}{HTML}{00796B}
+\definecolor{effectpos}{HTML}{B5472B}
+\definecolor{effectzero}{HTML}{626A73}
 \setlength{\parindent}{0pt}
 \setlength{\parskip}{5pt}
 \setlength{\emergencystretch}{3em}
@@ -109,6 +149,8 @@ def render(source, destination):
                     rows.append(cells)
                 i += 1
             i -= 1
+            if rows[0][-1] in ('Interval','구간') and all(r[-1] in ('excludes zero','includes zero','0 배제','0 포함') for r in rows[1:]):
+                rows=[r[:-1] if j==0 else r[:-2]+[r[-2]+'; '+r[-1]] for j,r in enumerate(rows)]
             n = len(rows[0])
             transposed = len(rows) == 5 and n > 5
             if transposed:
@@ -134,7 +176,7 @@ def render(source, destination):
                     r'\midrule\endhead', r'\bottomrule\endfoot']
             for row in rows[1:]:
                 assert len(row) == n
-                out.append(' & '.join(inline(c).replace('; ', r'\newline ') for c in row) + r' \\')
+                out.append(' & '.join(table_cell(c) for c in row) + r' \\')
             out.append(r'\end{longtable}}')
             if landscape:
                 out.append(r'\end{landscape}\pdfpageattr{}')
@@ -144,7 +186,7 @@ def render(source, destination):
             out.append('')
         i += 1
     out.append(r'\end{document}')
-    destination.write_text('\n'.join(out)+'\n', encoding='utf8')
+    destination.write_text(keep_small_tables('\n'.join(out)+'\n'), encoding='utf8')
 
 
 def main():

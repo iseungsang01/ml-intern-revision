@@ -2,6 +2,8 @@
 
 ## S1. Scope and reproducibility
 
+**Interval colours:** negative throughout; positive throughout; includes zero.
+
 This supplement accompanies the main article's zero-current-discharge-CES task. All tables are generated from audited aggregate reports. No model is fitted, prediction generated, observation rescored or bootstrap repeated by the manuscript build. Four stored validation units are reported equally. The broader design labels do not imply that every fold or rolling origin was rerun. Training, normalization, score eligibility and segment boundaries follow the frozen implementation. CES reports are supervision and scoring references, never inputs in the ZERO regime.
 
 Scientific batches B148 through B152 were preregistered before their own execution, after earlier internal-validation findings were available. Their reports preserve source hashes and independent recomputation checks. This procedural registration does not make reused validation data an untouched confirmatory sample. All intervals are conditional on fitted models and observed validation groups; model-selection, refitting and multiplicity uncertainty are not included.
@@ -93,3 +95,36 @@ This extension is registered as B154 and is not a completed result in the presen
 **Figure S1.** Existing cross-design models form the ensemble members. Shared causal sensor samples pass through member-specific normalization and TCNs; absolute eV outputs are averaged with fixed equal weights. This is not a same-split seed ensemble, an average of four validation scores, or an average of differently normalized outputs. The resulting bundle retains all frozen weights and transformations.
 
 Because the original experiments use different split manifests, an original TEST discharge can be in another member's TRAIN. Evaluation therefore uses the identifier-defined common cohort excluded from the union of all TRAIN sets. The primary cohort also excludes every member's VAL; a larger secondary cohort excludes TRAIN only. Neither cohort is certified untouched across all earlier research. No target or error is used to select cohort membership. The ensemble and every member are scored on identical rows with paired cluster intervals. These new common-cohort results cannot be relabelled as the original four validation designs, and no improvement is asserted until independent verification passes.
+
+
+## S8. Additional comparisons and operating-time readouts
+
+The scalar RTCAKENN-style model uses separate BES/ECEI encoders, batch normalization and an MLP readout. Internal TRAIN-cluster calibration fixes each member's training duration before refitting on outer TRAIN. The ensemble is unselected. EpICL uses the fixed small pretrained model, TRAIN-only context and single-query inference. The temporal networks instead receive sensor histories; representations and budgets differ between these implemented systems.
+
+**Table S7.** MSE change (%) relative to the stored TCN, point [{{CI_LEVEL}}% interval].
+
+{{ALTERNATIVE_TABLE}}
+
+The RT-style and EpICL change point estimates are positive across designs. Alternative context construction, matched training budgets or independent campaign evaluation could revise these findings.
+
+**Table S8.** TCN continuation relative to its initial no-CES checkpoint. MSE change (%) with {{CI_LEVEL}}% paired intervals. This compares the registered continuation recipe, including its learning-rate schedule.
+
+{{CONTINUATION_TABLE}}
+
+**Table S9.** TCN RMSE (eV), point [{{CI_LEVEL}}% interval], by elapsed time since original segment initialization. Parentheses give scored rows. State continues between reporting bins.
+
+{{HORIZON_TABLE}}
+
+{{HORIZON_READING}}
+
+![V1 full segment and startup](../../data/current/figures/tcn_zero_detail.png)
+
+**Figure S2.** V1 discharge {{DETAIL_SHOT}}: retained segment above and startup enlargement below. No measured temperature initialization is provided.
+
+**Table S10.** Sequential single-thread CPU feature/model latency. Acquisition, transport and PCS integration are outside the benchmark.
+
+{{LATENCY_TABLE}}
+
+**Table S11.** Fixed-mean predictive variance: Mirnov-minus-BE NLL and nominal predictive-interval coverage (%), point [{{CI_LEVEL}}% cluster interval].
+
+{{UNCERTAINTY_TABLE}}

@@ -11,10 +11,19 @@
     "ces_prediction/experiments/b116_temporal/models116.py": "0bc3b7ecf98080787e2efd206e6b8af305dd5ba51326f4dbeffbc3fd3a8a80a9",
     "ces_prediction/experiments/b148_targeted/common148.py": "20e2eb51f2b4d567733fa3e5c28398a327f9f979f129daa88b2adbb3d1444f85",
     "docs/paper/references/nnces_source.json": "254b7d877d330b6d423c8346abd7ef931ac3ebe3e01c2361c9659bdb44432419",
-    "docs/paper/manuscript.template.md": "9fb84f7ad4581aa7e20edba8e6c6ce5d2b81dc32b59e3b6d27562c36190f0b39",
-    "docs/paper/supplement.template.md": "eccb47db61f6984a299d2e1c803eb83d79bfd18adf1cde49570bea583cc57a50",
+    "docs/paper/manuscript.template.md": "11273978ea509328f71be8f88720683d3fe44c14c0e6489e60e677dd8de589a7",
+    "docs/paper/supplement.template.md": "f6d79a7cf91bb866b7f9ff317217642c39044b5054da11bcb67e81d37877a304",
     "docs/paper/manuscript_updates.py": "98a708b6aca0deb081df0f4b6d0ff752e9dcdb14185a01944cf95dd2d16be305",
-    "docs/paper/build_manuscript.py": "43f831154f89ea3be6d545ba70fc4a2e10058bf087e8bdd9e0da5763081617bd",
+    "docs/paper/build_manuscript.py": "04273031632b0080467cf81db81676b3fc419b153e187e3493edda0f1777a0ac",
+    "docs/paper/build_method_figures.py": "cfe9aeb6d72ec89e5b8d9e550d4bf08d3d7178c271c54a33b76c02ea6caa6c4c",
+    "docs/paper/figures/cross_design_ensemble_en.pdf": "5debde70d60239b1b96cf00cee49a48eab00b6a9fc36925bd42a531753d5be42",
+    "docs/paper/figures/cross_design_ensemble_ko.pdf": "f3f5d174a3c5961034d30617c10bdd67645337d57d1a825dbed63825a902608b",
+    "docs/paper/figures/method_overview_en.pdf": "3b26eff3a9a01d88cd100547d0857783afd27bc7a3f7dc7c35032787d554627e",
+    "docs/paper/figures/method_overview_ko.pdf": "fde239c98852765b28c37904892456586db80c4e05f79f62b9bfa63196e094d4",
+    "docs/paper/figures/tcn_architecture_en.pdf": "628fbf1f3d57b66e8d970f3c458f1c7de974db2f4c3d026f6113fbb31be3e04d",
+    "docs/paper/figures/tcn_architecture_ko.pdf": "bfa3fbc77f1bfe4e63f3e1a0bc937d6c5e927ba1c00b36d2ceee91e1aad2fd50",
+    "docs/paper/figures/validation_protocol_en.pdf": "dca1d7896dc9c4fc96500324cbc78ee64aaec28fd0c7c585c14d46d15ca2eba9",
+    "docs/paper/figures/validation_protocol_ko.pdf": "1e3d3a05e67a8b6ffe32566e6dbac8363f762753688856f3f8583b19640c6169",
     "docs/paper/evidence/b136_checks.json": "e49f8d991130d91f076ee21948390bdc1b9eab47c41e93e809de5ab7054a95cf",
     "docs/paper/evidence/b136_enhance.json": "bb3e7968d5a7de41f673ad021e14927e74e3f739b9c829718b77b90cd1a833d7",
     "docs/paper/evidence/b144_checks.json": "ca189f04ddb3dad632c372a418736efd26cd1e0d80f07540e2340a657c99be65",
@@ -59,7 +68,7 @@
     "EPICL_EXCLUDING_DESIGNS": "V1, V2",
     "EPICL_INCLUDING_DESIGNS": "V3, V4",
     "SUPPORT_TABLE": "| Design | Scored rows | Discharges | Resampling clusters |\n|---|---|---|---|\n| V1 | 29,787 | 73 | 38 |\n| V2 | 26,461 | 71 | 33 |\n| V3 | 28,448 | 58 | 7 |\n| V4 | 28,096 | 61 | 5 |",
-    "RMSE_TABLE": "| Design | TCN | Earlier LSTM | Fast-feature boosting |\n|---|---|---|---|\n| V1 | 268.7 [214.6, 334.2] | 331.4 [269.8, 418.7] | 316.3 [254.0, 394.1] |\n| V2 | 282.1 [226.1, 349.0] | 352.5 [278.6, 442.6] | 342.1 [278.4, 414.1] |\n| V3 | 409.0 [288.9, 430.4] | 322.4 [294.1, 378.9] | 465.0 [287.5, 624.8] |\n| V4 | 316.2 [293.7, 353.6] | 331.4 [304.2, 383.0] | 378.4 [341.9, 390.8] |",
+    "RMSE_TABLE": "| Design | TCN | Earlier LSTM | Fast-feature boosting | TCN / boosting MSE change |\n|---|---|---|---|---|\n| V1 | 268.7 [214.6, 334.2] | 331.4 [269.8, 418.7] | 316.3 [254.0, 394.1] | -27.82% [-35.57, -15.58]; excludes zero |\n| V2 | 282.1 [226.1, 349.0] | 352.5 [278.6, 442.6] | 342.1 [278.4, 414.1] | -32.04% [-45.21, -17.27]; excludes zero |\n| V3 | 409.0 [288.9, 430.4] | 322.4 [294.1, 378.9] | 465.0 [287.5, 624.8] | -22.63% [-59.06, +15.60]; includes zero |\n| V4 | 316.2 [293.7, 353.6] | 331.4 [304.2, 383.0] | 378.4 [341.9, 390.8] | -30.18% [-42.37, -2.79]; excludes zero |",
     "ALTERNATIVE_TABLE": "| Design | RT-style ensemble / TCN | EpICL / TCN |\n|---|---|---|\n| V1 | +10.11% [-6.67, +25.91]; includes zero | +60.83% [+35.24, +89.55]; excludes zero |\n| V2 | +11.81% [-0.43, +23.94]; includes zero | +74.21% [+34.71, +133.41]; excludes zero |\n| V3 | +17.35% [-5.41, +76.28]; includes zero | +38.90% [-5.92, +161.95]; includes zero |\n| V4 | +24.48% [-9.40, +48.31]; includes zero | +46.28% [-2.83, +85.57]; includes zero |",
     "HORIZON_TABLE": "| Design | 0–100 ms | 100–500 ms | 500–1000 ms | 1000–3000 ms | >= 3000 ms |\n|---|---|---|---|---|---|\n| V1 | 177.4 [134.8, 214.2] (39) | 204.9 [173.3, 243.0] (2,395) | 245.5 [188.5, 312.6] (3,244) | 297.2 [243.5, 358.3] (10,125) | 261.8 [187.6, 357.1] (13,984) |\n| V2 | 296.1 [138.4, 489.3] (43) | 304.5 [197.8, 412.9] (2,387) | 270.8 [193.4, 365.4] (3,365) | 303.4 [237.3, 377.7] (10,276) | 257.2 [187.6, 345.4] (10,390) |\n| V3 | 287.8 [226.7, 306.5] (43) | 335.5 [303.5, 379.8] (2,038) | 342.8 [230.1, 374.0] (2,774) | 392.8 [305.5, 420.5] (9,867) | 441.7 [269.7, 458.9] (13,726) |\n| V4 | 298.2 [193.4, 327.5] (30) | 310.9 [282.2, 352.4] (2,286) | 316.8 [269.4, 382.6] (2,869) | 326.9 [304.2, 369.2] (9,602) | 309.1 [273.5, 369.9] (13,309) |",
     "LATENCY_TABLE": "| Design | Median (ms) | p99 (ms) |\n|---|---|---|\n| V1 | 2.363 | 2.436 |\n| V2 | 2.347 | 2.437 |\n| V3 | 2.362 | 2.494 |\n| V4 | 2.343 | 2.473 |",
@@ -84,12 +93,12 @@
     "MIXER_ENDPOINT_TABLE": "| Design | Epoch 16 | Epoch 32 | Epoch 64 | Epoch 128 |\n|---|---|---|---|---|\n| V1 | 268.7 [213.2, 340.3] | 256.8 [205.6, 324.9] | 261.3 [207.4, 333.2] | 260.4 [209.1, 328.6] |\n| V2 | 279.8 [227.3, 342.1] | 281.4 [228.4, 341.7] | 271.9 [218.2, 335.0] | 273.6 [220.1, 336.6] |\n| V3 | 479.0 [334.4, 620.4] | 424.3 [324.2, 559.3] | 411.0 [361.8, 500.0] | 415.6 [371.4, 489.2] |\n| V4 | 337.0 [321.3, 354.2] | 336.1 [320.5, 347.7] | 348.2 [322.4, 356.0] | 346.6 [319.1, 353.7] |",
     "UQ_WIDTH_TABLE": "| Design | BE width (eV) | BE+Mirnov width (eV) | Width difference (eV) | Ensemble coverage (%) |\n|---|---|---|---|---|\n| V1 | 730.20 [638.26, 881.83] | 728.90 [637.24, 880.06] | -1.29 [-2.35, -0.51]; yes | 90.11 [84.88, 94.25] |\n| V2 | 719.28 [630.82, 835.71] | 719.64 [631.00, 836.20] | 0.37 [-0.40, 1.14]; no | 88.54 [83.69, 92.31] |\n| V3 | 917.12 [844.88, 1167.15] | 914.09 [840.06, 1190.11] | -3.03 [-10.88, 28.00]; no | 76.79 [70.28, 90.72] |\n| V4 | 672.05 [649.22, 699.03] | 721.20 [696.17, 749.05] | 49.15 [46.95, 50.22]; yes | 85.46 [78.68, 89.05] |"
   },
-  "manuscript_sha256": "19cd5b3ef8af317a8b42d20958f8eb1fe3e96d1434205c8c9dbef5b116157f8e",
+  "manuscript_sha256": "bdf5324789c7d4e16f4f13411331bf8a9d3fc720ec9b7e18000daf4bc96b000b",
   "format_guidance": "https://publishingsupport.iopscience.iop.org/journals/plasma-physics-and-controlled-fusion/",
   "author_facing_format": "LaTeX; article layout, main and supplementary files",
   "latex_sha256": {
-    "manuscript.tex": "045a0731e3650077293167fb03e0b85fded7a9a15f572c4b23b29cb24ddb80f5",
-    "supplement.tex": "f38871659fcf155d8775c46f43fa0927a926de41aedfaeda747af0f32da10c49",
-    "build_latex.py": "663cd0dbf8b016d2f2e5c38370decbb4e08c1f0d088c36ea46e6b6134df5c019"
+    "manuscript.tex": "fda7a413d51696fcbd578ff37a3111e1361f7fe87586391653c5e4a5a9009a1a",
+    "supplement.tex": "fc6b638e046b3404019f8095bead2c466af8feb6a3188c1bf32b9502987b40d2",
+    "build_latex.py": "b21fa5f0a7949d38fcf806a08189f5d761d962848cadbcf2fb4207f7618df50e"
   }
 }

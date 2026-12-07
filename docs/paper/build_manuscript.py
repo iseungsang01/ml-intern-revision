@@ -27,7 +27,9 @@ def table(headers, rows):
 def change(record):
     point, (lo, hi) = record['MSE_change_percent'], record['ci95']
     assert record['excludes_zero'] == (lo > 0 or hi < 0)
-    return f'{point:+.2f}% [{lo:+.2f}, {hi:+.2f}]'
+    near=[abs(v) for v in (lo,hi) if 0<abs(v)<.005]
+    digits=max(2,int(math.ceil(-math.log10(min(near))))) if near else 2
+    return f'{point:+.{digits}f}% [{lo:+.{digits}f}, {hi:+.{digits}f}]'
 
 
 def rmse(record):
@@ -95,7 +97,8 @@ def main():
         assert effect['MSE_change_percent'] < 0, 'Revisit the continuation interpretation'
         continuation.append([name, change(effect), 'excludes zero' if effect['excludes_zero'] else 'includes zero'])
         model_keys = ('TCN_extended', 'LSTM_extended', 'LSTM_B134', 'fast_HGB', 'TRAIN_mean')
-        errors.append([name] + [rmse(stored['metrics'][k]) for k in ('TCN_extended', 'LSTM_B134', 'fast_HGB')])
+        errors.append([name] + [rmse(stored['metrics'][k]) for k in ('TCN_extended', 'LSTM_B134', 'fast_HGB')]
+                      + [change(values['TCN_vs_HGB'])+('; excludes zero' if values['TCN_vs_HGB']['excludes_zero'] else '; includes zero')])
         tc, ep = values['TCN_vs_HGB'], values['EpICL_vs_TCN']
         (tc_exclude if tc['excludes_zero'] else tc_include).append(name)
         (ep_exclude if ep['excludes_zero'] else ep_include).append(name)
@@ -118,7 +121,7 @@ def main():
         'TCN_EXCLUDING_DESIGNS': ', '.join(tc_exclude), 'TCN_INCLUDING_DESIGNS': ', '.join(tc_include),
         'EPICL_EXCLUDING_DESIGNS': ', '.join(ep_exclude), 'EPICL_INCLUDING_DESIGNS': ', '.join(ep_include),
         'SUPPORT_TABLE': table(['Design', 'Scored rows', 'Discharges', 'Resampling clusters'], support),
-        'RMSE_TABLE': table(['Design', 'TCN', 'Earlier LSTM', 'Fast-feature boosting'], errors),
+        'RMSE_TABLE': table(['Design', 'TCN', 'Earlier LSTM', 'Fast-feature boosting', 'TCN / boosting MSE change'], errors),
         'ALTERNATIVE_TABLE': table(['Design', 'RT-style ensemble / TCN', 'EpICL / TCN'], alternatives),
         'HORIZON_TABLE': table(['Design'] + [bin_label(k) for k in BINS], horizons),
         'LATENCY_TABLE': table(['Design', 'Median (ms)', 'p99 (ms)'], latencies),
@@ -188,7 +191,9 @@ def main():
     sources = [HERE / 'summary.json', HERE / 'data/file_rules.json', HERE / 'data/acquisition_setup.json', arch_path, lstm_path, correction_code,
                HERE / 'references/nnces_source.json',
                template_path, supplement_template, HERE / 'manuscript_updates.py',
-               Path(__file__), *sorted((HERE / 'evidence').glob('*.json'))]
+               Path(__file__), HERE/'build_method_figures.py',
+               *sorted((HERE/'figures').glob('*.pdf')),
+               *sorted((HERE / 'evidence').glob('*.json'))]
     provenance = {
         'scope': 'PPCF-style English Markdown research draft; zero-current-discharge-CES Ti scenario',
         'new_fits_predictions_scoring_or_bootstrap': False,

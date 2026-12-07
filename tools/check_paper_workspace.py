@@ -64,6 +64,7 @@ def main(backend='auto'):
             path=(ROOT/rel).parent/target.split('#')[0]
             # Private figures are intentionally absent in clean clones.
             if '/data/' in path.resolve().as_posix():continue
+            if '/docs/paper/pdf/' in path.resolve().as_posix() and path.suffix=='.pdf':continue
             assert path.exists(),f'{rel} -> {target}'
     old_default=['AGENTS.md','CLAUDE.md','README.md','HANDOVER.md','PAPER_DESIGN.md','PROJECT_KNOWLEDGE.md','ces_prediction/experiments/README.md']
     current=['AGENTS.md','CLAUDE.md','README.md','docs/paper/README.md','docs/paper/RESULTS.md','docs/paper/NEXT.md']
