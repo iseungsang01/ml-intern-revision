@@ -45,6 +45,8 @@ def main():
     temporal, _ = B.audited('b136_enhance', 'b136_checks')
     fusion, _ = B.audited('b147_rtstyle', 'b147_checks')
     B.audited('b144_epicl', 'b144_checks')
+    corrections, _ = B.audited('b148_targeted', 'b148_checks')
+    assert tuple(corrections['designs']) == B.UNITS
     summary = load(HERE / 'summary.json')
     grid = load(HERE / 'data/file_rules.json')['grid']
     figure_path = ROOT / 'data/current/figures/manifest.json'
@@ -120,6 +122,27 @@ def main():
         metrics = fusion['results']['V3_q3|' + key]['metrics']
         diagnostic.append([bin_label(key)] + [rmse(metrics[k]) for k in ('TCN_extended', 'LSTM_extended', 'LSTM_B134')])
     tokens['V3_DIAGNOSTIC_TABLE'] = table(['Elapsed time', 'TCN', 'Continued LSTM', 'Earlier LSTM'], diagnostic)
+    correction_rows, correction_sentences = [], []
+    correction_arms = ('TCN_offset', 'TCN_head', 'TCN_slow', 'TCN_balanced', 'TRAIN_selected')
+    for unit in B.UNITS:
+        row = corrections['results'][unit + '|all']
+        assert row['rows'] == fusion['results'][unit + '|all']['rows']
+        assert math.isclose(row['metrics']['TCN_current']['MSE_eV2'],
+                            fusion['results'][unit + '|all']['metrics']['TCN_extended']['MSE_eV2'], rel_tol=1e-5)
+        values = [row['contrasts'][arm + '_vs_TCN_current'] for arm in correction_arms]
+        assert not values[2]['excludes_zero'] and not values[4]['excludes_zero'], 'Revisit correction interpretation'
+        correction_rows.append([B.NAMES[unit]] + [change(v) + ('; excludes zero' if v['excludes_zero'] else '; includes zero') for v in values])
+        correction_sentences.append(B.NAMES[unit] + ': ' + change(values[2]))
+    tokens['CORRECTION_TABLE'] = table(['Design', 'Offset', 'Residual readout', 'Readout + slow state', 'Balanced readout', 'TRAIN-selected'], correction_rows)
+    tokens['CORRECTION_RESULT_SENTENCE'] = '; '.join(correction_sentences)
+    head = corrections['results']['V3_q3|all']['contrasts']['TCN_head_vs_TCN_current']
+    assert head['excludes_zero'] and head['MSE_change_percent'] > 0
+    tokens['CORRECTION_V3_HEAD'] = change(head)
+    correction_code = ROOT / 'ces_prediction/experiments/b148_targeted/common148.py'
+    correction_ast = ast.parse(correction_code.read_text(encoding='utf-8'))
+    taus = next(ast.literal_eval(n.value.args[0]) for n in correction_ast.body
+                if isinstance(n, ast.Assign) and any(isinstance(t, ast.Name) and t.id == 'TAUS' for t in n.targets))
+    tokens['SLOW_TIME_CONSTANTS'] = ', '.join(f'{value:g}' for value in taus)
     for unit in ('V1_r2_k0', 'V2_s1_k0', 'V4a'):
         points = [fusion['results'][unit + '|' + key]['metrics']['TCN_extended']['RMSE_eV'] for key in BINS]
         assert not all(a <= b for a, b in zip(points, points[1:])), 'Revisit time-bin interpretation'
@@ -128,7 +151,7 @@ def main():
     tokens['HORIZON_READING'] = (
         'V1, V2 and V4 do not show a monotone increase in the binned RMSE point estimates. '
         'In V3 the late-time TCN point estimate is larger, while the earlier LSTM retains a smaller late-time point estimate '
-        '(table 6). This motivates a targeted training/memory investigation. '
+        '(table 7). This motivates a targeted training/memory investigation. '
         'Because supports differ between bins and their intervals overlap, these summaries do not by themselves identify accumulated drift or its cause.'
     )
     tokens['CASE_DESCRIPTION'] = '; '.join(
@@ -145,12 +168,14 @@ def main():
         assert (figure_path.parent / name).is_file(), name
     output = HERE / 'manuscript.md'
     output.write_text(text, encoding='utf-8')
-    sources = [HERE / 'summary.json', HERE / 'data/file_rules.json', arch_path, lstm_path,
+    sources = [HERE / 'summary.json', HERE / 'data/file_rules.json', arch_path, lstm_path, correction_code,
+               HERE / 'references/author_draft_reuse_20261207.md', HERE / 'references/nnces_source.json',
                template_path, Path(__file__), *sorted((HERE / 'evidence').glob('*.json'))]
     provenance = {
         'scope': 'PPCF-style English Markdown research draft; zero-current-discharge-CES Ti scenario',
         'new_fits_predictions_scoring_or_bootstrap': False,
-        'evaluated_corrections_of_V3': False,
+        'evaluated_corrections_of_V3': 'Audited B148 frozen-backbone corrections; later queued batches are not evaluated results',
+        'author_draft_reference': 'paper/references/author_draft_reuse_20261207.md; private HWP source unchanged and not redistributed',
         'external_Claude_review': 'Unavailable: existing official API 401/no_retry; no new unchanged-credential retry and no approval asserted',
         'sources_sha256': {p.relative_to(ROOT).as_posix(): hashlib.sha256(p.read_bytes()).hexdigest() for p in sources},
         'local_figure_manifest_sha256': hashlib.sha256(figure_path.read_bytes()).hexdigest(),

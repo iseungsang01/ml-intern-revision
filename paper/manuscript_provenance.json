@@ -1,21 +1,27 @@
 {
   "scope": "PPCF-style English Markdown research draft; zero-current-discharge-CES Ti scenario",
   "new_fits_predictions_scoring_or_bootstrap": false,
-  "evaluated_corrections_of_V3": false,
+  "evaluated_corrections_of_V3": "Audited B148 frozen-backbone corrections; later queued batches are not evaluated results",
+  "author_draft_reference": "paper/references/author_draft_reuse_20261207.md; private HWP source unchanged and not redistributed",
   "external_Claude_review": "Unavailable: existing official API 401/no_retry; no new unchanged-credential retry and no approval asserted",
   "sources_sha256": {
     "paper/summary.json": "744f2f7677131eacdd339e2bb35ca76c68954e08ea463e6db9c66a1d61b79114",
     "paper/data/file_rules.json": "e248bd1e86a9ba461652665281d0a231acb1a830b7a71e4ba477d7d424cee3ac",
     "ces_prediction/experiments/b90_methods/models90.py": "8c1b7b228aff58e3e9655afffa062d9e0ea97a7ac39b5c772b01f340fd3ef4ea",
     "ces_prediction/experiments/b116_temporal/models116.py": "0bc3b7ecf98080787e2efd206e6b8af305dd5ba51326f4dbeffbc3fd3a8a80a9",
-    "paper/manuscript.template.md": "ab6bf90e7f8063ec52700def77a99fcf4b704c6ff768f567f6e69d6d59d73f07",
-    "paper/build_manuscript.py": "598226eb635651cdce3f40096818d51265aa18bf93e9786093a5de2f96cbcbf2",
+    "ces_prediction/experiments/b148_targeted/common148.py": "20e2eb51f2b4d567733fa3e5c28398a327f9f979f129daa88b2adbb3d1444f85",
+    "paper/references/author_draft_reuse_20261207.md": "8ceb4936049b5f4cb6b831a0e8fb97b331fd5d87ec9a4a91ca411fdaace7ef71",
+    "paper/references/nnces_source.json": "254b7d877d330b6d423c8346abd7ef931ac3ebe3e01c2361c9659bdb44432419",
+    "paper/manuscript.template.md": "508407e3007a398447fb1aa79fcc337b5e8823320b2d67ca5ec841ac0bdde374",
+    "paper/build_manuscript.py": "652ec7eb34db07de2fa2b0844dd140be4ea9778d0c9155ac0d8a9241924a220f",
     "paper/evidence/b136_checks.json": "e49f8d991130d91f076ee21948390bdc1b9eab47c41e93e809de5ab7054a95cf",
     "paper/evidence/b136_enhance.json": "bb3e7968d5a7de41f673ad021e14927e74e3f739b9c829718b77b90cd1a833d7",
     "paper/evidence/b144_checks.json": "ca189f04ddb3dad632c372a418736efd26cd1e0d80f07540e2340a657c99be65",
     "paper/evidence/b144_epicl.json": "07efd865e6d01d9cc3a161bf57ae491e0f5414cf14e30ddd23392c64c5fe0781",
     "paper/evidence/b147_checks.json": "75444092e8ee3c4b2fc61e86b362ac202b2b1f883eea097df7a48b20167cb9d8",
-    "paper/evidence/b147_rtstyle.json": "17ce732537de4ac047fcd2bbc7c98b7fdbc018f528a696e1059f8e4d4a9522ae"
+    "paper/evidence/b147_rtstyle.json": "17ce732537de4ac047fcd2bbc7c98b7fdbc018f528a696e1059f8e4d4a9522ae",
+    "paper/evidence/b148_checks.json": "0ac3e57cb52294d531242a8cf934a1b0de9169628fb936b2ffc8a099c5c2c9f7",
+    "paper/evidence/b148_targeted.json": "d1269b86afc27aa9313c7499fa71a2543b701d9e75fc5b692dfd12a2a3eb51ba"
   },
   "local_figure_manifest_sha256": "7a0b534c3594319cfa97a3e3989892a72cf48b91f5182ce4c860758e3723362b",
   "generated_tokens": {
@@ -46,9 +52,13 @@
     "LATENCY_MEDIAN_RANGE": "2.343–2.363",
     "LATENCY_P99_RANGE": "2.436–2.494",
     "V3_DIAGNOSTIC_TABLE": "| Elapsed time | TCN | Continued LSTM | Earlier LSTM |\n|---|---|---|---|\n| 0–100 ms | 287.8 [226.7, 306.5] | 273.7 [187.8, 344.4] | 261.3 [172.2, 290.0] |\n| 100–500 ms | 335.5 [303.5, 379.8] | 329.5 [275.5, 427.6] | 334.4 [317.0, 363.8] |\n| 500–1000 ms | 342.8 [230.1, 374.0] | 295.7 [241.5, 394.9] | 296.8 [263.4, 324.4] |\n| 1000–3000 ms | 392.8 [305.5, 420.5] | 346.4 [312.1, 395.3] | 330.3 [279.1, 434.6] |\n| >= 3000 ms | 441.7 [269.7, 458.9] | 410.1 [302.3, 498.9] | 320.1 [260.9, 355.7] |",
-    "HORIZON_READING": "V1, V2 and V4 do not show a monotone increase in the binned RMSE point estimates. In V3 the late-time TCN point estimate is larger, while the earlier LSTM retains a smaller late-time point estimate (table 6). This motivates a targeted training/memory investigation. Because supports differ between bins and their intervals overlap, these summaries do not by themselves identify accumulated drift or its cause.",
+    "CORRECTION_TABLE": "| Design | Offset | Residual readout | Readout + slow state | Balanced readout | TRAIN-selected |\n|---|---|---|---|---|---|\n| V1 | -0.07% [-0.27, +0.19]; includes zero | -0.24% [-1.26, +0.59]; includes zero | -0.56% [-1.60, +0.38]; includes zero | -0.70% [-3.42, +1.59]; includes zero | -0.07% [-0.27, +0.19]; includes zero |\n| V2 | -0.13% [-0.85, +1.00]; includes zero | -1.62% [-2.71, +0.04]; includes zero | -1.68% [-2.97, +0.20]; includes zero | +0.23% [-1.43, +2.73]; includes zero | -0.13% [-0.85, +1.00]; includes zero |\n| V3 | +0.08% [-0.06, +0.15]; includes zero | +3.78% [+1.41, +7.46]; excludes zero | -3.27% [-5.55, +1.04]; includes zero | -1.29% [-2.38, +8.54]; includes zero | -3.27% [-5.55, +1.04]; includes zero |\n| V4 | +0.25% [-0.76, +0.87]; includes zero | +2.01% [-1.33, +5.98]; includes zero | +1.09% [-2.56, +5.84]; includes zero | +1.15% [-0.87, +3.22]; includes zero | +0.00% [+0.00, +0.00]; includes zero |",
+    "CORRECTION_RESULT_SENTENCE": "V1: -0.56% [-1.60, +0.38]; V2: -1.68% [-2.97, +0.20]; V3: -3.27% [-5.55, +1.04]; V4: +1.09% [-2.56, +5.84]",
+    "CORRECTION_V3_HEAD": "+3.78% [+1.41, +7.46]",
+    "SLOW_TIME_CONSTANTS": "0.1, 1, 5",
+    "HORIZON_READING": "V1, V2 and V4 do not show a monotone increase in the binned RMSE point estimates. In V3 the late-time TCN point estimate is larger, while the earlier LSTM retains a smaller late-time point estimate (table 7). This motivates a targeted training/memory investigation. Because supports differ between bins and their intervals overlap, these summaries do not by themselves identify accumulated drift or its cause.",
     "CASE_DESCRIPTION": "V1: discharge 31094, retained duration 14.49 s; V2: discharge 31325, retained duration 8.49 s; V3: discharge 31907, retained duration 8.95 s; V4: discharge 31937, retained duration 15.24 s."
   },
-  "manuscript_sha256": "aa4f634b2436aaee96112f15fa35075dc189feb1f3199ab946e6d28cc1fec285",
+  "manuscript_sha256": "afe3468c0f01cfdf569f210bfc938b92621425493a0156117c776baf6b982efd",
   "format_guidance": "https://publishingsupport.iopscience.iop.org/journals/plasma-physics-and-controlled-fusion/"
 }

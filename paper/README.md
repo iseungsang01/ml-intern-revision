@@ -15,7 +15,7 @@
 
 출처나 재현을 확인할 때만 [SOURCES.md](SOURCES.md)를 열고 필요한 파일 한두 개를 따라간다. 결과 문서는 `py paper/build_results.py`로 검증된 집계 JSON에서 생성한다.
 
-영문 원고는 `py paper/build_manuscript.py`로 생성한다. `manuscript.template.md`가 문장·구조 원본이며, 생성된 `manuscript.md`와 `manuscript_provenance.json`은 감사된 보고서의 수치·해시를 따른다. 생성기는 새 학습·추론·채점·재표집을 하지 않는다. 로컬 그림은 ignored data를 참조하며 원자료 관측을 Git에 복사하지 않는다. 저자·소속·연구비 등 투고 메타데이터는 확인 후 추가한다.
+영문 원고는 `py paper/build_manuscript.py`로 생성한다. `manuscript.template.md`가 문장·구조 원본이며, 생성된 `manuscript.md`와 `manuscript_provenance.json`은 감사된 보고서의 수치·해시를 따른다. 생성기는 새 학습·추론·채점·재표집을 하지 않는다. 저자 HWP의 진단 설명을 참고한 문장과 완료된 표적 보정 결과를 반영했으며, [반영 기록](references/author_draft_reuse_20261207.md)을 남겼다. 로컬 그림은 ignored data를 참조하며 원자료 관측을 Git에 복사하지 않는다. 저자·소속·연구비 등 투고 메타데이터는 확인 후 추가한다.
 
 후속 B148은 `ces_prediction/experiments/PREREGISTRATION_B148.md`와 `b148_targeted/{common148,run148,verify148}.py`를 따른다. 기존 TCN을 고정한 출력 보정·느린 센서 상태·군집 균형 보정 및 같은 ridge 계열의 시간/센서 제거 대조다. 실행 후의 집계·독립 감사·생성 결과 경로는 [SOURCES.md](SOURCES.md)에 등록했다. 실행 상태와 완료된 논문 결과를 혼동하지 않는다.
 
@@ -37,6 +37,6 @@
 
 ## 원고 상태
 
-`manuscript.md`는 저자가 선택한 무CES Ti 시나리오 중심의 영문 Markdown 초안이다. V3 수정 실험은 계획이며 완료 결과로 적지 않았다. 기존 `archive/legacy_docs/paper/ppcf/`의 LaTeX/PDF는 과거 CES 이력 기반 과제가 포함된 보관 초안이다.
+`manuscript.md`는 저자가 선택한 무CES Ti 시나리오 중심의 영문 Markdown 초안이다. 완료·감사된 B148의 backbone 고정 보정 결과는 방법·결과에 반영했고, 서버의 후속 장기 학습·불확도·되먹임 실험은 대기/실행과 완료 결과를 구분한다. 기존 `archive/legacy_docs/paper/ppcf/`의 LaTeX/PDF는 과거 CES 이력 기반 과제가 포함된 보관 초안이다.
 
 과거 문서가 필요할 때만 [보관 색인](../archive/research_history/README.md)을 연다. 과거 문서의 RUNNING/QUEUED 표시는 현재 실행 지시나 상태가 아니다.
