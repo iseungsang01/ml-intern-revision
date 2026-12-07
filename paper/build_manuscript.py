@@ -7,6 +7,7 @@ import re
 from pathlib import Path
 
 import build_results as B
+from manuscript_updates import integrate
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent
@@ -49,6 +50,7 @@ def main():
     assert tuple(corrections['designs']) == B.UNITS
     summary = load(HERE / 'summary.json')
     grid = load(HERE / 'data/file_rules.json')['grid']
+    setup = load(HERE / 'data/acquisition_setup.json')
     figure_path = ROOT / 'data/current/figures/manifest.json'
     figures = load(figure_path)
     arch_path = ROOT / 'ces_prediction/experiments/b90_methods/models90.py'
@@ -70,6 +72,10 @@ def main():
         'TCN_KERNEL': str(arch['kernel']), 'TCN_DILATIONS': ', '.join(map(str, arch['dilations'])),
         'TCN_FIELD': str(arch['receptive_field_rows']), 'LSTM_HIDDEN': str(dimensions[1]),
         'CADENCE_MS': max(grid['steps_ms'], key=grid['steps_ms'].get),
+        'CES_CHANNEL': str(setup['CES_channel']), 'RADIUS_M': str(setup['radius_m']),
+        'CAMPAIGN_YEAR': str(setup['campaign_year']),
+        'SHOT_RANGE': '--'.join(map(str, setup['campaign_shot_range'])),
+        'TARGET_CUT_EV': setup['data_treatment_pins']['CES_TI_SPIKE_CUT_EV'],
     }
     support, errors, alternatives, horizons, latencies, continuation = [], [], [], [], [], []
     tc_exclude, tc_include, ep_exclude, ep_include = [], [], [], []
@@ -85,7 +91,7 @@ def main():
         assert effect['MSE_change_percent'] < 0, 'Revisit the continuation interpretation'
         continuation.append([name, change(effect), 'excludes zero' if effect['excludes_zero'] else 'includes zero'])
         model_keys = ('TCN_extended', 'LSTM_extended', 'LSTM_B134', 'fast_HGB', 'TRAIN_mean')
-        errors.append([name] + [rmse(stored['metrics'][k]) for k in model_keys])
+        errors.append([name] + [rmse(stored['metrics'][k]) for k in ('TCN_extended', 'LSTM_B134', 'fast_HGB')])
         tc, ep = values['TCN_vs_HGB'], values['EpICL_vs_TCN']
         (tc_exclude if tc['excludes_zero'] else tc_include).append(name)
         (ep_exclude if ep['excludes_zero'] else ep_include).append(name)
@@ -108,7 +114,7 @@ def main():
         'TCN_EXCLUDING_DESIGNS': ', '.join(tc_exclude), 'TCN_INCLUDING_DESIGNS': ', '.join(tc_include),
         'EPICL_EXCLUDING_DESIGNS': ', '.join(ep_exclude), 'EPICL_INCLUDING_DESIGNS': ', '.join(ep_include),
         'SUPPORT_TABLE': table(['Design', 'Scored rows', 'Discharges', 'Resampling clusters'], support),
-        'RMSE_TABLE': table(['Design', 'TCN', 'Continued LSTM', 'Earlier LSTM', 'Fast-feature boosting', 'TRAIN mean'], errors),
+        'RMSE_TABLE': table(['Design', 'TCN', 'Earlier LSTM', 'Fast-feature boosting'], errors),
         'ALTERNATIVE_TABLE': table(['Design', 'RT-style ensemble / TCN', 'EpICL / TCN'], alternatives),
         'HORIZON_TABLE': table(['Design'] + [bin_label(k) for k in BINS], horizons),
         'LATENCY_TABLE': table(['Design', 'Median (ms)', 'p99 (ms)'], latencies),
@@ -151,16 +157,17 @@ def main():
     tokens['HORIZON_READING'] = (
         'V1, V2 and V4 do not show a monotone increase in the binned RMSE point estimates. '
         'In V3 the late-time TCN point estimate is larger, while the earlier LSTM retains a smaller late-time point estimate '
-        '(table 7). This motivates a targeted training/memory investigation. '
+        '(the aggregate comparison is also shown in table 2). '
         'Because supports differ between bins and their intervals overlap, these summaries do not by themselves identify accumulated drift or its cause.'
     )
     tokens['CASE_DESCRIPTION'] = '; '.join(
         f"{B.NAMES[c['unit']]}: discharge {c['shot']}, retained duration {c['duration']:.2f} s"
         for c in figures['cases']) + '.'
+    tokens.update(integrate(B, table, change, rmse))
     template_path = HERE / 'manuscript.template.md'
     template = template_path.read_text(encoding='utf-8')
     required = set(re.findall(r'\{\{([A-Z0-9_]+)\}\}', template))
-    assert required == set(tokens), (required - tokens.keys(), tokens.keys() - required)
+    assert required <= set(tokens), required - tokens.keys()
     text = re.sub(r'\{\{([A-Z0-9_]+)\}\}', lambda m: tokens[m[1]], template)
     assert '{{' not in text
     assert not re.search(r'\b(wins|beats|outperforms|first|novel)\b', text, re.IGNORECASE)
@@ -168,13 +175,19 @@ def main():
         assert (figure_path.parent / name).is_file(), name
     output = HERE / 'manuscript.md'
     output.write_text(text, encoding='utf-8')
-    sources = [HERE / 'summary.json', HERE / 'data/file_rules.json', arch_path, lstm_path, correction_code,
+    supplement_template = HERE / 'supplement.template.md'
+    supplement = re.sub(r'\{\{([A-Z0-9_]+)\}\}', lambda m: tokens[m[1]],
+                        supplement_template.read_text(encoding='utf-8'))
+    assert '{{' not in supplement
+    (HERE / 'supplement.md').write_text(supplement, encoding='utf-8')
+    sources = [HERE / 'summary.json', HERE / 'data/file_rules.json', HERE / 'data/acquisition_setup.json', arch_path, lstm_path, correction_code,
                HERE / 'references/nnces_source.json',
-               template_path, Path(__file__), *sorted((HERE / 'evidence').glob('*.json'))]
+               template_path, supplement_template, HERE / 'manuscript_updates.py',
+               Path(__file__), *sorted((HERE / 'evidence').glob('*.json'))]
     provenance = {
         'scope': 'PPCF-style English Markdown research draft; zero-current-discharge-CES Ti scenario',
         'new_fits_predictions_scoring_or_bootstrap': False,
-        'evaluated_corrections_of_V3': 'Audited B148 frozen-backbone corrections; later queued batches are not evaluated results',
+        'evaluated_corrections_of_V3': 'Audited B148-B152; B153 is not reported as completed evidence',
         'external_Claude_review': 'Unavailable: existing official API 401/no_retry; no new unchanged-credential retry and no approval asserted',
         'sources_sha256': {p.relative_to(ROOT).as_posix(): hashlib.sha256(p.read_bytes()).hexdigest() for p in sources},
         'local_figure_manifest_sha256': hashlib.sha256(figure_path.read_bytes()).hexdigest(),

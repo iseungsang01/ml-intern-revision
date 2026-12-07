@@ -1,8 +1,8 @@
-# Causal estimation of pedestal-top ion temperature from fast diagnostics without charge-exchange inputs in KSTAR
+# Temporal information in fast diagnostics for causal virtual sensing of pedestal-top ion temperature in KSTAR
 
 ## Abstract
 
-We develop a virtual diagnostic for causal ion-temperature estimation at a KSTAR pedestal-top measurement location using beam-emission spectroscopy and electron-cyclotron-emission imaging without current-discharge charge-exchange spectroscopy (CES) input. Processed CES supplies training and evaluation targets, while initialization and subsequent inference use fast sensors alone. A temporal convolutional network (TCN) generates continuous estimates and is compared with fast-feature gradient boosting, long short-term memory networks, a memoryless sensor-fusion adaptation motivated by RTCAKENN, and an EpICL tabular foundation model. Across four stored validation designs, the TCN changes mean squared error relative to fast-feature boosting by -27.82% [-35.57, -15.58], -32.04% [-45.21, -17.27], -22.63% [-59.06, +15.60], -30.18% [-42.37, -2.79] (respectively), with 95% paired cluster intervals. Corresponding root mean squared errors are 268.7, 282.1, 409.0, 316.2 eV. The rolling-origin comparison identifies a remaining gap relative to an earlier LSTM checkpoint. Targeted frozen-backbone corrections test whether offsets, residual readouts or slow sensor summaries reduce that gap; their prespecified TRAIN-selected estimates retain intervals containing zero relative to the original TCN. Sequential server-CPU feature processing and TCN inference require median times of 2.343–2.363 ms. The results quantify a no-CES estimation scenario and connect predictive accuracy to elapsed-time behaviour and computational feasibility. Evaluation covers retained continuous segments on reused internal validation data; independent full-discharge and live-system validation remain subsequent steps.
+A virtual diagnostic must estimate temperature without relying on a diagnostic that is itself unavailable during operation. We evaluate causal estimation of the CES-reported pedestal-top ion temperature in KSTAR using BES and ECEI signals, with no current-discharge CES input even at initialization. Across four internal validation designs, a temporal convolutional network (TCN) changes mean squared error relative to fast-feature boosting by -27.82% [-35.57, -15.58], -32.04% [-45.21, -17.27], -22.63% [-59.06, +15.60], -30.18% [-42.37, -2.79] (respectively), with paired 95% cluster intervals; its RMSE values are 268.7, 282.1, 409.0, 316.2 eV. Controlled absolute-temperature ridge models identify an incremental contribution from causal sensor summaries beyond snapshots, with zero excluded in the random, clustered and later-block units. The added contribution of combining BES and ECEI varies across designs. Capacity-matched TCN branches show smaller, condition-dependent temporal-summary effects. A fixed equal-weight TCN-Mixer combination reduces MSE relative to its concurrent TCN expert with zero excluded in three designs; learned gating does not consistently retain that gain. Fixed-mean predictive-variance experiments show regime-dependent Mirnov effects but undercoverage of nominal temperature intervals. The study quantifies the temporal and multi-diagnostic information available for a CES-free virtual diagnostic, rather than claiming a new sequence-learning algorithm. Evidence is conditional on fitted models and retained continuous segments from reused internal validation data; full-discharge continuity and independent campaign validation remain unestablished.
 
 **Keywords:** KSTAR; ion temperature; charge-exchange spectroscopy; beam-emission spectroscopy; electron-cyclotron-emission imaging; causal estimation.
 
@@ -18,21 +18,21 @@ Real-time kinetic reconstruction without a complete diagnostic set has important
 
 Neural analysis of available charge-exchange spectra addresses the spectral-processing stage directly [5]. Here the explanatory inputs instead come from BES and ECEI, so an available current CES spectrum is not required by the estimator. Temporal convolutions and recurrent networks offer different ways to use the sensor histories [2,3]. We evaluate both alongside a boosted-tree reference, a literature-motivated memoryless sensor-fusion model, and an additional pretrained tabular estimator [4]. The comparisons concern the implemented estimators under their recorded training histories; matched controls are needed to separate temporal memory from differences in capacity, representation and optimization.
 
-We address three connected questions: how accurately can the available fast sensors estimate the reported pedestal-top temperature without a CES initialization; how does accuracy vary across discharge partitions and elapsed operation time; and can restricted, TRAIN-selected corrections address an observed level or tracking mismatch? Common-support comparisons, continuous segment traces, targeted correction controls and sequential execution measurements link the estimation scenario to an experimentally assessable model-development problem.
+We address connected diagnostic-information questions: how accurately can fast sensors estimate reported temperature without a CES initialization; what incremental predictive information comes from sensor time histories and from combining BES and ECEI; and how do these contributions change across discharge partitions? Controlled sensor-summary and modality-removal models, capacity-matched temporal branches, fixed and learned estimator combinations, and conditional predictive-variance controls connect an operational input constraint to quantitative diagnostic evidence. The contribution is the measured information content and validity range at this measurement location, alongside an implementable causal estimator.
 
 ## 2. Measurements and estimation task
 
 ### 2.1. Diagnostic target and available inputs
 
-The target, denoted \(F_k\), is the processed C VI CES temperature report at the selected pedestal-top measurement location. CES observes charge-exchange emission associated with the neutral heating beam; the spectral linewidth and line displacement constrain temperature and rotation, respectively [5]. We use \(T_i\) as shorthand for the reported ion-temperature quantity. This convention does not equate the impurity spectroscopic report with an independently measured main-ion temperature.
+The target, denoted \(F_k\), is the processed C VI CES temperature report at channel 18, major radius 2.198 m at the midplane, described as the pedestal-top measurement location in the acquisition record. The database is drawn from the 2022 campaign, discharges 30801--32751. These fixed channel coordinates do not establish that its normalized flux location or distance from the moving pedestal is constant throughout every discharge. CES observes charge-exchange emission associated with the neutral heating beam; the spectral linewidth and line displacement constrain temperature and rotation, respectively [5]. We use \(T_i\) as shorthand for the reported ion-temperature quantity. This convention does not equate the impurity spectroscopic report with an independently measured main-ion temperature.
 
 A BES subarray and selected ECEI channels provide the explanatory sensor measurements. BES responds to beam-emission variations, while ECEI supplies passive electron-cyclotron-emission information. In this archive they are detector signals, not calibrated ion-temperature measurements or prescribed heating terms. Their joint temporal evolution is used to learn a statistical mapping to the reported temperature. No fixed monotonic relation between an individual sensor and \(T_i\) is imposed.
 
-The multi-discharge modelling data contain snapshots aligned to the nominal 10 ms grid. The temporal networks use the history of these archived snapshots. Their use of fast-diagnostic signals does not imply that the full native diagnostic sampling rate enters the present model, or that temperature fluctuations faster than the target sampling interval have been validated. Mirnov signals are outside the representative estimator and enter only separately registered follow-up controls.
+The multi-discharge modelling data contain snapshots aligned to the nominal 10 ms grid. The temporal networks use the history of these archived snapshots. Their use of fast-diagnostic signals does not imply that the full native diagnostic sampling rate enters the present model, or that temperature fluctuations faster than the target sampling interval have been validated. Mirnov signals are outside the representative temperature mean estimator and enter the completed fixed-mean predictive-variance controls described below.
 
 The original archive contains 641 discharge files and 247,207 rows. Removing the designated leading and trailing bookkeeping rows leaves 245,925 grid rows in the descriptive source audit. Those archive counts are not the number of supervised training examples or the number of scored rows in each validation unit. Existing missing-value, held-value and high-temperature screening rules are retained consistently through the frozen processing pipeline. Missing physical labels remain missing: they are neither interpolated into supervision nor replaced with a model prediction for scoring. No claim about the error at a genuinely unlabelled CES frame follows from the labelled-frame results.
 
-The principal target is the individual reported frame \(F\). No smoothed temperature-level target is substituted. The current comparison concerns ion temperature; rotation under the same no-CES operating condition has not been evaluated and is reserved for future work.
+The registered treatment removes instrument-held target repeats and excludes temperatures above 3000 eV from supervision and scoring. Per-discharge normalization is disabled; normalization is fitted on TRAIN and frozen. Consequently, no whole-evaluation-shot mean or variance is available as an implicit absolute-level input. The principal target is the individual reported frame \(F\). No smoothed temperature-level target is substituted. The current comparison concerns ion temperature; rotation under the same no-CES operating condition has not been evaluated and is reserved for future work.
 
 ### 2.2. Information available at inference
 
@@ -108,18 +108,31 @@ A negative value indicates a smaller candidate MSE. This is a ratio of paired ro
 
 Paired cluster bootstrap percentile intervals retain the original grouping and common rows. Each result is described by its point estimate, 95% interval and whether the interval excludes zero. Intervals for a model's RMSE are the square roots of the stored MSE interval endpoints. They are conditional on the fitted checkpoints and observed support; they do not incorporate refitting, checkpoint selection or the multiplicity of model/time-bin comparisons. An interval containing zero is not evidence of equivalence. All results are exploratory because the internal validation data have been reused. No untouched TEST result is presented.
 
-### 3.4. Targeted corrections with a frozen temporal backbone
+### 3.4. Controlled temporal information and sensor removal
 
-To test restricted responses to the observed mismatch, we retain the evaluated TCN backbone and fit residual corrections using outer TRAIN data. The controls are a constant residual offset, a ridge readout using the frozen hidden representation and current sensor features, the same readout with slow sensor summaries, and a discharge-group-balanced ridge readout. Their common target is \(F_k-\widehat T^{\mathrm{TCN}}_{i,k}\). They do not receive measured evaluation-discharge temperatures.
-
-The slow summaries are causal exponential sensor states,
+An absolute-temperature ridge model is fitted to the current normalized BES/ECEI snapshot and causal timing feature. A second model augments that same representation with causal exponential sensor states,
 
 \[
 z^{(\tau)}_k=e^{-\delta t_k/\tau}z^{(\tau)}_{k-1}
-+\bigl(1-e^{-\delta t_k/\tau}\bigr)x^{\mathrm{sensor}}_k,
++\bigl(1-e^{-\delta t_k/\tau}\bigr)x^{\mathrm{sensor}}_k.
 \]
 
-with prespecified time constants 0.1, 1, 5 s and initialization from the initial sensor sample of each original segment. They introduce a longer sensor timescale without a temperature anchor. Ridge penalties are chosen on a discharge-cluster subset within TRAIN and then the correction is refitted on all TRAIN rows. A separate TRAIN-selected rule chooses among the unchanged TCN and these fixed correction types. The backbone and original preprocessing have already used all outer TRAIN data, including the correction-calibration groups, so this is conditional residual adaptation rather than whole-pipeline out-of-fold estimation. Every fixed correction is reported alongside the TRAIN-selected rule.
+The time constants are 0.1, 1, 5 s, initialized from the initial sensor sample of each original segment. BES-only and ECEI-only variants retain their corresponding snapshot and state features. These models predict absolute reported temperature, not a GP or TCN residual. Ridge penalties are selected on a discharge-cluster subset within TRAIN and then refitted on all TRAIN. All comparisons use paired scoring rows and identical outer data treatment. They isolate added predictive information within this estimator family; they do not identify a unique physical relaxation time or a causal heating mechanism.
+
+A separate continuation experiment adds a small sensor-summary branch to the TCN and compares it with an identical branch receiving zero summary inputs. This capacity-matched control is more specific than comparing a large temporal network with an unrelated snapshot estimator. Ordinary and discharge-balanced TCN/LSTM continuation routes and a TSMixer-style time/channel MLP [6] provide sensitivity checks. Registered endpoints are retained rather than choosing a different checkpoint per evaluation design. Optimization budgets and checkpoint ancestry differ between model families, so their entire error difference cannot be attributed to architecture alone.
+
+### 3.5. Fixed fusion, learned gating and predictive uncertainty
+
+The fusion experiment freezes the ordinary continued TCN and LSTM and the terminal Mixer. A prespecified half TCN-Mixer mean requires no mixture fitting. A uniform rule averages the available experts. TRAIN-fitted constant simplex weights and a neural softmax gate test whether adaptive combination adds value. The expert versions in this experiment differ from the older stored TCN and LSTM in table 2. Mixture contrasts are interpreted against their concurrent experts. All ZERO experts remain independent of current-shot CES; the separate CES-history-available experiment is reported only in supplement S4.
+
+For uncertainty, the continued TCN mean is fixed while a positive variance head uses BES/ECEI, with or without Mirnov. Gaussian negative log likelihood is minimized on TRAIN,
+
+\[
+\mathcal L=\frac{1}{|\mathcal Q_{\mathrm{fit}}|}\sum_{k\in\mathcal Q_{\mathrm{fit}}}
+\frac12\left[\frac{(F_k-\mu_k)^2}{v_k}+\log v_k\right],\qquad v_k>0.
+\]
+
+Residual mismatch penalizes intervals that are too narrow and the logarithmic term penalizes indiscriminate widening. A prespecified internal TRAIN calibration subset supplies variance scaling. Coverage and width are evaluated against the CES report on the common evaluation rows. The backbone and preprocessing have already used the full outer TRAIN set, so this is conditional calibration rather than an independent calibration set for the entire pipeline. The fixed-mean design separates variance information from any change to the mean estimate. Additional readout-head ensembles and frozen-backbone correction controls are reported in the supplement.
 
 ## 4. Results
 
@@ -129,12 +142,12 @@ Table 2 reports RMSE for the temporal estimators and the simple references. The 
 
 **Table 2.** RMSE in eV, reported as point estimate [95% interval]. Every entry uses the same labelled rows within its design. Earlier LSTM denotes the stored pre-continuation checkpoint; it is not a model selected separately for each design.
 
-| Design | TCN | Continued LSTM | Earlier LSTM | Fast-feature boosting | TRAIN mean |
-|---|---|---|---|---|---|
-| V1 | 268.7 [214.6, 334.2] | 294.9 [237.2, 372.0] | 331.4 [269.8, 418.7] | 316.3 [254.0, 394.1] | 369.3 [303.4, 459.1] |
-| V2 | 282.1 [226.1, 349.0] | 296.7 [226.2, 382.3] | 352.5 [278.6, 442.6] | 342.1 [278.4, 414.1] | 396.7 [321.1, 482.8] |
-| V3 | 409.0 [288.9, 430.4] | 373.1 [317.6, 443.7] | 322.4 [294.1, 378.9] | 465.0 [287.5, 624.8] | 343.1 [293.5, 456.2] |
-| V4 | 316.2 [293.7, 353.6] | 374.2 [345.8, 421.4] | 331.4 [304.2, 383.0] | 378.4 [341.9, 390.8] | 397.0 [338.9, 501.1] |
+| Design | TCN | Earlier LSTM | Fast-feature boosting |
+|---|---|---|---|
+| V1 | 268.7 [214.6, 334.2] | 331.4 [269.8, 418.7] | 316.3 [254.0, 394.1] |
+| V2 | 282.1 [226.1, 349.0] | 352.5 [278.6, 442.6] | 342.1 [278.4, 414.1] |
+| V3 | 409.0 [288.9, 430.4] | 322.4 [294.1, 378.9] | 465.0 [287.5, 624.8] |
+| V4 | 316.2 [293.7, 353.6] | 331.4 [304.2, 383.0] | 378.4 [341.9, 390.8] |
 
 The paired changes relative to fast-feature boosting are V1: -27.82% [-35.57, -15.58]; V2: -32.04% [-45.21, -17.27]; V3: -22.63% [-59.06, +15.60]; V4: -30.18% [-42.37, -2.79]. The intervals exclude zero in V1, V2, V4 and include zero in V3. The latter result remains unresolved under the current uncertainty calculation; it should not be called a demonstrated gain or equivalence.
 
@@ -179,7 +192,7 @@ Table 4 resolves TCN accuracy by elapsed time since the original segment boundar
 | V3 | 287.8 [226.7, 306.5] (43) | 335.5 [303.5, 379.8] (2,038) | 342.8 [230.1, 374.0] (2,774) | 392.8 [305.5, 420.5] (9,867) | 441.7 [269.7, 458.9] (13,726) |
 | V4 | 298.2 [193.4, 327.5] (30) | 310.9 [282.2, 352.4] (2,286) | 316.8 [269.4, 382.6] (2,869) | 326.9 [304.2, 369.2] (9,602) | 309.1 [273.5, 369.9] (13,309) |
 
-V1, V2 and V4 do not show a monotone increase in the binned RMSE point estimates. In V3 the late-time TCN point estimate is larger, while the earlier LSTM retains a smaller late-time point estimate (table 7). This motivates a targeted training/memory investigation. Because supports differ between bins and their intervals overlap, these summaries do not by themselves identify accumulated drift or its cause.
+V1, V2 and V4 do not show a monotone increase in the binned RMSE point estimates. In V3 the late-time TCN point estimate is larger, while the earlier LSTM retains a smaller late-time point estimate (the aggregate comparison is also shown in table 2). Because supports differ between bins and their intervals overlap, these summaries do not by themselves identify accumulated drift or its cause.
 
 An exact safe operating duration cannot be inferred from these bins. Such a claim would require a prospectively specified error tolerance, sufficient support at each horizon and evaluation independent of threshold selection. Importantly, the model receives no CES at any of these horizons: a late-time error is not the result of a progressively longer gap following a measured initialization.
 
@@ -204,79 +217,93 @@ An exact safe operating duration cannot be inferred from these bins. Such a clai
 
 The measured median range is 2.343–2.363 ms, with p99 values of 2.436–2.494 ms. These measurements address computation within the nominal 10 ms query budget on the tested system. They do not establish that BES/ECEI acquisition and feature delivery meet that budget during live KSTAR operation, or that this implementation has been deployed in a control system.
 
-### 4.5. Targeted correction results
+### 4.5. Temporal information and diagnostic complementarity
 
-**Table 6.** MSE changes relative to the unchanged TCN for fixed frozen-backbone corrections. Each cell gives the point estimate [95% paired cluster interval] and zero-exclusion status. The TRAIN-selected column follows the prespecified internal selection rule; it is not selected from these evaluation results.
+**Table 6.** Same-family ridge controls. MSE change (%), point [95% paired cluster interval]; the final yes/no indicates exclusion of zero. History/snapshot adds slow sensor states. Both/BES and Both/ECEI compare the combined-history model with the corresponding single-diagnostic history model.
 
-| Design | Offset | Residual readout | Readout + slow state | Balanced readout | TRAIN-selected |
-|---|---|---|---|---|---|
-| V1 | -0.07% [-0.27, +0.19]; includes zero | -0.24% [-1.26, +0.59]; includes zero | -0.56% [-1.60, +0.38]; includes zero | -0.70% [-3.42, +1.59]; includes zero | -0.07% [-0.27, +0.19]; includes zero |
-| V2 | -0.13% [-0.85, +1.00]; includes zero | -1.62% [-2.71, +0.04]; includes zero | -1.68% [-2.97, +0.20]; includes zero | +0.23% [-1.43, +2.73]; includes zero | -0.13% [-0.85, +1.00]; includes zero |
-| V3 | +0.08% [-0.06, +0.15]; includes zero | +3.78% [+1.41, +7.46]; excludes zero | -3.27% [-5.55, +1.04]; includes zero | -1.29% [-2.38, +8.54]; includes zero | -3.27% [-5.55, +1.04]; includes zero |
-| V4 | +0.25% [-0.76, +0.87]; includes zero | +2.01% [-1.33, +5.98]; includes zero | +1.09% [-2.56, +5.84]; includes zero | +1.15% [-0.87, +3.22]; includes zero | +0.00% [+0.00, +0.00]; includes zero |
+| Design | History / snapshot | Both / BES | Both / ECEI |
+|---|---|---|---|
+| V1 | -17.85% [-29.11, -2.93]; yes | -15.91% [-26.67, -2.05]; yes | -15.33% [-25.03, -3.04]; yes |
+| V2 | -20.73% [-30.70, -8.71]; yes | -12.66% [-22.56, -0.74]; yes | -32.58% [-43.51, -17.23]; yes |
+| V3 | -12.18% [-18.96, +2.71]; no | +80.21% [-5.56, +295.13]; no | +5.53% [-16.24, +23.40]; no |
+| V4 | -7.79% [-10.94, -3.62]; yes | -10.45% [-25.54, +3.37]; no | -8.42% [-17.48, -1.49]; yes |
 
-For the slow-state correction, the changes are V1: -0.56% [-1.60, +0.38]; V2: -1.68% [-2.97, +0.20]; V3: -3.27% [-5.55, +1.04]; V4: +1.09% [-2.56, +5.84]. Its intervals include zero in every design, as do those of the TRAIN-selected correction rule. The residual-readout correction in V3 has a change of +3.78% [+1.41, +7.46], excluding zero in the direction of larger error. Restricted correction therefore has different effects across the evaluated supports; it cannot be assumed to repair the rolling-origin gap merely because it adds flexibility. These results do not settle whether end-to-end retraining or a different prospectively fixed sensor-state representation can reduce that gap.
+Adding sensor history lowers the ridge MSE point estimate in every design. The intervals exclude zero in V1, V2 and V4 and include zero in V3. This is evidence that the available temporal summaries contain useful predictive information beyond the snapshot within the tested model class. It is distinct from inferring memory value by comparing different model families.
+
+Combining BES and ECEI gives negative changes against each modality in V1 and V2, with zero excluded. In V4 the comparison with ECEI excludes zero, whereas the comparison with BES includes zero. V3 has positive combined-versus-single-modality point estimates and intervals containing zero. Thus complementarity is supported under some partitions and does not establish a universal advantage from adding every diagnostic. The corresponding matched TCN sensor-removal experiment is not yet part of this report.
+
+**Table 7.** Temporal-network controls. MSE change (%), point [95% interval]; yes/no denotes exclusion of zero. The slow-versus-zero branch comparison holds the branch architecture fixed. Continued TCN and Mixer are compared with the earlier stored TCN, not with a separately selected model in each design.
+
+| Design | Slow / zero-input branch | Continued / stored TCN | Mixer / stored TCN |
+|---|---|---|---|
+| V1 | -0.42% [-0.89, +0.01]; no | +0.85% [-1.84, +5.16]; no | -6.08% [-20.81, +10.88]; no |
+| V2 | -0.24% [-0.43, -0.05]; yes | -6.96% [-13.25, -0.05]; yes | -5.90% [-10.76, -0.06]; yes |
+| V3 | -1.77% [-4.29, -0.28]; yes | +0.31% [-4.54, +13.17]; no | +3.23% [-16.92, +99.06]; no |
+| V4 | -0.56% [-0.99, +0.47]; no | +8.05% [-0.18, +12.27]; no | +20.20% [-7.98, +42.42]; no |
+
+The matched slow branch has negative point estimates in every design, with zero excluded in V2 and V3. Their scale is smaller than the ridge history-versus-snapshot changes. Those results answer different questions: histories can supply information to an absolute-temperature estimator while adding slow summaries to an already temporal model provides only an incremental correction. Continued optimization and changing to a Mixer do not give a uniform gain across partitions. These controls narrow the mechanism of a model improvement without asserting that a particular sensor time constant is the plasma confinement time.
+
+### 4.6. Fixed combination and adaptive gating
+
+**Table 8.** ZERO fusion contrasts. MSE change (%), point [95% interval]; yes/no denotes exclusion of zero. Half denotes the fixed equal-weight TCN-Mixer mean. Gate/uniform tests the learned gate against an unselected equal-weight ensemble of the concurrent TCN, LSTM and Mixer. Full absolute errors are in supplement S4.
+
+| Design | Half TCN-Mixer / TCN | Half / Mixer | Gate / uniform |
+|---|---|---|---|
+| V1 | -12.45% [-21.51, -3.85]; yes | -5.99% [-13.64, +0.97]; no | +2.88% [-5.20, +14.21]; no |
+| V2 | -6.46% [-11.59, -2.08]; yes | -7.52% [-10.87, -3.93]; yes | +4.60% [+0.54, +10.88]; yes |
+| V3 | -6.59% [-16.34, +27.04]; no | -9.23% [-32.17, -3.20]; yes | +20.49% [+13.07, +71.54]; yes |
+| V4 | -3.88% [-9.20, -0.27]; yes | -13.60% [-21.85, +1.25]; no | +14.65% [-12.34, +33.41]; no |
+
+The fixed half combination has smaller MSE point estimates than its concurrent TCN in every design; zero is excluded in V1, V2 and V4. Its comparison with the Mixer excludes zero in V2 and V3. The learned gate has larger MSE point estimates than uniform averaging in every design, with zero excluded in V2 and V3. Adaptive weighting is therefore not a sufficient reason to prefer a more flexible estimator. This fixed combination is a candidate diagnostic estimator, not evidence for a new fusion theory or a universal replacement of all older checkpoints. In particular, the earlier rolling-origin LSTM remains an important reference.
+
+### 4.7. Conditional uncertainty and Mirnov information
+
+**Table 9.** Fixed-mean predictive-variance controls. NLL difference is Mirnov-minus-BES/ECEI, with point [95% interval] and zero status; negative indicates smaller NLL. Coverage columns are percentages for nominal 95% intervals, point [95% cluster interval]. The compared heads use exactly the same temperature mean.
+
+| Design | Mirnov minus BE NLL | BE coverage (%) | BE+Mirnov coverage (%) |
+|---|---|---|---|
+| V1 | 0.018 [0.003, 0.046]; yes | 86.82 [79.76, 92.44] | 86.78 [79.71, 92.39] |
+| V2 | 0.046 [-0.002, 0.160]; no | 87.82 [82.84, 91.64] | 87.79 [82.83, 91.63] |
+| V3 | 1.274 [0.060, 4.224]; yes | 72.51 [63.07, 90.77] | 71.94 [61.12, 90.93] |
+| V4 | -0.192 [-0.227, -0.126]; yes | 77.79 [71.22, 83.96] | 80.05 [73.93, 85.51] |
+
+The Mirnov contribution changes sign across designs. The NLL difference excludes zero toward larger values in V1 and V3 and toward smaller values in V4; V2 includes zero. The V4 effect accompanies wider intervals (supplement S5). Neither variance-only configuration attains nominal coverage across the designs. A conditional variance head can therefore provide a testable error model without yet supplying a calibrated uncertainty statement for live use. No conclusion about Mirnov's potential contribution to the temperature mean follows from this fixed-mean experiment.
 
 ## 5. Discussion
 
-### 5.1. Diagnostic interpretation and scope of the contribution
+### 5.1. What the fast diagnostics contribute
 
-The central result is that local fast-sensor information supports temperature estimation without a current-discharge CES anchor over the evaluated segments. The TCN-versus-boosting comparison provides paired quantitative evidence within that information constraint, with uncertainty reported separately in each validation design. This supports a diagnostic-estimation use case and a concrete evaluation of its limitations. It does not establish a new transport law or a new general sequence-learning algorithm.
+The central result is a quantitative virtual-diagnostic study of the CES-free input regime at a KSTAR pedestal-top location. The same-family snapshot/history and modality-removal controls go beyond a model ranking: they identify where causal sensor summaries and joint BES/ECEI inputs contribute to prediction of a direct spectroscopic report. The matched neural branch comparison tests an incremental temporal component while controlling added branch capacity. This is the experimentally grounded contribution of the work, alongside the accuracy and execution measurements of an implementable estimator.
 
-The physical motivation for combining diagnostics is that their signals respond to plasma conditions at different sensitivities and temporal scales. Nevertheless, predictive association does not identify which physical mechanism supplies the temperature information. In particular, these model comparisons do not separate BES and ECEI contributions, distinguish all correlated operating-condition proxies, or establish a unique coupling between a fluctuation and ion thermal energy. A same-task sensor-removal comparison using identical training and scoring support is needed before making a modality-specific information claim. Results from a different CES-history condition cannot substitute for that control.
+Sensor history is not an additional measurement of temperature. It is a representation of prior sensor observations, and predicted-temperature feedback would also be a deterministic representation of available information. Such feedback can change inductive bias, optimization or finite-memory retention without creating a new observed signal. Completed sensor-history effects therefore do not prove that feeding the predicted temperature back will improve estimation. The separately registered feedback control addresses that representation question without introducing a measured CES initialization.
 
-RTCAKENN establishes relevant precedent for diagnostic-tolerant kinetic reconstruction [1]. Our scalar adaptation makes a comparison possible with the available KSTAR inputs, but omits much of that system's input structure and spatial supervision. Neither its current error intervals nor a qualitative trace invalidates the published method. The present evidence concerns a single-location task with explicit initialization and support constraints. Its significance rests on the measured performance and failure behaviour in that task.
+Physical interpretation remains constrained by what the diagnostics measure. BES and ECEI have different responses and share operating-condition influences. A negative predictive contrast does not identify a microscopic energy-transfer mechanism, an independent temperature calibration or the cause of an outlying trace. Conversely, the absence of a zero-excluding benefit in a chronological unit does not establish absence of physical coupling. Better independent calibration, matched operating-condition measurements or a new campaign could overturn that reading.
 
-### 5.2. Interpreting failures and model choice
+### 5.2. Relationship to prior virtual diagnostics
 
-Some segments exhibit persistent level mismatch or fail to follow the reported target's variation. The rolling-origin time-bin comparison makes this a tractable development problem: assess the temperature-level component, the sensitivity to continued optimization, and the role of finite sensor memory separately. Table 7 exposes the stored TCN and LSTM results on identical elapsed-time supports. A training-related explanation motivates a restricted or regularized update; an insufficient-memory explanation motivates an additional slow sensor state. The correction controls in table 6 test limited versions of these responses while holding the backbone fixed.
+RTCAKENN establishes relevant precedent for diagnostic-tolerant kinetic reconstruction [1]. The present scalar adaptation enables a same-task comparison using available inputs but omits its equilibrium inputs, radial profile structure and multiple-profile supervision. It is not a reproduction or refutation of the published system. Likewise, spectral NN-CES inference [5] estimates parameters from an existing measured spectrum; it addresses a different observation boundary from estimating temperature using BES/ECEI with no spectrum or CES input. Cross-device errors with different targets, units and allowed diagnostics cannot establish same-task superiority.
 
-**Table 7.** Rolling-origin error diagnosis from existing evaluated outputs. RMSE in eV, point estimate [95% interval], with no new scoring. These fixed-checkpoint comparisons complement the correction experiment in table 6.
+The scientific question here is therefore how much temporal and multi-diagnostic information is usable at this measurement line under an explicit no-CES boundary, and how robust that information is to discharge partitioning. It does not require claiming that a generic TCN, Gaussian variance head or fixed ensemble is a new general learning algorithm. New matched information controls and their condition-dependent results carry the diagnostic interpretation.
 
-| Elapsed time | TCN | Continued LSTM | Earlier LSTM |
-|---|---|---|---|
-| 0–100 ms | 287.8 [226.7, 306.5] | 273.7 [187.8, 344.4] | 261.3 [172.2, 290.0] |
-| 100–500 ms | 335.5 [303.5, 379.8] | 329.5 [275.5, 427.6] | 334.4 [317.0, 363.8] |
-| 500–1000 ms | 342.8 [230.1, 374.0] | 295.7 [241.5, 394.9] | 296.8 [263.4, 324.4] |
-| 1000–3000 ms | 392.8 [305.5, 420.5] | 346.4 [312.1, 395.3] | 330.3 [279.1, 434.6] |
-| >= 3000 ms | 441.7 [269.7, 458.9] | 410.1 [302.3, 498.9] | 320.1 [260.9, 355.7] |
+### 5.3. Operating scope and deployment
 
-The frozen-backbone results narrow the next development question. A residual offset has little effect on the aggregate error, and the slow-state correction has negative change point estimates in some designs without excluding zero. A flexible readout can also increase error, as in V3. Thus, a persistent level mismatch in an example trace is not sufficient evidence that a TRAIN-fitted offset or residual readout will correct it on new discharges. End-to-end continuation, modality removal and explicit temperature-feedback controls are registered follow-up experiments; their queued execution is not reported here as an observed improvement. An independent campaign or a prospectively specified correction with a negative paired interval could revise the current correction result.
+The traces establish continuous inference within retained segments. Large input gaps retain the original reset rules; uninterrupted whole-discharge operation has not been established. Elapsed-time cohorts have changing support, so the binned errors cannot identify a universal time limit or accumulated drift in isolation. A live acceptance threshold would need to be fixed before a sufficiently powered independent evaluation.
 
-### 5.3. From segment replay to a live diagnostic
+Causal inputs, a computational budget and a functioning live diagnostic are distinct requirements. The measured single-thread TCN latency includes feature normalization/packing and model execution, but excludes acquisition, clock synchronization, transport and PCS integration. Fusion invokes multiple experts; the TCN's latency cannot be transferred to that combination. A prospective deployment must benchmark the complete selected estimator and its inputs. No claim of live KSTAR PCS deployment or closed-loop control stability is made.
 
-Three requirements remain distinct: causal input construction, computation within a query budget, and a complete acquisition-to-output system. The study checks the former and measures part of the latter computation, but does not establish the complete live system. A deployment assessment must also check fast-diagnostic availability, clock alignment, data gaps, causal feature delivery and behaviour across an entire discharge without unreported resets.
+### 5.4. Statistical scope and next evidence
 
-Likewise, elapsed-time accuracy is not a control-stability guarantee. A TCN with finite sensor history may avoid explicit temperature-feedback accumulation, while still making a sustained biased prediction. The current segment replay should therefore be interpreted as a scenario evaluation of estimation accuracy, not evidence that an autonomous controller can safely use the output for an arbitrarily long interval.
+Four validation designs expose different sensitivities, but only their recorded units are evaluated. Relatively few chronological resampling groups limit inference, and repeated internal-validation use, checkpoint ancestry and conditional fitting limit confirmatory interpretation. Every comparison is row-paired within its design; error intervals do not include full refitting or model-selection uncertainty. A locked model evaluated on an untouched campaign is a distinct missing test, not an outcome that can be supplied by finishing the present training queue.
 
-### 5.4. Statistical and target limitations
+Accuracy is measured where cleaned CES reports exist. Real missing frames may occur under different signal conditions, and their unknown temperatures are not revealed by pseudo-missing labelled-frame tests. The CES target includes fitting and measurement variability, so physical-state error and report noise cannot be uniquely separated here. Predictive-interval undercoverage reinforces the need to test uncertainty calibration across regimes before treating a nominal interval as a reliable diagnostic assurance.
 
-The validation groups are finite, and the chronological units contain relatively few resampling clusters. Their intervals must be interpreted with that support in view. Repeated internal-validation use, inherited checkpoint selection and the absence of refitting uncertainty limit confirmatory interpretation even where a paired interval excludes zero. Independent campaign evaluation with a locked estimator would materially strengthen the evidence.
-
-All accuracy statements are conditional on observable, cleaned CES reports. Genuinely missing frames may arise under different signal conditions, so labelled-frame accuracy does not identify the error distribution in those frames. The reported-temperature target also contains measurement and fitting variability. Without an independent temperature reference or a justified diagnostic error model, predictive error cannot be uniquely decomposed into physical-state error and measurement error.
-
-### 5.5. Predictive uncertainty and feedback as diagnostic extensions
-
-The cluster intervals reported above quantify uncertainty in aggregate error comparisons. They are not per-frame temperature prediction intervals. A diagnostic output could additionally report a conditional predictive variance and indicate when its expected error is large. A registered extension keeps the TCN mean fixed while learning variance from the sensor state, with and without Mirnov information. This separates information about error magnitude from information that changes the mean temperature estimate.
-
-For a Gaussian predictive model with mean \(\mu_k\) and variance \(v_k>0\), the proposed objective is
-
-\[
-\mathcal L_{\mathrm{NLL}}
-=\frac{1}{|\mathcal Q_{\mathrm{fit}}|}
-\sum_{k\in\mathcal Q_{\mathrm{fit}}}
-\frac12\left[\frac{(F_k-\mu_k)^2}{v_k}+\log v_k\right],
-\]
-
-up to a constant. The normalized residual term penalizes overly narrow distributions where errors are large, while the logarithmic term penalizes indiscriminate widening. Calibration, interval width and retained-sample error must then be assessed together on data not used for variance-head fitting. Conditional calibration within the original TRAIN set does not remove the effects of inherited backbone fitting or establish distribution-free coverage. The objective concerns prediction of the CES report, not an independently identified diagnostic measurement variance.
-
-A separate registered control compares sensor-history estimation with autonomous feedback of the preceding predicted temperature, initialized without a measured CES value. It also tests snapshot inputs, sensor combinations and fixed input delays. These controls will determine whether temperature feedback contributes beyond sensor memory and whether the mean and uncertainty use different sensor information. Their outcomes are pending and are not part of the accuracy claims in this draft.
+Most proposed controls are already completed: sensor-summary and ridge modality removal, matched temporal branches, continuation routes, alternative temporal mixing, fixed/learned fusion and conditional variance. Registered snapshot, matched TCN modality, delay and autonomous-feedback controls remain to be integrated only after their independent audits. Supplement S6 maps these questions to evidence, avoiding duplicate model searches. Independent whole-shot evaluation, a new campaign, same-condition rotation results and acquisition-to-output validation remain separate subsequent evidence.
 
 ## 6. Conclusions
 
-We evaluated causal estimation of the CES-reported pedestal-top ion temperature in KSTAR using fast diagnostics without any current-discharge CES input, including at initialization. A TCN, recurrent alternatives, fast-feature gradient boosting, a memoryless literature-motivated fusion adaptation and an EpICL configuration were compared on common stored validation support. The paired TCN-versus-boosting change estimates are negative in all designs, with zero excluded in V1, V2, V4 and included in V3. An earlier LSTM checkpoint remains relevant in the rolling-origin unit; no uniformly lowest-error model is asserted.
+Fast BES/ECEI signals support causal estimation of the CES-reported pedestal-top ion temperature over the evaluated KSTAR segments without current-discharge CES initialization or updates. The stored TCN comparison with fast-feature boosting has negative MSE changes in every validation design, with zero excluded in V1, V2, V4 and included in V3.
 
-The scenario results establish continuous no-CES estimation over the retained segments, with time-resolved accuracy and sequential CPU computation quantified. The completed frozen-backbone controls test concrete responses to the rolling-origin discrepancy, while their TRAIN-selected corrections retain intervals containing zero relative to the original TCN. These findings motivate separately registered end-to-end, sensor and feedback controls. Independent locked evaluation and acquisition-to-output continuity remain the subsequent diagnostic validation. Rotation estimation under the same operating condition remains future work.
+Controlled estimators identify useful temporal-summary information and condition-dependent BES/ECEI complementarity. Capacity-matched neural branches show that this incremental temporal effect differs from the full gap between model families. A prespecified fixed TCN-Mixer combination has negative contrasts against its concurrent TCN, whereas learned gating does not consistently improve on equal averaging. Mirnov-conditioned variance changes are regime dependent, and nominal predictive intervals remain undercovered. Together these results characterize what the available fast diagnostic information supports, how estimator design can use it, and which generalization and calibration claims remain unestablished. Rotation is reserved for future work under the same no-CES condition.
 
 ## Data availability
 
@@ -292,4 +319,6 @@ The underlying KSTAR measurements and prediction traces are not redistributed in
 
 [4] Braun S, Jordan M I, Bach F and Holzmüller D 2026 EpICL: Epistemic tabular foundation models for full Bayesian inference. [arXiv:2612.04473](https://arxiv.org/abs/2612.04473). Preprint; the evaluated implementation and pretrained configuration are pinned in the accompanying provenance.
 
-[5] Lee et al. 2026 Neural network-based analysis of charge exchange spectra in KSTAR *Fusion Engineering and Design* **222** 115518. [doi:10.1016/j.fusengdes.2025.115518](https://doi.org/10.1016/j.fusengdes.2025.115518).
+[5] Lee J K, Ko W H, Lee H H, Kim B, Lee Y H, Shin G W, Kim J and Lee J M 2026 Neural network-based analysis of charge exchange spectra in KSTAR *Fusion Engineering and Design* **222** 115518. [doi:10.1016/j.fusengdes.2025.115518](https://doi.org/10.1016/j.fusengdes.2025.115518).
+
+[6] Chen S-A, Li C-L, Yoder N, Arik S O and Pfister T 2023 TSMixer: An all-MLP architecture for time series forecasting. [arXiv:2303.06053](https://arxiv.org/abs/2303.06053).

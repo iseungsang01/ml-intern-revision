@@ -6,7 +6,7 @@
 
 | 읽는 순서 | 파일 | 내용 |
 |---|---|---|
-| 영문 원고 | [manuscript.md](manuscript.md) | PPCF 구조의 현재 연구 초안. 수치는 자동 생성 |
+| 영문 원고 | [manuscript.tex](manuscript.tex) · [보충](supplement.tex) | PPCF용 LaTeX 본문·보충. B152까지 감사 수치 자동 생성 |
 | 결과 확인 | [RESULTS.md](RESULTS.md) | 완료된 정확도·구간·처리 시간, 예시 그림 |
 | 개선 실험 | [IMPROVEMENT_PLAN.md](IMPROVEMENT_PLAN.md) | V3 원인 분석 → 표적 수정 → 같은 조건의 재검증 |
 | 다음 작업 | [NEXT.md](NEXT.md) | 논문 완성에 필요한 최소 확인 |
@@ -15,7 +15,7 @@
 
 출처나 재현을 확인할 때만 [SOURCES.md](SOURCES.md)를 열고 필요한 파일 한두 개를 따라간다. 결과 문서는 `py paper/build_results.py`로 검증된 집계 JSON에서 생성한다.
 
-영문 원고는 `py paper/build_manuscript.py`로 생성한다. `manuscript.template.md`가 문장·구조 원본이며, 생성된 `manuscript.md`와 `manuscript_provenance.json`은 감사된 보고서의 수치·해시를 따른다. 생성기는 새 학습·추론·채점·재표집을 하지 않는다. 로컬 그림은 ignored data를 참조하며 원자료 관측을 Git에 복사하지 않는다. 저자·소속·연구비 등 투고 메타데이터는 확인 후 추가한다.
+영문 원고는 `py paper/build_latex.py`로 생성한다. 저장소 루트에서 `pdflatex paper/manuscript.tex`, `pdflatex paper/supplement.tex`로 컴파일한다. 문장 원본과 중간 Markdown은 재생성용이며 저자용 산출물은 LaTeX이다. `manuscript_provenance.json`은 감사된 수치와 원천 해시를 보존한다. 생성기는 새 학습·추론·채점·재표집을 하지 않는다. 로컬 그림은 ignored data를 참조한다. 저자·소속·연구비는 확인 후 추가한다.
 
 ## 본문에 남길 내용
 
@@ -29,6 +29,6 @@
 
 ## 원고 상태
 
-`manuscript.md`는 저자가 선택한 무CES Ti 시나리오 중심의 영문 Markdown 초안이다. 완료·감사된 backbone 고정 보정 결과는 방법·결과에 반영했다. 기존 `archive/legacy_docs/paper/ppcf/`의 LaTeX/PDF는 과거 CES 이력 기반 과제가 포함된 보관 초안이다.
+`manuscript.tex`는 무CES Ti 시나리오와 센서 시간정보·모달리티 기여 중심의 현재 초안이다. B148–B152 완료·감사 결과를 통합했고, 미보고 B153과 별도 검증은 보충 S6에 구분했다. 기존 `archive/legacy_docs/paper/ppcf/`의 LaTeX/PDF는 과거 과제의 보관 초안이다.
 
 과거 문서가 필요할 때만 [보관 색인](../archive/research_history/README.md)을 연다. 과거 문서의 RUNNING/QUEUED 표시는 현재 실행 지시나 상태가 아니다.

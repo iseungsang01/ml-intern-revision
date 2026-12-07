@@ -1,0 +1,21 @@
+{
+  "scope": "Author-supplied acquisition description; not a new measurement or model result",
+  "CES_channel": 18,
+  "radius_m": 2.198,
+  "campaign_year": 2022,
+  "campaign_shot_range": [
+    30801,
+    32751
+  ],
+  "description_source_sha256": "cf2f1b4a42679354b13b718193ca664b4efdfd76f9487f202193ff47cde6cbaa",
+  "data_treatment_pins": {
+    "CES_DROP_STUCK_TARGETS": "1",
+    "CES_TI_SPIKE_CUT_EV": "3000",
+    "CES_PER_SHOT_NORM": "0",
+    "CES_B133_SCOPE": "FROZEN_VAL_RECURSIVE",
+    "CES_B133_DEVICE": "cpu",
+    "CES_SEQ_ZERO_MC": "1",
+    "CES_SEQ_ZERO_VT_HISTORY": "1"
+  },
+  "pins_source": "ces_prediction/experiments/b133_recursive/common133.py"
+}

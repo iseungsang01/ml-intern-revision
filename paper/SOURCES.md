@@ -20,6 +20,8 @@
 | 앙상블 분산 수치 안정성 | 원래 B152 허용오차의 독립 감사 | `PREREGISTRATION_B152_A3_PRECISION.md`, `b152_precision/readout.py`; 재학습 없음 |
 | 센서 이력·온도 되먹임·지연 대조 B153 | 실행 후 `paper/evidence/b153_sensor_feedback.json`, `b153_checks.json`, `paper/b153_sensor_feedback.md` | `PREREGISTRATION_B153.md`, `b153_sensor_feedback/{common153,run153,verify153}.py`, B152 원자료 도우미 |
 | NN-CES 원문 | `paper/references/nnces_source.md` 및 `.json` | 로컬 `data/literature/Lee2026NeuralNetworkbased.pdf` |
+| 현재 LaTeX 본문·보충 | `paper/manuscript.tex`, `paper/supplement.tex` | `py paper/build_latex.py`; `build_manuscript.py`, `manuscript_updates.py`, `build_latex.py`가 감사 JSON에서 생성. 문장 원본은 `manuscript.template.md`, `supplement.template.md`; `supplement.md`는 중간 산출물 |
+| 취득 위치·자료 처리 명세 | `paper/data/acquisition_setup.json` | 저자 제공 문서의 채널·반경·캠페인 설명 및 고정 코드의 처리 환경. 결과 수치가 아닌 실험 명세, 원문 해시 보존 |
 | 시나리오 그림 | 로컬 `data/current/figures/manifest.json`, `tcn_zero_overview.png`, `tcn_zero_detail.png` | `ces_prediction/experiments/b146_figures/plot.py` |
 
 원천 경로와 해시는 `summary.json`에 생성한다. 현재 결과·감사는 `paper/evidence/`, 문헌 근거는 `paper/references/`, 자료 정의는 `paper/data/`에 실제로 이동했다. 현재 결과에 묶인 고정 코드·등록 경로는 유지했다. 비활성 코드·등록·이전 문서는 `archive/`로 옮겼고 바뀐 경로는 `archive/layout_manifest.json`에 있다. 과거 전체 실행은 기록된 정리 직전 커밋과 원자료로 재현한다.
