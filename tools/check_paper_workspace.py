@@ -27,9 +27,9 @@ def main(backend='auto'):
         original=subprocess.check_output(['git','show',manifest['origin_commit']+':'+item['original_path']],cwd=ROOT)
         assert raw==original,'Archive is not exact committed snapshot: '+item['original_path']
         archived[item['original_path']]=item
-    caps={'AGENTS.md':8000,'CLAUDE.md':1800,'README.md':9500,'paper/admin/HANDOVER.md':4000,'paper/admin/PAPER_DESIGN.md':4500,'paper/admin/PROJECT_KNOWLEDGE.md':3500,'paper/admin/THESIS_RESULTS.md':1700,'ces_prediction/experiments/README.md':2600}
+    caps={'AGENTS.md':8000,'CLAUDE.md':1800,'README.md':9500,'docs/paper/admin/HANDOVER.md':4000,'docs/paper/admin/PAPER_DESIGN.md':4500,'docs/paper/admin/PROJECT_KNOWLEDGE.md':3500,'docs/paper/admin/THESIS_RESULTS.md':1700,'ces_prediction/experiments/README.md':2600}
     for rel,cap in caps.items():assert (ROOT/rel).stat().st_size<=cap,'Default context grew: '+rel
-    spec=importlib.util.spec_from_file_location('paper_source_audit',ROOT/'paper/build_results.py')
+    spec=importlib.util.spec_from_file_location('paper_source_audit',ROOT/'docs/paper/build_results.py')
     module=importlib.util.module_from_spec(spec);spec.loader.exec_module(module)
     for stem,check in [('b136_enhance','b136_checks'),('b147_rtstyle','b147_checks'),('b144_epicl','b144_checks')]:module.audited(stem,check)
     layout=json.loads((ROOT/'archive/layout_manifest.json').read_text(encoding='utf8'))
@@ -39,7 +39,7 @@ def main(backend='auto'):
         fields,path=entry.split(b'\t',1);indexed[path.decode('utf8')]=fields.split()[1].decode()
     immutable_moves=0
     for item in layout['files']:
-        if item['new'].startswith(('archive/','paper/evidence/','paper/references/','paper/data/')):
+        if item['new'].startswith(('archive/','docs/paper/evidence/','docs/paper/references/','docs/paper/data/')):
             assert indexed.get(item['new'])==item['git_blob'],'Moved committed content changed: '+item['new']
             immutable_moves+=1
     for rel in layout['current_frozen_source_paths']:
@@ -49,15 +49,15 @@ def main(backend='auto'):
         for rel,h in report['sources'].items():
             raw=(ROOT/rel).read_bytes();lf=raw.replace(b'\r\n',b'\n')
             assert h in {sha(raw),sha(lf),sha(lf.replace(b'\n',b'\r\n'))},'Frozen source changed: '+rel
-    summary=json.loads((ROOT/'paper/summary.json').read_text(encoding='utf8'))
+    summary=json.loads((ROOT/'docs/paper/summary.json').read_text(encoding='utf8'))
     assert summary['EpICL_status']=='AUDITED' and not summary['new_fit_prediction_scoring_or_bootstrap']
     assert set(summary['results'])==set(module.UNITS)
     default,backend=searchable_files(backend)
     normalized=[s.replace('\\','/') for s in default]
-    assert 'paper/RESULTS.md' in normalized and not any(s.startswith(('archive/','data/','docs/','paper/evidence/','paper/references/')) for s in normalized),'Default search exposes history/raw reports'
+    assert 'docs/paper/RESULTS.md' in normalized and not any(s.startswith(('archive/','data/','docs/paper/evidence/','docs/paper/references/')) for s in normalized),'Default search exposes history/raw reports'
     assert (ROOT/'ces_prediction/experiments/PREREGISTRATION_B147.md').is_file()
-    assert 'paper/README.md' in (ROOT/'AGENTS.md').read_text(encoding='utf8')
-    for rel in ['README.md','paper/README.md','paper/RESULTS.md','paper/METHODS.md','paper/NEXT.md','paper/SOURCES.md']:
+    assert 'docs/paper/README.md' in (ROOT/'AGENTS.md').read_text(encoding='utf8')
+    for rel in ['README.md','docs/paper/README.md','docs/paper/RESULTS.md','docs/paper/METHODS.md','docs/paper/NEXT.md','docs/paper/SOURCES.md']:
         import re
         for target in re.findall(r'\]\(([^)]+)\)',(ROOT/rel).read_text(encoding='utf8')):
             if '://' in target or target.startswith('#'):continue
@@ -66,7 +66,7 @@ def main(backend='auto'):
             if '/data/' in path.resolve().as_posix():continue
             assert path.exists(),f'{rel} -> {target}'
     old_default=['AGENTS.md','CLAUDE.md','README.md','HANDOVER.md','PAPER_DESIGN.md','PROJECT_KNOWLEDGE.md','ces_prediction/experiments/README.md']
-    current=['AGENTS.md','CLAUDE.md','README.md','paper/README.md','paper/RESULTS.md','paper/NEXT.md']
+    current=['AGENTS.md','CLAUDE.md','README.md','docs/paper/README.md','docs/paper/RESULTS.md','docs/paper/NEXT.md']
     before=sum(archived[r]['bytes'] for r in old_default);after=sum((ROOT/r).stat().st_size for r in current)
     print(json.dumps({'all_pass':True,'archive_snapshots_verified':len(archived),'audited_reports':3,'current_frozen_sources_unchanged':len(layout['current_frozen_source_paths']),'physical_tracked_moves':len(layout['files']),'immutable_moved_git_blobs_verified':immutable_moves,'default_search_history_excluded':True,'search_filter_backend':backend,'old_required_document_bytes':before,'current_default_document_bytes':after,'document_byte_reduction_percent':100*(1-after/before),'note':'UTF-8 file bytes, not a tokenizer/context measurement; user unstaged README row included if present'}))
 

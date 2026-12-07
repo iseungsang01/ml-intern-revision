@@ -2,13 +2,14 @@
 # Explicit file reads and rg --no-ignore remain available for provenance/reproduction.
 /archive/
 /data/
-/docs/
+/docs/*
+!/docs/paper/
 /formal/
-/paper/evidence/
-/paper/references/
-/paper/data/
-/paper/admin/
-/paper/summary.json
+/docs/paper/evidence/
+/docs/paper/references/
+/docs/paper/data/
+/docs/paper/admin/
+/docs/paper/summary.json
 /.agents/
 /.claude/
 /.kiro/

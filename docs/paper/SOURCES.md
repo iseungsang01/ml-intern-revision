@@ -1,0 +1,36 @@
+# 필요한 출처만 열기
+
+기본 결과와 계획은 이 폴더의 README/RESULTS/NEXT에 있다. 아래 경로는 수치·코드·문헌을 확인할 때만 연다. 모든 과거 배치를 먼저 읽을 필요는 없다.
+
+| 확인할 내용 | 원천과 독립 감사 | 실행 코드·등록 |
+|---|---|---|
+| 무CES TCN·LSTM·부스팅 | `docs/paper/evidence/b136_enhance.json`, `b136_checks.json` | `ces_prediction/experiments/b135_zero_ces/`, `b136_enhance/`, 해당 PREREGISTRATION |
+| RTCAKENN식 적용판·CPU 단일 질의 지연 | `docs/paper/evidence/b147_rtstyle.json`, `b147_checks.json` | `ces_prediction/experiments/b147_rtstyle/`, `PREREGISTRATION_B147.md` |
+| EpICL | `docs/paper/evidence/b144_epicl.json`, `b144_checks.json` | `ces_prediction/experiments/b144_epicl/`, `elice_epicl_import/`, 해당 등록·부록 |
+| 자료 처리 | `docs/paper/data/dataset_ledger.md`, `file_rules.md` | 원래 처리 계약 및 각 등록의 명시 CES 환경 |
+| 현재 문헌 비교 | `docs/paper/references/realtime_ion_comparison_20261206.md` | 원문 및 로컬 문헌 색인 |
+| 논문 프레이밍·실패 분석 설계 | `docs/paper/references/framing_review_20261207.md` | RTCAKENN 및 AI 논문 원문 확인, 독립 에이전트 검토; 새 과학 실행 없음 |
+| 무CES 표적 보정·정보 제거 대조 B148 | 실행 후 `docs/paper/evidence/b148_targeted.json`, `b148_checks.json`, `docs/paper/b148_targeted.md` | `PREREGISTRATION_B148.md`, `b148_targeted/common148.py`, `run148.py`, `verify148.py` (실험 루트 아래); 기존 TCN 고정·서버 GPU 실행 |
+| 장기 TCN/LSTM 경로 비교 B149 | `docs/paper/evidence/b149_neural.json`, `b149_checks.json`, `docs/paper/b149_neural.md` | `PREREGISTRATION_B149.md`, `b149_neural/common149.py`, `run149.py`, `verify149.py` |
+| TSMixer형 장기 학습 B150 | `docs/paper/evidence/b150_mixer.json`, `b150_checks.json`, `docs/paper/b150_mixer.md` | `PREREGISTRATION_B150.md`, `b150_mixer/common150.py`, `run150.py`, `verify150.py` |
+| TCN＋α ZERO/ALL_CES 융합 B151 | `docs/paper/evidence/b151_fusion.json`, `b151_checks.json`, `docs/paper/b151_fusion.md` | `PREREGISTRATION_B151.md`, `b151_fusion/common151.py`, `run151.py`, `verify151.py` |
+| TCN 조건부 불확도·Mirnov 분산 기여 B152 | `docs/paper/evidence/b152_uncertainty.json`, `b152_checks.json`, `docs/paper/b152_uncertainty.md` | `PREREGISTRATION_B152.md`, `b152_uncertainty/{common152,data152,run152,verify152,preflight152}.py` |
+| B152 짧은 로컬 GPU 분담 | 같은 B152 결과·감사, 별도 실행 장치 영수증 | `PREREGISTRATION_B152_A1_LOCAL.md`, `b152_dispatch/dispatch152.py` |
+| 분산 실행 재현 원천 | 기존 B151–B153 결과·감사 및 장치 해시 | `PREREGISTRATION_B151_B153_A2_DISTRIBUTED.md`, `compute_dispatch/dispatch.py` |
+| 앙상블 분산 수치 안정성 | 원래 B152 허용오차의 독립 감사 | `PREREGISTRATION_B152_A3_PRECISION.md`, `b152_precision/readout.py`; 재학습 없음 |
+| 센서 이력·온도 되먹임·지연 대조 B153 | 실행 후 `docs/paper/evidence/b153_sensor_feedback.json`, `b153_checks.json`, `docs/paper/b153_sensor_feedback.md` | `PREREGISTRATION_B153.md`, `b153_sensor_feedback/{common153,run153,verify153}.py`, B152 원자료 도우미 |
+| B153 실행 장소 변경 | 원래 B153 결과·감사 및 ignored A4 실행 영수증 | `PREREGISTRATION_B153_A4_ELICE.md`, `b153_elice_migration/dispatch.py`; 로컬 미완료 V1/V2를 기존 V3/V4 후 Elice에서 같은 수치 코드로 실행 |
+| NN-CES 원문 | `docs/paper/references/nnces_source.md` 및 `.json` | 로컬 `data/literature/Lee2026NeuralNetworkbased.pdf` |
+| 현재 LaTeX 본문·보충 | `docs/paper/manuscript.tex`, `docs/paper/supplement.tex` | `py docs/paper/build_latex.py`; `build_manuscript.py`, `manuscript_updates.py`, `build_latex.py`가 감사 JSON에서 생성. 문장 원본은 `manuscript.template.md`, `supplement.template.md`; `supplement.md`는 중간 산출물 |
+| 한국어 LaTeX 열람본 | `docs/paper/manuscript_ko.tex`, `docs/paper/supplement_ko.tex` | `py docs/paper/build_korean.py`, XeLaTeX 컴파일. `manuscript_ko.template.md`·`supplement_ko.template.md`가 번역 문장 원본, 같은 이름 `.md`는 중간 산출물. `korean_provenance.json`에 영문 수치 원천·번역 해시 보존; 새 과학 실행 없음 |
+| 방법론 그림 | `docs/paper/figures/{method_overview,tcn_architecture,validation_protocol,cross_design_ensemble}_{en,ko}.pdf` | `py docs/paper/build_method_figures.py`; 구조·정보 경계의 도식이며 실제 관측값이나 새 성능 수치를 포함하지 않음 |
+| V1–V4 기존 모델 앙상블 B154 | 감사 후 `docs/paper/evidence/b154_cross_design.json`, `b154_checks.json`, `docs/paper/b154_cross_design.md` | `PREREGISTRATION_B154.md`, `b154_cross_design/{run154,verify154}.py`; 네 B136 ZERO TCN을 고정한 공통 미학습 방전 평가 |
+| 취득 위치·자료 처리 명세 | `docs/paper/data/acquisition_setup.json` | 저자 제공 문서의 채널·반경·캠페인 설명 및 고정 코드의 처리 환경. 결과 수치가 아닌 실험 명세, 원문 해시 보존 |
+| 독립 PPCF 평가 | `docs/paper/review/ppcf_20261207.md`, `.json` | 고정 `GRADER_PROMPT.md`와 저장소 밖 동결 PDF 두 개만 제공한 새 에이전트. 평가 대상 커밋·PDF 해시·독립성 한계·주관 확률 원천 보존 |
+| 시나리오 그림 | 로컬 `data/current/figures/manifest.json`, `tcn_zero_overview.png`, `tcn_zero_detail.png` | `ces_prediction/experiments/b146_figures/plot.py` |
+
+원천 경로와 해시는 `summary.json`에 생성한다. 현재 결과·감사는 `docs/paper/evidence/`, 문헌 근거는 `docs/paper/references/`, 자료 정의는 `docs/paper/data/`에 실제로 이동했다. 현재 결과에 묶인 고정 코드·등록 경로는 유지했다. 비활성 코드·등록·이전 문서는 `archive/`로 옮겼고 바뀐 경로는 `archive/layout_manifest.json`에 있다. 과거 전체 실행은 기록된 정리 직전 커밋과 원자료로 재현한다.
+
+이전 거대한 README·인수인계·연구 기록·이전 정리 문서는 [보관 색인](../../archive/research_history/README.md)으로 이동했다. 현재 과제의 근거와 옛 과제를 혼합하지 않는다.
+
+로컬 원자료·체크포인트·이전 data 경로는 [DATA.md](DATA.md)와 ignored `data/layout_manifest.json`에서 확인한다. Elice에서 수신한 결과·모델·예측 파일은 `data/current/elice_results_20261207/`에 별도 보관하며, 파일별 전송 검증은 그 안의 `verification.json`과 `manifest.json`을 따른다. 현재 논문 요약의 결과 수치는 수신 전후 동일하다.

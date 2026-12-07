@@ -2,22 +2,22 @@
 
 현재 과제는 **현재 방전의 CES 초기값·후속 측정 없이, 빠른 센서로 가장자리 측정선의 Ti를 인과적으로 추정하는 것**이다. 본문은 Ti와 최소 대조·검증에 집중한다.
 
-**시작: [paper/README.md](paper/README.md) → [현재 결과](paper/RESULTS.md) → [남은 최소 작업](paper/NEXT.md).** 기본적으로 이 경로만 읽는다.
+**시작: [docs/paper/README.md](docs/paper/README.md) → [현재 결과](docs/paper/RESULTS.md) → [남은 최소 작업](docs/paper/NEXT.md).** 기본적으로 이 경로만 읽는다.
 
 | 경로 | 용도 |
 |---|---|
-| `paper/` | 현재 연구 질문, 결과, 방법, 최소 다음 작업 |
-| `paper/build_results.py` | 검증된 결과 JSON → `paper/RESULTS.md`, `summary.json` |
-| `paper/SOURCES.md` | 필요할 때만 여는 코드·원천·문헌 경로 |
+| `docs/paper/` | 현재 연구 질문, 결과, 방법, 최소 다음 작업 |
+| `docs/paper/build_results.py` | 검증된 결과 JSON → `docs/paper/RESULTS.md`, `summary.json` |
+| `docs/paper/SOURCES.md` | 필요할 때만 여는 코드·원천·문헌 경로 |
 | `AGENTS.md`, `CLAUDE.md` | 짧은 현재 작업 지침 |
-| `paper/admin/` | 현재 상태·연구 계약·인수인계 |
-| `paper/evidence/`, `paper/references/`, `paper/data/` | 현재 결과·감사, 문헌, 자료 정의 |
-| `data/` | [로컬 데이터 구조·이전 경로 호환](paper/DATA.md): 원자료·현재 자료·과거 실험·문헌·분할·관리·전송 |
+| `docs/paper/admin/` | 현재 상태·연구 계약·인수인계 |
+| `docs/paper/evidence/`, `docs/paper/references/`, `docs/paper/data/` | 현재 결과·감사, 문헌, 자료 정의 |
+| `data/` | [로컬 데이터 구조·이전 경로 호환](docs/paper/DATA.md): 원자료·현재 자료·과거 실험·문헌·분할·관리·전송 |
 | `ces_prediction/`, `tests/`, `tools/` | 현재 의존 코드·등록·검사 도구 |
 | `archive/` | 옛 원고·발표·연구 도구·분리한 실험·작업 산출물 |
 
 ```powershell
-py paper/build_results.py
+py docs/paper/build_results.py
 py tools/check_paper_workspace.py
 py ces_prediction/check_records.py
 py -m pytest -q

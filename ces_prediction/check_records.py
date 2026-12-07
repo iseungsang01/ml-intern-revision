@@ -41,7 +41,7 @@ def source_path(rel):
     return p
 
 
-RECORDS = ("paper/admin/PROJECT_KNOWLEDGE.md", "paper/admin/PAPER_DESIGN.md")
+RECORDS = ("docs/paper/admin/PROJECT_KNOWLEDGE.md", "docs/paper/admin/PAPER_DESIGN.md")
 SOURCES = (
     "paper/RESULTS.md",
     "docs/paper/research_focus/SUMMARY.md",

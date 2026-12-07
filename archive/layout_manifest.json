@@ -4,25 +4,25 @@
   "files": [
     {
       "old": "HANDOVER.md",
-      "new": "paper/admin/HANDOVER.md",
+      "new": "docs/paper/admin/HANDOVER.md",
       "git_blob": "c4589f39bc1e6caf15386f6834573c01dee86187",
       "mode": "100644"
     },
     {
       "old": "PAPER_DESIGN.md",
-      "new": "paper/admin/PAPER_DESIGN.md",
+      "new": "docs/paper/admin/PAPER_DESIGN.md",
       "git_blob": "6343bf5eaa0d81048f4c83c8c917295fc0b91c7c",
       "mode": "100644"
     },
     {
       "old": "PROJECT_KNOWLEDGE.md",
-      "new": "paper/admin/PROJECT_KNOWLEDGE.md",
+      "new": "docs/paper/admin/PROJECT_KNOWLEDGE.md",
       "git_blob": "2977d5806f68b2c5358ff0ff828b6b850fe4f4cc",
       "mode": "100644"
     },
     {
       "old": "THESIS_RESULTS.md",
-      "new": "paper/admin/THESIS_RESULTS.md",
+      "new": "docs/paper/admin/THESIS_RESULTS.md",
       "git_blob": "19846a9f3957534d4001ab4c299b0dd494449130",
       "mode": "100644"
     },
@@ -2524,13 +2524,13 @@
     },
     {
       "old": "docs/paper/b136_checks.json",
-      "new": "paper/evidence/b136_checks.json",
+      "new": "docs/paper/evidence/b136_checks.json",
       "git_blob": "a93dcea5543c2526088ce289060a62e21c49ee37",
       "mode": "100644"
     },
     {
       "old": "docs/paper/b136_enhance.json",
-      "new": "paper/evidence/b136_enhance.json",
+      "new": "docs/paper/evidence/b136_enhance.json",
       "git_blob": "a4f4cf158d3e640ab1610efac52db66342eadc68",
       "mode": "100644"
     },
@@ -2572,13 +2572,13 @@
     },
     {
       "old": "docs/paper/b144_checks.json",
-      "new": "paper/evidence/b144_checks.json",
+      "new": "docs/paper/evidence/b144_checks.json",
       "git_blob": "eacc1c3ec764bfd3b8c5f9dc75eeffbcc18551ec",
       "mode": "100644"
     },
     {
       "old": "docs/paper/b144_epicl.json",
-      "new": "paper/evidence/b144_epicl.json",
+      "new": "docs/paper/evidence/b144_epicl.json",
       "git_blob": "8acf7d6519752ec60089d6c92940e975c1e9758e",
       "mode": "100644"
     },
@@ -2608,13 +2608,13 @@
     },
     {
       "old": "docs/paper/b147_checks.json",
-      "new": "paper/evidence/b147_checks.json",
+      "new": "docs/paper/evidence/b147_checks.json",
       "git_blob": "952857c1d9b14c6ea6e47e78e6c27751fad3cd24",
       "mode": "100644"
     },
     {
       "old": "docs/paper/b147_rtstyle.json",
-      "new": "paper/evidence/b147_rtstyle.json",
+      "new": "docs/paper/evidence/b147_rtstyle.json",
       "git_blob": "941fd95c1dcb576394429daef080fa2347db8dd8",
       "mode": "100644"
     },
@@ -3910,7 +3910,7 @@
     },
     {
       "old": "docs/paper/dataset_ledger.md",
-      "new": "paper/data/dataset_ledger.md",
+      "new": "docs/paper/data/dataset_ledger.md",
       "git_blob": "3f9cd441c2dc3624f2c1bba08d4df6fba3dec00c",
       "mode": "100644"
     },
@@ -4174,13 +4174,13 @@
     },
     {
       "old": "docs/paper/file_rules.json",
-      "new": "paper/data/file_rules.json",
+      "new": "docs/paper/data/file_rules.json",
       "git_blob": "70819bde3de485ce69b634ed49cec184754f227f",
       "mode": "100644"
     },
     {
       "old": "docs/paper/file_rules.md",
-      "new": "paper/data/file_rules.md",
+      "new": "docs/paper/data/file_rules.md",
       "git_blob": "311b64b64222afd5efd8e004d26d8b9a30c88e66",
       "mode": "100644"
     },
@@ -7545,14 +7545,14 @@
       "mode": "100644"
     },
     {
-      "old": "docs/presentation/KSTAR_CES_\ud3ec\uc2a4\ud130_\ucd08\uc548.png",
-      "new": "archive/legacy_docs/presentation/KSTAR_CES_\ud3ec\uc2a4\ud130_\ucd08\uc548.png",
+      "old": "docs/presentation/KSTAR_CES_포스터_초안.png",
+      "new": "archive/legacy_docs/presentation/KSTAR_CES_포스터_초안.png",
       "git_blob": "30be90949013249fa649ff50c3e9374527b7e480",
       "mode": "100644"
     },
     {
-      "old": "docs/presentation/KSTAR_CES_\ud3ec\uc2a4\ud130_\ucd08\uc548.pptx",
-      "new": "archive/legacy_docs/presentation/KSTAR_CES_\ud3ec\uc2a4\ud130_\ucd08\uc548.pptx",
+      "old": "docs/presentation/KSTAR_CES_포스터_초안.pptx",
+      "new": "archive/legacy_docs/presentation/KSTAR_CES_포스터_초안.pptx",
       "git_blob": "624cfb9b29dc9f318aa1fc8b731500cee2b316ea",
       "mode": "100644"
     },
@@ -7870,25 +7870,25 @@
     },
     {
       "old": "docs/reference/nnces_source.json",
-      "new": "paper/references/nnces_source.json",
+      "new": "docs/paper/references/nnces_source.json",
       "git_blob": "44c9159fe6fdbb4f74a3d334e8635330f1e0fa37",
       "mode": "100644"
     },
     {
       "old": "docs/reference/nnces_source.md",
-      "new": "paper/references/nnces_source.md",
+      "new": "docs/paper/references/nnces_source.md",
       "git_blob": "cfa6e30298c3e223df091ecefeeb6369bf194aa1",
       "mode": "100644"
     },
     {
       "old": "docs/reference/realtime_ion_comparison_20261206.md",
-      "new": "paper/references/realtime_ion_comparison_20261206.md",
+      "new": "docs/paper/references/realtime_ion_comparison_20261206.md",
       "git_blob": "17bb61f118d5599b1fc9166f3df93b2f2c080f6d",
       "mode": "100644"
     },
     {
-      "old": "docs/\uc878\ub17c \uc815\ub9ac.pptx",
-      "new": "archive/legacy_docs/\uc878\ub17c \uc815\ub9ac.pptx",
+      "old": "docs/졸논 정리.pptx",
+      "new": "archive/legacy_docs/졸논 정리.pptx",
       "git_blob": "6c4543c430af6cb27e7aad3d71f5fc51e46552dc",
       "mode": "100644"
     },
@@ -7932,82 +7932,82 @@
   "operations": [
     {
       "old": "HANDOVER.md",
-      "new": "paper/admin/HANDOVER.md",
+      "new": "docs/paper/admin/HANDOVER.md",
       "kind": "file"
     },
     {
       "old": "PAPER_DESIGN.md",
-      "new": "paper/admin/PAPER_DESIGN.md",
+      "new": "docs/paper/admin/PAPER_DESIGN.md",
       "kind": "file"
     },
     {
       "old": "PROJECT_KNOWLEDGE.md",
-      "new": "paper/admin/PROJECT_KNOWLEDGE.md",
+      "new": "docs/paper/admin/PROJECT_KNOWLEDGE.md",
       "kind": "file"
     },
     {
       "old": "THESIS_RESULTS.md",
-      "new": "paper/admin/THESIS_RESULTS.md",
+      "new": "docs/paper/admin/THESIS_RESULTS.md",
       "kind": "file"
     },
     {
       "old": "docs/paper/b136_enhance.json",
-      "new": "paper/evidence/b136_enhance.json",
+      "new": "docs/paper/evidence/b136_enhance.json",
       "kind": "file"
     },
     {
       "old": "docs/paper/b136_checks.json",
-      "new": "paper/evidence/b136_checks.json",
+      "new": "docs/paper/evidence/b136_checks.json",
       "kind": "file"
     },
     {
       "old": "docs/paper/b147_rtstyle.json",
-      "new": "paper/evidence/b147_rtstyle.json",
+      "new": "docs/paper/evidence/b147_rtstyle.json",
       "kind": "file"
     },
     {
       "old": "docs/paper/b147_checks.json",
-      "new": "paper/evidence/b147_checks.json",
+      "new": "docs/paper/evidence/b147_checks.json",
       "kind": "file"
     },
     {
       "old": "docs/paper/b144_epicl.json",
-      "new": "paper/evidence/b144_epicl.json",
+      "new": "docs/paper/evidence/b144_epicl.json",
       "kind": "file"
     },
     {
       "old": "docs/paper/b144_checks.json",
-      "new": "paper/evidence/b144_checks.json",
+      "new": "docs/paper/evidence/b144_checks.json",
       "kind": "file"
     },
     {
       "old": "docs/reference/nnces_source.md",
-      "new": "paper/references/nnces_source.md",
+      "new": "docs/paper/references/nnces_source.md",
       "kind": "file"
     },
     {
       "old": "docs/reference/nnces_source.json",
-      "new": "paper/references/nnces_source.json",
+      "new": "docs/paper/references/nnces_source.json",
       "kind": "file"
     },
     {
       "old": "docs/reference/realtime_ion_comparison_20261206.md",
-      "new": "paper/references/realtime_ion_comparison_20261206.md",
+      "new": "docs/paper/references/realtime_ion_comparison_20261206.md",
       "kind": "file"
     },
     {
       "old": "docs/paper/dataset_ledger.md",
-      "new": "paper/data/dataset_ledger.md",
+      "new": "docs/paper/data/dataset_ledger.md",
       "kind": "file"
     },
     {
       "old": "docs/paper/file_rules.md",
-      "new": "paper/data/file_rules.md",
+      "new": "docs/paper/data/file_rules.md",
       "kind": "file"
     },
     {
       "old": "docs/paper/file_rules.json",
-      "new": "paper/data/file_rules.json",
+      "new": "docs/paper/data/file_rules.json",
       "kind": "file"
     },
     {
@@ -8564,6 +8564,11 @@
       "old": "texput.log",
       "new": "archive/local_work/logs/texput.log",
       "kind": "file"
+    },
+    {
+      "old": "paper",
+      "new": "docs/paper",
+      "kind": "directory"
     }
   ],
   "current_frozen_source_paths": [

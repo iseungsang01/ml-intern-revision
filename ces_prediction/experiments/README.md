@@ -1,6 +1,6 @@
 # Current experiment index
 
-Start at `paper/README.md`, `RESULTS.md`, `NEXT.md`. Open this index only for implementation provenance.
+Start at `docs/paper/README.md`, `RESULTS.md`, `NEXT.md`. Open this index only for implementation provenance.
 
 | Task | Implementation | Result stem |
 |---|---|---|
@@ -17,9 +17,10 @@ Start at `paper/README.md`, `RESULTS.md`, `NEXT.md`. Open this index only for im
 | Distributed execution | `compute_dispatch/dispatch.py`, `PREREGISTRATION_B151_B153_A2_DISTRIBUTED.md` | same B151-B153 audits |
 | Ensemble numeric precision | `b152_precision/readout.py`, `PREREGISTRATION_B152_A3_PRECISION.md` | same B152 audit |
 | Sensor/feedback/delay controls | `b153_sensor_feedback/` | b153_sensor_feedback |
+| Frozen V1-V4 TCN ensemble | `b154_cross_design/` | b154_cross_design |
 
-Each batch follows `PREREGISTRATION_B{number}.md`. B148-B153 directories contain `common{number}.py`, `run{number}.py`, `verify{number}.py`; B152 also has `data152.py`, `preflight152.py`. Full wiring: `paper/SOURCES.md`.
+Each batch follows `PREREGISTRATION_B{number}.md`. B148-B153 directories contain `common{number}.py`, `run{number}.py`, `verify{number}.py`; B152 also has `data152.py`, `preflight152.py`. Full wiring: `docs/paper/SOURCES.md`.
 
-Reports/audits: `paper/evidence/{stem}.json`, `b{number}_checks.json`; generated explanations: `paper/b{number}_*.md`. B148 verified complete. Live status: server `data/.b{number}/status.json`. B149 -> B150 -> B151 -> B152 -> B153 requires predecessor verification; failures stop pending work. Registration alone is not deployment; see `paper/NEXT.md`.
+Reports/audits: `docs/paper/evidence/{stem}.json`, `b{number}_checks.json`; generated explanations: `docs/paper/b{number}_*.md`. B148 verified complete. Live status: server `data/.b{number}/status.json`. B149 -> B150 -> B151 -> B152 -> B153 requires predecessor verification; failures stop pending work. Registration alone is not deployment; see `docs/paper/NEXT.md`.
 
 Frozen sources and registrations retain paths/hashes. Do not resume historical batches automatically. Earlier wiring: `archive/research_history/2026-12-07/ces_prediction/experiments/README.md`.
