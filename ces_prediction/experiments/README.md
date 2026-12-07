@@ -12,9 +12,11 @@ Start at `paper/README.md`, `RESULTS.md`, `NEXT.md`. Open this index only for im
 | Long TCN/LSTM routes | `b149_neural/` | b149_neural |
 | TSMixer-style estimator | `b150_mixer/` | b150_mixer |
 | ZERO/past-ALL_CES fusion | `b151_fusion/` | b151_fusion |
+| Conditional TCN uncertainty | `b152_uncertainty/` | b152_uncertainty |
+| Sensor/feedback/delay controls | `b153_sensor_feedback/` | b153_sensor_feedback |
 
-Each batch follows `PREREGISTRATION_B{number}.md` in this directory. Each B148-B151 implementation directory contains `common{number}.py`, `run{number}.py`, `verify{number}.py`. Full wiring: `paper/SOURCES.md`.
+Each batch follows `PREREGISTRATION_B{number}.md`. B148-B153 directories contain `common{number}.py`, `run{number}.py`, `verify{number}.py`; B152 also has `data152.py`, `preflight152.py`. Full wiring: `paper/SOURCES.md`.
 
-Current reports/audits: `paper/evidence/{stem}.json`, `b{number}_checks.json`; generated explanations: `paper/b{number}_*.md`. B148 is verified complete. For B149-B151 use live server `data/.b{number}/status.json`. B149 -> B150 -> B151 proceeds only after predecessor verification; failures stop pending work.
+Reports/audits: `paper/evidence/{stem}.json`, `b{number}_checks.json`; generated explanations: `paper/b{number}_*.md`. B148 verified complete. Live status: server `data/.b{number}/status.json`. B149 -> B150 -> B151 -> B152 -> B153 requires predecessor verification; failures stop pending work. Registration alone is not deployment; see `paper/NEXT.md`.
 
 Frozen sources and registrations retain paths/hashes. Do not resume historical batches automatically. Earlier wiring: `archive/research_history/2026-12-07/ces_prediction/experiments/README.md`.

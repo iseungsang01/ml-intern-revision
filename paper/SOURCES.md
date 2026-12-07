@@ -14,6 +14,8 @@
 | 장기 TCN/LSTM 경로 비교 B149 | 실행 후 `paper/evidence/b149_neural.json`, `b149_checks.json`, `paper/b149_neural.md` | `PREREGISTRATION_B149.md`, `b149_neural/common149.py`, `run149.py`, `verify149.py`; B148 검증 완료 후 Elice에서 실행 |
 | TSMixer형 장기 학습 B150 | 실행 후 `paper/evidence/b150_mixer.json`, `b150_checks.json`, `paper/b150_mixer.md` | `PREREGISTRATION_B150.md`, `b150_mixer/common150.py`, `run150.py`, `verify150.py`; B149 검증 후 실행 |
 | TCN＋α ZERO/ALL_CES 융합 B151 | 실행 후 `paper/evidence/b151_fusion.json`, `b151_checks.json`, `paper/b151_fusion.md` | `PREREGISTRATION_B151.md`, `b151_fusion/common151.py`, `run151.py`, `verify151.py`; B150 검증 후 실행 |
+| TCN 조건부 불확도·Mirnov 분산 기여 B152 | 실행 후 `paper/evidence/b152_uncertainty.json`, `b152_checks.json`, `paper/b152_uncertainty.md` | `PREREGISTRATION_B152.md`, `b152_uncertainty/{common152,data152,run152,verify152,preflight152}.py`; B151 검증 후 실행, CPU 사전 점검 별도 |
+| 센서 이력·온도 되먹임·지연 대조 B153 | 실행 후 `paper/evidence/b153_sensor_feedback.json`, `b153_checks.json`, `paper/b153_sensor_feedback.md` | `PREREGISTRATION_B153.md`, `b153_sensor_feedback/{common153,run153,verify153}.py`, B152 원자료 도우미; B152 검증 후 실행 |
 | NN-CES 원문 | `paper/references/nnces_source.md` 및 `.json` | 로컬 `data/literature/Lee2026NeuralNetworkbased.pdf` |
 | 시나리오 그림 | 로컬 `data/current/figures/manifest.json`, `tcn_zero_overview.png`, `tcn_zero_detail.png` | `ces_prediction/experiments/b146_figures/plot.py` |
 

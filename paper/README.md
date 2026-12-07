@@ -23,6 +23,8 @@
 
 추가 B150은 `PREREGISTRATION_B150.md`, `b150_mixer/{common150,run150,verify150}.py`의 TSMixer형 학습이며, B151은 `PREREGISTRATION_B151.md`, `b151_fusion/{common151,run151,verify151}.py`의 TCN＋α 규칙/신경망 융합이다(실험 루트 아래). B149→B150→B151 순서로 서버에서 독립 대기·검증하며, all-CES는 현재 정답을 제외한 과거 CES 가용 조건이다. 집계 결과와 감사의 예정 경로는 SOURCES에 있다.
 
+추가 B152는 `PREREGISTRATION_B152.md`, `b152_uncertainty/{common152,data152,run152,verify152,preflight152}.py`의 평균 고정 불확도·Mirnov 비교와 조건부 readout 앙상블이다. B153은 `PREREGISTRATION_B153.md`, `b153_sensor_feedback/{common153,run153,verify153}.py`의 센서 이력/온도 되먹임/BES/ECEI/Mirnov/스냅샷·입력 지연 대조다(실험 루트 아래). 모두 현재 방전 CES를 입력하지 않으며, B151→B152→B153 검증 순서를 따른다. 배포 사실과 최신 상태는 NEXT 및 서버에서 확인한다.
+
 ## 본문에 남길 내용
 
 - 문제: CES가 현재 방전에서 입력되지 않는 조건의 Ti 추정.
