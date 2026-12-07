@@ -24,6 +24,12 @@
       "audit": "paper/evidence/b144_checks.json",
       "audited_sha256": "729304bfcc5edeed5d9fe94bef3ee2b658b3ed1c50e53a472574707d283a3660",
       "checkout_CRLF_normalization_only": true
+    },
+    {
+      "report": "paper/evidence/b149_neural.json",
+      "audit": "paper/evidence/b149_checks.json",
+      "audited_sha256": "c5466574988924c5963d58bc630cc372b46924cc92aa4e90245dd36e5d5357bc",
+      "checkout_CRLF_normalization_only": false
     }
   ],
   "new_fit_prediction_scoring_or_bootstrap": false,
@@ -347,6 +353,300 @@
       "queries": 1000,
       "includes": "single-query current-feature normalization/packing and model; excludes acquisition/transport",
       "threads": 1
+    }
+  },
+  "continued_models": {
+    "V1_r2_k0": {
+      "metrics": {
+        "TCN_extended": {
+          "RMSE_eV": 268.68964443835023,
+          "ci95": [
+            215.23293486805449,
+            333.134387581241
+          ]
+        },
+        "neural_continue_e64": {
+          "RMSE_eV": 269.8304398841913,
+          "ci95": [
+            216.46437477125897,
+            334.5413866857079
+          ]
+        },
+        "neural_slow_branch_e64": {
+          "RMSE_eV": 269.2361744236687,
+          "ci95": [
+            216.09226959702707,
+            333.48832698977037
+          ]
+        },
+        "lstm_continue_e64": {
+          "RMSE_eV": 290.17936045421976,
+          "ci95": [
+            232.287730496927,
+            366.8274183611831
+          ]
+        },
+        "LSTM_B134": {
+          "RMSE_eV": 331.4003202505948,
+          "ci95": [
+            271.1337285522866,
+            415.14477071361364
+          ]
+        }
+      },
+      "contrasts": {
+        "neural_continue_e64_vs_TCN_extended": {
+          "MSE_change_percent": 0.8509574143981791,
+          "ci95": [
+            -1.836422193228904,
+            5.157335550675794
+          ],
+          "excludes_zero": false
+        },
+        "neural_slow_branch_e64_vs_neural_current_branch_e64": {
+          "MSE_change_percent": -0.42366251500898233,
+          "ci95": [
+            -0.8941573724662322,
+            0.013494297111408756
+          ],
+          "excludes_zero": false
+        },
+        "neural_slow_branch_e64_vs_TCN_extended": {
+          "MSE_change_percent": 0.40722508897976795,
+          "ci95": [
+            -2.384032798036128,
+            4.889880872991793
+          ],
+          "excludes_zero": false
+        },
+        "lstm_continue_e64_vs_TCN_extended": {
+          "MSE_change_percent": 16.635614325247715,
+          "ci95": [
+            -0.07983048475973523,
+            33.26340396516737
+          ],
+          "excludes_zero": false
+        }
+      }
+    },
+    "V2_s1_k0": {
+      "metrics": {
+        "TCN_extended": {
+          "RMSE_eV": 282.0583055176107,
+          "ci95": [
+            226.06242685284477,
+            348.8728773208485
+          ]
+        },
+        "neural_continue_e64": {
+          "RMSE_eV": 272.0645722216515,
+          "ci95": [
+            222.96861904637205,
+            330.1236858674068
+          ]
+        },
+        "neural_slow_branch_e64": {
+          "RMSE_eV": 271.78876526906464,
+          "ci95": [
+            222.75027912715763,
+            329.75825712133627
+          ]
+        },
+        "lstm_continue_e64": {
+          "RMSE_eV": 292.10023966054445,
+          "ci95": [
+            224.75418813467064,
+            373.24333798245635
+          ]
+        },
+        "LSTM_B134": {
+          "RMSE_eV": 352.54764026145705,
+          "ci95": [
+            278.9033652011118,
+            440.8867852432047
+          ]
+        }
+      },
+      "contrasts": {
+        "neural_continue_e64_vs_TCN_extended": {
+          "MSE_change_percent": -6.960750241261005,
+          "ci95": [
+            -13.254328421057512,
+            -0.04608317347524117
+          ],
+          "excludes_zero": true
+        },
+        "neural_slow_branch_e64_vs_neural_current_branch_e64": {
+          "MSE_change_percent": -0.24205975253912548,
+          "ci95": [
+            -0.42856791481625467,
+            -0.05025740556684819
+          ],
+          "excludes_zero": true
+        },
+        "neural_slow_branch_e64_vs_TCN_extended": {
+          "MSE_change_percent": -7.149292724485723,
+          "ci95": [
+            -13.56544707612529,
+            -0.12876430173545414
+          ],
+          "excludes_zero": true
+        },
+        "lstm_continue_e64_vs_TCN_extended": {
+          "MSE_change_percent": 7.247219523207593,
+          "ci95": [
+            -5.000472878710317,
+            18.248747156618744
+          ],
+          "excludes_zero": false
+        }
+      }
+    },
+    "V3_q3": {
+      "metrics": {
+        "TCN_extended": {
+          "RMSE_eV": 409.0070969626047,
+          "ci95": [
+            291.3235215840909,
+            430.4699039612005
+          ]
+        },
+        "neural_continue_e64": {
+          "RMSE_eV": 409.64144668025824,
+          "ci95": [
+            294.80002686413843,
+            432.545940940057
+          ]
+        },
+        "neural_slow_branch_e64": {
+          "RMSE_eV": 406.00788786605045,
+          "ci95": [
+            293.31310649914064,
+            425.8741379533157
+          ]
+        },
+        "lstm_continue_e64": {
+          "RMSE_eV": 361.2083022963617,
+          "ci95": [
+            311.02498895637314,
+            447.16212670634275
+          ]
+        },
+        "LSTM_B134": {
+          "RMSE_eV": 322.4460161254696,
+          "ci95": [
+            293.96965960323297,
+            379.19042626325233
+          ]
+        }
+      },
+      "contrasts": {
+        "neural_continue_e64_vs_TCN_extended": {
+          "MSE_change_percent": 0.3104306232531995,
+          "ci95": [
+            -4.540692932270584,
+            13.167871262304697
+          ],
+          "excludes_zero": false
+        },
+        "neural_slow_branch_e64_vs_neural_current_branch_e64": {
+          "MSE_change_percent": -1.770208055170397,
+          "ci95": [
+            -4.285553684629962,
+            -0.28152130817850063
+          ],
+          "excludes_zero": true
+        },
+        "neural_slow_branch_e64_vs_TCN_extended": {
+          "MSE_change_percent": -1.4612033214343345,
+          "ci95": [
+            -5.329363632798401,
+            8.565159496770324
+          ],
+          "excludes_zero": false
+        },
+        "lstm_continue_e64_vs_TCN_extended": {
+          "MSE_change_percent": -22.007335030075925,
+          "ci95": [
+            -42.39223144673244,
+            28.554690271240112
+          ],
+          "excludes_zero": false
+        }
+      }
+    },
+    "V4a": {
+      "metrics": {
+        "TCN_extended": {
+          "RMSE_eV": 316.1790615223877,
+          "ci95": [
+            293.68129484939,
+            353.5789795597345
+          ]
+        },
+        "neural_continue_e64": {
+          "RMSE_eV": 328.66328229541756,
+          "ci95": [
+            310.6575039943069,
+            359.07223676675426
+          ]
+        },
+        "neural_slow_branch_e64": {
+          "RMSE_eV": 327.7172781165504,
+          "ci95": [
+            309.220928657919,
+            358.8117923310973
+          ]
+        },
+        "lstm_continue_e64": {
+          "RMSE_eV": 342.32701616283407,
+          "ci95": [
+            302.40510961620214,
+            417.0727841434747
+          ]
+        },
+        "LSTM_B134": {
+          "RMSE_eV": 331.3771237422734,
+          "ci95": [
+            303.18282021836177,
+            382.953174171065
+          ]
+        }
+      },
+      "contrasts": {
+        "neural_continue_e64_vs_TCN_extended": {
+          "MSE_change_percent": 8.052834542001541,
+          "ci95": [
+            -0.17647658509853947,
+            12.26800114365274
+          ],
+          "excludes_zero": false
+        },
+        "neural_slow_branch_e64_vs_neural_current_branch_e64": {
+          "MSE_change_percent": -0.5572723878159436,
+          "ci95": [
+            -0.994181357730517,
+            0.4732111845692222
+          ],
+          "excludes_zero": false
+        },
+        "neural_slow_branch_e64_vs_TCN_extended": {
+          "MSE_change_percent": 7.431704474311984,
+          "ci95": [
+            0.17910637038280885,
+            11.104184919045101
+          ],
+          "excludes_zero": true
+        },
+        "lstm_continue_e64_vs_TCN_extended": {
+          "MSE_change_percent": 17.223892190247447,
+          "ci95": [
+            5.604235233996313,
+            45.41125677184004
+          ],
+          "excludes_zero": true
+        }
+      }
     }
   }
 }

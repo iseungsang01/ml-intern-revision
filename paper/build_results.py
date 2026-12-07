@@ -19,7 +19,36 @@ def audited(stem,check):
 
 def show(v):
     point=v['MSE_change_percent'];lo,hi=v['ci95'];assert v['excludes_zero']==bool(lo>0 or hi<0)
-    return f"{point:+.2f}% [{lo:+.2f}, {hi:+.2f}]; "+('0 배제' if v['excludes_zero'] else '0 포함')
+    near=[abs(x) for x in (lo,hi) if 0<abs(x)<.005]
+    digits=max(2,int(math.ceil(-math.log10(min(near))))) if near else 2
+    return f"{point:+.{digits}f}% [{lo:+.{digits}f}, {hi:+.{digits}f}]; "+('0 배제' if v['excludes_zero'] else '0 포함')
+
+
+def continued_results(summary):
+    """Summarize fixed endpoints; no best-epoch selection or new resampling."""
+    if not (HERE/'evidence/b149_neural.json').exists():return []
+    a,source=audited('b149_neural','b149_checks');assert tuple(a['designs'])==UNITS
+    summary['sources'].append(source);summary['continued_models']={}
+    lines=['','## 고정 종점의 장기 추가학습','',
+           '같은 무CES 조건의 기존 TCN과 사전 지정한 추가학습 종점을 비교한다. 모든 경로·체크포인트는 원천 보고서에 보존하며 평가 오차로 종점을 고르지 않았다. 아래 RMSE는 eV, 점추정 [95% 군집 구간]이다.','',
+           '| 설계 | 기존 TCN | 추가학습 TCN | 느린 센서 보조 TCN | 추가학습 LSTM | 이전 LSTM |',
+           '|---|---|---|---|---|---|']
+    models=('TCN_extended','neural_continue_e64','neural_slow_branch_e64','lstm_continue_e64','LSTM_B134')
+    comparisons=('neural_continue_e64_vs_TCN_extended','neural_slow_branch_e64_vs_neural_current_branch_e64','neural_slow_branch_e64_vs_TCN_extended','lstm_continue_e64_vs_TCN_extended')
+    for u in UNITS:
+        r=a['results'][u+'|all'];cells=[];metrics={}
+        for name in models:
+            m=r['metrics'][name];ci=[math.sqrt(v) for v in m['MSE_ci95']];cells.append(f"{m['RMSE_eV']:.1f} [{ci[0]:.1f}, {ci[1]:.1f}]");metrics[name]={'RMSE_eV':m['RMSE_eV'],'ci95':ci}
+        lines.append('| '+NAMES[u]+' | '+' | '.join(cells)+' |')
+        summary['continued_models'][u]={'metrics':metrics,'contrasts':{k:r['contrasts'][k] for k in comparisons}}
+    lines+=['','각 칸은 MSE 변화율 점추정 [95% 구간]과 0 배제 여부다. 현재 센서 보조와 느린 센서 보조는 같은 보조망 구조이며, 후자에만 느린 센서 상태를 입력한다. 이 구성요소 대조와 기존 모델 대비 순변화를 구분한다.','',
+            '| 설계 | 추가학습 TCN / 기존 TCN | 느린 보조 / 현재 센서 보조 | 느린 보조 / 기존 TCN | 추가학습 LSTM / 기존 TCN |',
+            '|---|---|---|---|---|']
+    for u in UNITS:lines.append('| '+NAMES[u]+' | '+' | '.join(show(a['results'][u+'|all']['contrasts'][k]) for k in comparisons)+' |')
+    lines+=['','- 추가학습 및 느린 센서 보조 효과는 위의 같은 설계·같은 지지집합 대조로 해석한다. 설계별 최소 점추정 모델을 사후 조합한 추정기를 평가한 것은 아니다.',
+            '- 이 종점 비교는 학습 부족이나 과적합의 원인을 단독으로 식별하지 않는다. 다른 사전 고정 학습법이나 독립 캠페인 평가가 현재 해석을 바꿀 수 있다.',
+            '- 상세한 균형 학습·현재 센서 보조·학습 경과 대조는 [장기 학습 결과](b149_neural.md)와 감사 JSON에 있다.']
+    return lines
 
 
 def main():
@@ -67,6 +96,7 @@ def main():
             '| 설계 | 중앙값 ms | p99 ms |','|---|---:|---:|']
     for unit in UNITS:
         z=summary['latency'][unit];lines.append(f"| {NAMES[unit]} | {z['p50_ms']:.3f} | {z['p99_ms']:.3f} |")
+    lines+=continued_results(summary)
     lines+=['','## 현재 주장의 경계','',
             '- 네 설계의 전체 평가 행을 보고한다. 각 그림의 방전 하나로 해당 설계 전체를 판정하지 않는다.',
             '- 기존 연속 구간의 시작부터 CES 없이 재생한 결과다. 큰 시간 공백의 상태 초기화가 있어 방전 전체 무중단 운용의 입증은 아직 아니다.',

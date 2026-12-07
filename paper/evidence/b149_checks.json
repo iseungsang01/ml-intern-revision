@@ -1,0 +1,47 @@
+{
+  "all_pass": true,
+  "report_sha256": "c5466574988924c5963d58bc630cc372b46924cc92aa4e90245dd36e5d5357bc",
+  "units": {
+    "V1_r2_k0": {
+      "all_pass": true,
+      "epochs_per_route": 64,
+      "checkpoint_count": 24,
+      "common_support": true,
+      "full_saved_statistics_recomputed": true,
+      "CPU_sequential_prefix_replayed_from_saved_models": true,
+      "actual_CES_inputs": 0
+    },
+    "V2_s1_k0": {
+      "all_pass": true,
+      "epochs_per_route": 64,
+      "checkpoint_count": 24,
+      "common_support": true,
+      "full_saved_statistics_recomputed": true,
+      "CPU_sequential_prefix_replayed_from_saved_models": true,
+      "actual_CES_inputs": 0
+    },
+    "V3_q3": {
+      "all_pass": true,
+      "epochs_per_route": 64,
+      "checkpoint_count": 24,
+      "common_support": true,
+      "full_saved_statistics_recomputed": true,
+      "CPU_sequential_prefix_replayed_from_saved_models": true,
+      "actual_CES_inputs": 0
+    },
+    "V4a": {
+      "all_pass": true,
+      "epochs_per_route": 64,
+      "checkpoint_count": 24,
+      "common_support": true,
+      "full_saved_statistics_recomputed": true,
+      "CPU_sequential_prefix_replayed_from_saved_models": true,
+      "actual_CES_inputs": 0
+    }
+  },
+  "independent_contrasts": 1920,
+  "limits": [
+    "Optimization not independently rerun; pretrained full neural equations not independently reimplemented.",
+    "Independent statistical intervals are conditional on fixed fitted checkpoints."
+  ]
+}
