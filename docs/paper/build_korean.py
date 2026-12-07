@@ -34,6 +34,13 @@ PREAMBLE_KO = r'''\documentclass[11pt,a4paper]{article}
 '''
 
 LABELS = {
+    'Stage': '단계', 'Cohort': '집합', 'Run groups': '군집', 'Shots with F': '유효 F 방전', 'F rows': '표적 행',
+    'Inner ': '내부 ', 'Final refit': '최종 재학습', 'Locked evaluation': '고정 평가',
+    'Chronological TEST': '시간순 TEST', 'Development': '개발 전체',
+    'Structure': '구조', 'Parameters': '매개변수',
+    'Single recurrent layer; width ': '단일 순환층; 폭 ',
+    'Time/feature MLP; width ': '시간·특징 MLP; 폭 ', 'Current-row MLP; width ': '순간값 MLP; 폭 ',
+    ' residual blocks; width ': '개 잔차 블록; 폭 ',
     'Estimator': '추정기', 'Initialization': '초기화', 'Temperature-training epochs': '온도 학습 epoch',
     'TRAIN-fitted temporal model': 'TRAIN 시간 모델', 'Random initialization': '무작위 초기화',
     'Representative TCN': '대표 TCN', 'Adapted LSTM': '적응 LSTM',

@@ -373,6 +373,7 @@
       "threads": 1
     }
   },
+  "primary_status": "PENDING VERIFIED REPORT",
   "continued_models": {
     "V1_r2_k0": {
       "metrics": {

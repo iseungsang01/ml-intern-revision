@@ -1,136 +1,83 @@
-# Supplementary material: temporal information for CES-free Ti estimation
+# Supplementary material: common-cohort CES-free ion-temperature estimation
 
-## S1. Scope and reproducibility
+## S1. Optimization and aggregation
+
+The primary protocol uses {{PRIMARY_ARMS}} neural arms, {{PRIMARY_INNER_FOLDS}} inner group folds and {{PRIMARY_SEEDS}} final seeds per arm, giving {{PRIMARY_FITS}} neural fits. All start from random weights. Inner fits run to the maximum candidate endpoint; one common endpoint from {{PRIMARY_EPOCHS}} is selected using pooled inner error. Every final fit restarts on the full development cohort and follows the same optimizer trajectory up to that endpoint.
+
+The loss is normalized-temperature squared error. AdamW uses initial learning rate {{PRIMARY_LR}}, cosine decay toward {{PRIMARY_LR_FLOOR}}, weight decay {{PRIMARY_WEIGHT_DECAY}} and gradient clipping at {{PRIMARY_CLIP}}. The qualified common batch size is {{PRIMARY_BATCH}}. Every finite TRAIN query is used once per epoch, with the same permutation for matching model/seed comparisons. Sensor and target statistics are refitted only on the applicable TRAIN cohort.
+
+Parameter matching is label-free: recurrent/Mixer/snapshot widths are chosen by their distance from the fixed TCN parameter count. Sensor-removal TCNs preserve parameter count, random initialization and update exposure. Time and feature mixing use the query's bounded available window; no future observed signal enters a window.
+
+The HGB controls use {{PRIMARY_HGB_ITERATIONS}} iterations, learning rate {{PRIMARY_HGB_RATE}} and at most {{PRIMARY_HGB_LEAVES}} leaf nodes without early stopping. Their features and settings are fixed. Neural seed averages and the fixed TCN–Mixer combination are formed in eV.
+
+![Same-cohort seed aggregation](figures/primary_aggregation_en.pdf)
+
+**Figure S1.** Each temporal family contains freshly fitted seeds with the same development cohort and target statistics. Their absolute-temperature outputs are averaged. The optional fixed mixture averages the TCN-family and Mixer-family predictions. The earlier V1–V4 models are not ensemble members.
+
+## S2. Primary robustness readouts
+
+{{PRIMARY_DETAILS}}
+
+The primary paired comparisons are each implemented estimator against history-summary HGB, TCN against the snapshot and single-modality controls, TCN against the other temporal families, and the fixed mixture against its constituents. Group-equal error, leave-one-group-out ranges and elapsed-time bins accompany row-weighted error. None of those outer readouts changes the already fixed model or combination rule.
+
+## S3. Historical development comparisons
+
+The following evidence predates the common chronological protocol. V1 is random discharge partitioning, V2 is discharge-cluster partitioning, V3 is rolling origin and V4 is a later chronological block. Each experiment has its own TRAIN and internal VAL. Within-experiment fitting/evaluation discharges are disjoint; memberships can overlap across experiments. Their internal VAL was repeatedly inspected during development. These are exploratory records, not the new common-cohort scores.
 
 **Interval colours:** negative throughout; positive throughout; includes zero.
 
-This supplement accompanies the main article's zero-current-discharge-CES task. All tables are generated from audited aggregate reports. No model is fitted, prediction generated, observation rescored or bootstrap repeated by the manuscript build. Four stored validation units are reported equally. The broader design labels do not imply that every fold or rolling origin was rerun. Training, normalization, score eligibility and segment boundaries follow the frozen implementation. CES reports are supervision and scoring references, never inputs in the ZERO regime.
+**Table S1.** Historical scored support. These rows differ from the primary protocol, which admits all finite cleaned F without a CES-history requirement.
 
-For exact code reproduction, the shared input interface has {{INPUT_WIDTH}} slots. Only normalized BES/ECEI and the intersample clock are active; reserved CES, Mirnov and anchor positions are fixed to zero. The main architecture diagram shows the mathematically equivalent active-feature subspace. A separate inherited output head is unused. Neither interface artifact changes the stated input information or the reported temperature readout.
+{{SUPPORT_TABLE}}
 
-Scientific batches B148 through B152 were preregistered before their own execution, after earlier internal-validation findings were available. Their reports preserve source hashes and independent recomputation checks. This procedural registration does not make reused validation data an untouched confirmatory sample. All intervals are conditional on fitted models and observed validation groups; model-selection, refitting and multiplicity uncertainty are not included.
+**Table S2.** Historical RMSE (eV), point [{{CI_LEVEL}}% interval], and the paired TCN/boosting contrast. These models have different initialization and training histories.
 
-## S2. Frozen-backbone correction controls
+{{RMSE_TABLE}}
 
-The stored TCN is held fixed. A constant offset, a ridge residual readout, the readout augmented with causal exponential sensor states, and a discharge-balanced readout are fitted on TRAIN. The exponential states use time constants {{SLOW_TIME_CONSTANTS}} s and initialize from the initial sensor value at each original segment boundary. A cluster-based internal calibration subset selects ridge regularization and the prespecified correction rule; the final correction is refitted on TRAIN. The backbone has already seen the entire outer TRAIN set, including calibration groups. These are conditional adaptations, not whole-pipeline out-of-fold fits.
+The earlier TCN has negative MSE point contrasts against fast-feature boosting across the designs. The short-adaptation LSTM has the smaller chronological V3 RMSE point estimate. These observations motivated fresh matched optimization; they do not determine the primary estimator from its later-cohort errors.
 
-**Table S1.** MSE changes (%) relative to the unchanged stored TCN, with paired 95% intervals and explicit zero status. Correction choice is not made separately after inspecting each evaluation design.
+**Table S3.** Historical same-family ridge information controls: sensor history versus snapshot and combined diagnostics versus either modality. MSE change (%) with {{CI_LEVEL}}% paired intervals.
 
-{{CORRECTION_TABLE}}
+{{INFORMATION_TABLE}}
 
-The slow-state residual correction has a zero-containing interval in every design. The TRAIN-selected rule also has a zero-containing interval in every design. The residual readout in the rolling-origin unit changes MSE by {{CORRECTION_V3_HEAD}}, excluding zero toward larger error. This finding applies to frozen-backbone residual adaptation. It does not contradict a sensor-history contribution in a separately trained absolute-temperature model.
+**Table S4.** Historical matched branch and temporal-route comparisons. MSE change (%) with {{CI_LEVEL}}% paired intervals. These retain their original reference checkpoints.
 
-## S3. Continuation routes and endpoints
+{{MATCHED_MEMORY_TABLE}}
 
-**Training routes.** Epochs below describe temperature adaptation or additional optimization, not the total lifetime of a pretrained model. The reported endpoint set is fixed across designs. The comparison is not an equal-compute architecture benchmark.
+**Table S5.** Historical fixed and learned combinations. MSE change (%) with {{CI_LEVEL}}% paired intervals. These combinations use their concurrent continued experts, rather than the checkpoints in table S2.
 
-{{TRAINING_ROUTE_TABLE}}
+{{FUSION_CHANGE_TABLE}}
 
-TCN and LSTM continuation routes include ordinary and discharge-balanced losses. TCN controls also include a sensor-summary branch and a capacity-matched branch receiving zeros. The existing normalization, targets, scoring rows and initialization boundaries are retained. Endpoint columns are in their registered increasing order; they are not selected from evaluation error.
+**Table S6.** Historical additional estimators relative to the historical TCN. Scalar fusion is the sensor-vector adaptation inspired by RTCAKENN; EpICL uses its fixed pretrained tabular configuration [4]. These are not equal-budget primary comparisons or reproductions of the original RTCAKENN system.
 
-**Table S2.** RMSE (eV), point [95% interval], for every registered continuation endpoint. Route names identify the frozen source configurations. Endpoint values and full configuration hashes are retained in the B149 report and registration.
+{{ADDITIONAL_MODELS_TABLE}}
 
-{{ALL_CONTINUATION_TABLE}}
+## S4. Earlier predictive-variance evidence
 
-The main article's LSTM-short uses {{LSTM_SHORT_EPOCHS}} adaptation epochs. The representative TCN and adapted LSTM use {{TCN_EPOCHS}} and {{LSTM_EPOCHS}} epochs, respectively, from TRAIN-fitted temporal initializations. The long routes below extend the corresponding fitted temporal models. Their fixed endpoints are reported together; differences do not identify training duration alone because initialization and schedules also differ.
+Earlier variance controls held one temporal mean fixed and fitted Gaussian variance from BES/ECEI, with and without Mirnov. Their nominal predictive intervals undercovered, and error-variance changes depended on the partition. No primary-protocol uncertainty calibration is inferred from those fits.
 
-**Table S3.** TSMixer-style model RMSE (eV), point [95% interval], at every registered endpoint in increasing training order. It is a time/channel MLP adaptation for the present scalar task, not a reproduction of a published forecasting benchmark.
+**Table S7.** Historical Mirnov-minus-BES/ECEI NLL and nominal interval coverage, point [{{CI_LEVEL}}% interval].
 
-{{MIXER_ENDPOINT_TABLE}}
+{{UNCERTAINTY_TABLE}}
 
-## S4. Fixed and learned mixtures
-
-The mixture experts are the ordinary continued TCN and LSTM from B149 and the terminal Mixer from B150. The half mixture averages TCN and Mixer. The uniform mixture uses equal weights across available experts. A constant simplex rule and a neural softmax gate are fitted on TRAIN with internal calibration and refit. Their fitting does not include evaluation-discharge CES. Experts were fitted on all outer TRAIN, including the gate-calibration groups, so the internal calibration is conditional stacking, not whole-pipeline cross fitting.
-
-**Table S4.** Zero-CES RMSE (eV), point [95% interval]. All models are paired within a design. These TCN and LSTM experts are the B149 checkpoints, not the earlier models in main table 2.
-
-{{FUSION_ERROR_TABLE}}
-
-The ZERO paired tests compare mixtures with the concurrent experts. They do not establish superiority to every previously evaluated checkpoint. In particular, the older rolling-origin LSTM and the earlier later-block TCN remain relevant. A comparison to those versions requires a separately fixed common-support analysis rather than borrowing intervals from another contrast.
-
-### S4.1. Separate CES-history-available regime
-
-ALL_CES adds a shared GP plus gradient-boosting estimator conditioned only on strictly past allowed actual CES. That estimator predicts an absolute level with the GP and corrects its residual using causal fast features. This is an additional information regime. Its error must not be used as a same-input comparator for a CES-free virtual diagnostic.
-
-**Table S5.** ALL_CES RMSE (eV), point [95% interval]. These results assess a separate history-available operating condition. They are not evidence that corrected CES is available in a live KSTAR discharge.
-
-{{ALL_FUSION_TABLE}}
-
-The ALL_CES mixtures do not establish an improvement over the GP+fast expert. This result neither invalidates the zero-CES mixtures nor authorizes transferring performance claims between the two operating conditions.
-
-## S5. Predictive distributions and Mirnov controls
-
-Variance-only models share an identical fixed B149 TCN mean. BE uses BES and ECEI; BEMC adds Mirnov. Positive variance heads are fitted by Gaussian negative log likelihood, then separately scaled on the registered TRAIN calibration subset. Reported coverage uses the CES report as the reference. It is not coverage of an independently known thermodynamic temperature.
-
-**Table S6.** Nominal 95% interval width, its Mirnov-minus-BE difference with zero status, and calibrated joint-ensemble coverage. Each entry gives point [95% cluster interval]. The ensemble consists of independently trained readout heads sharing one frozen TCN, not independent full-backbone fits.
+**Table S8.** Historical interval widths and ensemble coverage. The ensemble here shares one frozen backbone and is distinct from the primary fresh-seed ensembles.
 
 {{UQ_WIDTH_TABLE}}
 
-Coverage is below nominal in every evaluated design for the variance-only heads and the readout ensemble. A favourable NLL change in one design therefore cannot establish reliable nominal coverage. Wider distributions can improve likelihood or coverage without adding temperature-mean information. Fixed-mean Mirnov tests do not determine whether Mirnov would improve the point predictor when allowed to change its mean.
+## S5. Historical sequential illustrations
 
-The initial ensemble variance computation was rejected by the original independent audit because float32 cancellation exceeded the registered tolerance in a small subset. A prospectively registered centered float64 readout recomputed the same algebraic mixture variance, preserving individual fitted means and variances. The unchanged audit tolerance then passed. No model refit was used to repair the numerical readout; the rejected output and source provenance remain retained.
+![Earlier retained-segment examples](../../data/current/figures/manuscript/tcn_zero_overview_en.pdf)
 
-## S6. Evidence scope
+**Figure S2.** Earlier zero-CES TCN and fast-feature boosting on the originally selected retained segments. CES points are scoring references. {{CASE_DESCRIPTION}} These illustrate historical segment replay, not outputs of the new primary fits. Original segment resets are retained in these traces.
 
-| Scientific question | Existing evidence | Remaining boundary |
-|---|---|---|
-| No current-shot CES, including initialization | Completed baseline and neural replay | Retained segments, not certified whole-shot continuity |
-| Temporal summaries beyond snapshots | Completed same-family ridge and matched TCN branch controls | Not a unique physical relaxation time |
-| BES/ECEI predictive complementarity | Same-family ridge sensor removals | A matched neural modality comparison is a separate question |
-| Continued optimization and alternate temporal structure | Completed TCN/LSTM continuation and Mixer | No globally optimal architecture claim |
-| Fixed fusion versus learned gating | Completed ZERO and separate ALL_CES tests | Cross-version paired comparison to all older best checkpoints not yet established |
-| Mirnov for conditional error variance | Completed fixed-mean NLL, width and coverage | Does not isolate a causal magnetic mechanism or mean contribution |
-| Predicted-temperature feedback versus sensor memory | Not evaluated in the results reported here | Requires a matched sequential comparison |
-| Snapshot, modality and sensor-latency controls | Ridge snapshot/modality controls only | Neural architecture and sensor delay require separate controls |
-| Untouched campaign and complete live system | NOT RUN | New independent evaluation and acquisition-to-output validation |
-| Rotation under identical zero-CES conditions | NOT RUN | Future work |
-
-Independent campaign generalization and complete live deployment remain distinct from the retrospective information and model comparisons reported here.
-
-## S7. Cross-design aggregation
-
-A cross-design ensemble combines the fixed TCNs from V1, V2, V3 and V4, rather than independently initialized models of one split. Each member uses its own TRAIN statistics and sensor state. The aggregation rule converts normalized outputs to eV before averaging:
-
-\[
-\widehat T_{i,k}^{(m)}=\mu_T^{(m)}+\sigma_T^{(m)}\widehat f_k^{(m)},\qquad
-\widehat T_{i,k}^{\mathrm{ens}}=\frac{1}{|\mathcal M|}\sum_{m\in\mathcal M}\widehat T_{i,k}^{(m)}.
-\]
-
-![Registered V1-V4 ensemble extension](figures/cross_design_ensemble_en.pdf)
-
-**Figure S1.** Existing cross-design models form the ensemble members. Shared causal sensor samples pass through member-specific normalization and TCNs; absolute eV outputs are averaged with fixed equal weights. This is not a same-split seed ensemble, an average of four validation scores, or an average of differently normalized outputs. The resulting bundle retains all frozen weights and transformations.
-
-Because the experiments use different assignments, one member's held-out discharge can be in another member's TRAIN. An ensemble evaluation must therefore use a common cohort excluded from all member TRAIN sets; excluding all member VAL sets imposes a stronger development-data restriction. Membership is determined from identifiers, not errors. Such a cohort is not automatically untouched across earlier research. The main four-design tables report individual models, not this ensemble's performance.
-
-
-## S8. Additional comparisons and operating-time readouts
-
-The scalar RTCAKENN-style model uses separate BES/ECEI encoders, batch normalization and an MLP readout. Internal TRAIN-cluster calibration fixes each member's training duration before refitting on outer TRAIN. The ensemble is unselected. EpICL uses the fixed small pretrained model, TRAIN-only context and single-query inference. The temporal networks instead receive sensor histories; representations and budgets differ between these implemented systems.
-
-**Table S7.** MSE change (%) relative to the stored TCN, point [{{CI_LEVEL}}% interval].
-
-{{ALTERNATIVE_TABLE}}
-
-The RT-style and EpICL change point estimates are positive across designs. Alternative context construction, matched training budgets or independent campaign evaluation could revise these findings.
-
-**Table S8.** TCN continuation relative to its initial no-CES checkpoint. MSE change (%) with {{CI_LEVEL}}% paired intervals. This compares the registered continuation recipe, including its learning-rate schedule.
-
-{{CONTINUATION_TABLE}}
-
-**Table S9.** TCN RMSE (eV), point [{{CI_LEVEL}}% interval], by elapsed time since original segment initialization. Parentheses give scored rows. State continues between reporting bins.
+**Table S9.** Historical elapsed-time TCN RMSE (eV), point [{{CI_LEVEL}}% interval], with scored row counts. Bins can contain different discharge supports.
 
 {{HORIZON_TABLE}}
 
-{{HORIZON_READING}}
+## S6. Reproducibility and evidence boundaries
 
-![V1 full segment and startup](../../data/current/figures/manuscript/tcn_zero_detail_en.pdf)
+The primary scientific registration and all executed model/data sources are committed before execution. Source hashes, normalization, fitting identities, common endpoint selection and final predictor hashes are retained. Aggregate arithmetic is separately recomputed, TRAIN/evaluation isolation and query/update counts are checked, and saved predictions are compared with CPU replay on actual inputs. A performance report is imported into the manuscript only with its passing verification receipt.
 
-**Figure S2.** V1 discharge {{DETAIL_SHOT}}: retained segment above and startup enlargement below. No measured temperature initialization is provided.
+The source grid fixes held-value removal and the high-temperature cutoff. Missing labels are never synthesized. The primary run retains actual sensor rows and elapsed times through internal gaps. The earlier protocol instead replayed retained continuous segments, so their sequence scope is explicitly separated.
 
-**Table S10.** Sequential single-thread CPU feature/model latency. Acquisition, transport and PCS integration are outside the benchmark.
-
-{{LATENCY_TABLE}}
-
-**Table S11.** Fixed-mean predictive variance: Mirnov-minus-BE NLL and nominal predictive-interval coverage (%), point [{{CI_LEVEL}}% cluster interval].
-
-{{UNCERTAINTY_TABLE}}
+Full historical endpoint and uncertainty records remain in the accompanying source reports. No earlier score is relabelled as a new chronological result. Different devices, CES-input regimes and error definitions are not used as same-task rankings. The scalar RTCAKENN adaptation omits equilibrium/spatial inputs and multi-profile supervision of the published system; the primary snapshot MLP is a separate capacity control.

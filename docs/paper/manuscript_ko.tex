@@ -21,315 +21,232 @@
 \newcommand{\papertitle}[1]{{\LARGE\bfseries\color{sectionblue}#1\par}\vspace{8pt}}
 \begin{document}
 
-\papertitle{KSTAR 페데스탈 상단 이온 온도의 인과적 가상 진단을 위한 고속 진단의 시간 정보}
+\papertitle{KSTAR의 CES 없는 이온 온도 가상 진단을 위한 시간·다중 진단 정보}
 {\small PPCF용 영문 원고의 한국어 열람본. 결과·평가 범위는 영문판과 동일함.}\par
+
+\textbf{방법론 개정본: 공통 시간순 주 실험 진행 중.}
+
 
 \section*{초록}
 
-현재 방전의 CES 초기값이나 후속 입력 없이 BES/ECEI로 KSTAR 페데스탈 상단 측정선의 CES 보고 이온 온도를 추정한다. 시간 합성곱 신경망(TCN)의 RMSE는 무작위·군집·시간순 내부 검증 설계에서 268.7, 282.1, 409.0, 316.2 eV이다. 고속 특징 부스팅 대비 MSE 변화는 모든 설계에서 음수이며 V1, V2, V4에서 구간이 0을 제외한다. 동일 ridge 계열 대조는 인과 센서 이력의 정보와 조건별 BES/ECEI 결합 효과를 확인한다. 용량을 맞춘 TCN 분기로 추가적인 느린 센서 상태의 기여를 분리한다. 고정 TCN--Mixer 평균은 해당 TCN 대비 음의 오차 변화를 보이지만 학습 게이트는 일관되지 않다. 본 연구는 후향적·연속 구간별 내부 검증을 통해 무CES 가상 진단에 이용할 시간·다중 진단 정보를 정량화한다.
+현재 방전의 CES 초기값·후속 측정 없이 BES/ECEI로 KSTAR 페데스탈 상단 측정선의 CES 보고 이온 온도를 인과적으로 추정한다. 공통 시간순 평가에서 인접 방전 군집을 보존하고 이전 개발 방전과 후기 평가 방전을 분리한다. 개발 집합 내부 군집 교차검증으로 공통 학습 종료점을 정한 뒤 모든 신경망을 개발 전체에서 다시 학습한다. TCN, 단일층 LSTM, 시간·특징 Mixer와 순간값 MLP는 무작위 초기화하며 매개변수 규모·학습 질의·업데이트 예산을 맞춘다. 같은 TCN의 센서 제거로 BES/ECEI 상보성을, 고정 TCN--Mixer 평균으로 모델 결합을 시험한다. 모든 최종 추정기는 같은 후기 방전의 같은 행에서 비교한다. 이 절차로 시간 정보·진단별 기여·학습 경로의 효과를 구분한다.
 
 
-\textbf{주요어:} KSTAR; 이온 온도; 가상 진단; BES; ECEI; 인과 추정.
+\textbf{주요어:} KSTAR; 이온 온도; 가상 진단; 인과 추정; 시간순 일반화.
 
 
 \section{서론}
 
-이온 온도의 시간 변화는 초전도 토카막 KSTAR의 가장자리 플라즈마와 가둠 상태를 이해하는 데 필요하다[7,8]. 전하 교환 분광(CES)은 충분한 광량, 분광 피팅과 기기 보정을 통해 선폭·파장 이동에서 온도·회전을 추정한다[5,9]. 취득된 광학 신호와 이용 가능한 보정 온도는 구분되며 빔 중단과 피팅 실패는 처리된 기록에 결측을 남긴다.
+이온 온도 변화는 초전도 토카막 KSTAR의 가장자리 플라즈마를 이해하는 데 필요하다[7,8]. 전하 교환 분광(CES)은 충분한 광량과 기기 보정을 거친 분광 분석으로 온도·회전을 얻는다[5,9]. 검출기 신호가 취득되는 것과 처리된 온도가 추정기에 제공되는 것은 다르다. 빔 중단과 피팅 실패는 처리 기록에도 결측을 남긴다.
 
 
-현재 방전의 처리된 CES 온도가 전혀 입력되지 않는 운용 조건을 다룬다. 이전 방전의 CES로 지도 학습하고 현재·과거 BES/ECEI로 절대 온도 수준과 시간 변화를 추정한다.
+현재 방전의 CES 온도가 전혀 입력되지 않는 가상 진단을 다룬다. 이전 방전의 CES로 지도 학습하고 현재·과거 BES/ECEI로 절대 온도 수준과 변화를 추정한다. 실측 온도 기준점과 예측 온도 되먹임을 사용하지 않는다.
 
 
-RTCAKENN은 불완전한 진단 입력을 이용한 운동학 프로파일 복원[1], KSTAR NN-CES는 측정 스펙트럼의 신경망 분석을 다룬다[5]. 여기서는 한 KSTAR 측정선에 대한 BES/ECEI의 시간·다중 진단 정보에 집중한다. TCN[2], LSTM[3], 고속 특징 부스팅, 진단별 인코더 결합과 EpICL[4]을 비교한다.
+BES는 밀도·밀도 요동과 관련된 빔 방출에 반응하며[10], ECEI는 전자 온도와 관련된 방출의 공간·시간 변화를 관측한다[11]. 이들은 공유 플라즈마 변화 정보를 담을 수 있지만 이온 온도를 직접 보정 측정하는 신호는 아니다. 시간 이력과 두 진단의 결합이 방전 및 캠페인 시간에 걸쳐 유용한 표적 정보를 주는지가 연구 질문이다.
 
 
-BES는 밀도 및 밀도 요동에 반응하는 빔 방출을[10], ECEI는 전자 온도와 관련된 방출과 그 공간적 변화를 관측한다[11]. 공유 플라즈마 상태의 시간 변화가 CES 온도 보고값과 연관될 수 있다는 점에서 지도 학습 가상 센서를 구성한다.
+RTCAKENN은 진단 결측에 대응하는 운동학 프로파일 복원을[1], NN-CES는 측정 스펙트럼에서의 매개변수 추론을 다룬다[5]. 여기서는 다른 국소 진단을 입력하여 CES 한 채널을 추정한다. TCN[2], 순환 처리[3], 시간·특징 MLP[6]를 순간값·특징 기반 대조와 함께 비교한다.
 
 
-연구 질문은 무CES 절대 온도 추정의 정확도, 순간값 대비 센서 이력의 추가 정보, 캠페인 내 내삽에서 시간순 전이로 평가 조건이 달라질 때의 BES/ECEI 상보성이다. 고정·학습 결합으로 정보 활용 방법을 평가하고 예측 분산 대조는 보충에 제시한다.
+평가는 하나의 공통 시간순 집합을 중심으로 구성한다. 같은 자료 경계, 새로운 초기화와 일치시킨 신경망 예산으로 모델·입력 비교를 해석한다. 이 절차를 동기화한 과거 탐색 비교는 보충에 따로 보존한다.
 
 
 \section{측정 자료와 추정 문제}
 
 \subsection{표적과 센서 자료}
 
-표적 \(F_k\)는 취득 기록에서 페데스탈 상단으로 기술된 CES 채널 18, 대반경 2.198 m, 중간면 \(Z=0.0\) m의 처리된 C VI 온도 보고값이다. 자료는 2022년 캠페인, 방전 30801--32751에서 수집했다. 본문의 \(T_i\)는 이 분광 보고값이다. 입력은 BES 9개 채널(105--107, 205--207, 305--307)의 국소 부분 배열과 ECEI 4개 채널(GT1103--GT1403)이다. 취득 설명에 따르면 선택 채널은 CES 표적 반경에서 1--2 cm 이내로 정렬되어 있다. 이 입력은 독립 보정된 이온 온도가 아닌 검출기 신호다.
+표적 \(F_k\)는 CES 채널 18, 대반경 2.198 m, 중간면 \(Z=0.0\) m의 처리된 C VI 온도 보고값이다. 취득 기록은 이 측정선을 페데스탈 상단으로 기술한다. 자료는 2022년 캠페인 방전 30801--32751에서 수집되었다. 본문의 \(T_i\)는 이 분광 보고값이다.
 
 
-자료는 명목 10 ms 격자의 단일 센서 스냅샷이며 노출 창 평균이나 원래 대역폭의 파형이 아니다. 원본 641개 방전 파일·247,207개 행에서 지정된 양 끝 관리용 행을 제외하면 245,925개 격자 행이다. 유지값과 3000 eV 초과 표적은 지도 학습·채점에서 제외하고 정답 결측은 유지한다. 센서·표적 정규화는 TRAIN 통계로 고정하며 방전별 재조정은 하지 않는다. Mirnov는 보충의 분산 대조에서만 다룬다.
+입력은 BES 9개 채널(105--107, 205--207, 305--307), ECEI 4개 채널(GT1103--GT1403)이다. 취득 설명에 따르면 CES 표적 반경에서 1--2 cm 이내로 정렬되어 있다. 보정된 밀도·전자 온도·열원이 아닌 검출기 신호로 취급한다.
 
 
-\subsection{인과 입력과 상태}
+원본 641개 방전 파일·247,207개 행에서 지정된 양 끝 관리용 행을 제거하면 245,925개 센서 격자 행이다. 센서는 명목 10 ms 격자의 단일 스냅샷이며 노출 창 평균이나 원래 대역폭의 파형이 아니다. 계측기 유지값과 3000 eV 초과 보고값은 지도 학습·채점에서 제외한다. 표적 결측은 그대로 유지한다. 새 주 평가 자료에는 선행 CES 이력이 필요 없는 초기 보고값까지 포함한 유한 정제 F 225,793개가 있다.
 
-\par\medskip\noindent\begin{minipage}{\linewidth}
-\begin{center}\includegraphics[width=\linewidth,height=.72\textheight,keepaspectratio]{docs/paper/figures/method_overview_ko.pdf}\end{center}
-{\small \textbf{그림 1.} (a) 센서 텐서는 고정 TRAIN 정규화와 입력 구성, 온도 인코더를 통과한다. 격자는 신호 진폭이 아닌 축을 나타낸다. (b) 정제한 TRAIN CES로 정규화 출력을 지도한다. 추론에는 이 표적 분기가 없다.}\end{minipage}\par
 
-센서 벡터 \(x_k\), 표본 간격 \(\delta t_k\)에 대해
+\subsection{온도 되먹임 없는 인과 윈도}
+
+센서와 \(\log(1+\delta t_k)\)를 \(x_k\)로 둔다. \(\delta t_k\)는 이전 보존 표본에서 경과한 시간이다. 센서 NaN은 해당 TRAIN 평균으로 대치하고 고정 TRAIN 평균·표준편차로 정규화한다. 표적 통계도 TRAIN에서만 정하며 방전별 재조정을 하지 않는다.
+
+
+질의 \(k\)의 시간 입력은 같은 방전의 최근 최대 127개 보존 행이다. 가용 행을 앞부분에 배치하고 남는 위치를 0으로 패딩하며 유효성 특징으로 패딩을 구별한다. \(W_k\)는 위치당 15개 특징이며 패딩 이외의 모든 시점은 질의 이전 또는 현재다.
 
 
 \[
-h_k=f_\theta(x_k,\delta t_k,h_{k-1}),\qquad \widehat T_{i,k}=g_\theta(h_k).
+\widehat T_{i,k}=\mu_T+\sigma_T f_\theta(W_k,\ell_k).
 \]
 
-실측 온도 없이 초기화하며 CES 이력·예측 온도 되먹임을 제공하지 않는다. 정답이 없는 행에서도 센서 상태는 진행한다. 원래 연속 구간 경계에서 상태를 초기화하고 같은 설계의 모델들은 정제된 \(F_k\)가 있는 동일 행에서 비교한다.
-
-
-\section{추정기와 평가}
-
-\subsection{시간 온도 추정기}
-
-TCN은 정규화 BES/ECEI와 표본 간격의 총 14개 활성 특징을 사용한다. 센서 결측은 고정 TRAIN 평균으로 채운다. 폭 128로 선형 투영한 뒤 커널 3, 팽창률 1, 2, 4, 8, 16, 32인 6개 인과 잔차 블록을 적용한다. 수용장은 127개 입력 행이다.
+\(\ell_k\)는 가용 행 수, \(\mu_T,\sigma_T\)는 고정 TRAIN 표적 통계다. 순간값 MLP는 현재 행만 읽고 다른 추정기는 같은 유한 과거 윈도를 읽는다. 실측·예측 온도는 어느 입력에도 없다.
 
 
 \par\medskip\noindent\begin{minipage}{\linewidth}
-\begin{center}\includegraphics[width=\linewidth,height=.72\textheight,keepaspectratio]{docs/paper/figures/tcn_architecture_ko.pdf}\end{center}
-{\small \textbf{그림 2.} (a) 처음 세 팽창 블록의 연결. 파란 경로는 현재 출력의 수용장이다. 전체 인코더는 위에 명시한 팽창률을 사용한다. (b) 실제 단일 합성곱 잔차 블록. LayerNorm은 시점별 특징 축에 작용하며 합성곱 이전 활성값을 캐시한다. 추론에서는 dropout을 비활성화한다.}\end{minipage}\par
+\begin{center}\includegraphics[width=\linewidth,height=.72\textheight,keepaspectratio]{docs/paper/figures/method_overview_primary_ko.pdf}\end{center}
+{\small \textbf{그림 1.} 대표 TCN의 센서 정규화·윈도 구성·온도 추정 경로. 시간 간격과 패딩 지시자가 입력을 완성한다. CES 분기는 TRAIN 지도 신호만 제공한다. 텐서 격자는 가상 신호 진폭이 아닌 축을 나타낸다.}\end{minipage}\par
 
-지연별 가중치를 \(W_{\ell,q}\)로 쓰면
+이력은 각 방전에 보존된 초기 센서에서 시작한다. 라벨 결측 행도 센서 문맥에 남는다. 방전 내부 시간 공백에서 초기화하지 않고 실제 시간 차이를 제공하며 관측하지 않은 중간 표본은 만들지 않는다. 윈도 한계는 물리적 시간이 아닌 보존 행 수다.
+
+
+\section{공통 검증과 조건을 맞춘 추정기}
+
+\subsection{시간순 평가와 개발 내부 선택}
+
+전달 shot 번호를 정렬하고 연속 차이가 3 이하인 방전을 같은 군집으로 연결한다. 모든 학습·평가 경계에서 군집 전체를 유지한다. 마지막 30\%의 시간순 군집이 하나의 외부 평가 집합이며 모든 개발 방전은 평가 방전보다 앞선다. 이런 구조적 분할은 무작위 행 분할과 다른 일반화 질문이다[12].
+
+
+개발 집합은 방전 30801--32076, 60개 군집·유한 F를 제공하는 443개 방전·지도 행 177,976개다. 공통 후기 집합은 32080--32751, 27개 군집·194개 방전·채점 행 47,817개다. 센서 통계에는 배정 TRAIN 군집의 라벨 없는 보존 행도 포함한다.
+
+
+개발 안에서 3개 군집 fold로 내부 검증한다. 값·모델 오차를 보지 않고 라벨 개수로 전체 군집의 배정을 균형화한다. 각 내부 fit의 통계는 자체 TRAIN에서만 구한다. 후보는 32, 64, 128 epoch이며 모든 신경망·fold의 내부 검증 제곱오차 합으로 공통 종료점 하나를 정한다.
+
+
+\[
+E^*=\arg\min_{E\in\mathcal E}\sum_{j\in\mathcal J}\sum_{m\in\mathcal M}\sum_{k\in\mathcal V_j}(\widehat T^{(j,m,E)}_{i,k}-F_k)^2.
+\]
+
+동률이면 앞선 종료점을 사용한다. 최종 신경망은 개발 전체에서 무작위 초기화하여 같은 \(E^*\)와 그 시점까지의 동일 학습률 궤적으로 재학습한다. 외부 오차로 종료점·seed·결합 가중치·입력을 정하지 않는다.
+
+
+\par\medskip\noindent\begin{minipage}{\linewidth}
+\begin{center}\includegraphics[width=\linewidth,height=.72\textheight,keepaspectratio]{docs/paper/figures/primary_validation_ko.pdf}\end{center}
+{\small \textbf{그림 2.} 시간순 경계 안에서 개발 절차 전체를 수행한다. 내부 군집 검증으로 공통 종료점을 정하고 개발 전체로 재학습한다. 고정 예측기에 같은 후기 채점 행을 제공하며 후기 집합은 정규화·종료점 선택으로 되돌아가지 않는다.}\end{minipage}\par
+
+\par\medskip\noindent\begin{minipage}{\linewidth}
+\textbf{표 1.} 내부 학습·검증과 최종 공통 평가의 지지집합. 방전 수는 유한 정제 F를 제공하는 방전 수다.
+
+
+{\small\setlength{\tabcolsep}{2pt}\begin{tabular}{@{}>{\raggedright\arraybackslash}p{25.00mm}>{\raggedright\arraybackslash}p{48.00mm}>{\raggedright\arraybackslash}p{25.00mm}>{\raggedright\arraybackslash}p{25.00mm}>{\raggedright\arraybackslash}p{33.32mm}@{}}
+\toprule
+\textbf{단계} & \textbf{집합} & \textbf{군집} & \textbf{유효 F 방전} & \textbf{표적 행} \\
+\midrule
+내부 1 & TRAIN & 40 & 298 & 118,648 \\
+내부 1 & VAL & 20 & 145 & 59,328 \\
+내부 2 & TRAIN & 40 & 287 & 118,653 \\
+내부 2 & VAL & 20 & 156 & 59,323 \\
+내부 3 & TRAIN & 40 & 301 & 118,651 \\
+내부 3 & VAL & 20 & 142 & 59,325 \\
+최종 재학습 & 개발 전체 & 60 & 443 & 177,976 \\
+고정 평가 & 시간순 TEST & 27 & 194 & 47,817 \\
+\bottomrule\end{tabular}}\end{minipage}\par
+
+
+\subsection{새로운 신경망과 정보 기여 대조}
+
+모든 신경망은 무작위 초기화·정규화 온도 제곱오차 손실·동일 TRAIN 질의 순서·동일 업데이트 수를 사용한다. 온도 값을 보지 않고 폭을 선택하여 TCN 대비 10\% 이내의 매개변수 수를 맞춘다. 표 2는 실제 구성을 보인다. 비교 대상은 고정한 설정과 입력 표현이다.
+
+
+\par\medskip\noindent\begin{minipage}{\linewidth}
+\textbf{표 2.} 신경망 구성과 매개변수 수. 센서 제거 TCN은 구조·초기화를 유지하고 제외한 진단만 0으로 설정한다.
+
+
+{\small\setlength{\tabcolsep}{2pt}\begin{tabular}{@{}>{\raggedright\arraybackslash}p{32.00mm}>{\raggedright\arraybackslash}p{63.58mm}>{\raggedright\arraybackslash}p{63.58mm}@{}}
+\toprule
+\textbf{추정기} & \textbf{구조} & \textbf{매개변수} \\
+\midrule
+TCN & 6개 잔차 블록; 폭 128 & 307,841 \\
+LSTM & 단일 순환층; 폭 264 & 314,289 \\
+Mixer & 시간·특징 MLP; 폭 120 & 309,517 \\
+Snapshot MLP & 순간값 MLP; 폭 384 & 302,209 \\
+TCN, BES only & Same TCN; BES input & 307,841 \\
+TCN, ECEI only & Same TCN; ECEI input & 307,841 \\
+\bottomrule\end{tabular}}\end{minipage}\par
+
+
+TCN은 폭 128로 투영한 뒤 커널 3, 팽창률 1, 2, 4, 8, 16, 32의 단일 합성곱 잔차 블록 6개를 사용한다. 유한 문맥은 127행이며 블록은 다음과 같다.
 
 
 \[
 \begin{aligned}
-z_{\ell,k}&=\operatorname{GELU}(\operatorname{LN}_{\ell}(h_{\ell-1,k})),\\
+z_{\ell,k}&=\operatorname{GELU}(\operatorname{LN}_\ell(h_{\ell-1,k})),\\
 h_{\ell,k}&=h_{\ell-1,k}+\operatorname{Dropout}\!\left[\operatorname{GELU}\!\left(b_\ell+\sum_{q=0}^{K-1}W_{\ell,q}z_{\ell,k-qd_\ell}\right)\right].
 \end{aligned}
 \]
 
-\(d_\ell\)은 팽창률, \(K\)는 커널 크기이다. 구간 이전 활성값은 0으로 패딩하고 정규화 출력을 TRAIN 통계로 \(\widehat T_{i,k}=\mu_T+\sigma_T\widehat f_k\)에 따라 복원한다.
+출력층은 특징 LayerNorm과 비선형 스칼라 출력층이다. LayerNorm은 각 시점의 특징 축에 작용한다. LSTM은 단일 순환층·비선형 출력층을 사용하며 현재 위치를 읽는다. Mixer는 가용 질의 윈도 안에서 시간·특징 MLP를 번갈아 적용하므로 관측된 미래 표본을 읽지 않는다. 순간값 MLP는 용량을 맞춘 현재 입력 대조다.
 
 
-LSTM은 은닉 유닛 64개의 단일 순환층과 비선형 출력층이다. 추가 후보는 TSMixer형 시간·채널 MLP[6], 인과 스칼라 특징의 히스토그램 gradient boosting, RTCAKENN의 아이디어를 센서 벡터에 적용한 진단별 인코더·MLP 결합 모델, 사전 학습 표형 모델 EpICL[4]이다. 모두 현재 방전 CES 없이 같은 표적을 추정한다.
+\par\medskip\noindent\begin{minipage}{\linewidth}
+\begin{center}\includegraphics[width=\linewidth,height=.72\textheight,keepaspectratio]{docs/paper/figures/tcn_architecture_primary_ko.pdf}\end{center}
+{\small \textbf{그림 3.} 팽창 인과 문맥과 단일 합성곱의 사전 정규화 잔차 블록. 연결 예시는 위의 전체 팽창률로 확장된다. 모든 시간 모델은 같은 가용 입력 윈도 길이를 사용한다.}\end{minipage}\par
+
+\subsection{특징 기반 대조와 고정 결합}
+
+비신경망 기준은 TRAIN 평균, 순간값 histogram gradient boosting, 이력 요약 boosting이다. 이력 요약은 같은 가용 센서·시계 윈도의 현재값·평균·표준편차·현재와 초기값 차이다. 트리 반복·설정은 외부 오차로 정하지 않는다.
 
 
-대표 TCN과 적응 LSTM은 TRAIN으로 학습된 이전 시간 모델에서 각각 24·24 epoch를 적응 학습했다. 짧은 적응 LSTM은 8 epoch이며 장기 경로는 TCN-long·LSTM-long으로 구분한다. 설계마다 평가 오차로 체크포인트를 고르지 않고 고정 종료점을 사용한다. 학습 일정과 초기화는 보충 S3에 명시하고 아래 정보 대조는 추정기 계열·분기 용량을 일치시킨다.
-
-
-\subsection{정보 기여 대조}
-
-절대 온도 ridge는 현재 정규화 BES/ECEI와 시간 특징을 사용한다. 두 번째 모델에는 인과 센서 상태를 추가한다.
+각 최종 신경망은 같은 3개 seed의 eV 출력을 동일 가중 평균한다. 별도 고정 결합은 TCN 평균과 Mixer 평균을 절반씩 결합한다.
 
 
 \[
-z^{(\tau)}_k=e^{-\delta t_k/\tau}z^{(\tau)}_{k-1}+\bigl(1-e^{-\delta t_k/\tau}\bigr)x_k^{\mathrm{sensor}}.
+\widehat T^{(m)}_{i,k}=\frac{1}{S}\sum_{s=1}^{S}\widehat T^{(m,s)}_{i,k},\qquad
+\widehat T^{\mathrm{mix}}_{i,k}=\tfrac12\widehat T^{\mathrm{TCN}}_{i,k}+\tfrac12\widehat T^{\mathrm{Mixer}}_{i,k}.
 \]
 
-시상수는 0.1, 1, 5 s이며 구간 초기 센서값으로 시작한다. BES/ECEI 단독 모델은 해당 채널만 유지한다. Ridge 규제는 TRAIN 내부 군집에서 선택한 뒤 전체 TRAIN에 재적합한다.
+이는 같은 개발 집합의 seed 앙상블이며 이전 V1--V4 모델들은 구성원이 아니다. 고정 결합은 해당 구성 전문가와 동일 행에서 직접 비교한다. 보충 S1에 최적화·전체 결합도를 제시한다.
 
 
-신경망 대조는 센서 요약 분기와 같은 구조에 0을 넣은 분기를 비교하여 추가 용량을 통제한다. 일반·방전 균등 추가 학습은 최적화 민감도를 평가한다.
+\subsection{지표·대응 비교·군집 민감도}
 
-
-\subsection{검증과 지표}
-
-네 설계는 서로 다른 일반화 질문을 다룬다[12]. V1은 무작위로 제외한 방전에서 캠페인 내 내삽을, V2는 방전 군집을 제외하여 관련 운전 집단 밖으로의 전이를 평가한다. V3는 이전에서 이후로 진행하는 rolling-origin, V4는 후기 시간 블록을 통한 캠페인 시간 전이를 다룬다. 시간순 설계에서는 미래 기록을 과거 학습에 쓸 수 없어 TRAIN이 작다.
-
-
-각 설계의 TRAIN으로 별도 모델을 학습하고 내부 VAL을 평가한다. 아래 결과는 최종 독립 TEST 점수가 아닌 후향적 개발 평가다. 같은 설계의 TRAIN·VAL 방전은 겹치지 않는다. 설계 간 중복은 서로 다른 일반화 질문에서 발생하며 네 결과를 독립 반복으로 취급하거나 임의의 구성 모델 VAL에서 앙상블을 평가할 수는 없다.
-
-
-\par\medskip\noindent\begin{minipage}{\linewidth}
-\begin{center}\includegraphics[width=\linewidth,height=.72\textheight,keepaspectratio]{docs/paper/figures/validation_protocol_ko.pdf}\end{center}
-{\small \textbf{그림 3.} (a) 자료 파일 순서로 익명화한 실제 고정 배정. 한 열은 방전 파일 하나다. TEST 배정은 투명성을 위해 보이며 현재 성능 보고에는 쓰지 않는다. (b) 설계별 추정기를 학습하고 내부 VAL 성능을 보고한다. 교차 설계 결합에 필요한 공통 집합은 보충 S7에 정의한다.}\end{minipage}\par
-
-\par\medskip\noindent\begin{minipage}{\linewidth}
-\textbf{표 1.} 배정 TRAIN/VAL 파일, epoch당 지도 학습 TRAIN 행 및 공통 VAL 채점 자료. 배정 파일이 채점 행을 제공하지 않을 수 있고 재표집 군집은 여러 방전을 포함할 수 있다.
-
-
-{\small\setlength{\tabcolsep}{2pt}\begin{tabular}{@{}>{\raggedright\arraybackslash}p{34.00mm}>{\raggedright\arraybackslash}p{30.58mm}>{\raggedright\arraybackslash}p{30.58mm}>{\raggedright\arraybackslash}p{30.58mm}>{\raggedright\arraybackslash}p{30.58mm}@{}}
-\toprule
-\textbf{자료 항목} & \textbf{V1} & \textbf{V2} & \textbf{V3} & \textbf{V4} \\
-\midrule
-TRAIN 파일 & 432 & 432 & 323 & 350 \\
-TRAIN 표적 행/epoch & 150,582 & 140,602 & 125,635 & 136,667 \\
-VAL 파일 & 77 & 77 & 58 & 62 \\
-VAL 채점 행 & 29,787 & 26,461 & 28,448 & 28,096 \\
-채점 방전 & 73 & 71 & 58 & 61 \\
-군집 & 38 & 33 & 7 & 5 \\
-\bottomrule\end{tabular}}\end{minipage}\par
-
-
-적격 행 \(\mathcal Q\)에서
+공통 적격 행 \(\mathcal Q\)에서
 
 
 \[
-\operatorname{MSE}(M)=\frac{\sum_{k\in\mathcal Q}(\widehat T^M_{i,k}-F_k)^2}{|\mathcal Q|},\quad
+\operatorname{MSE}(M)=\frac{1}{|\mathcal Q|}\sum_{k\in\mathcal Q}(\widehat T^M_{i,k}-F_k)^2,\quad
 \operatorname{RMSE}(M)=\sqrt{\operatorname{MSE}(M)},\quad
 \Delta_{A:B}=100\left[\frac{\operatorname{MSE}(A)}{\operatorname{MSE}(B)}-1\right]\%.
 \]
 
-음수 변화는 후보 MSE가 작다는 뜻이다. 동일 행 평균 MSE의 비율을 사용한다. 95\% 대응 군집 bootstrap 백분위 구간을 보고하며 RMSE 구간은 저장 MSE 구간에 제곱근을 취한다.
+음수 대조는 후보 MSE가 작다는 뜻이다. 주 행 가중 지표와 함께 군집 균등 MSE·MAE·편향을 보고한다. 군집 전체를 유지하는 20,000회 대응 재표집으로 명목 95\% 백분위 구간을 구한다. 군집 하나씩 제외한 대조 범위로 특정 군집의 부호 영향을 확인한다. Seed·경과 시간별 결과도 함께 보고하며 시간 구간으로 전환 규칙을 선택하지 않는다.
 
 
 \textbf{구간 색상:} \textcolor{effectneg}{구간 전체 음수}; \textcolor{effectpos}{구간 전체 양수}; \textcolor{effectzero}{0 포함}.
 
 
-\subsection{결합과 예측 분산}
+\section{공통 시간순 주 결과}
 
-TCN-long·LSTM-long·최종 Mixer를 고정해 결합한다. Half는 TCN-long--Mixer 평균, Uniform은 가용 전문가 균등 평균이다. TRAIN simplex 가중치와 softmax 게이트로 적응 결합을 평가한다. 결합은 해당 구성 전문가와 비교한다. 절대 오차와 CES 이력 가용 조건은 보충 S4에 제시한다.
-
-
-분산 대조는 TCN-long 평균을 고정하고 BES/ECEI 또는 여기에 Mirnov를 추가해 양의 분산을 예측한다. 상수를 제외한 Gaussian 음의 로그우도는
+고정된 비교의 공통 시간순 주 결과는 아직 완료되지 않았다. 이전 내부 검증 점수를 이 평가 결과로 대체하지 않는다.
 
 
-\[
-\mathcal L=\frac{1}{|\mathcal Q_{\mathrm{fit}}|}\sum_{k\in\mathcal Q_{\mathrm{fit}}}\frac12\left[\frac{(F_k-\mu_k)^2}{v_k}+\log v_k\right],\qquad v_k>0.
-\]
-
-TRAIN 내부 집합으로 분산 스케일을 정한다. 평가 F에 대한 NLL·폭·포함률은 보충 S5·S8에 제시한다.
-
-
-\section{결과}
-
-\subsection{절대 온도 추정}
-
-\par\medskip\noindent\begin{minipage}{\linewidth}
-\textbf{표 2.} RMSE(eV), 점추정 [95\% 구간] 및 TCN/부스팅의 대응 MSE 변화율. LSTM 열은 짧은 적응 모델이다. 같은 설계 안에서 모든 모델은 같은 행을 채점한다.
-
-
-{\small\setlength{\tabcolsep}{2pt}\begin{tabular}{@{}>{\raggedright\arraybackslash}p{12.00mm}>{\raggedright\arraybackslash}p{36.08mm}>{\raggedright\arraybackslash}p{36.08mm}>{\raggedright\arraybackslash}p{36.08mm}>{\raggedright\arraybackslash}p{36.08mm}@{}}
-\toprule
-\textbf{설계} & \textbf{TCN} & \textbf{LSTM-short} & \textbf{고속 특징 부스팅} & \textbf{TCN / 부스팅 MSE 변화} \\
-\midrule
-V1 & 268.7 [214.6, 334.2] & 331.4 [269.8, 418.7] & 316.3 [254.0, 394.1] & \textcolor{effectneg}{-27.82\% [-35.57, -15.58]} \\
-V2 & 282.1 [226.1, 349.0] & 352.5 [278.6, 442.6] & 342.1 [278.4, 414.1] & \textcolor{effectneg}{-32.04\% [-45.21, -17.27]} \\
-V3 & 409.0 [288.9, 430.4] & 322.4 [294.1, 378.9] & 465.0 [287.5, 624.8] & \textcolor{effectzero}{-22.63\% [-59.06, +15.60]} \\
-V4 & 316.2 [293.7, 353.6] & 331.4 [304.2, 383.0] & 378.4 [341.9, 390.8] & \textcolor{effectneg}{-30.18\% [-42.37, -2.79]} \\
-\bottomrule\end{tabular}}\end{minipage}\par
-
-
-TCN은 모든 설계에서 고속 특징 부스팅보다 작은 MSE 점추정을 보인다. Rolling-origin의 불확실성은 더 크고 여기서는 짧은 적응 LSTM의 RMSE 점추정이 작다. 시간순 결과는 추정기와 학습 경로에 따라 달라진다.
-
-
-\par\medskip\noindent\begin{minipage}{\linewidth}
-\textbf{표 3.} 추가 센서 전용 추정기의 대표 TCN 대비 MSE 변화율, 점추정 [95\% 대응 구간]. Scalar fusion은 진단별 인코더 적용판, EpICL은 사전 학습 표형 추론, Mixer는 시간 MLP다.
-
-
-{\small\setlength{\tabcolsep}{2pt}\begin{tabular}{@{}>{\raggedright\arraybackslash}p{12.00mm}>{\raggedright\arraybackslash}p{48.58mm}>{\raggedright\arraybackslash}p{48.58mm}>{\raggedright\arraybackslash}p{48.58mm}@{}}
-\toprule
-\textbf{설계} & \textbf{진단 결합 / TCN} & \textbf{EpICL / TCN} & \textbf{Mixer / TCN} \\
-\midrule
-V1 & \textcolor{effectzero}{+10.11\% [-6.67, +25.91]} & \textcolor{effectpos}{+60.83\% [+35.24, +89.55]} & \textcolor{effectzero}{-6.08\% [-20.81, +10.88]} \\
-V2 & \textcolor{effectzero}{+11.81\% [-0.43, +23.94]} & \textcolor{effectpos}{+74.21\% [+34.71, +133.41]} & \textcolor{effectneg}{-5.90\% [-10.76, -0.06]} \\
-V3 & \textcolor{effectzero}{+17.35\% [-5.41, +76.28]} & \textcolor{effectzero}{+38.90\% [-5.92, +161.95]} & \textcolor{effectzero}{+3.23\% [-16.92, +99.06]} \\
-V4 & \textcolor{effectzero}{+24.48\% [-9.40, +48.31]} & \textcolor{effectzero}{+46.28\% [-2.83, +85.57]} & \textcolor{effectzero}{+20.20\% [-7.98, +42.42]} \\
-\bottomrule\end{tabular}}\end{minipage}\par
-
-
-이 표는 동일 행에서 구현된 설정들을 비교한다. 학습 예산과 구조의 효과를 분리하는 대조는 아니다. 다음 대조에서는 추정기 계열이나 분기 용량을 일치시킨다.
-
-
-\subsection{시간·다중 진단 정보}
-
-\par\medskip\noindent\begin{minipage}{\linewidth}
-\textbf{표 4.} 동일 ridge 계열의 순간값 대비 이력 추가 및 단독 진단 대비 결합 효과. MSE 변화율, 점추정 [95\% 대응 구간].
-
-
-{\small\setlength{\tabcolsep}{2pt}\begin{tabular}{@{}>{\raggedright\arraybackslash}p{12.00mm}>{\raggedright\arraybackslash}p{48.58mm}>{\raggedright\arraybackslash}p{48.58mm}>{\raggedright\arraybackslash}p{48.58mm}@{}}
-\toprule
-\textbf{설계} & \textbf{이력 / 순간값} & \textbf{결합 / BES} & \textbf{결합 / ECEI} \\
-\midrule
-V1 & \textcolor{effectneg}{-17.85\% [-29.11, -2.93]} & \textcolor{effectneg}{-15.91\% [-26.67, -2.05]} & \textcolor{effectneg}{-15.33\% [-25.03, -3.04]} \\
-V2 & \textcolor{effectneg}{-20.73\% [-30.70, -8.71]} & \textcolor{effectneg}{-12.66\% [-22.56, -0.74]} & \textcolor{effectneg}{-32.58\% [-43.51, -17.23]} \\
-V3 & \textcolor{effectzero}{-12.18\% [-18.96, +2.71]} & \textcolor{effectzero}{+80.21\% [-5.56, +295.13]} & \textcolor{effectzero}{+5.53\% [-16.24, +23.40]} \\
-V4 & \textcolor{effectneg}{-7.79\% [-10.94, -3.62]} & \textcolor{effectzero}{-10.45\% [-25.54, +3.37]} & \textcolor{effectneg}{-8.42\% [-17.48, -1.49]} \\
-\bottomrule\end{tabular}}\end{minipage}\par
-
-
-이력 추가의 MSE 점추정은 모든 설계에서 감소한다. BES/ECEI 결합은 무작위·군집 분할에서 정보를 더 제공하지만 시간순 분할은 대조 조건에 따라 다르다. 같은 추정기 계열에서 입력 정보의 기여를 확인한 결과다.
-
-
-\par\medskip\noindent\begin{minipage}{\linewidth}
-\textbf{표 5.} 느린 상태 분기 및 시간 모델 경로 대조. MSE 변화율, 점추정 [95\% 구간]. 느린 상태/0 입력 분기는 구조가 같고 다른 열은 대표 TCN을 기준으로 한다.
-
-
-{\small\setlength{\tabcolsep}{2pt}\begin{tabular}{@{}>{\raggedright\arraybackslash}p{12.00mm}>{\raggedright\arraybackslash}p{48.58mm}>{\raggedright\arraybackslash}p{48.58mm}>{\raggedright\arraybackslash}p{48.58mm}@{}}
-\toprule
-\textbf{설계} & \textbf{느린 상태 / 0 입력 분기} & \textbf{TCN-long / TCN} & \textbf{Mixer / TCN} \\
-\midrule
-V1 & \textcolor{effectzero}{-0.42\% [-0.89, +0.01]} & \textcolor{effectzero}{+0.85\% [-1.84, +5.16]} & \textcolor{effectzero}{-6.08\% [-20.81, +10.88]} \\
-V2 & \textcolor{effectneg}{-0.24\% [-0.43, -0.05]} & \textcolor{effectneg}{-6.96\% [-13.25, -0.05]} & \textcolor{effectneg}{-5.90\% [-10.76, -0.06]} \\
-V3 & \textcolor{effectneg}{-1.77\% [-4.29, -0.28]} & \textcolor{effectzero}{+0.31\% [-4.54, +13.17]} & \textcolor{effectzero}{+3.23\% [-16.92, +99.06]} \\
-V4 & \textcolor{effectzero}{-0.56\% [-0.99, +0.47]} & \textcolor{effectzero}{+8.05\% [-0.18, +12.27]} & \textcolor{effectzero}{+20.20\% [-7.98, +42.42]} \\
-\bottomrule\end{tabular}}\end{minipage}\par
-
-
-느린 분기는 모든 설계에서 음의 점추정이며 크기는 ridge의 이력/순간값 차이보다 작다. 이미 시간 정보를 쓰는 모델에서는 추가 요약의 기여가 더 작게 나타난다. 추가 최적화와 시간 구조 변경의 효과도 분할에 따라 달라진다.
-
-
-\subsection{고정 결합과 학습 결합}
-
-\par\medskip\noindent\begin{minipage}{\linewidth}
-\textbf{표 6.} 센서 전용 융합의 MSE 변화율, 점추정 [95\% 구간]. Half는 고정 TCN-long--Mixer 평균, Gate/Uniform은 학습 게이트와 해당 전문가 균등 평균의 비교다.
-
-
-{\small\setlength{\tabcolsep}{2pt}\begin{tabular}{@{}>{\raggedright\arraybackslash}p{12.00mm}>{\raggedright\arraybackslash}p{48.58mm}>{\raggedright\arraybackslash}p{48.58mm}>{\raggedright\arraybackslash}p{48.58mm}@{}}
-\toprule
-\textbf{설계} & \textbf{Half / TCN} & \textbf{Half / Mixer} & \textbf{게이트 / 균등 평균} \\
-\midrule
-V1 & \textcolor{effectneg}{-12.45\% [-21.51, -3.85]} & \textcolor{effectzero}{-5.99\% [-13.64, +0.97]} & \textcolor{effectzero}{+2.88\% [-5.20, +14.21]} \\
-V2 & \textcolor{effectneg}{-6.46\% [-11.59, -2.08]} & \textcolor{effectneg}{-7.52\% [-10.87, -3.93]} & \textcolor{effectpos}{+4.60\% [+0.54, +10.88]} \\
-V3 & \textcolor{effectzero}{-6.59\% [-16.34, +27.04]} & \textcolor{effectneg}{-9.23\% [-32.17, -3.20]} & \textcolor{effectpos}{+20.49\% [+13.07, +71.54]} \\
-V4 & \textcolor{effectneg}{-3.88\% [-9.20, -0.27]} & \textcolor{effectzero}{-13.60\% [-21.85, +1.25]} & \textcolor{effectzero}{+14.65\% [-12.34, +33.41]} \\
-\bottomrule\end{tabular}}\end{minipage}\par
-
-
-Half는 모든 설계에서 해당 TCN 대비 음의 변화이며 학습 게이트는 균등 평균 대비 양의 변화다. 추가 적응 가중치를 적합하지 않는 고정 결합도 유용한 후보가 된다. 구성 모델·결합의 절대 오차는 보충 S4에 제시한다.
-
-
-\subsection{연속 출력과 계산}
-
-\par\medskip\noindent\begin{minipage}{\linewidth}
-\begin{center}\includegraphics[width=\linewidth,height=.72\textheight,keepaspectratio]{data/current/figures/manuscript/tcn_zero_overview_en.pdf}\end{center}
-{\small \textbf{그림 4.} 설계별 보존 구간의 CES 보고값·TCN·고속 특징 부스팅. 적격한 최장 원래 구간을 선택하고 동률은 저장 행 순서를 따른다. V1: 방전 31094, 보존 길이 14.49 s; V2: 방전 31325, 보존 길이 8.49 s; V3: 방전 31907, 보존 길이 8.95 s; V4: 방전 31937, 보존 길이 15.24 s. CES는 채점 기준이며 보충 그림 S2는 V1 초기 부분을 확대한다.}\end{minipage}\par
-
-모델은 실측 온도 초기값 없이 보존 구간 전체에서 출력을 생성한다. 시간대별 집계와 초기 확대는 보충 S8에 제시한다. 시험한 서버 CPU 단일 스레드에서 특징 정규화·포장 및 TCN 실행의 중앙값은 2.343--2.363 ms, p99는 2.436--2.494 ms이며 명목 질의 예산은 10 ms이다.
+이전 V1--V4 내부 검증은 개발 근거로 보충 S3에 함께 남긴다. 체크포인트 이력·채점 행·초기화 규칙이 새 실험과 다르므로 주 시간순 표에 끼우거나 버전 간 오차 감소율을 구성하지 않는다.
 
 
 \section{논의}
 
-\subsection{센서 이력이 제공하는 정보}
+\subsection{통제 대조가 식별하는 것}
 
-통제 대조는 순간 검출기 상태를 넘어서는 정보가 무엇인지라는 진단 질문과 추정기를 연결한다. Ridge 이력 대조는 이용 가능한 시간 정보를 확인하고 용량 일치 TCN 분기는 시간 처리 후 남는 추가 요약의 기여를 측정한다. BES/ECEI 상보성의 분할별 차이는 두 진단의 결합이 유용한 조건을 드러낸다.
-
-
-물리적 해석은 공유 플라즈마 변화의 통계적 관측 가능성이다. 밀도에 반응하는 빔 방출과 전자 방출은 CES 보고값과 함께 변하는 가둠·가열 반응·가장자리 천이 정보를 담을 수 있다[8,10,11]. TRAIN 전체 정규화로 방전 간 신호 수준을 보존하여 시간 변화와 절대 수준의 연관성을 학습한다. 대조는 이 예측 정보를 시험하며 이온--전자 에너지 교환 계수를 측정하거나 전압을 유일한 온도계로 만들지는 않는다.
+시간·순간값 대조는 용량과 업데이트 노출을 맞췄을 때 과거 센서가 현재 상태 이상의 정보를 제공하는지 묻는다. 센서 제거는 같은 TCN 안에서 BES/ECEI의 상보성을 묻는다. TCN/LSTM/Mixer는 같은 유한 입력 문맥에서 시간 표현을 비교한다. 고정 결합은 외부 오차로 가중치를 학습하지 않고 해당 단일 구성원 대비 효과를 평가한다.
 
 
-\subsection{추정기 선택}
+\subsection{물리적 해석과 진단 활용}
 
-TCN은 구현 가능한 인과 추정기이며 짧은 적응 LSTM도 시간순 전이의 중요한 대조다. 고정 결합은 상호 보완적인 예측을 활용한다. 학습 게이트와의 결과는 단순 규칙도 후보에 유지할 이유를 보여준다. 배포 모델은 고정 개발 규칙으로 선택해야 하며 분할 결과를 본 뒤 각각 최소 오차 모델을 고르는 것은 그런 규칙이 아니다.
-
-
-\subsection{선행 가상 진단과의 관계}
-
-RTCAKENN은 진단 입력 변화에 대응하는 운동학 프로파일 복원을[1], NN-CES는 스펙트럼 추론을 다룬다[5]. 본 연구는 단일 KSTAR CES 보고값에 대한 BES/ECEI 시간·다중 진단 정보를 측정한다. 동일 계열 정보 대조, 연속 예시 및 계산 시간으로 이 입력 조건의 적용 가능성을 기술한다.
+가능한 해석은 공유 플라즈마 변화의 통계적 관측 가능성이다. 밀도에 반응하는 빔 방출과 전자 방출에는 CES 보고값과 함께 변하는 가둠·가열 반응·가장자리 천이 정보가 담길 수 있다[8,10,11]. TRAIN 전체 정규화는 방전별 재조정으로 없애지 않은 수준 연관성을 보존한다. 이 정보가 절대 수준 추정을 도울 수 있지만 검출기 전압을 유일한 이온 온도계로 바꾸지는 않는다.
 
 
-\subsection{한계와 검증 범위}
-
-내부 VAL의 반복 개발은 VAL 정답을 경사 학습에 넣지 않아도 모델 선택 낙관성을 만들 수 있다[13]. 현재 결과는 후향적 정보 대조·오차 추정이며 편향 없는 최종 일반화 점수가 아니다. 이를 위해서는 구조·전처리·체크포인트 결정에서 제외한 별도 캠페인이 필요하다. 시간순 설계의 독립 재표집 군집도 적으며 bootstrap 반복을 늘려도 군집은 늘지 않는다. 백분위 구간은 관측 군집에 조건부인 민감도 기술이며 적은 군집에서의 포함 확률을 보장하지 않는다[14]. 구간은 재학습·선택·다중 비교 불확실성을 제외하고 0 포함은 동등성의 증거가 아니다. Backbone·전처리가 외부 TRAIN 전체를 사용하여 내부 분산 보정도 조건부이다.
+시간순 경계는 후기 캠페인 조건으로의 전이를 시험한다. 그 방전들에 하나의 학습 규칙을 유지하는 것이 목표다. 한 개 시계열이나 분할별 최소 오차로 그 규칙을 정의하지 않으며 모델 계열·seed·결합 설정은 공통 평가 전에 고정한다.
 
 
-표적은 피팅·측정 산포를 포함한 C VI 보고값이며 독립적인 주 이온 온도 기준이 아니다. 제공된 센서 기하는 식별자와 상대 반경 정렬이며 개별 센서의 \((R,Z)\) 보정 지도는 현재 원천에 없다. 고정 좌표가 이동하는 페데스탈의 일정한 자속 위치를 보장하지 않는다. 정제 보고값이 있는 곳의 정확도로 실제 결측 오차나 미시적 센서--온도 기전을 식별할 수 없다.
+\subsection{한계와 범위}
+
+이 캠페인은 이미 이전 모델 개발에 활용되었다. 새 학습·평가 경계가 현재 절차 안의 격리를 개선하지만 미사용 외부 연구를 만들지는 않는다. 과거 평가 재사용의 선택 낙관성은 남으며[13], 모든 방법 결정에서 제외된 다른 캠페인이 필요하다. 군집 백분위 구간은 고정 예측기·관측 군집에 조건부이고 재학습·선택 불확실성과 유한 군집 포함률 보장을 제공하지 않는다[14]. 재표집 횟수가 독립 군집 수를 늘리지는 않는다.
 
 
-재생은 원래 구간 초기화와 스냅샷 시각을 유지한다. 전 방전 무중단 운용이나 원래 진단 대역폭의 온도 변화를 검증하지는 않았다. 계산 시간에는 취득·동기화·전송·PCS 통합이 빠져 있고 결합 모델은 전체 지연을 별도 평가해야 한다. 낮은 예측구간 포함률도 진단적 신뢰도 보장의 남은 문제다.
+표적은 독립 주 이온 온도 기준이 아닌 C VI 분광·피팅 산포를 포함한다. 채널 식별자·상대 반경 정렬은 개별 센서 보정 좌표나 이동하는 페데스탈에 대한 일정 자속 위치를 보장하지 않는다. 정제 보고값이 있는 곳의 정확도는 실제 무표적 구간의 오차나 미시적 센서--온도 기전을 입증하지 않는다.
 
 
-시스템 비교에는 표현·예산·초기화 차이가 있어 동일 예산의 구조 순위가 아니다. RTCAKENN식 적용판은 원 시스템의 평형·공간 구조·다중 프로파일 지도를 재현하지 않으며 장치 간 오차는 같은 문제의 순위가 아니다. 독립 캠페인, 신호 시각·가용성 확인 및 독립 온도 기준은 현재 해석을 바꿀 수 있다. 온도 되먹임과 같은 무CES 조건의 회전은 후속 질문이다.
+신경망 용량·업데이트 예산을 맞췄지만 계열 전체의 성능 상한이나 동일 실시간 연산량을 비교하는 것은 아니다. LSTM도 질의 윈도의 유한 문맥을 사용한다. 자료는 원래 대역폭의 전체 파형이 아닌 보존 스냅샷이다. 인과 재생·유한 문맥은 실제 취득부터 출력까지의 지연이나 PCS 적용을 입증하지 않는다. Mirnov 조건부 불확도·온도 되먹임·회전은 별도 질문이다.
 
 
 \section{결론}
 
-BES/ECEI 이력으로 현재 방전 CES 초기값·후속 입력 없이 CES 보고 온도를 인과적으로 추정할 수 있었다. 통제 대조는 시간 요약 정보와 분할별 진단 상보성을 확인했다. 고정 결합은 실용적 추가 후보이며 적응 게이트와 Mirnov 조건부 분산은 조건별 효과를 보였다. 이 결과는 무CES 가상 진단의 모델 선택과 후속 검증을 위한 정량적 근거다.
+무CES 이온 온도 가상 진단을 위해 시간·진단별 통제 대조, 개발 내부의 종료점 선택과 하나의 공통 시간순 평가를 구성했다. 초기화·매개변수 규모·업데이트 노출을 맞춰 과거 시스템 비교의 모호함을 줄인다. 추정기 선택과 입력 표현의 실제 기여는 완료된 공통 집합 결과로 판정한다.
 
 
 \section*{자료 이용}
 
-KSTAR 측정값과 예측 궤적은 자료 접근 권한을 따르며 원고와 함께 재배포하지 않는다. 집계 보고·독립 검사·구현 참조·원천 해시를 연구 코드에 보존한다. 수치 표는 새 학습·재채점 없이 해당 보고서에서 생성한다.
+KSTAR 측정값·예측 궤적은 자료 접근 권한을 따른다. 집계 프로토콜·모델 명세·원천 해시·검증 보고를 연구 코드에 보존한다. 원고 표는 새 학습·재채점 없이 해당 기록에서 생성한다.
 
 
+\clearpage
 \section*{참고문헌}
 
 [1] Shousha R, Seo J, Erickson K, Xing Z, Kim S K, Abbate J and Kolemen E 2024 Machine learning-based real-time kinetic profile reconstruction in DIII-D \emph{Nuclear Fusion} \textbf{64} 026006. \href{https://doi.org/10.1088/1741-4326/ad142f}{doi:10.1088/1741-4326/ad142f}.

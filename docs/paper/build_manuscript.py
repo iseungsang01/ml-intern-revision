@@ -207,6 +207,8 @@ def main():
         for c in figures['cases']) + '.'
     tokens['DETAIL_SHOT'] = figures['cases'][0]['shot']
     tokens.update(integrate(B, table, change, rmse))
+    from primary155 import tokens as primary_tokens
+    tokens.update(primary_tokens(table))
     template_path = HERE / 'manuscript.template.md'
     template = template_path.read_text(encoding='utf-8')
     required = set(re.findall(r'\{\{([A-Z0-9_]+)\}\}', template))
@@ -227,11 +229,14 @@ def main():
                HERE/'data/validation_support.json', arch_path, lstm_path, correction_code,
                HERE / 'references/nnces_source.json', HERE/'references/revision_sources_20261207.json',
                template_path, supplement_template, HERE / 'manuscript_updates.py',
-               Path(__file__), HERE/'build_method_figures.py', HERE/'build_trace_figures.py',
+               Path(__file__), HERE/'build_latex.py', HERE/'build_method_figures.py', HERE/'build_trace_figures.py',
+               HERE/'build_primary_figures.py', HERE/'primary155.py', HERE/'data/primary155_protocol.json',
+               HERE/'figures/primary_provenance.json',
                *sorted((HERE/'figures').glob('*.pdf')), HERE/'figures/provenance.json',
                *sorted((HERE / 'evidence').glob('*.json'))]
     provenance = {
-        'scope': 'PPCF-style English Markdown research draft; zero-current-discharge-CES Ti scenario',
+        'scope': 'Common chronological CES-free primary protocol; V1-V4 retained as historical development evidence',
+        'primary_status': tokens['PRIMARY_STATUS'],
         'new_fits_predictions_scoring_or_bootstrap': False,
         'evaluated_corrections_of_V3': 'Audited B148-B152; B153 is not reported as completed evidence',
         'external_Claude_review': 'Unavailable: existing official API 401/no_retry; no new unchanged-credential retry and no approval asserted',

@@ -126,6 +126,8 @@ def render(source, destination):
             out.append(r'{\small Research manuscript prepared for Plasma Physics and Controlled Fusion.}\par')
         elif s.startswith('## '):
             heading = re.sub(r'^\d+\.\s*', '', s[3:])
+            if heading in ('References','참고문헌'):
+                out.append(r'\clearpage')
             if heading == 'Abstract':
                 out.append(r'\section*{Abstract}')
             elif heading in ('References', 'Data availability') or heading.startswith('S'):
@@ -178,6 +180,8 @@ def render(source, destination):
             # Long route names and scientific-question columns need more room.
             if rows[0][0] == 'Scientific question':
                 widths = [total*49/162, total*53/162, total*60/162]
+            elif rows[0][0] in ('Stage','단계') and n==5:
+                widths = [25,48,25,25,total-123]
             elif rows[0][0] in ('Estimator', '추정기') and n == 3:
                 widths = [32, (total-32)/2, (total-32)/2]
             elif rows[0][1] == 'Route':

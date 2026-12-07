@@ -1,0 +1,91 @@
+{
+  "scope": "Locked B155 protocol metadata, not model-performance results",
+  "scientific_commit": "3213f640db1c14b2f32b94bbd4fd257310d2469e",
+  "split_sha256": "d5d861a1e4fc6cadf5d4b5e312af7b70d065d7e43d0e213b0f3171a4491f2edb",
+  "qualification_sha256": "636477b7910189b45d2b534d6b2e4182fbe346774715a6a20f315fdb838ed7d7",
+  "development": {
+    "clusters": 60,
+    "files": 443,
+    "rows": 177976,
+    "shot_min": 30801,
+    "shot_max": 32076
+  },
+  "chronological_test": {
+    "clusters": 27,
+    "files": 194,
+    "rows": 47817,
+    "shot_min": 32080,
+    "shot_max": 32751
+  },
+  "inner": [
+    {
+      "name": "inner0",
+      "train_support": {
+        "clusters": 40,
+        "files": 298,
+        "rows": 118648,
+        "shot_min": 30805,
+        "shot_max": 32035
+      },
+      "val_support": {
+        "clusters": 20,
+        "files": 145,
+        "rows": 59328,
+        "shot_min": 30801,
+        "shot_max": 32076
+      }
+    },
+    {
+      "name": "inner1",
+      "train_support": {
+        "clusters": 40,
+        "files": 287,
+        "rows": 118653,
+        "shot_min": 30801,
+        "shot_max": 32076
+      },
+      "val_support": {
+        "clusters": 20,
+        "files": 156,
+        "rows": 59323,
+        "shot_min": 30809,
+        "shot_max": 32035
+      }
+    },
+    {
+      "name": "inner2",
+      "train_support": {
+        "clusters": 40,
+        "files": 301,
+        "rows": 118651,
+        "shot_min": 30801,
+        "shot_max": 32076
+      },
+      "val_support": {
+        "clusters": 20,
+        "files": 142,
+        "rows": 59325,
+        "shot_min": 30805,
+        "shot_max": 31948
+      }
+    }
+  ],
+  "parameters": {
+    "TCN": 307841,
+    "LSTM": 314289,
+    "Mixer": 309517,
+    "Snapshot": 302209,
+    "TCN_BES": 307841,
+    "TCN_ECEI": 307841
+  },
+  "widths": {
+    "LSTM": 264,
+    "Mixer": 120,
+    "Snapshot": 384
+  },
+  "batch_size": 128,
+  "grid_sha256": "9dfad20f927a191840bfe3c39ed48f96ad496e49fe2fc703c0ffe003738ee83b",
+  "historical_archive_reuse": true,
+  "performance_status": "PENDING",
+  "note": "File counts describe shots contributing finite F, not all assigned files"
+}

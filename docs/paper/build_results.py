@@ -90,7 +90,16 @@ def main():
     if epath.exists() and apath.exists():
         e,es=audited('b144_epicl','b144_checks');assert tuple(e['designs'])==UNITS
     summary={'scope':'Zero current-shot CES, Ti main; four stored internal validation units; existing retained segments, no temperature feedback','designs':list(UNITS),'sources':[ts,rs]+([es] if es else []),'new_fit_prediction_scoring_or_bootstrap':False,'velocity_same_condition':'NOT RUN','EpICL_status':'AUDITED' if e else 'PENDING AUDIT','results':{},'latency':{}}
-    lines=['# Ti 무CES 추정: 현재 결과','',
+    primary_paths=[HERE/'evidence/b155_validation.json',HERE/'evidence/b155_checks.json']
+    primary_lines=['# Ti 무CES 추정: 주 평가와 과거 개발 근거','','공통 시간순 주 평가(B155)는 이전 V1–V4 개발 평가와 구분한다.']
+    if not any(p.exists() for p in primary_paths):
+        summary['primary_status']='PENDING VERIFIED REPORT'
+        primary_lines+=['','주 평가의 검증된 성능 보고는 아직 반영되지 않았다. [현재 방법론](METHODS.md)과 [사전등록](../../ces_prediction/experiments/PREREGISTRATION_B155.md)을 따른다.']
+    else:
+        primary,ps=audited('b155_validation','b155_checks');summary['primary_status']='VERIFIED';summary['sources'].append(ps)
+        primary_lines+=['','## 공통 시간순 주 대조','','| 대조 | MSE 변화율 [95% 구간], 0 배제 |','|---|---|']
+        for k,v in primary['contrasts'].items():primary_lines.append('| '+k+' | '+show(v)+' |')
+    lines=primary_lines+['','## 과거 V1–V4 개발 결과','',
            '현재 방전의 CES 초기값과 후속 측정값을 입력하지 않는 조건이다. CES는 학습·채점용 보고값 F이며 독립 물리 참값이 아니다. 새 학습·채점·재표집 없이 검증된 집계 JSON에서 이 표를 생성했다.','',
            '## 최소 모델 비교','',
            '각 칸: MSE 변화율 점추정 [95% 방전 군집 구간], 0 포함 여부. 변화율 = 100 × (후보 MSE / 대조 MSE − 1). 음수는 후보 오차가 작다는 뜻이다. 열마다 비교 방향을 확인한다.','',
