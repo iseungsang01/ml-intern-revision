@@ -139,8 +139,17 @@ def render(source, destination):
         elif s.startswith('!['):
             m = re.fullmatch(r'!\[([^]]*)\]\(([^)]+)\)', s)
             image = (source.parent/m[2]).resolve().relative_to(HERE.parents[1]).as_posix()
-            out.append(r'\begin{center}\includegraphics[width=\linewidth,height=.72\textheight,keepaspectratio]{'
+            graphic = (r'\begin{center}\includegraphics[width=\linewidth,height=.72\textheight,keepaspectratio]{'
                        + image + r'}\end{center}')
+            j = i+1
+            while j < len(lines) and not lines[j].strip():
+                j += 1
+            if j < len(lines) and re.match(r'\*\*(?:Figure|그림) ', lines[j].strip()):
+                out.append(r'\par\medskip\noindent\begin{minipage}{\linewidth}'+'\n'+graphic+'\n'
+                           +r'{\small '+inline(lines[j].strip())+r'}\end{minipage}\par')
+                i = j
+            else:
+                out.append(graphic)
         elif s.startswith('|'):
             rows = []
             while i < len(lines) and lines[i].strip().startswith('|'):
@@ -154,7 +163,9 @@ def render(source, destination):
             n = len(rows[0])
             transposed = len(rows) == 5 and n > 5
             if transposed:
-                rows = [['Estimator / interval']+[r[0] for r in rows[1:]]] + [
+                support = any(c in ('TRAIN files', 'TRAIN 파일') for c in rows[0])
+                first = ('자료 항목' if rows[0][0]=='설계' else 'Support measure') if support else 'Estimator / interval'
+                rows = [[first]+[r[0] for r in rows[1:]]] + [
                     [rows[0][j]]+[r[j] for r in rows[1:]] for j in range(1,n)]
                 n = len(rows[0])
             landscape = n > 5
@@ -167,6 +178,8 @@ def render(source, destination):
             # Long route names and scientific-question columns need more room.
             if rows[0][0] == 'Scientific question':
                 widths = [total*49/162, total*53/162, total*60/162]
+            elif rows[0][0] in ('Estimator', '추정기') and n == 3:
+                widths = [32, (total-32)/2, (total-32)/2]
             elif rows[0][1] == 'Route':
                 widths = [12, 47]+[(total-59)/(n-2)]*(n-2)
             spec = '@{}' + ''.join(r'>{\raggedright\arraybackslash}p{' + f'{w:.2f}mm' + '}' for w in widths) + '@{}'

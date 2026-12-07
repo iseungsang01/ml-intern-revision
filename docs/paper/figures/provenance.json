@@ -1,0 +1,35 @@
+{
+  "split_snapshot_sha256": "db167a2a73c91ae309ea42b53981e6bf46c236c8f41dd00093be88e971dac1f3",
+  "frozen_manifest_sha256": {
+    "V1_r2_k0": "9909a184292bc799028a81faca4379cb502883f8fb796c4b6ffd44dfab071650",
+    "V2_s1_k0": "92721047a2fdd8e17ef495acf3b9045de7d44563119f678aefba33a44691166a",
+    "V3_q3": "df1c0e39fa8b3d1aa0b5471e4d3cd69a2f910f09093888f23bd6f85f8a2596e6",
+    "V4a": "2818191154fe7e61e8489f9bbc40f1ffd6f6ac4814aa1b3648a4047678b9a1d8"
+  },
+  "model_source_sha256": {
+    "ces_prediction/experiments/b105_merit/model105.py": "b46bb698be6a604b8b71d5e270add047be2e887b8c62b021ef0646ea3f88f890",
+    "ces_prediction/experiments/b90_methods/models90.py": "8c1b7b228aff58e3e9655afffa062d9e0ea97a7ac39b5c772b01f340fd3ef4ea"
+  },
+  "visual_references": [
+    {
+      "url": "https://vladlen.info/papers/TCN.pdf",
+      "figure": "1",
+      "artwork_reused": false
+    },
+    {
+      "url": "https://arxiv.org/pdf/2303.06053",
+      "figure": "1",
+      "artwork_reused": false
+    },
+    {
+      "url": "https://arxiv.org/pdf/2211.14730",
+      "figure": "1",
+      "artwork_reused": false
+    }
+  ],
+  "tensor_cells": "Axis schematic; no simulated values",
+  "membership_cells": "Actual frozen assignment; anonymized archive-file order",
+  "active_input_view": "Nonzero feature subspace; reserved zero columns are omitted graphically",
+  "reported_partition": "Reused internal VAL; TEST assignment is shown but is not scored here",
+  "reference_artwork_reused": false
+}

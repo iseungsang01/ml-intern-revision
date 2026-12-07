@@ -1,0 +1,75 @@
+{
+  "scope": "Assigned split files and supervised fitting support, not new model evaluation",
+  "evaluated_partition": "VAL",
+  "units": {
+    "V1_r2_k0": {
+      "assigned_files": {
+        "train": 432,
+        "val": 77,
+        "test": 126
+      },
+      "supervised_train_rows_per_epoch": 150582,
+      "TCN_adaptation_epochs": 24,
+      "LSTM_short_epochs": 8,
+      "LSTM_adaptation_epochs": 24
+    },
+    "V2_s1_k0": {
+      "assigned_files": {
+        "train": 432,
+        "val": 77,
+        "test": 126
+      },
+      "supervised_train_rows_per_epoch": 140602,
+      "TCN_adaptation_epochs": 24,
+      "LSTM_short_epochs": 8,
+      "LSTM_adaptation_epochs": 24
+    },
+    "V3_q3": {
+      "assigned_files": {
+        "train": 323,
+        "val": 58,
+        "test": 127
+      },
+      "supervised_train_rows_per_epoch": 125635,
+      "TCN_adaptation_epochs": 24,
+      "LSTM_short_epochs": 8,
+      "LSTM_adaptation_epochs": 24
+    },
+    "V4a": {
+      "assigned_files": {
+        "train": 350,
+        "val": 62,
+        "test": 95
+      },
+      "supervised_train_rows_per_epoch": 136667,
+      "TCN_adaptation_epochs": 24,
+      "LSTM_short_epochs": 8,
+      "LSTM_adaptation_epochs": 24
+    }
+  },
+  "frozen_manifest_sha256": {
+    "V1_r2_k0": "9909a184292bc799028a81faca4379cb502883f8fb796c4b6ffd44dfab071650",
+    "V2_s1_k0": "92721047a2fdd8e17ef495acf3b9045de7d44563119f678aefba33a44691166a",
+    "V3_q3": "df1c0e39fa8b3d1aa0b5471e4d3cd69a2f910f09093888f23bd6f85f8a2596e6",
+    "V4a": "2818191154fe7e61e8489f9bbc40f1ffd6f6ac4814aa1b3648a4047678b9a1d8"
+  },
+  "source_files_sha256": {
+    "repository/data/.b136/fits/V1_r2_k0/audit.json": "35e6913d4fc9abef2824efd4877eb669ee06188f7bba4388d055b4237af38576",
+    "repository/data/.b136/fits/V1_r2_k0/TCN/complete.json": "6c1a1586387e20debf130e47f38523d39ee5614989b1f4001a251556009806df",
+    "repository/data/.b134/fits/V1_r2_k0/LSTM/complete.json": "8c4e6a9e091ccfe24a3f11e3a541210868b82183046c3587e9390efd2c49d616",
+    "repository/data/.b136/fits/V1_r2_k0/LSTM/complete.json": "37224f71eb2b2f0a6a14dfcf4a1b7957c81a169b8f897b028ecae7aab0f492b0",
+    "repository/data/.b136/fits/V2_s1_k0/audit.json": "804723c7dc5dda70679585e844595bb2087f08ecb537a4b573324cf77fc073d6",
+    "repository/data/.b136/fits/V2_s1_k0/TCN/complete.json": "b1709ba4cd8010cf789f74d2574b0306e2eadd1bcba301ae11568ffac2963f35",
+    "repository/data/.b134/fits/V2_s1_k0/LSTM/complete.json": "600e11f3d08062fa2eda86a4c53fe02724be1058c0d363c68911d4e6100c476f",
+    "repository/data/.b136/fits/V2_s1_k0/LSTM/complete.json": "f293133dfaba4db554d9f1a28f93bfa01c96d73460b9e15a0e48a4ace0b12414",
+    "repository/data/.b136/fits/V3_q3/audit.json": "12ada2d3d773ec7f5eb2b32e752f135fe42af207d0481d6f42f8b630118da597",
+    "repository/data/.b136/fits/V3_q3/TCN/complete.json": "b70df34173e8a780cef3722003900f8b00576664f633de9a5ae2103d1654f549",
+    "repository/data/.b134/fits/V3_q3/LSTM/complete.json": "d26acc1b5e8c739f84ede5d853c486dc979257abf9010f40149a2f0db27eaf53",
+    "repository/data/.b136/fits/V3_q3/LSTM/complete.json": "60823ec8d9ae827951c2053400bedb66f1af7f320b51e593e8e01eee0cccba33",
+    "repository/data/.b136/fits/V4a/audit.json": "2e1062496b9842b5ed75dc4d173e98c2bd3032094b47c6536217a0370e8f127e",
+    "repository/data/.b136/fits/V4a/TCN/complete.json": "ed6d4c80372cd21b1a76cf626ce3a7b8cedaecfcb64c591e12e422c9d0e710bb",
+    "repository/data/.b134/fits/V4a/LSTM/complete.json": "2fffe770f29982e55f1bc220bc0f6d68ff03ccf0e839e0896971023e8fd2532b",
+    "repository/data/.b136/fits/V4a/LSTM/complete.json": "78b28d5cbd4cbb1e5c615df64986922bbb48ac509a426ffce9f0939b30165b4b"
+  },
+  "transfer_manifest_sha256": "f3120933d1a2eb13fd47a165a3edfc6339cdfbba4d4ec77ca569670a4b6fddd3"
+}

@@ -47,12 +47,15 @@ def main():
     B.main()
     temporal, _ = B.audited('b136_enhance', 'b136_checks')
     fusion, _ = B.audited('b147_rtstyle', 'b147_checks')
-    B.audited('b144_epicl', 'b144_checks')
+    epicl, _ = B.audited('b144_epicl', 'b144_checks')
+    mixer, _ = B.audited('b150_mixer', 'b150_checks')
     corrections, _ = B.audited('b148_targeted', 'b148_checks')
     assert tuple(corrections['designs']) == B.UNITS
     summary = load(HERE / 'summary.json')
     grid = load(HERE / 'data/file_rules.json')['grid']
     setup = load(HERE / 'data/acquisition_setup.json')
+    fit_support = load(HERE / 'data/validation_support.json')
+    assert fit_support['evaluated_partition'] == 'VAL'
     figure_path = ROOT / 'data/current/figures/manifest.json'
     figures = load(figure_path)
     arch_path = ROOT / 'ces_prediction/experiments/b90_methods/models90.py'
@@ -82,7 +85,39 @@ def main():
         'CAMPAIGN_YEAR': str(setup['campaign_year']),
         'SHOT_RANGE': '--'.join(map(str, setup['campaign_shot_range'])),
         'TARGET_CUT_EV': setup['data_treatment_pins']['CES_TI_SPIKE_CUT_EV'],
+        'BES_CHANNELS': str(setup['BES']['channels']),
+        'BES_CHANNEL_GROUPS': setup['BES']['channel_groups'],
+        'ECEI_CHANNELS': str(setup['ECEI']['channels']),
+        'ECEI_CHANNEL_GROUP': setup['ECEI']['channel_group'],
+        'ALIGNMENT_CM': '–'.join(map(str, setup['sensor_radial_alignment_cm'])),
+        'TARGET_Z_M': str(setup['target_midplane_Z_m']),
+        'ACTIVE_INPUT_WIDTH': str(setup['BES']['channels']+setup['ECEI']['channels']+1),
     }
+    support_rows = []
+    additional = []
+    for u in B.UNITS:
+        s = fit_support['units'][u]
+        r = temporal['results'][u+'|ZERO|all']
+        support_rows.append([B.NAMES[u], s['assigned_files']['train'],
+                             f"{s['supervised_train_rows_per_epoch']:,}",
+                             s['assigned_files']['val'], f"{r['rows']:,}", r['shots'], r['clusters']])
+        alt = fusion['results'][u+'|all']
+        ep = epicl['results'][u+'|all']
+        mx = mixer['results'][u+'|all']
+        assert r['rows'] == alt['rows'] == ep['rows'] == mx['rows']
+        def marked(v):
+            return change(v)+('; yes' if v['excludes_zero'] else '; no')
+        additional.append([B.NAMES[u], marked(summary['results'][u]['RTstyle_vs_TCN']),
+                           marked(summary['results'][u]['EpICL_vs_TCN']),
+                           marked(mx['contrasts']['Mixer_e128_vs_TCN_extended'])])
+    tokens['TRAIN_SUPPORT_TABLE'] = table(
+        ['Design', 'TRAIN files', 'TRAIN F rows/epoch', 'VAL files', 'Scored VAL rows', 'Scored shots', 'Clusters'], support_rows)
+    tokens['ADDITIONAL_MODELS_TABLE'] = table(['Design', 'Scalar fusion / TCN', 'EpICL / TCN', 'Mixer / TCN'], additional)
+    for field, key in [('TCN_adaptation_epochs', 'TCN_EPOCHS'), ('LSTM_short_epochs', 'LSTM_SHORT_EPOCHS'),
+                       ('LSTM_adaptation_epochs', 'LSTM_EPOCHS')]:
+        values = {s[field] for s in fit_support['units'].values()}
+        assert len(values) == 1
+        tokens[key] = str(values.pop())
     support, errors, alternatives, horizons, latencies, continuation = [], [], [], [], [], []
     tc_exclude, tc_include, ep_exclude, ep_include = [], [], [], []
     tc_sentences, abstract_points = [], []
@@ -121,7 +156,7 @@ def main():
         'TCN_EXCLUDING_DESIGNS': ', '.join(tc_exclude), 'TCN_INCLUDING_DESIGNS': ', '.join(tc_include),
         'EPICL_EXCLUDING_DESIGNS': ', '.join(ep_exclude), 'EPICL_INCLUDING_DESIGNS': ', '.join(ep_include),
         'SUPPORT_TABLE': table(['Design', 'Scored rows', 'Discharges', 'Resampling clusters'], support),
-        'RMSE_TABLE': table(['Design', 'TCN', 'Earlier LSTM', 'Fast-feature boosting', 'TCN / boosting MSE change'], errors),
+        'RMSE_TABLE': table(['Design', 'TCN', 'LSTM-short', 'Fast-feature boosting', 'TCN / boosting MSE change'], errors),
         'ALTERNATIVE_TABLE': table(['Design', 'RT-style ensemble / TCN', 'EpICL / TCN'], alternatives),
         'HORIZON_TABLE': table(['Design'] + [bin_label(k) for k in BINS], horizons),
         'LATENCY_TABLE': table(['Design', 'Median (ms)', 'p99 (ms)'], latencies),
@@ -188,11 +223,12 @@ def main():
                         supplement_template.read_text(encoding='utf-8'))
     assert '{{' not in supplement
     (HERE / 'supplement.md').write_text(supplement, encoding='utf-8')
-    sources = [HERE / 'summary.json', HERE / 'data/file_rules.json', HERE / 'data/acquisition_setup.json', arch_path, lstm_path, correction_code,
-               HERE / 'references/nnces_source.json',
+    sources = [HERE / 'summary.json', HERE / 'data/file_rules.json', HERE / 'data/acquisition_setup.json',
+               HERE/'data/validation_support.json', arch_path, lstm_path, correction_code,
+               HERE / 'references/nnces_source.json', HERE/'references/revision_sources_20261207.json',
                template_path, supplement_template, HERE / 'manuscript_updates.py',
-               Path(__file__), HERE/'build_method_figures.py',
-               *sorted((HERE/'figures').glob('*.pdf')),
+               Path(__file__), HERE/'build_method_figures.py', HERE/'build_trace_figures.py',
+               *sorted((HERE/'figures').glob('*.pdf')), HERE/'figures/provenance.json',
                *sorted((HERE / 'evidence').glob('*.json'))]
     provenance = {
         'scope': 'PPCF-style English Markdown research draft; zero-current-discharge-CES Ti scenario',
@@ -201,6 +237,7 @@ def main():
         'external_Claude_review': 'Unavailable: existing official API 401/no_retry; no new unchanged-credential retry and no approval asserted',
         'sources_sha256': {p.relative_to(ROOT).as_posix(): hashlib.sha256(p.read_bytes()).hexdigest() for p in sources},
         'local_figure_manifest_sha256': hashlib.sha256(figure_path.read_bytes()).hexdigest(),
+        'translated_trace_receipt_sha256': hashlib.sha256((figure_path.parent/'manuscript/provenance.json').read_bytes()).hexdigest(),
         'generated_tokens': tokens,
         'manuscript_sha256': hashlib.sha256(output.read_bytes()).hexdigest(),
         'format_guidance': 'https://publishingsupport.iopscience.iop.org/journals/plasma-physics-and-controlled-fusion/',

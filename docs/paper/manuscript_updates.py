@@ -26,7 +26,7 @@ def integrate(B, table, change, rmse):
         contrasts('b148_targeted', ['snapshot_slow_vs_snapshot',
                    'snapshot_slow_vs_BES_slow', 'snapshot_slow_vs_ECEI_slow']))
     tokens['MATCHED_MEMORY_TABLE'] = table(
-        ['Design', 'Slow / zero-input branch', 'Continued / stored TCN', 'Mixer / stored TCN'],
+        ['Design', 'Slow / zero-input branch', 'TCN-long / TCN', 'Mixer / TCN'],
         [[B.NAMES[u], *[
             change(v) + ('; yes' if v['excludes_zero'] else '; no') for v in [
                 reports['b149_neural']['results'][u+'|all']['contrasts']['neural_slow_branch_e64_vs_neural_current_branch_e64'],
@@ -75,6 +75,18 @@ def integrate(B, table, change, rmse):
          for u in B.UNITS])
     mixer_epochs = sorted(int(k.split('_e')[1]) for k in
                          reports['b150_mixer']['results'][B.UNITS[0]+'|all']['metrics'] if k.startswith('Mixer_e'))
+    fit = B.load(B.HERE/'data/validation_support.json')['units'][B.UNITS[0]]
+    long_epochs = sorted(int(k.rsplit('_e', 1)[1]) for k in
+                         reports['b149_neural']['results'][B.UNITS[0]+'|all']['metrics']
+                         if k.startswith('neural_continue_e'))
+    tokens['TRAINING_ROUTE_TABLE'] = table(
+        ['Estimator', 'Initialization', 'Temperature-training epochs'],
+        [['TCN', 'TRAIN-fitted temporal model', str(fit['TCN_adaptation_epochs'])+' adaptation'],
+         ['LSTM-short', 'TRAIN-fitted temporal model', str(fit['LSTM_short_epochs'])+' adaptation'],
+         ['LSTM-adapted', 'TRAIN-fitted temporal model', str(fit['LSTM_adaptation_epochs'])+' adaptation'],
+         ['TCN-long', 'Representative TCN', ', '.join(map(str, long_epochs))+' additional'],
+         ['LSTM-long', 'Adapted LSTM', ', '.join(map(str, long_epochs))+' additional'],
+         ['Mixer', 'Random initialization', ', '.join(map(str, mixer_epochs))]])
     tokens['MIXER_ENDPOINT_TABLE'] = table(
         ['Design']+[f'Epoch {e}' for e in mixer_epochs],
         [[B.NAMES[u]]+[rmse(v) for _, v in sorted(

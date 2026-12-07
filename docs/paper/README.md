@@ -6,7 +6,7 @@
 
 | 읽는 순서 | 파일 | 내용 |
 |---|---|---|
-| 논문 PDF | [영문 v1](pdf/v1.pdf) · [한국어 v1](pdf/v1_ko.pdf) | 로컬 생성 PDF. 보충은 `pdf/v1_supp.pdf`, `pdf/v1_supp_ko.pdf` |
+| 논문 PDF | [영문 v2](pdf/v2.pdf) · [한국어 v2](pdf/v2_ko.pdf) | 로컬 생성 PDF. 보충은 `pdf/v2_supp.pdf`, `pdf/v2_supp_ko.pdf`. 이전 v1 보존 |
 | 영문 원고 | [manuscript.tex](manuscript.tex) · [보충](supplement.tex) | PPCF용 LaTeX 본문·보충. B152까지 감사 수치 자동 생성 |
 | 한국어 열람본 | [manuscript_ko.tex](manuscript_ko.tex) · [보충](supplement_ko.tex) | 영문판과 같은 감사 수치·표·그림을 사용한 한국어판 |
 | 결과 확인 | [RESULTS.md](RESULTS.md) | 완료된 정확도·구간·처리 시간, 예시 그림 |

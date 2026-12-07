@@ -17,5 +17,20 @@
     "CES_SEQ_ZERO_MC": "1",
     "CES_SEQ_ZERO_VT_HISTORY": "1"
   },
-  "pins_source": "ces_prediction/experiments/b133_recursive/common133.py"
+  "pins_source": "ces_prediction/experiments/b133_recursive/common133.py",
+  "BES": {
+    "channels": 9,
+    "channel_groups": "105–107, 205–207, 305–307",
+    "subarray": "3 by 3"
+  },
+  "ECEI": {
+    "channels": 4,
+    "channel_group": "GT1103–GT1403"
+  },
+  "target_midplane_Z_m": 0.0,
+  "sensor_radial_alignment_cm": [
+    1,
+    2
+  ],
+  "geometry_scope": "Author-supplied relative radial alignment; no individual sensor R,Z calibration supplied"
 }

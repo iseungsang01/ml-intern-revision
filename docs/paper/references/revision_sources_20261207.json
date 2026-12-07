@@ -1,0 +1,65 @@
+{
+  "scope": "Paper revision source checks; no new experimental evidence",
+  "checked_date": "2026-12-07",
+  "sources": [
+    {
+      "key": "EpICL2026",
+      "url": "https://arxiv.org/abs/2612.04473",
+      "verified": "Official arXiv title, authors and submission date; submitted 2026-12-02, not a placeholder",
+      "use": "Existing supplementary comparator; not an invented bibliography item"
+    },
+    {
+      "key": "Lee2001KSTAR",
+      "url": "https://doi.org/10.1088/0029-5515/41/10/318",
+      "verified": "Publisher metadata and KAIST institutional record",
+      "use": "Device reference"
+    },
+    {
+      "key": "Lee2022OverviewRecent",
+      "url": "https://doi.org/10.1088/1748-0221/17/01/C01065",
+      "local_pdf": "data/literature/Lee2022OverviewRecent.pdf",
+      "verified": "Local title and diagnostic overview",
+      "use": "KSTAR diagnostic context",
+      "local_pdf_sha256": "0d81e6780a377fcd4ebf4390c99e8c52c2168ef9ef47a5c27595efb4ab9df064"
+    },
+    {
+      "key": "Ko2010ChargeExchange",
+      "url": "https://doi.org/10.1063/1.3496991",
+      "local_pdf": "data/literature/Ko2010ChargeExchange.pdf",
+      "verified": "Local primary PDF; title and calibration context",
+      "use": "CES calibration and target interpretation",
+      "local_pdf_sha256": "5716fc7b1e0db801a6a8331629c9f8f8bab255ea633199fcac6828bdb5aaf516"
+    },
+    {
+      "key": "Nam2014EdgeElectron",
+      "url": "https://doi.org/10.1063/1.4894839",
+      "verified": "PubMed record and abstract; prior local full-text index available",
+      "use": "BES density sensitivity; historical hardware is not substituted for campaign-specific channel mapping"
+    },
+    {
+      "key": "Yun2014Quasi3d",
+      "url": "https://doi.org/10.1063/1.4890401",
+      "verified": "PubMed record and abstract; prior local full-text index available",
+      "use": "ECE imaging; no inference of current channel coordinates"
+    },
+    {
+      "key": "Roberts2017",
+      "url": "https://doi.org/10.1111/ecog.02881",
+      "verified": "Publisher full-text page, structured cross-validation discussion",
+      "use": "Different partitions address different generalization questions"
+    },
+    {
+      "key": "VarmaSimon2006",
+      "url": "https://doi.org/10.1186/1471-2105-7-91",
+      "verified": "Publisher primary full text, abstract and model-selection discussion",
+      "use": "Reused development evaluation does not become an unbiased test estimate"
+    },
+    {
+      "key": "CameronMiller2015",
+      "url": "https://doi.org/10.3368/jhr.50.2.317",
+      "primary_full_text": "https://cameron.econ.ucdavis.edu/research/Cameron_Miller_JHR_2015_February.pdf",
+      "verified": "Author primary PDF, introduction and section on few clusters",
+      "use": "General finite-cluster warning; not a proof of validity for these MSE percentile intervals"
+    }
+  ]
+}

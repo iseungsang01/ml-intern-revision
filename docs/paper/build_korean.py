@@ -34,6 +34,13 @@ PREAMBLE_KO = r'''\documentclass[11pt,a4paper]{article}
 '''
 
 LABELS = {
+    'Estimator': '추정기', 'Initialization': '초기화', 'Temperature-training epochs': '온도 학습 epoch',
+    'TRAIN-fitted temporal model': 'TRAIN 시간 모델', 'Random initialization': '무작위 초기화',
+    'Representative TCN': '대표 TCN', 'Adapted LSTM': '적응 LSTM',
+    ' adaptation': ' 적응', ' additional': ' 추가',
+    'TRAIN files': 'TRAIN 파일', 'TRAIN F rows/epoch': 'TRAIN 표적 행/epoch',
+    'VAL files': 'VAL 파일', 'Scored VAL rows': 'VAL 채점 행', 'Scored shots': '채점 방전',
+    'Clusters': '군집', 'Scalar fusion / TCN': '진단 결합 / TCN',
     '; excludes zero': '; 0 배제', '; includes zero': '; 0 포함',
     '; yes': '; 0 배제', '; no': '; 0 포함',
     'Design': '설계', 'Scored rows': '채점 행', 'Discharges': '방전 수',
