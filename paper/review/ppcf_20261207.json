@@ -1,0 +1,38 @@
+{
+  "review_type": "Independent fresh-agent assessment; not a journal decision",
+  "source_commit": "dac9a7c08fb13ff2b8e2da433f8ce014dc237397",
+  "grader_task": "/root/ppcf_independent_grade",
+  "context": "Fresh fork without conversation; repository/system instruction context may be inherited. Only frozen main and supplement PDFs supplied as study evidence.",
+  "prompt_source": "archive/legacy_docs/paper/review_loop/GRADER_PROMPT.md",
+  "prompt_sha256": "ef0f2346ebb1679c05bb3c4e35f74540ea14f7a45f32f589525f9e537faf1e30",
+  "pdfs": {
+    "manuscript.pdf": {
+      "sha256": "45c8d7cb0653200056f1629a3d8b7e359aa10c78233fa9a778c599c1d6f6f6e6",
+      "pages": 15
+    },
+    "supplement.pdf": {
+      "sha256": "21f8738e004a8207c080a30c0319c42dacf0df30b0d072e09568dc30dc61755c",
+      "pages": 6
+    }
+  },
+  "official_Claude_API": "Existing 401/no_retry unavailable; no new blind retry and no Claude approval asserted",
+  "probability_provenance": "Parsed from the unchanged independent referee final line; applies to graded source commit, not a new grading of presentation corrections",
+  "independent_grader_subjective_percent": {
+    "PPCF_accept_after_existing_data_revision": 40,
+    "FED_accept_after_revision": 60,
+    "RSI_accept_after_revision": 45,
+    "PPCF_sent_to_referees_as_graded": 55
+  },
+  "recommendation": "Reject and resubmit",
+  "post_review_presentation_corrections": [
+    "Figure 2 accurately identified as one V1 case, full segment and startup zoom",
+    "Supplement S4.1 heading numbering corrected"
+  ],
+  "not_claimed_resolved": [
+    "Measurement uncertainty and pedestal flux location",
+    "Full preprocessing time-support and availability audit",
+    "Cluster influence and discharge-balanced robustness",
+    "B153 matched temporal/modality and latency results",
+    "Untouched campaign and full-shot live operation"
+  ]
+}

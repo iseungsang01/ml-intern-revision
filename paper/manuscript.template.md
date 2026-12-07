@@ -175,9 +175,9 @@ An exact safe operating duration cannot be inferred from these bins. Such a clai
 
 **Figure 1.** Reported CES temperature, TCN estimate and fast-feature boosting reference for one retained continuous segment per design. Examples are selected as the longest original eligible segment in each unit, with ties resolved by stored row order, without selecting on prediction error. {{CASE_DESCRIPTION}} CES appears only as the scoring reference and is never a model input. Examples illustrate within-segment behaviour; they do not characterize every discharge in a design.
 
-![Initial portions of the same no-CES examples](../data/current/figures/tcn_zero_detail.png)
+![Full segment and startup enlargement of the V1 example](../data/current/figures/tcn_zero_detail.png)
 
-**Figure 2.** Initial portions of the examples in figure 1. The temporal model starts without a current-discharge temperature anchor. The panels expose initial offsets and subsequent mismatch as well as tracking, without introducing an oracle initialization. A discrepancy between prediction and the reported reference cannot alone distinguish model bias from diagnostic-report variability.
+**Figure 2.** V1 discharge {{DETAIL_SHOT}}, the same selected case as in figure 1: the upper panel shows the retained segment and the lower panel enlarges its startup. The temporal model starts without a current-discharge temperature anchor. The panels expose initial offsets and subsequent mismatch as well as tracking, without introducing an oracle initialization. A discrepancy between prediction and the reported reference cannot alone distinguish model bias from diagnostic-report variability.
 
 ### 4.4. Sequential feature/model execution time
 

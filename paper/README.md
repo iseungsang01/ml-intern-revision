@@ -10,6 +10,7 @@
 | 결과 확인 | [RESULTS.md](RESULTS.md) | 완료된 정확도·구간·처리 시간, 예시 그림 |
 | 개선 실험 | [IMPROVEMENT_PLAN.md](IMPROVEMENT_PLAN.md) | V3 원인 분석 → 표적 수정 → 같은 조건의 재검증 |
 | 다음 작업 | [NEXT.md](NEXT.md) | 논문 완성에 필요한 최소 확인 |
+| 독립 평가 | [PPCF 검토](review/ppcf_20261207.md) | 동결 본문·보충 PDF만 받은 독립 평가. 공식 심사 결정이 아님 |
 | 방법 작성 시 | [METHODS.md](METHODS.md) | 입력·표적·모델·검증·서술 계약 |
 | 데이터 위치 확인 시 | [DATA.md](DATA.md) | 실제 로컬 폴더 구조와 옛 경로 호환 실행 |
 

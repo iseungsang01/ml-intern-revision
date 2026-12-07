@@ -94,7 +94,8 @@ def render(source, destination):
                 out.append(r'\section{' + inline(heading) + '}')
         elif s.startswith('### '):
             heading = re.sub(r'^\d+\.\d+\.\s*', '', s[4:])
-            out.append(r'\subsection{' + inline(heading) + '}')
+            command = r'\subsection*{' if re.match(r'^S\d', heading) else r'\subsection{'
+            out.append(command + inline(heading) + '}')
         elif s.startswith('!['):
             m = re.fullmatch(r'!\[([^]]*)\]\(([^)]+)\)', s)
             image = (source.parent/m[2]).resolve().relative_to(HERE.parent).as_posix()

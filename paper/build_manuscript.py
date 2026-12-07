@@ -163,6 +163,7 @@ def main():
     tokens['CASE_DESCRIPTION'] = '; '.join(
         f"{B.NAMES[c['unit']]}: discharge {c['shot']}, retained duration {c['duration']:.2f} s"
         for c in figures['cases']) + '.'
+    tokens['DETAIL_SHOT'] = figures['cases'][0]['shot']
     tokens.update(integrate(B, table, change, rmse))
     template_path = HERE / 'manuscript.template.md'
     template = template_path.read_text(encoding='utf-8')

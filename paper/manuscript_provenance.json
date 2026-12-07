@@ -11,10 +11,10 @@
     "ces_prediction/experiments/b116_temporal/models116.py": "0bc3b7ecf98080787e2efd206e6b8af305dd5ba51326f4dbeffbc3fd3a8a80a9",
     "ces_prediction/experiments/b148_targeted/common148.py": "20e2eb51f2b4d567733fa3e5c28398a327f9f979f129daa88b2adbb3d1444f85",
     "paper/references/nnces_source.json": "254b7d877d330b6d423c8346abd7ef931ac3ebe3e01c2361c9659bdb44432419",
-    "paper/manuscript.template.md": "322581625ce61438086380f2128302c07b2de84a0635b8177907dcbd37937a7d",
+    "paper/manuscript.template.md": "ad2051e39f1c805bf77b5d0a2b0216df693177d08127784545e644ebaca941db",
     "paper/supplement.template.md": "0cffa8eadbb337f1a66ebc6ab214889c31536ba3a62a59500ffeb18e3c6a5bdc",
     "paper/manuscript_updates.py": "63b349805daeb079b045c46595c6f16ef3d0ced84d79f996918d3ce4f62566e3",
-    "paper/build_manuscript.py": "f02fa78bbb67e5c5f46ab49003f546914209ee58a8014a806b2fa16622028954",
+    "paper/build_manuscript.py": "757670e58c2ff918cb77e00de39a3fcc3b0101446adffb56f9232f97e520a4c7",
     "paper/evidence/b136_checks.json": "e49f8d991130d91f076ee21948390bdc1b9eab47c41e93e809de5ab7054a95cf",
     "paper/evidence/b136_enhance.json": "bb3e7968d5a7de41f673ad021e14927e74e3f739b9c829718b77b90cd1a833d7",
     "paper/evidence/b144_checks.json": "ca189f04ddb3dad632c372a418736efd26cd1e0d80f07540e2340a657c99be65",
@@ -72,6 +72,7 @@
     "SLOW_TIME_CONSTANTS": "0.1, 1, 5",
     "HORIZON_READING": "V1, V2 and V4 do not show a monotone increase in the binned RMSE point estimates. In V3 the late-time TCN point estimate is larger, while the earlier LSTM retains a smaller late-time point estimate (the aggregate comparison is also shown in table 2). Because supports differ between bins and their intervals overlap, these summaries do not by themselves identify accumulated drift or its cause.",
     "CASE_DESCRIPTION": "V1: discharge 31094, retained duration 14.49 s; V2: discharge 31325, retained duration 8.49 s; V3: discharge 31907, retained duration 8.95 s; V4: discharge 31937, retained duration 15.24 s.",
+    "DETAIL_SHOT": "31094",
     "INFORMATION_TABLE": "| Design | History / snapshot | Both / BES | Both / ECEI |\n|---|---|---|---|\n| V1 | -17.85% [-29.11, -2.93]; yes | -15.91% [-26.67, -2.05]; yes | -15.33% [-25.03, -3.04]; yes |\n| V2 | -20.73% [-30.70, -8.71]; yes | -12.66% [-22.56, -0.74]; yes | -32.58% [-43.51, -17.23]; yes |\n| V3 | -12.18% [-18.96, +2.71]; no | +80.21% [-5.56, +295.13]; no | +5.53% [-16.24, +23.40]; no |\n| V4 | -7.79% [-10.94, -3.62]; yes | -10.45% [-25.54, +3.37]; no | -8.42% [-17.48, -1.49]; yes |",
     "MATCHED_MEMORY_TABLE": "| Design | Slow / zero-input branch | Continued / stored TCN | Mixer / stored TCN |\n|---|---|---|---|\n| V1 | -0.42% [-0.89, +0.01]; no | +0.85% [-1.84, +5.16]; no | -6.08% [-20.81, +10.88]; no |\n| V2 | -0.24% [-0.43, -0.05]; yes | -6.96% [-13.25, -0.05]; yes | -5.90% [-10.76, -0.06]; yes |\n| V3 | -1.77% [-4.29, -0.28]; yes | +0.31% [-4.54, +13.17]; no | +3.23% [-16.92, +99.06]; no |\n| V4 | -0.56% [-0.99, +0.47]; no | +8.05% [-0.18, +12.27]; no | +20.20% [-7.98, +42.42]; no |",
     "FUSION_CHANGE_TABLE": "| Design | Half TCN-Mixer / TCN | Half / Mixer | Gate / uniform |\n|---|---|---|---|\n| V1 | -12.45% [-21.51, -3.85]; yes | -5.99% [-13.64, +0.97]; no | +2.88% [-5.20, +14.21]; no |\n| V2 | -6.46% [-11.59, -2.08]; yes | -7.52% [-10.87, -3.93]; yes | +4.60% [+0.54, +10.88]; yes |\n| V3 | -6.59% [-16.34, +27.04]; no | -9.23% [-32.17, -3.20]; yes | +20.49% [+13.07, +71.54]; yes |\n| V4 | -3.88% [-9.20, -0.27]; yes | -13.60% [-21.85, +1.25]; no | +14.65% [-12.34, +33.41]; no |",
@@ -82,12 +83,12 @@
     "MIXER_ENDPOINT_TABLE": "| Design | Epoch 16 | Epoch 32 | Epoch 64 | Epoch 128 |\n|---|---|---|---|---|\n| V1 | 268.7 [213.2, 340.3] | 256.8 [205.6, 324.9] | 261.3 [207.4, 333.2] | 260.4 [209.1, 328.6] |\n| V2 | 279.8 [227.3, 342.1] | 281.4 [228.4, 341.7] | 271.9 [218.2, 335.0] | 273.6 [220.1, 336.6] |\n| V3 | 479.0 [334.4, 620.4] | 424.3 [324.2, 559.3] | 411.0 [361.8, 500.0] | 415.6 [371.4, 489.2] |\n| V4 | 337.0 [321.3, 354.2] | 336.1 [320.5, 347.7] | 348.2 [322.4, 356.0] | 346.6 [319.1, 353.7] |",
     "UQ_WIDTH_TABLE": "| Design | BE width (eV) | BE+Mirnov width (eV) | Width difference (eV) | Ensemble coverage (%) |\n|---|---|---|---|---|\n| V1 | 730.20 [638.26, 881.83] | 728.90 [637.24, 880.06] | -1.29 [-2.35, -0.51]; yes | 90.11 [84.88, 94.25] |\n| V2 | 719.28 [630.82, 835.71] | 719.64 [631.00, 836.20] | 0.37 [-0.40, 1.14]; no | 88.54 [83.69, 92.31] |\n| V3 | 917.12 [844.88, 1167.15] | 914.09 [840.06, 1190.11] | -3.03 [-10.88, 28.00]; no | 76.79 [70.28, 90.72] |\n| V4 | 672.05 [649.22, 699.03] | 721.20 [696.17, 749.05] | 49.15 [46.95, 50.22]; yes | 85.46 [78.68, 89.05] |"
   },
-  "manuscript_sha256": "894ded34af004e95ec0a81f64e035663c1e16f3aea78b46fe1ebaf3d6a878720",
+  "manuscript_sha256": "4916b12447a67687d253af4877eced70451f1a8e08c95f4a078ee242bc712b52",
   "format_guidance": "https://publishingsupport.iopscience.iop.org/journals/plasma-physics-and-controlled-fusion/",
   "author_facing_format": "LaTeX; article layout, main and supplementary files",
   "latex_sha256": {
-    "manuscript.tex": "d35a776be64b2c338c08339d2126d2ce61533fb56c45fc99ce81f9fe659c0914",
-    "supplement.tex": "a9afebe111539ea2d26d844224fd1bdd37f740bba559ad2c040b3f2cc3dd49d7",
-    "build_latex.py": "d01d9246a5a4a5686494477754842cb875ed4a2cff7fc6f8bf5d7ba47e4b2d6d"
+    "manuscript.tex": "9741ebf7f201596fa1e308c800e085ad4489a45053dbcb96a53b6d6240d4d18d",
+    "supplement.tex": "faa8cdc927b42231a47015c3f93317ac4307fe6805e765dda8d24f9a91059274",
+    "build_latex.py": "8d0826058790548c209044a753431d4d5507d6ab5bdece67176a480524a15194"
   }
 }

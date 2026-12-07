@@ -143,7 +143,7 @@ Gate & 257.9 [206.9, 326.9] & 271.8 [217.2, 336.1] & 410.2 [367.8, 482.2] & 340.
 The ZERO paired tests compare mixtures with the concurrent experts. They do not establish superiority to every previously evaluated checkpoint. In particular, the older rolling-origin LSTM and the earlier later-block TCN remain relevant. A comparison to those versions requires a separately fixed common-support analysis rather than borrowing intervals from another contrast.
 
 
-\subsection{S4.1. Separate CES-history-available regime}
+\subsection*{S4.1. Separate CES-history-available regime}
 
 ALL\_CES adds a shared GP plus gradient-boosting estimator conditioned only on strictly past allowed actual CES. That estimator predicts an absolute level with the GP and corrects its residual using causal fast features. This is an additional information regime. Its error must not be used as a same-input comparator for a CES-free virtual diagnostic.
 
