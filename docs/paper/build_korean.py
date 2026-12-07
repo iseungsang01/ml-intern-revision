@@ -34,6 +34,7 @@ PREAMBLE_KO = r'''\documentclass[11pt,a4paper]{article}
 '''
 
 LABELS = {
+    'Sensor-history TCN': '센서 이력 TCN', 'Current-sensor TCN': '현재 센서 TCN',
     'Control 1: BES/ECEI snapshot': '대조군 1: BES/ECEI 순간값',
     'Control 2: BES/ECEI history summary': '대조군 2: BES/ECEI 이력 요약',
     'Stage': '단계', 'Cohort': '집합', 'Run groups': '군집', 'Shots with F': '유효 F 방전', 'F rows': '표적 행',
@@ -106,7 +107,7 @@ def main():
     tokens = dict(receipt['generated_tokens'])
     used = {}
     for key, value in tokens.items():
-        if key.endswith('_TABLE'):
+        if key.endswith('_TABLE') or key in ('PRIMARY_RESULTS_KO','PRIMARY_DETAILS_KO','CURRENT_TCN_RESULTS_KO'):
             translated = value
             for a, b in LABELS.items():
                 translated = translated.replace(a, b)

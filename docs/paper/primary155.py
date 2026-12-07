@@ -102,12 +102,12 @@ def tokens(table):
         digits=2
         while any(0<abs(x)<.5*10**(-digits) for x in (lo,hi)):digits+=1
         return f"{v['MSE_change_percent']:+.{digits}f}% [{lo:+.{digits}f}, {hi:+.{digits}f}]; "+('yes' if v['excludes_zero'] else 'no')
-    keys=['TCN','LSTM','Mixer','Snapshot','TCN_BES','TCN_ECEI','fixed_TCN_Mixer','HGB_snapshot','HGB_history','TRAIN_mean']
+    keys=['TCN','LSTM','Mixer','Snapshot','TCN_BES','TCN_ECEI','fixed_TCN_Mixer','TRAIN_mean']
     metric_rows=[]
     for key in keys:
         v=r['metrics'][key];lo,hi=v['RMSE_ci95']
         metric_rows.append([names.get(key,key),f"{v['RMSE_eV']:.1f} [{lo:.1f}, {hi:.1f}]",f"{v['MAE_eV']:.1f}",f"{v['bias_eV']:+.1f}"])
-    main_pairs=['TCN_vs_HGB_history','TCN_vs_Snapshot','TCN_vs_TCN_BES','TCN_vs_TCN_ECEI','TCN_vs_LSTM','TCN_vs_Mixer','fixed_TCN_Mixer_vs_TCN','fixed_TCN_Mixer_vs_Mixer']
+    main_pairs=['TCN_vs_Snapshot','TCN_vs_TCN_BES','TCN_vs_TCN_ECEI','TCN_vs_LSTM','TCN_vs_Mixer','fixed_TCN_Mixer_vs_TCN','fixed_TCN_Mixer_vs_Mixer']
     contrasts=table(['Candidate / reference','MSE change (%)'],[[pair_name(p),effect(r['contrasts'][p])] for p in main_pairs])
     metrics=table(['Estimator','RMSE (eV)','MAE (eV)','Bias (eV)'],metric_rows)
     out.update(PRIMARY_STATUS='Completed primary chronological evaluation; conditional intervals.',
@@ -116,6 +116,6 @@ def tokens(table):
         PRIMARY_RESULTS_KO='**표 5.** 공통 시간순 TEST 정확도. 신경망은 지정한 모든 seed를 평균한다.\n\n'+metrics+'\n\n**표 6.** 대응 주 대조.\n\n'+contrasts,
         PRIMARY_DETAILS=table(['Contrast','Cluster-equal change (%)','Leave-one-group-out range (%)'],
             [[pair_name(p),f"{v['cluster_equal_MSE_change_percent']:+.2f} [{v['cluster_equal_ci95'][0]:+.2f}, {v['cluster_equal_ci95'][1]:+.2f}]; "+('yes' if v['cluster_equal_excludes_zero'] else 'no'),
-              f"[{v['leave_one_cluster_out_range_percent'][0]:+.2f}, {v['leave_one_cluster_out_range_percent'][1]:+.2f}]"] for p,v in r['contrasts'].items()]))
+              f"[{v['leave_one_cluster_out_range_percent'][0]:+.2f}, {v['leave_one_cluster_out_range_percent'][1]:+.2f}]"] for p,v in r['contrasts'].items() if 'HGB' not in p]))
     out['PRIMARY_DETAILS_KO']=out['PRIMARY_DETAILS']
     return out

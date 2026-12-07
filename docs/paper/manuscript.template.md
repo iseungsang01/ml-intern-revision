@@ -16,7 +16,7 @@ We consider a virtual diagnostic that receives no current-discharge CES temperat
 
 BES is sensitive to beam emission associated with density and density fluctuations [10]. ECEI measures electron-temperature-related emission and its spatial variation [11]. These diagnostics can carry information about shared plasma evolution, but neither is a direct calibrated measurement of ion temperature. The scientific question is whether their temporal histories and combination provide usable information for that target across discharges and campaign time.
 
-RTCAKENN demonstrates diagnostic-tolerant kinetic-profile reconstruction [1], whereas NN-CES infers plasma parameters from measured spectra [5]. Here the input is a local set of other diagnostics and the output is one CES channel. We compare temporal convolutions [2], recurrent processing [3] and a time/channel MLP [6], together with snapshot and feature-based controls.
+RTCAKENN demonstrates diagnostic-tolerant kinetic-profile reconstruction [1], whereas NN-CES infers plasma parameters from measured spectra [5]. Here the input is a local set of other diagnostics and the output is one CES channel. We compare temporal convolutions [2], recurrent processing [3] and a time/channel MLP [6], together with current-sensor neural controls.
 
 The evaluation is organized around one common chronological cohort. A shared data boundary, fresh initialization and matched neural budgets make the model and input comparisons interpretable. Earlier exploratory comparisons motivated this protocol; their central results are presented as development evidence, with detailed controls in the appendix.
 
@@ -30,7 +30,7 @@ This also separates the role of a temporal encoder from that of autonomous tempe
 
 ### 1.2. From model comparison to information attribution
 
-A comparison between an existing temporal model and a feature-based estimator can establish a practical error contrast under a specified input regime. By itself it does not identify why that contrast occurs. The temporal model can differ in parameter count, initialization, optimization exposure, input history, feature construction and aggregation. We therefore organize the study as a set of connected information questions rather than a search for a partition-specific minimum score.
+A comparison between existing temporal models can establish a practical error contrast under a specified input regime. By itself it does not identify why that contrast occurs. The temporal model can differ in parameter count, initialization, optimization exposure, input history, feature construction and aggregation. We therefore organize the study as a set of connected information questions rather than a search for a partition-specific minimum score.
 
 The snapshot control tests the value of information preceding the current detector sample. The sensor-removal controls retain the temporal architecture while changing its measured inputs. The temporal-family controls retain the available window while changing how it is encoded. Finally, fixed averaging tests whether concurrent estimators have complementary residuals. These comparisons have distinct reference models, which remain explicit throughout the analysis.
 
@@ -191,7 +191,9 @@ Refitting on all development groups serves a different purpose from reporting an
 
 ### 3.5. BES/ECEI control models and fixed combinations
 
-Control 1, the BES/ECEI snapshot model, predicts temperature from current sensor values and the input clock. Control 2, the BES/ECEI history-summary model, additionally receives window means, standard deviations and current-minus-initial differences from the same available sensor/clock window. Each is an independent gradient-boosted tree estimator fitted directly to the temperature report; neither uses a GP stage or temperature feedback. Both use histogram-based tree fitting, which discretizes feature values for split search rather than constructing a sensor-histogram input. Settings are fixed before outer evaluation. A TRAIN-mean predictor supplies an additional constant reference.
+The direct temporal-information control uses the same TCN architecture with past BES/ECEI values removed before its input stem. Current sensor values, the complete elapsed-time clock, validity indicators, input-window length, parameter count and initialization are preserved. Its three final seeds use the same development cohort, query order, optimizer and common endpoint as the sensor-history TCN. This additional control is fitted after the original protocol completes and does not participate in selecting its common endpoint. Its results remain pending until separate qualification and paired evaluation pass.
+
+This contrast asks whether past sensor values contribute information conditional on the same timing and availability metadata. The snapshot MLP provides a separate current-input neural reference; its comparison changes architecture as well as temporal availability. A TRAIN-mean predictor supplies a constant reference. LSTM and Mixer retain the shared sensor history and test alternative temporal representations.
 
 Each final neural family uses the same {{PRIMARY_SEEDS}} seeds. Its absolute-temperature outputs are averaged with equal weights. A separate fixed combination averages the TCN-family and Mixer-family means:
 
@@ -201,16 +203,6 @@ Each final neural family uses the same {{PRIMARY_SEEDS}} seeds. Its absolute-tem
 \]
 
 These are same-cohort seed ensembles. Models fitted to the earlier V1–V4 splits are not members. The fixed mixture and its concurrent constituent families are compared directly on paired rows. Appendix S1 specifies optimization and the complete aggregation diagram.
-
-Control 2 provides a transparent intermediate representation between a current-row predictor and a learned temporal encoder. For a scalar channel within the available window, let \(a_k\) be its initial position and \(\ell_k\) its valid length. The retained summaries are
-
-\[
-\bar z_k=\frac{1}{\ell_k}\sum_{j=a_k}^{k}z_j,\qquad
-s_k=\sqrt{\frac{1}{\ell_k}\sum_{j=a_k}^{k}(z_j-\bar z_k)^2},\qquad
- d_k=z_k-z_{a_k}.
-\]
-
-These summaries describe recent level, variability and net change. They are not a fitted physical transport model. Comparing learned temporal encoders with both snapshot and summary-based baselines helps distinguish the presence of useful history from the particular way a neural network represents it. The tree settings remain fixed and use the same development labels, while their computational budget is reported as a different algorithmic budget rather than an equivalent neural epoch count.
 
 ### 3.6. Metrics, pairing and group sensitivity
 
@@ -251,11 +243,11 @@ The leave-one-group-out range answers a complementary sensitivity question. It r
 
 The completed V1–V4 experiments provide the empirical starting point for the present protocol. V1 holds out random discharges, V2 holds out run-related discharge groups, V3 evaluates a rolling chronological unit and V4 evaluates a later block. The models within one design share scored rows, but the designs have different fitting histories and supports. These results therefore describe the earlier development setting rather than the common later-cohort assessment of the fresh models.
 
-**Table 3.** Historical zero-CES RMSE in eV, point [{{CI_LEVEL}}% interval], and the paired TCN/boosting MSE change. The LSTM column is the earlier short-adaptation comparator. All four development designs are reported together.
+**Table 3.** Historical zero-CES neural RMSE in eV, point [{{CI_LEVEL}}% interval]. The LSTM column is the earlier short-adaptation comparator. All four development designs are reported together.
 
-{{RMSE_TABLE}}
+{{NEURAL_RMSE_TABLE}}
 
-The TCN/boosting point estimates indicate an error reduction in each design, but the interval pattern differs. In particular, the wider chronological uncertainty makes a claim of uniform transfer inappropriate. The smaller LSTM point estimate in the rolling-origin comparison is also relevant: a temporal convolution is not selected as a universally lowest-error architecture from this record.
+The relative RMSE pattern differs across designs. The smaller LSTM point estimate in the rolling-origin comparison is relevant: this record does not select temporal convolution as the lowest-error architecture in every condition.
 
 The historical comparison contains practical evidence that fast-sensor histories can support an absolute CES-report estimate, but several factors can contribute to the model differences. The stored temporal models did not all share the same initialization, adaptation schedule or optimization exposure. This is why the new comparison restarts all neural families and matches their query/update budgets rather than treating further training of one historical checkpoint as a clean architecture test.
 
@@ -277,11 +269,15 @@ Historical fixed and learned mixtures and variance controls are also preserved i
 
 The primary cohort admits early finite reports without a CES-history requirement and uses a different chronological boundary from the development experiments above. Consequently, a numerical change between a historical table and a future primary table would mix support, initialization and protocol changes. Primary contrasts are formed only between the concurrent predictors on their common rows. The earlier results supply motivation and context, not substitute values for the locked assessment.
 
+### 4.4. Matched removal of past sensor values
+
+{{CURRENT_TCN_RESULTS}}
+
 ## 5. Discussion
 
 ### 5.1. What the controls identify
 
-The temporal/snapshot comparison asks whether past sensor samples provide predictive information beyond the current detector state under matched neural capacity and update exposure. The two modality removals ask whether BES and ECEI contribute complementary information within the same TCN. TCN/LSTM/Mixer comparisons examine alternative temporal representations on a shared finite input window. The fixed mixture tests whether combining concurrent estimators improves on its own constituents, without learning weights from outer errors.
+The matched TCN contrast asks whether past BES/ECEI values provide predictive information beyond the current sensors and shared timing metadata. The separate TCN/snapshot-MLP comparison also changes the architecture and is interpreted as a system comparison. The two modality removals ask whether BES and ECEI contribute complementary information within the same TCN. TCN/LSTM/Mixer comparisons examine alternative temporal representations on a shared finite input window. The fixed mixture tests whether combining concurrent estimators improves on its own constituents, without learning weights from outer errors.
 
 ### 5.2. Physical interpretation and diagnostic use
 

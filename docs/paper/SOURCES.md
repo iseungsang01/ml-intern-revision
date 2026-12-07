@@ -4,7 +4,7 @@
 
 | 확인할 내용 | 원천과 독립 감사 | 실행 코드·등록 |
 |---|---|---|
-| 같은 TCN의 과거 센서 제거 대조 | B155 공통 종료점·자료·가중치 고정 후 추가. 결과 미생성. 향후 `evidence/b156_current_tcn.json`·`b156_checks.json` | [B156 등록](../../ces_prediction/experiments/PREREGISTRATION_B156.md), `b156_current_tcn/{models156,run156,verify156}.py`, [설계 검사](../../tests/test_b156_design.py). 동일 구조·초기화·업데이트, 과거 BES/ECEI만 제거하고 시계·가용성은 보존 |
+| 같은 TCN의 과거 센서 제거 대조 | B155 공통 종료점·자료·가중치 고정 후 추가. 결과 미생성. 향후 `evidence/b156_current_tcn.json`·`b156_checks.json` | [B156 등록](../../ces_prediction/experiments/PREREGISTRATION_B156.md), `b156_current_tcn/{models156,run156,verify156}.py`, [설계 검사](../../tests/test_b156_design.py), [원고 수치 생성기](current_tcn_results.py). 동일 구조·초기화·업데이트, 과거 BES/ECEI만 제거하고 시계·가용성은 보존 |
 | 새 주 방법론·공통 시간순 검증 | [primary155_protocol.json](data/primary155_protocol.json), 실행 후 `evidence/b155_validation.json`·`b155_checks.json` | [수치 생성기](primary155.py), [보고 경계 검사](../../tests/test_primary155_reporting.py), `PREREGISTRATION_B155.md`, `b155_validation/{config.json,data155.py,models155.py,run155.py,verify155.py}`. 등록 소스는 변경하지 않음 |
 | 새 주 방법론 그림 | `figures/{method_overview_primary,tcn_architecture_primary,primary_validation,primary_aggregation}_{en,ko}.pdf`, [그림 원천](figures/primary_provenance.json) | [build_primary_figures.py](build_primary_figures.py); 고정 모델·군집 배정만 도식화. 재생성은 ignored `data/current/b155_validation/split.json` 해시 확인을 요구함 |
 | 무CES TCN·LSTM·부스팅 | `docs/paper/evidence/b136_enhance.json`, `b136_checks.json` | `ces_prediction/experiments/b135_zero_ces/`, `b136_enhance/`, 해당 PREREGISTRATION |

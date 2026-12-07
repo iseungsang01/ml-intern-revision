@@ -4,9 +4,9 @@
 
 | 문서 | 용도 |
 |---|---|
-| [영문 통합본 v4](pdf/v4_full.pdf) · [한국어 통합본 v4](pdf/v4_full_ko.pdf) | 각각 본문 15쪽＋부록 5쪽. 진단 물리·모델 수식·공통 검증·개발 근거 해석을 확장한 초안. 새 주 결과는 진행 중으로 구분 |
-| [영문 본문](pdf/v4.pdf) · [한국어 본문](pdf/v4_ko.pdf) | 연구 질문부터 결론까지의 본문과 참고문헌 |
-| [영문 부록](pdf/v4_supp.pdf) · [한국어 부록](pdf/v4_supp_ko.pdf) | 최적화·결합 구조, 추가 대조·불확도·시간별 근거 |
+| [영문 통합본 v5](pdf/v5_full.pdf) · [한국어 통합본 v5](pdf/v5_full_ko.pdf) | 각각 본문 15쪽＋부록 4쪽. Boosting 비교는 제외하고 동일 구조 TCN의 센서 이력 대조를 추가한 초안. 새 결과는 진행 중으로 구분 |
+| [영문 본문](pdf/v5.pdf) · [한국어 본문](pdf/v5_ko.pdf) | 연구 질문부터 결론까지의 본문과 참고문헌 |
+| [영문 부록](pdf/v5_supp.pdf) · [한국어 부록](pdf/v5_supp_ko.pdf) | 최적화·결합 구조, 추가 대조·불확도·시간별 근거 |
 | [방법 계약](METHODS.md) | 공통 시간순 집합, 내부 선택, 처음부터 학습하는 비교 |
 | [현재 결과](RESULTS.md) | 검증된 주 평가 상태와 과거 V1–V4 결과를 구분 |
 | [다음 작업](NEXT.md) | 고정된 실험 완료·검증 후 원고 반영 |
@@ -14,6 +14,6 @@
 
 본문 문장 원본은 `manuscript.template.md`, 번역은 `manuscript_ko.template.md`다. 부록은 `supplement.template.md`·`supplement_ko.template.md`를 사용한다. `primary155.py`가 고정 프로토콜 JSON과 검증된 결과에서 수치 토큰을 생성한다. 주 평가 보고·검증 파일 중 하나만 있거나 해시가 맞지 않으면 생성은 실패한다.
 
-그림은 `py docs/paper/build_primary_figures.py`, 영문은 `py docs/paper/build_latex.py`, 한국어는 `py docs/paper/build_korean.py`로 생성한다. PDF는 `pdf/`에 버전별로 보존한다. 이전 v1–v3도 당시 원고의 열람본으로 유지하며 현재 주 평가의 결과가 아니다. 원고 생성기는 학습·추론·채점·재표집을 하지 않는다.
+그림은 `py docs/paper/build_primary_figures.py`, 영문은 `py docs/paper/build_latex.py`, 한국어는 `py docs/paper/build_korean.py`로 생성한다. PDF는 `pdf/`에 버전별로 보존한다. 이전 v1–v4도 당시 원고의 열람본으로 유지하며 현재 주 평가의 결과가 아니다. 원고 생성기는 학습·추론·채점·재표집을 하지 않는다.
 
 새 방법론의 핵심은 같은 후기 방전에서 비교하는 하나의 평가 경계, 개발 내부의 공통 종료점 선택, 무작위 초기화·매개변수 규모·질의/업데이트 예산의 일치다. 최종 결합은 같은 개발 집합의 seed 평균이며 과거 V1–V4 모델 평균과 다르다. 기존 캠페인의 재검증을 독립 캠페인 검증으로 부르지 않는다.

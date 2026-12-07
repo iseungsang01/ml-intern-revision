@@ -157,6 +157,7 @@ def main():
         'EPICL_EXCLUDING_DESIGNS': ', '.join(ep_exclude), 'EPICL_INCLUDING_DESIGNS': ', '.join(ep_include),
         'SUPPORT_TABLE': table(['Design', 'Scored rows', 'Discharges', 'Resampling clusters'], support),
         'RMSE_TABLE': table(['Design', 'TCN', 'LSTM-short', 'Fast-feature boosting', 'TCN / boosting MSE change'], errors),
+        'NEURAL_RMSE_TABLE': table(['Design', 'TCN', 'LSTM-short'], [row[:3] for row in errors]),
         'ALTERNATIVE_TABLE': table(['Design', 'RT-style ensemble / TCN', 'EpICL / TCN'], alternatives),
         'HORIZON_TABLE': table(['Design'] + [bin_label(k) for k in BINS], horizons),
         'LATENCY_TABLE': table(['Design', 'Median (ms)', 'p99 (ms)'], latencies),
@@ -209,6 +210,8 @@ def main():
     tokens.update(integrate(B, table, change, rmse))
     from primary155 import tokens as primary_tokens
     tokens.update(primary_tokens(table))
+    from current_tcn_results import tokens as current_tokens
+    tokens.update(current_tokens(table))
     template_path = HERE / 'manuscript.template.md'
     template = template_path.read_text(encoding='utf-8')
     required = set(re.findall(r'\{\{([A-Z0-9_]+)\}\}', template))
@@ -230,7 +233,7 @@ def main():
                HERE / 'references/nnces_source.json', HERE/'references/revision_sources_20261207.json',
                template_path, supplement_template, HERE / 'manuscript_updates.py',
                Path(__file__), HERE/'build_latex.py', HERE/'build_method_figures.py', HERE/'build_trace_figures.py',
-               HERE/'build_primary_figures.py', HERE/'primary155.py', HERE/'data/primary155_protocol.json',
+               HERE/'build_primary_figures.py', HERE/'primary155.py', HERE/'current_tcn_results.py', HERE/'data/primary155_protocol.json',
                HERE/'figures/primary_provenance.json',
                *sorted((HERE/'figures').glob('*.pdf')), HERE/'figures/provenance.json',
                *sorted((HERE / 'evidence').glob('*.json'))]

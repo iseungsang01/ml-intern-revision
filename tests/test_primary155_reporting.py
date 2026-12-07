@@ -33,3 +33,15 @@ def test_one_primary_file_is_a_hard_failure(monkeypatch,tmp_path):
     (folder/'b155_validation.json').write_text('{}')
     with pytest.raises(AssertionError,match='Incomplete primary evidence import'):
         m.tokens(lambda headers,rows:'table')
+
+
+def test_current_sensor_control_requires_complete_audited_evidence(monkeypatch,tmp_path):
+    path=ROOT/'docs/paper/current_tcn_results.py'
+    spec=importlib.util.spec_from_file_location('current_tcn_reporting_test',path)
+    m=importlib.util.module_from_spec(spec);spec.loader.exec_module(m)
+    monkeypatch.setattr(m,'HERE',tmp_path)
+    assert 'pending' in m.tokens(lambda headers,rows:'table')['CURRENT_TCN_RESULTS']
+    folder=tmp_path/'evidence';folder.mkdir()
+    (folder/'b156_current_tcn.json').write_text('{}')
+    with pytest.raises(AssertionError,match='Incomplete B156 evidence import'):
+        m.tokens(lambda headers,rows:'table')

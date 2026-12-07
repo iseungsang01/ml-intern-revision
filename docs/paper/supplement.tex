@@ -23,7 +23,7 @@
 
 \section*{S1. Optimization and aggregation}
 
-The primary protocol uses 6 neural arms, 3 inner group folds and 3 final seeds per arm, giving 36 neural fits. All start from random weights. Inner fits run to the maximum candidate endpoint; one common endpoint from 32, 64, 128 is selected using pooled inner error. Every final fit restarts on the full development cohort and follows the same optimizer trajectory up to that endpoint.
+The original protocol uses 6 neural arms, 3 inner group folds and 3 final seeds per arm, giving 36 neural fits. The additional matched current-sensor TCN adds 3 final fits, with no additional endpoint search. All start from random weights. Inner fits run to the maximum candidate endpoint; one common endpoint from 32, 64, 128 is selected using pooled inner error. Every final fit restarts on the full development cohort and follows the same optimizer trajectory up to that endpoint.
 
 
 The loss is normalized-temperature squared error. AdamW uses initial learning rate 0.0003, cosine decay toward 1e-05, weight decay 0.0001 and gradient clipping at 1.0. The qualified common batch size is 128. Every finite TRAIN query is used once per epoch, with the same permutation for matching model/seed comparisons. Sensor and target statistics are refitted only on the applicable TRAIN cohort.
@@ -32,7 +32,7 @@ The loss is normalized-temperature squared error. AdamW uses initial learning ra
 Parameter matching is label-free: recurrent/Mixer/snapshot widths are chosen by their distance from the fixed TCN parameter count. Sensor-removal TCNs preserve parameter count, random initialization and update exposure. Time and feature mixing use the query's bounded available window; no future observed signal enters a window.
 
 
-Controls 1 and 2 use 700 boosting iterations, learning rate 0.05 and at most 31 leaf nodes per tree without early stopping. Each directly fits the report in eV. Their features and settings are fixed. Neural seed averages and the fixed TCN--Mixer combination are formed in eV.
+Neural seed averages and the fixed TCN--Mixer combination are formed in eV. The additional current-sensor TCN uses the same frozen optimizer settings and endpoint, with past sensor values removed and timing/availability metadata retained.
 
 
 \par\medskip\noindent\begin{minipage}{\linewidth}
@@ -44,7 +44,7 @@ Controls 1 and 2 use 700 boosting iterations, learning rate 0.05 and at most 31 
 Primary seed-level, group-level and elapsed-time readouts are pending the same completed evaluation.
 
 
-The primary paired comparisons are each implemented estimator against Control 2, TCN against the snapshot and single-modality controls, TCN against the other temporal families, and the fixed mixture against its constituents. Group-equal error, leave-one-group-out ranges and elapsed-time bins accompany row-weighted error. None of those outer readouts changes the already fixed model or combination rule.
+The primary paired comparisons are history TCN against current-sensor TCN, TCN against the snapshot MLP and single-modality controls, TCN against the other temporal families, and the fixed mixture against its constituents. Group-equal error, leave-one-group-out ranges and elapsed-time bins accompany row-weighted error. None of those outer readouts changes the already fixed model or combination rule.
 
 
 \section*{S3. Historical development comparisons}
@@ -154,10 +154,6 @@ V4 & 672.05 [649.22, 699.03] & 721.20 [696.17, 749.05] & \textcolor{effectpos}{4
 
 
 \section*{S5. Historical sequential illustrations}
-
-\par\medskip\noindent\begin{minipage}{\linewidth}
-\begin{center}\includegraphics[width=\linewidth,height=.72\textheight,keepaspectratio]{data/current/figures/manuscript/tcn_zero_overview_en.pdf}\end{center}
-{\small \textbf{Figure S2.} Earlier zero-CES TCN and fast-feature boosting on the originally selected retained segments. CES points are scoring references. V1: discharge 31094, retained duration 14.49 s; V2: discharge 31325, retained duration 8.49 s; V3: discharge 31907, retained duration 8.95 s; V4: discharge 31937, retained duration 15.24 s. These illustrate historical segment replay, not outputs of the new primary fits. Original segment resets are retained in these traces.}\end{minipage}\par
 
 \par\medskip\noindent\begin{minipage}{\linewidth}
 \textbf{Table S7.} Historical elapsed-time TCN RMSE (eV), point [95\% interval], with scored row counts. Bins can contain different discharge supports.

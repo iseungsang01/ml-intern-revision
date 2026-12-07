@@ -2,13 +2,13 @@
 
 ## S1. 최적화와 결합
 
-주 프로토콜은 신경망 {{PRIMARY_ARMS}}개, 내부 군집 fold {{PRIMARY_INNER_FOLDS}}개, 최종 seed {{PRIMARY_SEEDS}}개로 총 {{PRIMARY_FITS}}회 학습한다. 모두 무작위 초기화한다. 내부 학습은 최대 후보까지 수행하고 {{PRIMARY_EPOCHS}} 중 내부 오차를 합산해 공통 종료점을 선택한다. 최종 학습은 개발 전체에서 새로 시작해 같은 최적화 궤적을 그 종료점까지 따른다.
+원래 프로토콜은 신경망 {{PRIMARY_ARMS}}개, 내부 군집 fold {{PRIMARY_INNER_FOLDS}}개, 최종 seed {{PRIMARY_SEEDS}}개로 총 {{PRIMARY_FITS}}회 학습한다. 동일 구조 현재 센서 TCN은 종료점 탐색 없이 최종 학습 {{PRIMARY_SEEDS}}회를 추가한다. 모두 무작위 초기화한다. 내부 학습은 최대 후보까지 수행하고 {{PRIMARY_EPOCHS}} 중 내부 오차를 합산해 공통 종료점을 선택한다. 최종 학습은 개발 전체에서 새로 시작해 같은 최적화 궤적을 그 종료점까지 따른다.
 
 손실은 정규화 온도 제곱오차다. AdamW 초기 학습률 {{PRIMARY_LR}}, cosine 하한 {{PRIMARY_LR_FLOOR}}, weight decay {{PRIMARY_WEIGHT_DECAY}}, gradient clipping {{PRIMARY_CLIP}}을 사용한다. 자격 확인한 공통 batch는 {{PRIMARY_BATCH}}이며 매 epoch 모든 유한 TRAIN 질의를 한 번씩 같은 순열로 사용한다. 센서·표적 통계는 해당 TRAIN에서만 적합한다.
 
 매개변수 맞춤은 라벨 없이 고정 TCN의 매개변수 수와의 차이로 순환·Mixer·순간값 폭을 정한다. 센서 제거 TCN은 용량·초기화·업데이트를 유지한다. 시간·특징 혼합은 질의의 가용 과거 윈도 안에서만 이루어진다.
 
-대조군 1·2는 boosting {{PRIMARY_HGB_ITERATIONS}}회 반복, 학습률 {{PRIMARY_HGB_RATE}}, 트리당 최대 leaf {{PRIMARY_HGB_LEAVES}}개로 조기 종료 없이 학습한다. 각각 eV 단위 보고값에 직접 적합한다. 특징·설정은 고정하고 신경망 seed 평균 및 TCN–Mixer 결합은 eV에서 계산한다.
+신경망 seed 평균과 고정 TCN–Mixer 결합은 eV에서 계산한다. 추가 현재 센서 TCN은 같은 최적화·종료점을 사용하고 과거 센서 값만 제거하며 시간·가용성 메타데이터를 보존한다.
 
 ![같은 개발 집합의 seed 결합](figures/primary_aggregation_ko.pdf)
 
@@ -18,7 +18,7 @@
 
 {{PRIMARY_DETAILS_KO}}
 
-사전 대조는 각 추정기/대조군 2, TCN/순간값·단일 진단·다른 시간 모델, 고정 결합/구성원이다. 행 가중 오차와 함께 군집 균등 오차·군집 하나씩 제외한 범위·경과 시간 구간을 보고한다. 이 외부 결과로 이미 정한 모델·결합 규칙을 바꾸지 않는다.
+사전 대조는 이력 TCN/현재 센서 TCN, TCN/순간값 MLP·단일 진단·다른 시간 모델, 고정 결합/구성원이다. 행 가중 오차와 함께 군집 균등 오차·군집 하나씩 제외한 범위·경과 시간 구간을 보고한다. 이 외부 결과로 이미 정한 모델·결합 규칙을 바꾸지 않는다.
 
 ## S3. 과거 개발 비교
 
@@ -57,10 +57,6 @@
 {{UQ_WIDTH_TABLE}}
 
 ## S5. 과거 연속 구간 예시
-
-![과거 보존 구간의 추정 예시](../../data/current/figures/manuscript/tcn_zero_overview_en.pdf)
-
-**그림 S2.** 원래 선택한 구간의 과거 무CES TCN·고속 특징 부스팅. CES는 채점 기준이다. {{CASE_DESCRIPTION}} 새 주 학습의 출력이 아니며 원래 구간 초기화를 유지한다.
 
 **표 S7.** 과거 TCN의 경과 시간별 RMSE(eV), 점추정 [{{CI_LEVEL}}% 구간]과 채점 행 수. 구간별 방전 지지집합이 다를 수 있다.
 

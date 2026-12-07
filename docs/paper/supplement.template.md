@@ -2,13 +2,13 @@
 
 ## S1. Optimization and aggregation
 
-The primary protocol uses {{PRIMARY_ARMS}} neural arms, {{PRIMARY_INNER_FOLDS}} inner group folds and {{PRIMARY_SEEDS}} final seeds per arm, giving {{PRIMARY_FITS}} neural fits. All start from random weights. Inner fits run to the maximum candidate endpoint; one common endpoint from {{PRIMARY_EPOCHS}} is selected using pooled inner error. Every final fit restarts on the full development cohort and follows the same optimizer trajectory up to that endpoint.
+The original protocol uses {{PRIMARY_ARMS}} neural arms, {{PRIMARY_INNER_FOLDS}} inner group folds and {{PRIMARY_SEEDS}} final seeds per arm, giving {{PRIMARY_FITS}} neural fits. The additional matched current-sensor TCN adds {{PRIMARY_SEEDS}} final fits, with no additional endpoint search. All start from random weights. Inner fits run to the maximum candidate endpoint; one common endpoint from {{PRIMARY_EPOCHS}} is selected using pooled inner error. Every final fit restarts on the full development cohort and follows the same optimizer trajectory up to that endpoint.
 
 The loss is normalized-temperature squared error. AdamW uses initial learning rate {{PRIMARY_LR}}, cosine decay toward {{PRIMARY_LR_FLOOR}}, weight decay {{PRIMARY_WEIGHT_DECAY}} and gradient clipping at {{PRIMARY_CLIP}}. The qualified common batch size is {{PRIMARY_BATCH}}. Every finite TRAIN query is used once per epoch, with the same permutation for matching model/seed comparisons. Sensor and target statistics are refitted only on the applicable TRAIN cohort.
 
 Parameter matching is label-free: recurrent/Mixer/snapshot widths are chosen by their distance from the fixed TCN parameter count. Sensor-removal TCNs preserve parameter count, random initialization and update exposure. Time and feature mixing use the query's bounded available window; no future observed signal enters a window.
 
-Controls 1 and 2 use {{PRIMARY_HGB_ITERATIONS}} boosting iterations, learning rate {{PRIMARY_HGB_RATE}} and at most {{PRIMARY_HGB_LEAVES}} leaf nodes per tree without early stopping. Each directly fits the report in eV. Their features and settings are fixed. Neural seed averages and the fixed TCN–Mixer combination are formed in eV.
+Neural seed averages and the fixed TCN–Mixer combination are formed in eV. The additional current-sensor TCN uses the same frozen optimizer settings and endpoint, with past sensor values removed and timing/availability metadata retained.
 
 ![Same-cohort seed aggregation](figures/primary_aggregation_en.pdf)
 
@@ -18,7 +18,7 @@ Controls 1 and 2 use {{PRIMARY_HGB_ITERATIONS}} boosting iterations, learning ra
 
 {{PRIMARY_DETAILS}}
 
-The primary paired comparisons are each implemented estimator against Control 2, TCN against the snapshot and single-modality controls, TCN against the other temporal families, and the fixed mixture against its constituents. Group-equal error, leave-one-group-out ranges and elapsed-time bins accompany row-weighted error. None of those outer readouts changes the already fixed model or combination rule.
+The primary paired comparisons are history TCN against current-sensor TCN, TCN against the snapshot MLP and single-modality controls, TCN against the other temporal families, and the fixed mixture against its constituents. Group-equal error, leave-one-group-out ranges and elapsed-time bins accompany row-weighted error. None of those outer readouts changes the already fixed model or combination rule.
 
 ## S3. Historical development comparisons
 
@@ -57,10 +57,6 @@ Earlier variance controls held one temporal mean fixed and fitted Gaussian varia
 {{UQ_WIDTH_TABLE}}
 
 ## S5. Historical sequential illustrations
-
-![Earlier retained-segment examples](../../data/current/figures/manuscript/tcn_zero_overview_en.pdf)
-
-**Figure S2.** Earlier zero-CES TCN and fast-feature boosting on the originally selected retained segments. CES points are scoring references. {{CASE_DESCRIPTION}} These illustrate historical segment replay, not outputs of the new primary fits. Original segment resets are retained in these traces.
 
 **Table S7.** Historical elapsed-time TCN RMSE (eV), point [{{CI_LEVEL}}% interval], with scored row counts. Bins can contain different discharge supports.
 
