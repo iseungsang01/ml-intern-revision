@@ -22,6 +22,7 @@
 | B153 실행 장소 변경 | 원래 B153 결과·감사 및 ignored A4 실행 영수증 | `PREREGISTRATION_B153_A4_ELICE.md`, `b153_elice_migration/dispatch.py`; 로컬 미완료 V1/V2를 기존 V3/V4 후 Elice에서 같은 수치 코드로 실행 |
 | NN-CES 원문 | `paper/references/nnces_source.md` 및 `.json` | 로컬 `data/literature/Lee2026NeuralNetworkbased.pdf` |
 | 현재 LaTeX 본문·보충 | `paper/manuscript.tex`, `paper/supplement.tex` | `py paper/build_latex.py`; `build_manuscript.py`, `manuscript_updates.py`, `build_latex.py`가 감사 JSON에서 생성. 문장 원본은 `manuscript.template.md`, `supplement.template.md`; `supplement.md`는 중간 산출물 |
+| 한국어 LaTeX 열람본 | `paper/manuscript_ko.tex`, `paper/supplement_ko.tex` | `py paper/build_korean.py`, XeLaTeX 컴파일. `manuscript_ko.template.md`·`supplement_ko.template.md`가 번역 문장 원본, 같은 이름 `.md`는 중간 산출물. `korean_provenance.json`에 영문 수치 원천·번역 해시 보존; 새 과학 실행 없음 |
 | 취득 위치·자료 처리 명세 | `paper/data/acquisition_setup.json` | 저자 제공 문서의 채널·반경·캠페인 설명 및 고정 코드의 처리 환경. 결과 수치가 아닌 실험 명세, 원문 해시 보존 |
 | 독립 PPCF 평가 | `paper/review/ppcf_20261207.md`, `.json` | 고정 `GRADER_PROMPT.md`와 저장소 밖 동결 PDF 두 개만 제공한 새 에이전트. 평가 대상 커밋·PDF 해시·독립성 한계·주관 확률 원천 보존 |
 | 시나리오 그림 | 로컬 `data/current/figures/manifest.json`, `tcn_zero_overview.png`, `tcn_zero_detail.png` | `ces_prediction/experiments/b146_figures/plot.py` |

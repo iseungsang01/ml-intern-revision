@@ -7,6 +7,7 @@
 | 읽는 순서 | 파일 | 내용 |
 |---|---|---|
 | 영문 원고 | [manuscript.tex](manuscript.tex) · [보충](supplement.tex) | PPCF용 LaTeX 본문·보충. B152까지 감사 수치 자동 생성 |
+| 한국어 열람본 | [manuscript_ko.tex](manuscript_ko.tex) · [보충](supplement_ko.tex) | 영문판과 같은 감사 수치·표·그림을 사용한 한국어판 |
 | 결과 확인 | [RESULTS.md](RESULTS.md) | 완료된 정확도·구간·처리 시간, 예시 그림 |
 | 개선 실험 | [IMPROVEMENT_PLAN.md](IMPROVEMENT_PLAN.md) | V3 원인 분석 → 표적 수정 → 같은 조건의 재검증 |
 | 다음 작업 | [NEXT.md](NEXT.md) | 논문 완성에 필요한 최소 확인 |
