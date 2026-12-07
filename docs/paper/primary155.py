@@ -48,7 +48,10 @@ def tokens(table):
         'Snapshot':'Current-row MLP; width '+str(m['widths']['Snapshot']),
         'TCN_BES':'Same TCN; BES input',
         'TCN_ECEI':'Same TCN; ECEI input'}
-    names={'TCN_BES':'TCN, BES only','TCN_ECEI':'TCN, ECEI only','Snapshot':'Snapshot MLP'}
+    names={'TCN_BES':'TCN, BES only','TCN_ECEI':'TCN, ECEI only','Snapshot':'Snapshot MLP',
+           'HGB_snapshot':'Control 1: BES/ECEI snapshot',
+           'HGB_history':'Control 2: BES/ECEI history summary'}
+    def pair_name(pair):return ' / '.join(names.get(key,key) for key in pair.split('_vs_'))
     model_rows=[[names.get(arm,arm),structures[arm],f"{m['parameters'][arm]:,}"] for arm in c['neural_arms']]
     out={
         'PRIMARY_SPLIT_TABLE':table(['Stage','Cohort','Run groups','Shots with F','F rows'],rows),
@@ -105,14 +108,14 @@ def tokens(table):
         v=r['metrics'][key];lo,hi=v['RMSE_ci95']
         metric_rows.append([names.get(key,key),f"{v['RMSE_eV']:.1f} [{lo:.1f}, {hi:.1f}]",f"{v['MAE_eV']:.1f}",f"{v['bias_eV']:+.1f}"])
     main_pairs=['TCN_vs_HGB_history','TCN_vs_Snapshot','TCN_vs_TCN_BES','TCN_vs_TCN_ECEI','TCN_vs_LSTM','TCN_vs_Mixer','fixed_TCN_Mixer_vs_TCN','fixed_TCN_Mixer_vs_Mixer']
-    contrasts=table(['Candidate / reference','MSE change (%)'],[[p.replace('_vs_',' / '),effect(r['contrasts'][p])] for p in main_pairs])
+    contrasts=table(['Candidate / reference','MSE change (%)'],[[pair_name(p),effect(r['contrasts'][p])] for p in main_pairs])
     metrics=table(['Estimator','RMSE (eV)','MAE (eV)','Bias (eV)'],metric_rows)
     out.update(PRIMARY_STATUS='Completed primary chronological evaluation; conditional intervals.',
         PRIMARY_STATUS_KO='공통 시간순 주 평가 완료: 조건부 구간을 보고함.',
         PRIMARY_RESULTS='**Table 5.** Common chronological TEST accuracy. Neural entries average all prespecified seeds.\n\n'+metrics+'\n\n**Table 6.** Paired primary contrasts.\n\n'+contrasts,
         PRIMARY_RESULTS_KO='**표 5.** 공통 시간순 TEST 정확도. 신경망은 지정한 모든 seed를 평균한다.\n\n'+metrics+'\n\n**표 6.** 대응 주 대조.\n\n'+contrasts,
         PRIMARY_DETAILS=table(['Contrast','Cluster-equal change (%)','Leave-one-group-out range (%)'],
-            [[p.replace('_vs_',' / '),f"{v['cluster_equal_MSE_change_percent']:+.2f} [{v['cluster_equal_ci95'][0]:+.2f}, {v['cluster_equal_ci95'][1]:+.2f}]; "+('yes' if v['cluster_equal_excludes_zero'] else 'no'),
+            [[pair_name(p),f"{v['cluster_equal_MSE_change_percent']:+.2f} [{v['cluster_equal_ci95'][0]:+.2f}, {v['cluster_equal_ci95'][1]:+.2f}]; "+('yes' if v['cluster_equal_excludes_zero'] else 'no'),
               f"[{v['leave_one_cluster_out_range_percent'][0]:+.2f}, {v['leave_one_cluster_out_range_percent'][1]:+.2f}]"] for p,v in r['contrasts'].items()]))
     out['PRIMARY_DETAILS_KO']=out['PRIMARY_DETAILS']
     return out

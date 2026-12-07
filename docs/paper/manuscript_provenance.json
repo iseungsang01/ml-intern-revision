@@ -14,15 +14,15 @@
     "ces_prediction/experiments/b148_targeted/common148.py": "20e2eb51f2b4d567733fa3e5c28398a327f9f979f129daa88b2adbb3d1444f85",
     "docs/paper/references/nnces_source.json": "254b7d877d330b6d423c8346abd7ef931ac3ebe3e01c2361c9659bdb44432419",
     "docs/paper/references/revision_sources_20261207.json": "bac8dcdc719d7d1baaf3a5dfd3a9f03e0bccfaaece8030d5248313053f5485ce",
-    "docs/paper/manuscript.template.md": "0f9b660d74724f138d1b8cead50bfa3be01fc52c84260288b424c056788fe325",
-    "docs/paper/supplement.template.md": "e4c73e6c4557073d603f9b1000167f442ad841822af42dea95b4c81ca8d1710a",
+    "docs/paper/manuscript.template.md": "2d543bab207adc5e3284a4348c86f170968142907a08afc933468f9ad3db2355",
+    "docs/paper/supplement.template.md": "e2122d4a81f47d1eec9f7c1a091d25d1f56dd7ddb1fc4d6b6c4a0e2b717ac3b4",
     "docs/paper/manuscript_updates.py": "864c04b7b32a58954fb85983a9b62450148879494ed39fd25b81c7c3ea06147d",
     "docs/paper/build_manuscript.py": "1d9f150c7c4dbc633bb85a006b073ba412c0cf8b3a55c8e6123257502516fd58",
     "docs/paper/build_latex.py": "180d9c2abd87c2b66490fd8cff822c98912da10437c981abfc987f257b10604c",
     "docs/paper/build_method_figures.py": "bd0b3a8bd9d80b391265c5c0e94226d41e33e57ca62e5a7439bed84186eed35e",
     "docs/paper/build_trace_figures.py": "3407ceb78d2e5acdf96d2de010c9576cc53bbd90f3c3ae2c6d0679af4a0422fe",
     "docs/paper/build_primary_figures.py": "7054f04675710ca3684d3d4627ab86e009ff489ad4b422f3d146cb2a82c408fe",
-    "docs/paper/primary155.py": "844f8ac1a5193d42c3c6b58bcde64585dea4d7de050093d9bd14999a6cc7065a",
+    "docs/paper/primary155.py": "e22cfef55c4493dd4c77fde663650eebe7a174cdb7f81a9c5fb4d1ed5e85fdef",
     "docs/paper/data/primary155_protocol.json": "0aa1213715bb3cca7eae7129289ee88ebb25d1d966d5adaa1e870bb8b43050c4",
     "docs/paper/figures/primary_provenance.json": "a84a715ecee6a7cd2fd700de85ecf81c3d84f5aba64d75b68a951961d8301fe5",
     "docs/paper/figures/cross_design_ensemble_en.pdf": "9a8bf251757b32fd7861b8c6cdcbc8652f8c6b1d73cdc1e85aafd72f2ec48695",
@@ -165,12 +165,12 @@
     "PRIMARY_DETAILS": "Primary seed-level, group-level and elapsed-time readouts are pending the same completed evaluation.",
     "PRIMARY_DETAILS_KO": "같은 주 평가의 seed별·군집별·경과 시간별 결과는 완료 후 제시한다."
   },
-  "manuscript_sha256": "4fffc0fa848c6b7788bf0e284df2c566ddadd7d512fe8a95db9e714c76b17a56",
+  "manuscript_sha256": "b4f5368f6ed3a9b5e8cb6fcdc6db3297d833e8f1c87068c96173f00650d1dc5e",
   "format_guidance": "https://publishingsupport.iopscience.iop.org/journals/plasma-physics-and-controlled-fusion/",
   "author_facing_format": "LaTeX; article layout, main and supplementary files",
   "latex_sha256": {
-    "manuscript.tex": "7b19f2385419ddb3462e7df77361bb2269071d584108b70e314310eb9b79120e",
-    "supplement.tex": "f0224760dc4fe3a01254e84a38c92fe2cae30c34105063b724a7db46235cac27",
+    "manuscript.tex": "60579d4e9c0f5112e5f37e8cbbe9c84b7850cb3dd36e1cc42404ce894bd3d30a",
+    "supplement.tex": "06a10f4185c4bf7d03d73d1d672ec8c28cfe4302717e6d7fa272f63d5fa0ace4",
     "build_latex.py": "180d9c2abd87c2b66490fd8cff822c98912da10437c981abfc987f257b10604c"
   }
 }

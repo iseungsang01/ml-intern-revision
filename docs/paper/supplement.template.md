@@ -8,7 +8,7 @@ The loss is normalized-temperature squared error. AdamW uses initial learning ra
 
 Parameter matching is label-free: recurrent/Mixer/snapshot widths are chosen by their distance from the fixed TCN parameter count. Sensor-removal TCNs preserve parameter count, random initialization and update exposure. Time and feature mixing use the query's bounded available window; no future observed signal enters a window.
 
-The HGB controls use {{PRIMARY_HGB_ITERATIONS}} iterations, learning rate {{PRIMARY_HGB_RATE}} and at most {{PRIMARY_HGB_LEAVES}} leaf nodes without early stopping. Their features and settings are fixed. Neural seed averages and the fixed TCN–Mixer combination are formed in eV.
+Controls 1 and 2 use {{PRIMARY_HGB_ITERATIONS}} boosting iterations, learning rate {{PRIMARY_HGB_RATE}} and at most {{PRIMARY_HGB_LEAVES}} leaf nodes per tree without early stopping. Each directly fits the report in eV. Their features and settings are fixed. Neural seed averages and the fixed TCN–Mixer combination are formed in eV.
 
 ![Same-cohort seed aggregation](figures/primary_aggregation_en.pdf)
 
@@ -18,7 +18,7 @@ The HGB controls use {{PRIMARY_HGB_ITERATIONS}} iterations, learning rate {{PRIM
 
 {{PRIMARY_DETAILS}}
 
-The primary paired comparisons are each implemented estimator against history-summary HGB, TCN against the snapshot and single-modality controls, TCN against the other temporal families, and the fixed mixture against its constituents. Group-equal error, leave-one-group-out ranges and elapsed-time bins accompany row-weighted error. None of those outer readouts changes the already fixed model or combination rule.
+The primary paired comparisons are each implemented estimator against Control 2, TCN against the snapshot and single-modality controls, TCN against the other temporal families, and the fixed mixture against its constituents. Group-equal error, leave-one-group-out ranges and elapsed-time bins accompany row-weighted error. None of those outer readouts changes the already fixed model or combination rule.
 
 ## S3. Historical development comparisons
 

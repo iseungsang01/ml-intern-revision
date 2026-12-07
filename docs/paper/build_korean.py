@@ -34,6 +34,8 @@ PREAMBLE_KO = r'''\documentclass[11pt,a4paper]{article}
 '''
 
 LABELS = {
+    'Control 1: BES/ECEI snapshot': '대조군 1: BES/ECEI 순간값',
+    'Control 2: BES/ECEI history summary': '대조군 2: BES/ECEI 이력 요약',
     'Stage': '단계', 'Cohort': '집합', 'Run groups': '군집', 'Shots with F': '유효 F 방전', 'F rows': '표적 행',
     'Inner ': '내부 ', 'Final refit': '최종 재학습', 'Locked evaluation': '고정 평가',
     'Chronological TEST': '시간순 TEST', 'Development': '개발 전체',

@@ -205,9 +205,9 @@ AdamW uses initial learning rate 0.0003, cosine decay toward 1e-05, weight decay
 
 Refitting on all development groups serves a different purpose from reporting an inner validation score. The inner folds estimate the effect of the candidate duration on unseen development groups. Once that duration is fixed, withholding those inner validation groups from the final fit would unnecessarily reduce its available development data. The final refits therefore relearn normalization and weights from the full development cohort. The later chronological cohort remains outside both operations.
 
-### 3.5. Feature baselines and fixed combinations
+### 3.5. BES/ECEI control models and fixed combinations
 
-Non-neural references comprise a TRAIN-mean predictor, snapshot histogram gradient boosting and history-summary boosting. The history-summary features are the current values, window means, standard deviations and current-minus-initial differences, computed from the same available sensor/clock window. Tree iterations and model settings are fixed rather than selected on outer errors.
+Control 1, the BES/ECEI snapshot model, predicts temperature from current sensor values and the input clock. Control 2, the BES/ECEI history-summary model, additionally receives window means, standard deviations and current-minus-initial differences from the same available sensor/clock window. Each is an independent gradient-boosted tree estimator fitted directly to the temperature report; neither uses a GP stage or temperature feedback. Both use histogram-based tree fitting, which discretizes feature values for split search rather than constructing a sensor-histogram input. Settings are fixed before outer evaluation. A TRAIN-mean predictor supplies an additional constant reference.
 
 Each final neural family uses the same 3 seeds. Its absolute-temperature outputs are averaged with equal weights. A separate fixed combination averages the TCN-family and Mixer-family means:
 
@@ -218,7 +218,7 @@ Each final neural family uses the same 3 seeds. Its absolute-temperature outputs
 
 These are same-cohort seed ensembles. Models fitted to the earlier V1–V4 splits are not members. The fixed mixture and its concurrent constituent families are compared directly on paired rows. Appendix S1 specifies optimization and the complete aggregation diagram.
 
-The history-summary baseline provides a transparent intermediate representation between a current-row predictor and a learned temporal encoder. For a scalar channel within the available window, let \(a_k\) be its initial position and \(\ell_k\) its valid length. The retained summaries are
+Control 2 provides a transparent intermediate representation between a current-row predictor and a learned temporal encoder. For a scalar channel within the available window, let \(a_k\) be its initial position and \(\ell_k\) its valid length. The retained summaries are
 
 \[
 \bar z_k=\frac{1}{\ell_k}\sum_{j=a_k}^{k}z_j,\qquad
