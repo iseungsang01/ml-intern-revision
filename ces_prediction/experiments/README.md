@@ -14,6 +14,7 @@ Start at `paper/README.md`, `RESULTS.md`, `NEXT.md`. Open this index only for im
 | ZERO/past-ALL_CES fusion | `b151_fusion/` | b151_fusion |
 | Conditional TCN uncertainty | `b152_uncertainty/` | b152_uncertainty |
 | B152 short local V1 dispatch | `b152_dispatch/dispatch152.py`, `PREREGISTRATION_B152_A1_LOCAL.md` | same B152 audit |
+| Distributed execution | `compute_dispatch/dispatch.py`, `PREREGISTRATION_B151_B153_A2_DISTRIBUTED.md` | same B151-B153 audits |
 | Sensor/feedback/delay controls | `b153_sensor_feedback/` | b153_sensor_feedback |
 
 Each batch follows `PREREGISTRATION_B{number}.md`. B148-B153 directories contain `common{number}.py`, `run{number}.py`, `verify{number}.py`; B152 also has `data152.py`, `preflight152.py`. Full wiring: `paper/SOURCES.md`.
