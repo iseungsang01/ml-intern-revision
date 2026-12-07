@@ -1,5 +1,9 @@
 # 남은 연구 검증
 
+저자 지시에 따라 검증 자체를 다시 구성한 [B155 사전등록](../../ces_prediction/experiments/PREREGISTRATION_B155.md)과 [실행 코드](../../ces_prediction/experiments/b155_validation/run155.py)를 추가했다. 하나의 공통 시간순 평가 집합, development 내부 군집 교차검증, 무작위 초기화·동일 신경망 예산·공통 종료점·세 seed 평균을 사용한다. 이전 V1–V4 결과와 섞지 않으며 기존 캠페인을 완전 미사용 자료로 부르지 않는다. 배정·학습·결과 수치는 실행 후 JSON에서 생성한다.
+
+B155의 [수치 설정](../../ces_prediction/experiments/b155_validation/config.json), [자료·분할](../../ces_prediction/experiments/b155_validation/data155.py), [새 모델](../../ces_prediction/experiments/b155_validation/models155.py), [별도 산술·CPU 재생 검사](../../ces_prediction/experiments/b155_validation/verify155.py), [설계 검사](../../tests/test_b155_design.py)를 함께 고정한다.
+
 V3 오차의 원인 분석과 표적 수정 계획은 [IMPROVEMENT_PLAN.md](IMPROVEMENT_PLAN.md), 실험 원천은 [SOURCES.md](SOURCES.md)를 따른다.
 
 [독립 PPCF 평가](review/ppcf_20261207.md)는 모델 수 확대보다 측정 표적의 의미·취득 시간·검증 집단 설명을 우선 보강하도록 지적했다. B148–B152 완료 결과와 B153만으로 이 항목이 모두 해결되는 것은 아니다.
