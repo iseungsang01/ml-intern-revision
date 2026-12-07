@@ -10,7 +10,6 @@
 | 자료 처리 | `paper/data/dataset_ledger.md`, `file_rules.md` | 원래 처리 계약 및 각 등록의 명시 CES 환경 |
 | 현재 문헌 비교 | `paper/references/realtime_ion_comparison_20261206.md` | 원문 및 로컬 문헌 색인 |
 | 논문 프레이밍·실패 분석 설계 | `paper/references/framing_review_20261207.md` | RTCAKENN 및 AI 논문 원문 확인, 독립 에이전트 검토; 새 과학 실행 없음 |
-| 저자 HWP 문장 참고·반영 기록 | `paper/references/author_draft_reuse_20261207.md` | 원본은 수정·업로드하지 않고 현재 과제에 맞게 영문 문장 반영; 수치는 기존 감사 JSON에서만 생성 |
 | 무CES 표적 보정·정보 제거 대조 B148 | 실행 후 `paper/evidence/b148_targeted.json`, `b148_checks.json`, `paper/b148_targeted.md` | `PREREGISTRATION_B148.md`, `b148_targeted/common148.py`, `run148.py`, `verify148.py` (실험 루트 아래); 기존 TCN 고정·서버 GPU 실행 |
 | 장기 TCN/LSTM 경로 비교 B149 | 실행 후 `paper/evidence/b149_neural.json`, `b149_checks.json`, `paper/b149_neural.md` | `PREREGISTRATION_B149.md`, `b149_neural/common149.py`, `run149.py`, `verify149.py` |
 | TSMixer형 장기 학습 B150 | 실행 후 `paper/evidence/b150_mixer.json`, `b150_checks.json`, `paper/b150_mixer.md` | `PREREGISTRATION_B150.md`, `b150_mixer/common150.py`, `run150.py`, `verify150.py` |

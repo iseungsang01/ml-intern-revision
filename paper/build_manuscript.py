@@ -169,13 +169,12 @@ def main():
     output = HERE / 'manuscript.md'
     output.write_text(text, encoding='utf-8')
     sources = [HERE / 'summary.json', HERE / 'data/file_rules.json', arch_path, lstm_path, correction_code,
-               HERE / 'references/author_draft_reuse_20261207.md', HERE / 'references/nnces_source.json',
+               HERE / 'references/nnces_source.json',
                template_path, Path(__file__), *sorted((HERE / 'evidence').glob('*.json'))]
     provenance = {
         'scope': 'PPCF-style English Markdown research draft; zero-current-discharge-CES Ti scenario',
         'new_fits_predictions_scoring_or_bootstrap': False,
         'evaluated_corrections_of_V3': 'Audited B148 frozen-backbone corrections; later queued batches are not evaluated results',
-        'author_draft_reference': 'paper/references/author_draft_reuse_20261207.md; private HWP source unchanged and not redistributed',
         'external_Claude_review': 'Unavailable: existing official API 401/no_retry; no new unchanged-credential retry and no approval asserted',
         'sources_sha256': {p.relative_to(ROOT).as_posix(): hashlib.sha256(p.read_bytes()).hexdigest() for p in sources},
         'local_figure_manifest_sha256': hashlib.sha256(figure_path.read_bytes()).hexdigest(),
