@@ -25,6 +25,7 @@
 | 한국어 LaTeX 열람본 | `docs/paper/manuscript_ko.tex`, `docs/paper/supplement_ko.tex` | `py docs/paper/build_korean.py`, XeLaTeX 컴파일. `manuscript_ko.template.md`·`supplement_ko.template.md`가 번역 문장 원본, 같은 이름 `.md`는 중간 산출물. `korean_provenance.json`에 영문 수치 원천·번역 해시 보존; 새 과학 실행 없음 |
 | 방법론 그림 | `docs/paper/figures/{method_overview,tcn_architecture,validation_protocol,cross_design_ensemble}_{en,ko}.pdf` | `py docs/paper/build_method_figures.py`; 구조·정보 경계의 도식이며 실제 관측값이나 새 성능 수치를 포함하지 않음 |
 | V1–V4 기존 모델 앙상블 B154 | 감사 후 `docs/paper/evidence/b154_cross_design.json`, `b154_checks.json`, `docs/paper/b154_cross_design.md` | `PREREGISTRATION_B154.md`, `b154_cross_design/{run154,verify154}.py`; 네 B136 ZERO TCN을 고정한 공통 미학습 방전 평가 |
+| B154 정규화 원천 확인 | 같은 B154 결과·감사 | `PREREGISTRATION_B154_A1_PREPARED.md`, `b154_prepared154/{run154_a1,verify154_a1}.py`; 없는 sidecar 대신 원래 해시 검증 prepared 통계를 사용하며 통계를 다시 적합하지 않음 |
 | 취득 위치·자료 처리 명세 | `docs/paper/data/acquisition_setup.json` | 저자 제공 문서의 채널·반경·캠페인 설명 및 고정 코드의 처리 환경. 결과 수치가 아닌 실험 명세, 원문 해시 보존 |
 | 독립 PPCF 평가 | `docs/paper/review/ppcf_20261207.md`, `.json` | 고정 `GRADER_PROMPT.md`와 저장소 밖 동결 PDF 두 개만 제공한 새 에이전트. 평가 대상 커밋·PDF 해시·독립성 한계·주관 확률 원천 보존 |
 | 시나리오 그림 | 로컬 `data/current/figures/manifest.json`, `tcn_zero_overview.png`, `tcn_zero_detail.png` | `ces_prediction/experiments/b146_figures/plot.py` |
