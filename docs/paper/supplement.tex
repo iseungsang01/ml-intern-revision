@@ -18,7 +18,7 @@
 \newcommand{\papertitle}[1]{{\LARGE\bfseries\color{sectionblue}#1\par}\vspace{8pt}}
 \begin{document}
 
-\papertitle{Supplementary material: common-cohort CES-free ion-temperature estimation}
+\papertitle{Appendix: common-cohort CES-free ion-temperature estimation}
 {\small Research manuscript prepared for Plasma Physics and Controlled Fusion.}\par
 
 \section*{S1. Optimization and aggregation}
@@ -70,41 +70,11 @@ V4 & 28,096 & 61 & 5 \\
 \bottomrule\end{tabular}}\end{minipage}\par
 
 
-\par\medskip\noindent\begin{minipage}{\linewidth}
-\textbf{Table S2.} Historical RMSE (eV), point [95\% interval], and the paired TCN/boosting contrast. These models have different initialization and training histories.
-
-
-{\small\setlength{\tabcolsep}{2pt}\begin{tabular}{@{}>{\raggedright\arraybackslash}p{12.00mm}>{\raggedright\arraybackslash}p{36.08mm}>{\raggedright\arraybackslash}p{36.08mm}>{\raggedright\arraybackslash}p{36.08mm}>{\raggedright\arraybackslash}p{36.08mm}@{}}
-\toprule
-\textbf{Design} & \textbf{TCN} & \textbf{LSTM-short} & \textbf{Fast-feature boosting} & \textbf{TCN / boosting MSE change} \\
-\midrule
-V1 & 268.7 [214.6, 334.2] & 331.4 [269.8, 418.7] & 316.3 [254.0, 394.1] & \textcolor{effectneg}{-27.82\% [-35.57, -15.58]} \\
-V2 & 282.1 [226.1, 349.0] & 352.5 [278.6, 442.6] & 342.1 [278.4, 414.1] & \textcolor{effectneg}{-32.04\% [-45.21, -17.27]} \\
-V3 & 409.0 [288.9, 430.4] & 322.4 [294.1, 378.9] & 465.0 [287.5, 624.8] & \textcolor{effectzero}{-22.63\% [-59.06, +15.60]} \\
-V4 & 316.2 [293.7, 353.6] & 331.4 [304.2, 383.0] & 378.4 [341.9, 390.8] & \textcolor{effectneg}{-30.18\% [-42.37, -2.79]} \\
-\bottomrule\end{tabular}}\end{minipage}\par
-
-
-The earlier TCN has negative MSE point contrasts against fast-feature boosting across the designs. The short-adaptation LSTM has the smaller chronological V3 RMSE point estimate. These observations motivated fresh matched optimization; they do not determine the primary estimator from its later-cohort errors.
+The principal historical error and ridge-information comparisons appear in main-text tables 3 and 4. The following tables retain the additional controls without repeating those results.
 
 
 \par\medskip\noindent\begin{minipage}{\linewidth}
-\textbf{Table S3.} Historical same-family ridge information controls: sensor history versus snapshot and combined diagnostics versus either modality. MSE change (\%) with 95\% paired intervals.
-
-
-{\small\setlength{\tabcolsep}{2pt}\begin{tabular}{@{}>{\raggedright\arraybackslash}p{12.00mm}>{\raggedright\arraybackslash}p{48.58mm}>{\raggedright\arraybackslash}p{48.58mm}>{\raggedright\arraybackslash}p{48.58mm}@{}}
-\toprule
-\textbf{Design} & \textbf{History / snapshot} & \textbf{Both / BES} & \textbf{Both / ECEI} \\
-\midrule
-V1 & \textcolor{effectneg}{-17.85\% [-29.11, -2.93]} & \textcolor{effectneg}{-15.91\% [-26.67, -2.05]} & \textcolor{effectneg}{-15.33\% [-25.03, -3.04]} \\
-V2 & \textcolor{effectneg}{-20.73\% [-30.70, -8.71]} & \textcolor{effectneg}{-12.66\% [-22.56, -0.74]} & \textcolor{effectneg}{-32.58\% [-43.51, -17.23]} \\
-V3 & \textcolor{effectzero}{-12.18\% [-18.96, +2.71]} & \textcolor{effectzero}{+80.21\% [-5.56, +295.13]} & \textcolor{effectzero}{+5.53\% [-16.24, +23.40]} \\
-V4 & \textcolor{effectneg}{-7.79\% [-10.94, -3.62]} & \textcolor{effectzero}{-10.45\% [-25.54, +3.37]} & \textcolor{effectneg}{-8.42\% [-17.48, -1.49]} \\
-\bottomrule\end{tabular}}\end{minipage}\par
-
-
-\par\medskip\noindent\begin{minipage}{\linewidth}
-\textbf{Table S4.} Historical matched branch and temporal-route comparisons. MSE change (\%) with 95\% paired intervals. These retain their original reference checkpoints.
+\textbf{Table S2.} Historical matched branch and temporal-route comparisons. MSE change (\%) with 95\% paired intervals. These retain their original reference checkpoints.
 
 
 {\small\setlength{\tabcolsep}{2pt}\begin{tabular}{@{}>{\raggedright\arraybackslash}p{12.00mm}>{\raggedright\arraybackslash}p{48.58mm}>{\raggedright\arraybackslash}p{48.58mm}>{\raggedright\arraybackslash}p{48.58mm}@{}}
@@ -119,7 +89,7 @@ V4 & \textcolor{effectzero}{-0.56\% [-0.99, +0.47]} & \textcolor{effectzero}{+8.
 
 
 \par\medskip\noindent\begin{minipage}{\linewidth}
-\textbf{Table S5.} Historical fixed and learned combinations. MSE change (\%) with 95\% paired intervals. These combinations use their concurrent continued experts, rather than the checkpoints in table S2.
+\textbf{Table S3.} Historical fixed and learned combinations. MSE change (\%) with 95\% paired intervals. These combinations use their concurrent continued experts, rather than the checkpoints in main-text table 3.
 
 
 {\small\setlength{\tabcolsep}{2pt}\begin{tabular}{@{}>{\raggedright\arraybackslash}p{12.00mm}>{\raggedright\arraybackslash}p{48.58mm}>{\raggedright\arraybackslash}p{48.58mm}>{\raggedright\arraybackslash}p{48.58mm}@{}}
@@ -134,7 +104,7 @@ V4 & \textcolor{effectneg}{-3.88\% [-9.20, -0.27]} & \textcolor{effectzero}{-13.
 
 
 \par\medskip\noindent\begin{minipage}{\linewidth}
-\textbf{Table S6.} Historical additional estimators relative to the historical TCN. Scalar fusion is the sensor-vector adaptation inspired by RTCAKENN; EpICL uses its fixed pretrained tabular configuration [4]. These are not equal-budget primary comparisons or reproductions of the original RTCAKENN system.
+\textbf{Table S4.} Historical additional estimators relative to the historical TCN. Scalar fusion is the sensor-vector adaptation inspired by RTCAKENN; EpICL uses its fixed pretrained tabular configuration [4]. These are not equal-budget primary comparisons or reproductions of the original RTCAKENN system.
 
 
 {\small\setlength{\tabcolsep}{2pt}\begin{tabular}{@{}>{\raggedright\arraybackslash}p{12.00mm}>{\raggedright\arraybackslash}p{48.58mm}>{\raggedright\arraybackslash}p{48.58mm}>{\raggedright\arraybackslash}p{48.58mm}@{}}
@@ -154,7 +124,7 @@ Earlier variance controls held one temporal mean fixed and fitted Gaussian varia
 
 
 \par\medskip\noindent\begin{minipage}{\linewidth}
-\textbf{Table S7.} Historical Mirnov-minus-BES/ECEI NLL and nominal interval coverage, point [95\% interval].
+\textbf{Table S5.} Historical Mirnov-minus-BES/ECEI NLL and nominal interval coverage, point [95\% interval].
 
 
 {\small\setlength{\tabcolsep}{2pt}\begin{tabular}{@{}>{\raggedright\arraybackslash}p{12.00mm}>{\raggedright\arraybackslash}p{48.58mm}>{\raggedright\arraybackslash}p{48.58mm}>{\raggedright\arraybackslash}p{48.58mm}@{}}
@@ -169,7 +139,7 @@ V4 & \textcolor{effectneg}{-0.192 [-0.227, -0.126]} & 77.79 [71.22, 83.96] & 80.
 
 
 \par\medskip\noindent\begin{minipage}{\linewidth}
-\textbf{Table S8.} Historical interval widths and ensemble coverage. The ensemble here shares one frozen backbone and is distinct from the primary fresh-seed ensembles.
+\textbf{Table S6.} Historical interval widths and ensemble coverage. The ensemble here shares one frozen backbone and is distinct from the primary fresh-seed ensembles.
 
 
 {\small\setlength{\tabcolsep}{2pt}\begin{tabular}{@{}>{\raggedright\arraybackslash}p{12.00mm}>{\raggedright\arraybackslash}p{36.08mm}>{\raggedright\arraybackslash}p{36.08mm}>{\raggedright\arraybackslash}p{36.08mm}>{\raggedright\arraybackslash}p{36.08mm}@{}}
@@ -190,7 +160,7 @@ V4 & 672.05 [649.22, 699.03] & 721.20 [696.17, 749.05] & \textcolor{effectpos}{4
 {\small \textbf{Figure S2.} Earlier zero-CES TCN and fast-feature boosting on the originally selected retained segments. CES points are scoring references. V1: discharge 31094, retained duration 14.49 s; V2: discharge 31325, retained duration 8.49 s; V3: discharge 31907, retained duration 8.95 s; V4: discharge 31937, retained duration 15.24 s. These illustrate historical segment replay, not outputs of the new primary fits. Original segment resets are retained in these traces.}\end{minipage}\par
 
 \par\medskip\noindent\begin{minipage}{\linewidth}
-\textbf{Table S9.} Historical elapsed-time TCN RMSE (eV), point [95\% interval], with scored row counts. Bins can contain different discharge supports.
+\textbf{Table S7.} Historical elapsed-time TCN RMSE (eV), point [95\% interval], with scored row counts. Bins can contain different discharge supports.
 
 
 {\small\setlength{\tabcolsep}{2pt}\begin{tabular}{@{}>{\raggedright\arraybackslash}p{34.00mm}>{\raggedright\arraybackslash}p{30.58mm}>{\raggedright\arraybackslash}p{30.58mm}>{\raggedright\arraybackslash}p{30.58mm}>{\raggedright\arraybackslash}p{30.58mm}@{}}

@@ -1,4 +1,4 @@
-# Supplementary material: common-cohort CES-free ion-temperature estimation
+# Appendix: common-cohort CES-free ion-temperature estimation
 
 ## S1. Optimization and aggregation
 
@@ -30,25 +30,17 @@ The following evidence predates the common chronological protocol. V1 is random 
 
 {{SUPPORT_TABLE}}
 
-**Table S2.** Historical RMSE (eV), point [{{CI_LEVEL}}% interval], and the paired TCN/boosting contrast. These models have different initialization and training histories.
+The principal historical error and ridge-information comparisons appear in main-text tables 3 and 4. The following tables retain the additional controls without repeating those results.
 
-{{RMSE_TABLE}}
-
-The earlier TCN has negative MSE point contrasts against fast-feature boosting across the designs. The short-adaptation LSTM has the smaller chronological V3 RMSE point estimate. These observations motivated fresh matched optimization; they do not determine the primary estimator from its later-cohort errors.
-
-**Table S3.** Historical same-family ridge information controls: sensor history versus snapshot and combined diagnostics versus either modality. MSE change (%) with {{CI_LEVEL}}% paired intervals.
-
-{{INFORMATION_TABLE}}
-
-**Table S4.** Historical matched branch and temporal-route comparisons. MSE change (%) with {{CI_LEVEL}}% paired intervals. These retain their original reference checkpoints.
+**Table S2.** Historical matched branch and temporal-route comparisons. MSE change (%) with {{CI_LEVEL}}% paired intervals. These retain their original reference checkpoints.
 
 {{MATCHED_MEMORY_TABLE}}
 
-**Table S5.** Historical fixed and learned combinations. MSE change (%) with {{CI_LEVEL}}% paired intervals. These combinations use their concurrent continued experts, rather than the checkpoints in table S2.
+**Table S3.** Historical fixed and learned combinations. MSE change (%) with {{CI_LEVEL}}% paired intervals. These combinations use their concurrent continued experts, rather than the checkpoints in main-text table 3.
 
 {{FUSION_CHANGE_TABLE}}
 
-**Table S6.** Historical additional estimators relative to the historical TCN. Scalar fusion is the sensor-vector adaptation inspired by RTCAKENN; EpICL uses its fixed pretrained tabular configuration [4]. These are not equal-budget primary comparisons or reproductions of the original RTCAKENN system.
+**Table S4.** Historical additional estimators relative to the historical TCN. Scalar fusion is the sensor-vector adaptation inspired by RTCAKENN; EpICL uses its fixed pretrained tabular configuration [4]. These are not equal-budget primary comparisons or reproductions of the original RTCAKENN system.
 
 {{ADDITIONAL_MODELS_TABLE}}
 
@@ -56,11 +48,11 @@ The earlier TCN has negative MSE point contrasts against fast-feature boosting a
 
 Earlier variance controls held one temporal mean fixed and fitted Gaussian variance from BES/ECEI, with and without Mirnov. Their nominal predictive intervals undercovered, and error-variance changes depended on the partition. No primary-protocol uncertainty calibration is inferred from those fits.
 
-**Table S7.** Historical Mirnov-minus-BES/ECEI NLL and nominal interval coverage, point [{{CI_LEVEL}}% interval].
+**Table S5.** Historical Mirnov-minus-BES/ECEI NLL and nominal interval coverage, point [{{CI_LEVEL}}% interval].
 
 {{UNCERTAINTY_TABLE}}
 
-**Table S8.** Historical interval widths and ensemble coverage. The ensemble here shares one frozen backbone and is distinct from the primary fresh-seed ensembles.
+**Table S6.** Historical interval widths and ensemble coverage. The ensemble here shares one frozen backbone and is distinct from the primary fresh-seed ensembles.
 
 {{UQ_WIDTH_TABLE}}
 
@@ -70,7 +62,7 @@ Earlier variance controls held one temporal mean fixed and fitted Gaussian varia
 
 **Figure S2.** Earlier zero-CES TCN and fast-feature boosting on the originally selected retained segments. CES points are scoring references. {{CASE_DESCRIPTION}} These illustrate historical segment replay, not outputs of the new primary fits. Original segment resets are retained in these traces.
 
-**Table S9.** Historical elapsed-time TCN RMSE (eV), point [{{CI_LEVEL}}% interval], with scored row counts. Bins can contain different discharge supports.
+**Table S7.** Historical elapsed-time TCN RMSE (eV), point [{{CI_LEVEL}}% interval], with scored row counts. Bins can contain different discharge supports.
 
 {{HORIZON_TABLE}}
 

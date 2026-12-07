@@ -1,4 +1,4 @@
-# 보충 자료: 공통 평가 집합을 이용한 무CES 이온 온도 추정
+# 부록: 공통 평가 집합을 이용한 무CES 이온 온도 추정
 
 ## S1. 최적화와 결합
 
@@ -30,25 +30,17 @@ HGB는 {{PRIMARY_HGB_ITERATIONS}}회 반복, 학습률 {{PRIMARY_HGB_RATE}}, 최
 
 {{SUPPORT_TABLE}}
 
-**표 S2.** 과거 RMSE(eV), 점추정 [{{CI_LEVEL}}% 구간]과 TCN/부스팅 대조. 초기화·학습 이력이 다른 모델들이다.
+핵심 과거 오차·ridge 정보 대조는 본문 표 3·4에 제시했다. 아래에는 이를 반복하지 않고 추가 통제 결과를 보존한다.
 
-{{RMSE_TABLE}}
-
-과거 TCN의 고속 특징 부스팅 대비 MSE 점추정은 네 설계에서 음수이고, 짧은 적응 LSTM은 V3에서 더 작은 RMSE 점추정을 보였다. 이런 관측으로 새 조건 일치 학습을 구성했으며 후기 오차를 보고 주 추정기를 선택하는 근거로 사용하지 않는다.
-
-**표 S3.** 과거 동일 ridge 계열 정보 대조. 순간값 대비 이력, 단일 진단 대비 결합의 MSE 변화율, 점추정 [{{CI_LEVEL}}% 대응 구간].
-
-{{INFORMATION_TABLE}}
-
-**표 S4.** 과거 동일 용량 분기·시간 경로 대조. 원래 기준 체크포인트를 유지한 MSE 변화율, 점추정 [{{CI_LEVEL}}% 대응 구간].
+**표 S2.** 과거 동일 용량 분기·시간 경로 대조. 원래 기준 체크포인트를 유지한 MSE 변화율, 점추정 [{{CI_LEVEL}}% 대응 구간].
 
 {{MATCHED_MEMORY_TABLE}}
 
-**표 S5.** 과거 고정·학습 결합. 표 S2의 모델이 아닌 해당 추가 학습 전문가에 대한 MSE 변화율, 점추정 [{{CI_LEVEL}}% 대응 구간].
+**표 S3.** 과거 고정·학습 결합. 본문 표 3의 모델이 아닌 해당 추가 학습 전문가에 대한 MSE 변화율, 점추정 [{{CI_LEVEL}}% 대응 구간].
 
 {{FUSION_CHANGE_TABLE}}
 
-**표 S6.** 과거 TCN 대비 추가 추정기. Scalar fusion은 RTCAKENN의 아이디어를 센서 벡터에 적용한 모델, EpICL은 고정 사전 학습 표형 설정이다[4]. 동일 예산의 주 비교나 원 RTCAKENN 시스템의 재현이 아니다.
+**표 S4.** 과거 TCN 대비 추가 추정기. Scalar fusion은 RTCAKENN의 아이디어를 센서 벡터에 적용한 모델, EpICL은 고정 사전 학습 표형 설정이다[4]. 동일 예산의 주 비교나 원 RTCAKENN 시스템의 재현이 아니다.
 
 {{ADDITIONAL_MODELS_TABLE}}
 
@@ -56,11 +48,11 @@ HGB는 {{PRIMARY_HGB_ITERATIONS}}회 반복, 학습률 {{PRIMARY_HGB_RATE}}, 최
 
 이전 분산 대조는 시간 모델의 평균을 고정하고 BES/ECEI 및 Mirnov로 Gaussian 분산을 적합했다. 명목 구간의 포함률은 낮았고 분할에 따라 효과가 달랐다. 이를 새 주 프로토콜의 불확도 보정으로 간주하지 않는다.
 
-**표 S7.** 과거 Mirnov 추가 NLL 차이와 명목 구간 포함률, 점추정 [{{CI_LEVEL}}% 구간].
+**표 S5.** 과거 Mirnov 추가 NLL 차이와 명목 구간 포함률, 점추정 [{{CI_LEVEL}}% 구간].
 
 {{UNCERTAINTY_TABLE}}
 
-**표 S8.** 과거 구간 폭과 앙상블 포함률. 이 앙상블은 하나의 고정 backbone을 공유하며 새 주 평가의 독립 seed 앙상블과 다르다.
+**표 S6.** 과거 구간 폭과 앙상블 포함률. 이 앙상블은 하나의 고정 backbone을 공유하며 새 주 평가의 독립 seed 앙상블과 다르다.
 
 {{UQ_WIDTH_TABLE}}
 
@@ -70,7 +62,7 @@ HGB는 {{PRIMARY_HGB_ITERATIONS}}회 반복, 학습률 {{PRIMARY_HGB_RATE}}, 최
 
 **그림 S2.** 원래 선택한 구간의 과거 무CES TCN·고속 특징 부스팅. CES는 채점 기준이다. {{CASE_DESCRIPTION}} 새 주 학습의 출력이 아니며 원래 구간 초기화를 유지한다.
 
-**표 S9.** 과거 TCN의 경과 시간별 RMSE(eV), 점추정 [{{CI_LEVEL}}% 구간]과 채점 행 수. 구간별 방전 지지집합이 다를 수 있다.
+**표 S7.** 과거 TCN의 경과 시간별 RMSE(eV), 점추정 [{{CI_LEVEL}}% 구간]과 채점 행 수. 구간별 방전 지지집합이 다를 수 있다.
 
 {{HORIZON_TABLE}}
 

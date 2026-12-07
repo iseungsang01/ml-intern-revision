@@ -1,4 +1,4 @@
-# Supplementary material: common-cohort CES-free ion-temperature estimation
+# Appendix: common-cohort CES-free ion-temperature estimation
 
 ## S1. Optimization and aggregation
 
@@ -35,27 +35,9 @@ The following evidence predates the common chronological protocol. V1 is random 
 | V3 | 28,448 | 58 | 7 |
 | V4 | 28,096 | 61 | 5 |
 
-**Table S2.** Historical RMSE (eV), point [95% interval], and the paired TCN/boosting contrast. These models have different initialization and training histories.
+The principal historical error and ridge-information comparisons appear in main-text tables 3 and 4. The following tables retain the additional controls without repeating those results.
 
-| Design | TCN | LSTM-short | Fast-feature boosting | TCN / boosting MSE change |
-|---|---|---|---|---|
-| V1 | 268.7 [214.6, 334.2] | 331.4 [269.8, 418.7] | 316.3 [254.0, 394.1] | -27.82% [-35.57, -15.58]; excludes zero |
-| V2 | 282.1 [226.1, 349.0] | 352.5 [278.6, 442.6] | 342.1 [278.4, 414.1] | -32.04% [-45.21, -17.27]; excludes zero |
-| V3 | 409.0 [288.9, 430.4] | 322.4 [294.1, 378.9] | 465.0 [287.5, 624.8] | -22.63% [-59.06, +15.60]; includes zero |
-| V4 | 316.2 [293.7, 353.6] | 331.4 [304.2, 383.0] | 378.4 [341.9, 390.8] | -30.18% [-42.37, -2.79]; excludes zero |
-
-The earlier TCN has negative MSE point contrasts against fast-feature boosting across the designs. The short-adaptation LSTM has the smaller chronological V3 RMSE point estimate. These observations motivated fresh matched optimization; they do not determine the primary estimator from its later-cohort errors.
-
-**Table S3.** Historical same-family ridge information controls: sensor history versus snapshot and combined diagnostics versus either modality. MSE change (%) with 95% paired intervals.
-
-| Design | History / snapshot | Both / BES | Both / ECEI |
-|---|---|---|---|
-| V1 | -17.85% [-29.11, -2.93]; yes | -15.91% [-26.67, -2.05]; yes | -15.33% [-25.03, -3.04]; yes |
-| V2 | -20.73% [-30.70, -8.71]; yes | -12.66% [-22.56, -0.74]; yes | -32.58% [-43.51, -17.23]; yes |
-| V3 | -12.18% [-18.96, +2.71]; no | +80.21% [-5.56, +295.13]; no | +5.53% [-16.24, +23.40]; no |
-| V4 | -7.79% [-10.94, -3.62]; yes | -10.45% [-25.54, +3.37]; no | -8.42% [-17.48, -1.49]; yes |
-
-**Table S4.** Historical matched branch and temporal-route comparisons. MSE change (%) with 95% paired intervals. These retain their original reference checkpoints.
+**Table S2.** Historical matched branch and temporal-route comparisons. MSE change (%) with 95% paired intervals. These retain their original reference checkpoints.
 
 | Design | Slow / zero-input branch | TCN-long / TCN | Mixer / TCN |
 |---|---|---|---|
@@ -64,7 +46,7 @@ The earlier TCN has negative MSE point contrasts against fast-feature boosting a
 | V3 | -1.77% [-4.29, -0.28]; yes | +0.31% [-4.54, +13.17]; no | +3.23% [-16.92, +99.06]; no |
 | V4 | -0.56% [-0.99, +0.47]; no | +8.05% [-0.18, +12.27]; no | +20.20% [-7.98, +42.42]; no |
 
-**Table S5.** Historical fixed and learned combinations. MSE change (%) with 95% paired intervals. These combinations use their concurrent continued experts, rather than the checkpoints in table S2.
+**Table S3.** Historical fixed and learned combinations. MSE change (%) with 95% paired intervals. These combinations use their concurrent continued experts, rather than the checkpoints in main-text table 3.
 
 | Design | Half TCN-Mixer / TCN | Half / Mixer | Gate / uniform |
 |---|---|---|---|
@@ -73,7 +55,7 @@ The earlier TCN has negative MSE point contrasts against fast-feature boosting a
 | V3 | -6.59% [-16.34, +27.04]; no | -9.23% [-32.17, -3.20]; yes | +20.49% [+13.07, +71.54]; yes |
 | V4 | -3.88% [-9.20, -0.27]; yes | -13.60% [-21.85, +1.25]; no | +14.65% [-12.34, +33.41]; no |
 
-**Table S6.** Historical additional estimators relative to the historical TCN. Scalar fusion is the sensor-vector adaptation inspired by RTCAKENN; EpICL uses its fixed pretrained tabular configuration [4]. These are not equal-budget primary comparisons or reproductions of the original RTCAKENN system.
+**Table S4.** Historical additional estimators relative to the historical TCN. Scalar fusion is the sensor-vector adaptation inspired by RTCAKENN; EpICL uses its fixed pretrained tabular configuration [4]. These are not equal-budget primary comparisons or reproductions of the original RTCAKENN system.
 
 | Design | Scalar fusion / TCN | EpICL / TCN | Mixer / TCN |
 |---|---|---|---|
@@ -86,7 +68,7 @@ The earlier TCN has negative MSE point contrasts against fast-feature boosting a
 
 Earlier variance controls held one temporal mean fixed and fitted Gaussian variance from BES/ECEI, with and without Mirnov. Their nominal predictive intervals undercovered, and error-variance changes depended on the partition. No primary-protocol uncertainty calibration is inferred from those fits.
 
-**Table S7.** Historical Mirnov-minus-BES/ECEI NLL and nominal interval coverage, point [95% interval].
+**Table S5.** Historical Mirnov-minus-BES/ECEI NLL and nominal interval coverage, point [95% interval].
 
 | Design | Mirnov minus BE NLL | BE coverage (%) | BE+Mirnov coverage (%) |
 |---|---|---|---|
@@ -95,7 +77,7 @@ Earlier variance controls held one temporal mean fixed and fitted Gaussian varia
 | V3 | 1.274 [0.060, 4.224]; yes | 72.51 [63.07, 90.77] | 71.94 [61.12, 90.93] |
 | V4 | -0.192 [-0.227, -0.126]; yes | 77.79 [71.22, 83.96] | 80.05 [73.93, 85.51] |
 
-**Table S8.** Historical interval widths and ensemble coverage. The ensemble here shares one frozen backbone and is distinct from the primary fresh-seed ensembles.
+**Table S6.** Historical interval widths and ensemble coverage. The ensemble here shares one frozen backbone and is distinct from the primary fresh-seed ensembles.
 
 | Design | BE width (eV) | BE+Mirnov width (eV) | Width difference (eV) | Ensemble coverage (%) |
 |---|---|---|---|---|
@@ -110,7 +92,7 @@ Earlier variance controls held one temporal mean fixed and fitted Gaussian varia
 
 **Figure S2.** Earlier zero-CES TCN and fast-feature boosting on the originally selected retained segments. CES points are scoring references. V1: discharge 31094, retained duration 14.49 s; V2: discharge 31325, retained duration 8.49 s; V3: discharge 31907, retained duration 8.95 s; V4: discharge 31937, retained duration 15.24 s. These illustrate historical segment replay, not outputs of the new primary fits. Original segment resets are retained in these traces.
 
-**Table S9.** Historical elapsed-time TCN RMSE (eV), point [95% interval], with scored row counts. Bins can contain different discharge supports.
+**Table S7.** Historical elapsed-time TCN RMSE (eV), point [95% interval], with scored row counts. Bins can contain different discharge supports.
 
 | Design | 0–100 ms | 100–500 ms | 500–1000 ms | 1000–3000 ms | >= 3000 ms |
 |---|---|---|---|---|---|

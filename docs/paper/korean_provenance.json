@@ -1,14 +1,14 @@
 {
   "scope": "Korean reading edition of current English paper; no new scientific claims or runs",
   "numeric_source": "manuscript_provenance.json generated_tokens; all decimal table metrics checked identical",
-  "english_provenance_sha256": "f610bfe9839cbcf7d17ca1fecaef09ee95e14b3198dbfc78eb4fd33742216412",
+  "english_provenance_sha256": "20f1c6fc6defd2a5c5277fd3581f37e8962b3e2aaafbdcbe1bfbe204e7d7ec0d",
   "new_fit_prediction_scoring_or_bootstrap": false,
   "independent_grading_of_translation": "NOT RUN; existing review concerns the recorded English PDFs only",
   "sha256": {
-    "manuscript_ko.template.md": "e5682e653a771b888c75d691c24fed20fd284d51a1cf961b82a9843457e007ed",
-    "manuscript_ko.tex": "e2541cc248ed24e176585d3104a0c5a3fef8667edcd2ecc913511a0aa617530b",
-    "supplement_ko.template.md": "641bf4f9b507694187a69abf6519cfc112606b67fa0543ac8a859b54d8e1539b",
-    "supplement_ko.tex": "65e61c84b6cacbe411f8b03518d6d1b3d50439f2b411978433bec04995591eb7",
+    "manuscript_ko.template.md": "8062c5adb74b4d7c67ed40876a4929f2afbaaf8e628edfa4ea9a9ade8aefce6e",
+    "manuscript_ko.tex": "7deb5f7d9d363b512b3fdb2f8d04e8690120a184a5116a4754b0ac23abf982ea",
+    "supplement_ko.template.md": "8a4a265597fe6dcdcf5e871c27bc1e1e236e7791003c9ed2d2952849cb5507ab",
+    "supplement_ko.tex": "32d38ee73447595b9c919f716b62751b5713dd923001aa849d6c732c89e06698",
     "build_korean.py": "bda48acc00e140f20e1401fbb770ddcce885d629ae7ea107baec530e37f09e10"
   }
 }
