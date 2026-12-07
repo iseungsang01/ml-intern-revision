@@ -23,7 +23,7 @@ py ces_prediction/check_records.py
 py -m pytest -q
 ```
 
-기존 LaTeX/PDF는 `archive/legacy_docs/paper/ppcf/`에 보관했다. 현재 범위로 전면 재작성되지 않은 과거 초안이다. 모델 학습은 Elice에서만 수행하며 새 실행은 저자 지시와 사전등록을 따른다. 최신 모델 비교의 학습·독립 감사는 완료했다.
+기존 LaTeX/PDF는 `archive/legacy_docs/paper/ppcf/`에 보관했다. 현재 범위로 전면 재작성되지 않은 과거 초안이다.
 
 실제로 이동한 파일과 정리 직전 커밋은 `archive/layout_manifest.json`에서 찾는다. 현재 결과가 참조하는 고정 소스는 원래 경로에 남겼고, 사용하지 않는 코드·등록은 바이트를 바꾸지 않고 보관했다. 과거 전체 실행을 재현할 때에는 manifest의 정리 직전 커밋과 원자료를 사용한다.
 

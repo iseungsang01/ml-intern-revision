@@ -12,12 +12,12 @@
 | 논문 프레이밍·실패 분석 설계 | `paper/references/framing_review_20261207.md` | RTCAKENN 및 AI 논문 원문 확인, 독립 에이전트 검토; 새 과학 실행 없음 |
 | 저자 HWP 문장 참고·반영 기록 | `paper/references/author_draft_reuse_20261207.md` | 원본은 수정·업로드하지 않고 현재 과제에 맞게 영문 문장 반영; 수치는 기존 감사 JSON에서만 생성 |
 | 무CES 표적 보정·정보 제거 대조 B148 | 실행 후 `paper/evidence/b148_targeted.json`, `b148_checks.json`, `paper/b148_targeted.md` | `PREREGISTRATION_B148.md`, `b148_targeted/common148.py`, `run148.py`, `verify148.py` (실험 루트 아래); 기존 TCN 고정·서버 GPU 실행 |
-| 장기 TCN/LSTM 경로 비교 B149 | 실행 후 `paper/evidence/b149_neural.json`, `b149_checks.json`, `paper/b149_neural.md` | `PREREGISTRATION_B149.md`, `b149_neural/common149.py`, `run149.py`, `verify149.py`; B148 검증 완료 후 Elice에서 실행 |
-| TSMixer형 장기 학습 B150 | 실행 후 `paper/evidence/b150_mixer.json`, `b150_checks.json`, `paper/b150_mixer.md` | `PREREGISTRATION_B150.md`, `b150_mixer/common150.py`, `run150.py`, `verify150.py`; B149 검증 후 실행 |
-| TCN＋α ZERO/ALL_CES 융합 B151 | 실행 후 `paper/evidence/b151_fusion.json`, `b151_checks.json`, `paper/b151_fusion.md` | `PREREGISTRATION_B151.md`, `b151_fusion/common151.py`, `run151.py`, `verify151.py`; B150 검증 후 실행 |
-| TCN 조건부 불확도·Mirnov 분산 기여 B152 | 실행 후 `paper/evidence/b152_uncertainty.json`, `b152_checks.json`, `paper/b152_uncertainty.md` | `PREREGISTRATION_B152.md`, `b152_uncertainty/{common152,data152,run152,verify152,preflight152}.py`; B151 검증 후 실행, CPU 사전 점검 별도 |
-| B152 짧은 로컬 GPU 분담 | 같은 B152 결과·감사, 별도 실행 장치 영수증 | `PREREGISTRATION_B152_A1_LOCAL.md`, `b152_dispatch/dispatch152.py`; V1 head 학습만 로컬, 나머지 설계·최종 평가는 Elice. 현재 사용자 지시로 장소 제한 변경 |
-| 센서 이력·온도 되먹임·지연 대조 B153 | 실행 후 `paper/evidence/b153_sensor_feedback.json`, `b153_checks.json`, `paper/b153_sensor_feedback.md` | `PREREGISTRATION_B153.md`, `b153_sensor_feedback/{common153,run153,verify153}.py`, B152 원자료 도우미; B152 검증 후 실행 |
+| 장기 TCN/LSTM 경로 비교 B149 | 실행 후 `paper/evidence/b149_neural.json`, `b149_checks.json`, `paper/b149_neural.md` | `PREREGISTRATION_B149.md`, `b149_neural/common149.py`, `run149.py`, `verify149.py` |
+| TSMixer형 장기 학습 B150 | 실행 후 `paper/evidence/b150_mixer.json`, `b150_checks.json`, `paper/b150_mixer.md` | `PREREGISTRATION_B150.md`, `b150_mixer/common150.py`, `run150.py`, `verify150.py` |
+| TCN＋α ZERO/ALL_CES 융합 B151 | 실행 후 `paper/evidence/b151_fusion.json`, `b151_checks.json`, `paper/b151_fusion.md` | `PREREGISTRATION_B151.md`, `b151_fusion/common151.py`, `run151.py`, `verify151.py` |
+| TCN 조건부 불확도·Mirnov 분산 기여 B152 | 실행 후 `paper/evidence/b152_uncertainty.json`, `b152_checks.json`, `paper/b152_uncertainty.md` | `PREREGISTRATION_B152.md`, `b152_uncertainty/{common152,data152,run152,verify152,preflight152}.py` |
+| B152 짧은 로컬 GPU 분담 | 같은 B152 결과·감사, 별도 실행 장치 영수증 | `PREREGISTRATION_B152_A1_LOCAL.md`, `b152_dispatch/dispatch152.py` |
+| 센서 이력·온도 되먹임·지연 대조 B153 | 실행 후 `paper/evidence/b153_sensor_feedback.json`, `b153_checks.json`, `paper/b153_sensor_feedback.md` | `PREREGISTRATION_B153.md`, `b153_sensor_feedback/{common153,run153,verify153}.py`, B152 원자료 도우미 |
 | NN-CES 원문 | `paper/references/nnces_source.md` 및 `.json` | 로컬 `data/literature/Lee2026NeuralNetworkbased.pdf` |
 | 시나리오 그림 | 로컬 `data/current/figures/manifest.json`, `tcn_zero_overview.png`, `tcn_zero_detail.png` | `ces_prediction/experiments/b146_figures/plot.py` |
 
