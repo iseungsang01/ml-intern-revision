@@ -17,6 +17,7 @@
 | TCN 조건부 불확도·Mirnov 분산 기여 B152 | 실행 후 `paper/evidence/b152_uncertainty.json`, `b152_checks.json`, `paper/b152_uncertainty.md` | `PREREGISTRATION_B152.md`, `b152_uncertainty/{common152,data152,run152,verify152,preflight152}.py` |
 | B152 짧은 로컬 GPU 분담 | 같은 B152 결과·감사, 별도 실행 장치 영수증 | `PREREGISTRATION_B152_A1_LOCAL.md`, `b152_dispatch/dispatch152.py` |
 | 분산 실행 재현 원천 | 기존 B151–B153 결과·감사 및 장치 해시 | `PREREGISTRATION_B151_B153_A2_DISTRIBUTED.md`, `compute_dispatch/dispatch.py` |
+| 앙상블 분산 수치 안정성 | 원래 B152 허용오차의 독립 감사 | `PREREGISTRATION_B152_A3_PRECISION.md`, `b152_precision/readout.py`; 재학습 없음 |
 | 센서 이력·온도 되먹임·지연 대조 B153 | 실행 후 `paper/evidence/b153_sensor_feedback.json`, `b153_checks.json`, `paper/b153_sensor_feedback.md` | `PREREGISTRATION_B153.md`, `b153_sensor_feedback/{common153,run153,verify153}.py`, B152 원자료 도우미 |
 | NN-CES 원문 | `paper/references/nnces_source.md` 및 `.json` | 로컬 `data/literature/Lee2026NeuralNetworkbased.pdf` |
 | 시나리오 그림 | 로컬 `data/current/figures/manifest.json`, `tcn_zero_overview.png`, `tcn_zero_detail.png` | `ces_prediction/experiments/b146_figures/plot.py` |
