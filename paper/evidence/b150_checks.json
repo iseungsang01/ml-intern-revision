@@ -1,0 +1,59 @@
+{
+  "all_pass": true,
+  "report_sha256": "b3c91714b55ebb66766967be6283d382c710fa854dcb45c37cde460b7a65c646",
+  "units": {
+    "V1_r2_k0": {
+      "all_pass": true,
+      "full_VAL_NumPy_normalized_max_difference": {
+        "Mixer_e16": 1.3429951006838081e-06,
+        "Mixer_e32": 2.104436380712116e-06,
+        "Mixer_e64": 2.607751912131473e-06,
+        "Mixer_e128": 3.7469619309504765e-06
+      },
+      "epochs": 128,
+      "actual_CES_inputs": 0,
+      "original_common_support": true
+    },
+    "V2_s1_k0": {
+      "all_pass": true,
+      "full_VAL_NumPy_normalized_max_difference": {
+        "Mixer_e16": 1.7016957105653319e-06,
+        "Mixer_e32": 1.9782433615667117e-06,
+        "Mixer_e64": 2.0012400057112245e-06,
+        "Mixer_e128": 4.0574277200278175e-06
+      },
+      "epochs": 128,
+      "actual_CES_inputs": 0,
+      "original_common_support": true
+    },
+    "V3_q3": {
+      "all_pass": true,
+      "full_VAL_NumPy_normalized_max_difference": {
+        "Mixer_e16": 2.3356736869040162e-06,
+        "Mixer_e32": 3.455649405736949e-06,
+        "Mixer_e64": 3.2406235179749387e-06,
+        "Mixer_e128": 3.112683296002672e-06
+      },
+      "epochs": 128,
+      "actual_CES_inputs": 0,
+      "original_common_support": true
+    },
+    "V4a": {
+      "all_pass": true,
+      "full_VAL_NumPy_normalized_max_difference": {
+        "Mixer_e16": 9.487397372165418e-07,
+        "Mixer_e32": 1.4197250662872918e-06,
+        "Mixer_e64": 1.7868442983015598e-06,
+        "Mixer_e128": 2.422192524553779e-06
+      },
+      "epochs": 128,
+      "actual_CES_inputs": 0,
+      "original_common_support": true
+    }
+  },
+  "independent_contrasts": 1104,
+  "limits": [
+    "Optimization not independently rerun.",
+    "Model-family/epoch budget differs from fixed pretrained references."
+  ]
+}

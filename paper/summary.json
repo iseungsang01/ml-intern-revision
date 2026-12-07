@@ -30,6 +30,24 @@
       "audit": "paper/evidence/b149_checks.json",
       "audited_sha256": "c5466574988924c5963d58bc630cc372b46924cc92aa4e90245dd36e5d5357bc",
       "checkout_CRLF_normalization_only": false
+    },
+    {
+      "report": "paper/evidence/b150_mixer.json",
+      "audit": "paper/evidence/b150_checks.json",
+      "audited_sha256": "b3c91714b55ebb66766967be6283d382c710fa854dcb45c37cde460b7a65c646",
+      "checkout_CRLF_normalization_only": false
+    },
+    {
+      "report": "paper/evidence/b151_fusion.json",
+      "audit": "paper/evidence/b151_checks.json",
+      "audited_sha256": "395a056c980a3a7e091e4c8d578ad09c075463c0bc6217e8cbf499f89541b493",
+      "checkout_CRLF_normalization_only": false
+    },
+    {
+      "report": "paper/evidence/b152_uncertainty.json",
+      "audit": "paper/evidence/b152_checks.json",
+      "audited_sha256": "3e3443f1a5970ad60838cbe8b1b95da65e90fc548038cf88b44a754e4302953a",
+      "checkout_CRLF_normalization_only": false
     }
   ],
   "new_fit_prediction_scoring_or_bootstrap": false,
@@ -646,6 +664,218 @@
           ],
           "excludes_zero": true
         }
+      }
+    }
+  },
+  "audited_systems": {
+    "V1_r2_k0": {
+      "Mixer_vs_original_TCN": {
+        "MSE_change_percent": -6.079191400881179,
+        "ci95": [
+          -20.809015686793344,
+          10.876900702924136
+        ],
+        "excludes_zero": false
+      },
+      "fixed_fusion_vs_continued_TCN": {
+        "MSE_change_percent": -12.448096089310335,
+        "ci95": [
+          -21.512534292957753,
+          -3.8522816522869774
+        ],
+        "excludes_zero": true
+      },
+      "gate_vs_uniform_fusion": {
+        "MSE_change_percent": 2.878579607706433,
+        "ci95": [
+          -5.201405770247343,
+          14.21412416760436
+        ],
+        "excludes_zero": false
+      }
+    },
+    "V2_s1_k0": {
+      "Mixer_vs_original_TCN": {
+        "MSE_change_percent": -5.895838840603274,
+        "ci95": [
+          -10.763341674664135,
+          -0.05854030598196613
+        ],
+        "excludes_zero": true
+      },
+      "fixed_fusion_vs_continued_TCN": {
+        "MSE_change_percent": -6.461048422490023,
+        "ci95": [
+          -11.589850515395058,
+          -2.0804242707591643
+        ],
+        "excludes_zero": true
+      },
+      "gate_vs_uniform_fusion": {
+        "MSE_change_percent": 4.595984965016653,
+        "ci95": [
+          0.5420697999091867,
+          10.880976036663096
+        ],
+        "excludes_zero": true
+      }
+    },
+    "V3_q3": {
+      "Mixer_vs_original_TCN": {
+        "MSE_change_percent": 3.228313951061512,
+        "ci95": [
+          -16.922970796281923,
+          99.05766336458586
+        ],
+        "excludes_zero": false
+      },
+      "fixed_fusion_vs_continued_TCN": {
+        "MSE_change_percent": -6.5866543664620085,
+        "ci95": [
+          -16.339693408387202,
+          27.040599936289155
+        ],
+        "excludes_zero": false
+      },
+      "gate_vs_uniform_fusion": {
+        "MSE_change_percent": 20.491861297693514,
+        "ci95": [
+          13.065339441897938,
+          71.54465761991628
+        ],
+        "excludes_zero": true
+      }
+    },
+    "V4a": {
+      "Mixer_vs_original_TCN": {
+        "MSE_change_percent": 20.200567451247164,
+        "ci95": [
+          -7.981642930728361,
+          42.42090315017168
+        ],
+        "excludes_zero": false
+      },
+      "fixed_fusion_vs_continued_TCN": {
+        "MSE_change_percent": -3.8811488460311683,
+        "ci95": [
+          -9.199149689799524,
+          -0.27429204976066046
+        ],
+        "excludes_zero": true
+      },
+      "gate_vs_uniform_fusion": {
+        "MSE_change_percent": 14.65072738104547,
+        "ci95": [
+          -12.336757362623175,
+          33.40876554450267
+        ],
+        "excludes_zero": false
+      }
+    }
+  },
+  "audited_uncertainty": {
+    "V1_r2_k0": {
+      "Mirnov_delta_NLL": {
+        "point": 0.01807412624702888,
+        "ci95": [
+          0.002702206215528938,
+          0.04564578969632748
+        ],
+        "excludes_zero": true
+      },
+      "Mirnov_delta_width_eV": {
+        "point": -1.2940997225804078,
+        "ci95": [
+          -2.3488090739001413,
+          -0.5098238129461595
+        ],
+        "excludes_zero": true
+      },
+      "Mirnov_coverage95": {
+        "point": 0.8677946755295934,
+        "ci95": [
+          0.7971355958641936,
+          0.9239477146288926
+        ],
+        "excludes_zero": true
+      }
+    },
+    "V2_s1_k0": {
+      "Mirnov_delta_NLL": {
+        "point": 0.04642086039454852,
+        "ci95": [
+          -0.002412916505834163,
+          0.1597072937099939
+        ],
+        "excludes_zero": false
+      },
+      "Mirnov_delta_width_eV": {
+        "point": 0.3672487679377867,
+        "ci95": [
+          -0.39616544345504623,
+          1.144531198916931
+        ],
+        "excludes_zero": false
+      },
+      "Mirnov_coverage95": {
+        "point": 0.8779335626015645,
+        "ci95": [
+          0.8283040641291582,
+          0.9162640951650375
+        ],
+        "excludes_zero": true
+      }
+    },
+    "V3_q3": {
+      "Mirnov_delta_NLL": {
+        "point": 1.2736753869659372,
+        "ci95": [
+          0.05976518642973947,
+          4.224102472361893
+        ],
+        "excludes_zero": true
+      },
+      "Mirnov_delta_width_eV": {
+        "point": -3.034518979360736,
+        "ci95": [
+          -10.884352911610728,
+          28.004566539854327
+        ],
+        "excludes_zero": false
+      },
+      "Mirnov_coverage95": {
+        "point": 0.7193827334083239,
+        "ci95": [
+          0.6111963190184049,
+          0.9092571148161639
+        ],
+        "excludes_zero": true
+      }
+    },
+    "V4a": {
+      "Mirnov_delta_NLL": {
+        "point": -0.19205439534184998,
+        "ci95": [
+          -0.22717691575527416,
+          -0.12589237817034657
+        ],
+        "excludes_zero": true
+      },
+      "Mirnov_delta_width_eV": {
+        "point": 49.15337751931517,
+        "ci95": [
+          46.952842033733646,
+          50.22471109748721
+        ],
+        "excludes_zero": true
+      },
+      "Mirnov_coverage95": {
+        "point": 0.8005054100227791,
+        "ci95": [
+          0.7393276262826691,
+          0.855141522920042
+        ],
+        "excludes_zero": true
       }
     }
   }

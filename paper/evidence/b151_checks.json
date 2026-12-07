@@ -1,0 +1,75 @@
+{
+  "all_pass": true,
+  "report_sha256": "395a056c980a3a7e091e4c8d578ad09c075463c0bc6217e8cbf499f89541b493",
+  "units": {
+    "V1_r2_k0": {
+      "all_pass": true,
+      "NumPy_full_VAL_fusion_max_normalized_difference": {
+        "ZERO|half_T_M": 8.881784197001252e-16,
+        "ZERO|uniform_available": 8.881784197001252e-16,
+        "ZERO|convex_TRAIN": 8.881784197001252e-16,
+        "ZERO|neural_gate": 4.510293364345941e-07,
+        "ALL_CES|half_T_M": 8.881784197001252e-16,
+        "ALL_CES|uniform_available": 8.881784197001252e-16,
+        "ALL_CES|convex_TRAIN": 8.881784197001252e-16,
+        "ALL_CES|neural_gate": 8.003352703483957e-07
+      },
+      "ZERO_no_CES_inputs": true,
+      "ALL_CES_strict_past_sources": true,
+      "gate_selected_epochs": 54
+    },
+    "V2_s1_k0": {
+      "all_pass": true,
+      "NumPy_full_VAL_fusion_max_normalized_difference": {
+        "ZERO|half_T_M": 8.881784197001252e-16,
+        "ZERO|uniform_available": 8.881784197001252e-16,
+        "ZERO|convex_TRAIN": 8.881784197001252e-16,
+        "ZERO|neural_gate": 3.8765576881871766e-07,
+        "ALL_CES|half_T_M": 8.881784197001252e-16,
+        "ALL_CES|uniform_available": 8.881784197001252e-16,
+        "ALL_CES|convex_TRAIN": 8.881784197001252e-16,
+        "ALL_CES|neural_gate": 1.2304136578489278e-06
+      },
+      "ZERO_no_CES_inputs": true,
+      "ALL_CES_strict_past_sources": true,
+      "gate_selected_epochs": 63
+    },
+    "V3_q3": {
+      "all_pass": true,
+      "NumPy_full_VAL_fusion_max_normalized_difference": {
+        "ZERO|half_T_M": 4.440892098500626e-16,
+        "ZERO|uniform_available": 4.440892098500626e-16,
+        "ZERO|convex_TRAIN": 8.881784197001252e-16,
+        "ZERO|neural_gate": 2.3904758705839413e-07,
+        "ALL_CES|half_T_M": 4.440892098500626e-16,
+        "ALL_CES|uniform_available": 4.440892098500626e-16,
+        "ALL_CES|convex_TRAIN": 4.440892098500626e-16,
+        "ALL_CES|neural_gate": 7.6206135835033e-07
+      },
+      "ZERO_no_CES_inputs": true,
+      "ALL_CES_strict_past_sources": true,
+      "gate_selected_epochs": 53
+    },
+    "V4a": {
+      "all_pass": true,
+      "NumPy_full_VAL_fusion_max_normalized_difference": {
+        "ZERO|half_T_M": 4.440892098500626e-16,
+        "ZERO|uniform_available": 4.440892098500626e-16,
+        "ZERO|convex_TRAIN": 4.440892098500626e-16,
+        "ZERO|neural_gate": 3.156913099822134e-07,
+        "ALL_CES|half_T_M": 4.440892098500626e-16,
+        "ALL_CES|uniform_available": 4.440892098500626e-16,
+        "ALL_CES|convex_TRAIN": 4.440892098500626e-16,
+        "ALL_CES|neural_gate": 8.642277740111837e-07
+      },
+      "ZERO_no_CES_inputs": true,
+      "ALL_CES_strict_past_sources": true,
+      "gate_selected_epochs": 63
+    }
+  },
+  "independent_contrasts": 768,
+  "limits": [
+    "Expert optimization and full neural expert equations not independently rerun in this batch.",
+    "Conditional stacking calibration reuses pretrained outer-TRAIN experts."
+  ]
+}

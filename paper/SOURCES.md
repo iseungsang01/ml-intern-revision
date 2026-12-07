@@ -12,9 +12,9 @@
 | 논문 프레이밍·실패 분석 설계 | `paper/references/framing_review_20261207.md` | RTCAKENN 및 AI 논문 원문 확인, 독립 에이전트 검토; 새 과학 실행 없음 |
 | 무CES 표적 보정·정보 제거 대조 B148 | 실행 후 `paper/evidence/b148_targeted.json`, `b148_checks.json`, `paper/b148_targeted.md` | `PREREGISTRATION_B148.md`, `b148_targeted/common148.py`, `run148.py`, `verify148.py` (실험 루트 아래); 기존 TCN 고정·서버 GPU 실행 |
 | 장기 TCN/LSTM 경로 비교 B149 | `paper/evidence/b149_neural.json`, `b149_checks.json`, `paper/b149_neural.md` | `PREREGISTRATION_B149.md`, `b149_neural/common149.py`, `run149.py`, `verify149.py` |
-| TSMixer형 장기 학습 B150 | 실행 후 `paper/evidence/b150_mixer.json`, `b150_checks.json`, `paper/b150_mixer.md` | `PREREGISTRATION_B150.md`, `b150_mixer/common150.py`, `run150.py`, `verify150.py` |
-| TCN＋α ZERO/ALL_CES 융합 B151 | 실행 후 `paper/evidence/b151_fusion.json`, `b151_checks.json`, `paper/b151_fusion.md` | `PREREGISTRATION_B151.md`, `b151_fusion/common151.py`, `run151.py`, `verify151.py` |
-| TCN 조건부 불확도·Mirnov 분산 기여 B152 | 실행 후 `paper/evidence/b152_uncertainty.json`, `b152_checks.json`, `paper/b152_uncertainty.md` | `PREREGISTRATION_B152.md`, `b152_uncertainty/{common152,data152,run152,verify152,preflight152}.py` |
+| TSMixer형 장기 학습 B150 | `paper/evidence/b150_mixer.json`, `b150_checks.json`, `paper/b150_mixer.md` | `PREREGISTRATION_B150.md`, `b150_mixer/common150.py`, `run150.py`, `verify150.py` |
+| TCN＋α ZERO/ALL_CES 융합 B151 | `paper/evidence/b151_fusion.json`, `b151_checks.json`, `paper/b151_fusion.md` | `PREREGISTRATION_B151.md`, `b151_fusion/common151.py`, `run151.py`, `verify151.py` |
+| TCN 조건부 불확도·Mirnov 분산 기여 B152 | `paper/evidence/b152_uncertainty.json`, `b152_checks.json`, `paper/b152_uncertainty.md` | `PREREGISTRATION_B152.md`, `b152_uncertainty/{common152,data152,run152,verify152,preflight152}.py` |
 | B152 짧은 로컬 GPU 분담 | 같은 B152 결과·감사, 별도 실행 장치 영수증 | `PREREGISTRATION_B152_A1_LOCAL.md`, `b152_dispatch/dispatch152.py` |
 | 분산 실행 재현 원천 | 기존 B151–B153 결과·감사 및 장치 해시 | `PREREGISTRATION_B151_B153_A2_DISTRIBUTED.md`, `compute_dispatch/dispatch.py` |
 | 앙상블 분산 수치 안정성 | 원래 B152 허용오차의 독립 감사 | `PREREGISTRATION_B152_A3_PRECISION.md`, `b152_precision/readout.py`; 재학습 없음 |

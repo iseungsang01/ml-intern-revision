@@ -4,7 +4,7 @@
   "evaluated_corrections_of_V3": "Audited B148 frozen-backbone corrections; later queued batches are not evaluated results",
   "external_Claude_review": "Unavailable: existing official API 401/no_retry; no new unchanged-credential retry and no approval asserted",
   "sources_sha256": {
-    "paper/summary.json": "8fd5f3b7f5346ba2b60c682051c93937a84bafeaab4449cdf3779cb8220444d8",
+    "paper/summary.json": "1275cdba303f8c3abc79458b32e218a924e54435ad3ffe5eb82a39cd3d4fca30",
     "paper/data/file_rules.json": "e248bd1e86a9ba461652665281d0a231acb1a830b7a71e4ba477d7d424cee3ac",
     "ces_prediction/experiments/b90_methods/models90.py": "8c1b7b228aff58e3e9655afffa062d9e0ea97a7ac39b5c772b01f340fd3ef4ea",
     "ces_prediction/experiments/b116_temporal/models116.py": "0bc3b7ecf98080787e2efd206e6b8af305dd5ba51326f4dbeffbc3fd3a8a80a9",
@@ -21,7 +21,13 @@
     "paper/evidence/b148_checks.json": "0ac3e57cb52294d531242a8cf934a1b0de9169628fb936b2ffc8a099c5c2c9f7",
     "paper/evidence/b148_targeted.json": "d1269b86afc27aa9313c7499fa71a2543b701d9e75fc5b692dfd12a2a3eb51ba",
     "paper/evidence/b149_checks.json": "25ffe7f87c6fc732c43912277950e6256e0dba6cff0b494acdda076011d174e4",
-    "paper/evidence/b149_neural.json": "c5466574988924c5963d58bc630cc372b46924cc92aa4e90245dd36e5d5357bc"
+    "paper/evidence/b149_neural.json": "c5466574988924c5963d58bc630cc372b46924cc92aa4e90245dd36e5d5357bc",
+    "paper/evidence/b150_checks.json": "8951d1befb1acd9127155a67f6805f6194e104607b5e60b52239ab70f997d694",
+    "paper/evidence/b150_mixer.json": "b3c91714b55ebb66766967be6283d382c710fa854dcb45c37cde460b7a65c646",
+    "paper/evidence/b151_checks.json": "92a305959f14cc6a0404dd084aba7280a11477cd44d494250e26687c3102d029",
+    "paper/evidence/b151_fusion.json": "395a056c980a3a7e091e4c8d578ad09c075463c0bc6217e8cbf499f89541b493",
+    "paper/evidence/b152_checks.json": "1ba631c831b6e8d9bfb35fa1a2e316a92050cfe90551136ada25c274dfa4296d",
+    "paper/evidence/b152_uncertainty.json": "3e3443f1a5970ad60838cbe8b1b95da65e90fc548038cf88b44a754e4302953a"
   },
   "local_figure_manifest_sha256": "7a0b534c3594319cfa97a3e3989892a72cf48b91f5182ce4c860758e3723362b",
   "generated_tokens": {

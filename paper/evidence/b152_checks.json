@@ -1,0 +1,38 @@
+{
+  "all_pass": true,
+  "units": {
+    "V1_r2_k0": {
+      "all_pass": true,
+      "full_VAL_head_NumPy_replay": true,
+      "calibration_recalculated": true,
+      "all_bootstrap_intervals_recalculated": true,
+      "actual_CES_inputs": 0,
+      "Mirnov_available": true
+    },
+    "V2_s1_k0": {
+      "all_pass": true,
+      "full_VAL_head_NumPy_replay": true,
+      "calibration_recalculated": true,
+      "all_bootstrap_intervals_recalculated": true,
+      "actual_CES_inputs": 0,
+      "Mirnov_available": true
+    },
+    "V3_q3": {
+      "all_pass": true,
+      "full_VAL_head_NumPy_replay": true,
+      "calibration_recalculated": true,
+      "all_bootstrap_intervals_recalculated": true,
+      "actual_CES_inputs": 0,
+      "Mirnov_available": true
+    },
+    "V4a": {
+      "all_pass": true,
+      "full_VAL_head_NumPy_replay": true,
+      "calibration_recalculated": true,
+      "all_bootstrap_intervals_recalculated": true,
+      "actual_CES_inputs": 0,
+      "Mirnov_available": true
+    }
+  },
+  "report_sha256": "3e3443f1a5970ad60838cbe8b1b95da65e90fc548038cf88b44a754e4302953a"
+}

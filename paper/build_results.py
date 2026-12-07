@@ -51,6 +51,38 @@ def continued_results(summary):
     return lines
 
 
+def system_results(summary):
+    if not all((HERE/'evidence'/p).exists() for p in ('b150_mixer.json','b150_checks.json','b151_fusion.json','b151_checks.json')):return []
+    mixer,ms=audited('b150_mixer','b150_checks');fusion,fs=audited('b151_fusion','b151_checks')
+    assert tuple(mixer['designs'])==tuple(fusion['designs'])==UNITS;summary['sources']+=[ms,fs];summary['audited_systems']={}
+    lines=['','## 시간 표현과 모델 조합 대조','','모두 무CES 조건이다. TSMixer는 기존 TCN, 고정 융합은 추가학습 TCN과 비교하므로 두 열의 기준 모델이 다르다. 고정 융합은 TCN/TSMixer 절반씩, 균등평균은 TCN/LSTM/TSMixer 동일 가중치다. 각 칸은 MSE 변화율 점추정 [95% 구간]과 0 배제 여부다.','',
+           '| 설계 | TSMixer / 기존 TCN | 고정 융합 / 추가학습 TCN | 학습 게이트 / 균등평균 |','|---|---|---|---|']
+    for u in UNITS:
+        m=mixer['results'][u+'|all']['contrasts']['Mixer_e128_vs_TCN_extended'];f=fusion['results'][u+'|ZERO|all']['contrasts'];v=f['half_T_M_vs_TCN'];g=f['neural_gate_vs_uniform_available']
+        summary['audited_systems'][u]={'Mixer_vs_original_TCN':m,'fixed_fusion_vs_continued_TCN':v,'gate_vs_uniform_fusion':g}
+        lines.append('| '+NAMES[u]+' | '+' | '.join(show(x) for x in (m,v,g))+' |')
+    lines+=['','- 고정 융합의 일부 대조는 개선 구간을 보이지만 모든 기존 단일 모델을 대체한다는 판정은 아니다. 원천에는 각 단일 전문가 대비 대조를 모두 보존했다.',
+            '- 과거 CES가 가용한 ALL_CES 결과는 무CES와 다른 조건이며 주 표에 섞지 않는다.',
+            '- 자세한 TSMixer·융합 결과는 [TSMixer](b150_mixer.md), [융합 대조](b151_fusion.md)와 감사 JSON을 따른다.']
+    return lines
+
+
+def uncertainty_results(summary):
+    if not all((HERE/'evidence'/p).exists() for p in ('b152_uncertainty.json','b152_checks.json')):return []
+    a,source=audited('b152_uncertainty','b152_checks');assert tuple(a['designs'])==UNITS;summary['sources'].append(source);summary['audited_uncertainty']={}
+    lines=['','## 평균 고정 불확도 대조','','같은 TCN 평균을 고정하고 분산 head의 Mirnov 입력 유무만 비교한다. 평균 온도 예측의 Mirnov 기여를 판정한 실험은 아니다. NLL 차이는 음수가 작은 손실, 폭 차이는 음수가 좁은 구간이다. 좁은 폭만으로 불확도가 개선됐다고 판정하지 않는다. 포함률은 명목 95%와 비교한다.','',
+           '| 설계 | Mirnov 추가 NLL 차이 [95% 구간], 0 배제 | 평균 구간 폭 차이 eV [95% 구간], 0 배제 | Mirnov 포함 모델의 95% 구간 실제 포함률 [95% 군집 구간] |','|---|---|---|---|']
+    for u in UNITS:
+        m=a['results'][u+'|all']['metrics'];n=m['Mirnov_minus_BE|NLL'];w=m['Mirnov_minus_BE|width95_eV'];c=m['variance_BEMC_calibrated|coverage95'];summary['audited_uncertainty'][u]={'Mirnov_delta_NLL':n,'Mirnov_delta_width_eV':w,'Mirnov_coverage95':c}
+        def cell(v):return f"{v['point']:+.3f} [{v['ci95'][0]:+.3f}, {v['ci95'][1]:+.3f}]; "+('0 배제' if v['excludes_zero'] else '0 포함')
+        coverage=f"{100*c['point']:.2f}% [{100*c['ci95'][0]:.2f}, {100*c['ci95'][1]:.2f}]"
+        lines.append('| '+NAMES[u]+' | '+cell(n)+' | '+cell(w)+' | '+coverage+' |')
+    lines+=['','- 명목 포함률을 만족한다고 주장하지 않는다. TRAIN 내부 보정은 backbone까지 독립인 전체 파이프라인 보정이 아니며, 보고값 예측 오차와 물리 계측 불확도를 구분한다.',
+            '- 앙상블 분산의 수치 안정성 수정은 재학습 없이 원래 허용오차로 재검증했다. 실패했던 파생 출력과 수정 이력은 보존돼 있다.',
+            '- 전체 raw/calibrated 분포·오차 경보·평균 비교는 [불확도 결과](b152_uncertainty.md) 및 감사 JSON에 있다.']
+    return lines
+
+
 def main():
     t,ts=audited('b136_enhance','b136_checks');r,rs=audited('b147_rtstyle','b147_checks')
     assert tuple(t['designs'])==tuple(r['designs'])==UNITS
@@ -97,6 +129,8 @@ def main():
     for unit in UNITS:
         z=summary['latency'][unit];lines.append(f"| {NAMES[unit]} | {z['p50_ms']:.3f} | {z['p99_ms']:.3f} |")
     lines+=continued_results(summary)
+    lines+=system_results(summary)
+    lines+=uncertainty_results(summary)
     lines+=['','## 현재 주장의 경계','',
             '- 네 설계의 전체 평가 행을 보고한다. 각 그림의 방전 하나로 해당 설계 전체를 판정하지 않는다.',
             '- 기존 연속 구간의 시작부터 CES 없이 재생한 결과다. 큰 시간 공백의 상태 초기화가 있어 방전 전체 무중단 운용의 입증은 아직 아니다.',
