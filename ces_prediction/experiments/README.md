@@ -11,9 +11,10 @@
 | BES relative intervals | [B176](PREREGISTRATION_B176.md) | b176_native_bes_relative_intervals |
 | Relative tolerance | [B177](PREREGISTRATION_B177.md) | b177_native_bes_tolerance |
 | Elice control readout | [B178](PREREGISTRATION_B178.md) | b178_readout |
+| Dynamic BES window | [B179](PREREGISTRATION_B179.md) | b179_dynamic_bes_case |
 | Zero-CES TCN/LSTM/boosting | `b135_zero_ces/`, `b136_enhance/` | b136_enhance |
-| RTCAKENN-style adaptation | `b147_rtstyle/` | b147_rtstyle |
-| EpICL | `b144_epicl/`, `elice_epicl_import/` | b144_epicl |
+| RTCAKENN-style adaptation | `b147_rtstyle/` | B147 |
+| EpICL | `b144_epicl/`, `elice_epicl_import/` | B144 |
 | Stored scenario figures | `b146_figures/` | local `data/current/figures/` |
 | Targeted corrections | `b148_targeted/` | B148 |
 | Long TCN/LSTM routes | `b149_neural/` | B149 |
