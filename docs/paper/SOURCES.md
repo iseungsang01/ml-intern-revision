@@ -4,6 +4,7 @@
 
 | 확인할 내용 | 원천과 독립 감사 | 실행 코드·등록 |
 |---|---|---|
+| 추론 시점의 Ti 신뢰도 판별 | `PREREGISTRATION_B168_TRUST.md`, `b168_trust/read168.py` | 보정 방전으로 정한 신뢰도 기준을 같은 독립 평가 구간에 적용해 사용률·오차·큰 오차율을 평가 |
 | FAIR MAST Zarr 수치 검증 복구 | `PREREGISTRATION_B167_A1_READER.md`, `b167_mast/preflight167_a1.py` | 설치 실패 로그를 보존하고 공개 Zarr v3 수치 블록을 표준 Zstandard로 읽음 |
 | KSTAR 시간 순서와 ECEI 입력 대조 | `PREREGISTRATION_B166_ORDER_ECEI.md`, `b166_order_ecei/run166.py` | 같은 TCN에서 과거 순서 교란·평균 대치, ECEI 평활화·현재값·지연 대조 |
 | FAIR MAST 입력·표적 사전 검사 | `PREREGISTRATION_B167_MAST_PREFLIGHT.md`, `b167_mast/preflight167.py` | 실제 BES와 CXRS Ti의 유한 시간 중첩·좌표·채널 구조 확인 후 학습 적합성 판정 |
