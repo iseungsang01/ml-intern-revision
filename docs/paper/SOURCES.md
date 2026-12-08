@@ -4,6 +4,8 @@
 
 | 확인할 내용 | 원천과 독립 감사 | 실행 코드·등록 |
 |---|---|---|
+| KSTAR 시간 순서와 ECEI 입력 대조 | `PREREGISTRATION_B166_ORDER_ECEI.md`, `b166_order_ecei/run166.py` | 같은 TCN에서 과거 순서 교란·평균 대치, ECEI 평활화·현재값·지연 대조 |
+| FAIR MAST 입력·표적 사전 검사 | `PREREGISTRATION_B167_MAST_PREFLIGHT.md`, `b167_mast/preflight167.py` | 실제 BES와 CXRS Ti의 유한 시간 중첩·좌표·채널 구조 확인 후 학습 적합성 판정 |
 | 방전 내 Ti 변화 방향과 크기 | `PREREGISTRATION_B165_CHANGE.md`, `b165_change/read165.py` | 동결된 B155/B156 예측의 같은 CES 측정 쌍에서 채점. 결과 `data/maintenance/b165_change/change_results.json` |
 | 이웃 기반 예측 구간 단일 프레임 지연 | `PREREGISTRATION_B164_LATENCY.md`, `b164_latency/bench164.py` | 기존 TCN 3개와 정확한 TRAIN 이웃 검색을 CPU/GPU에서 동기화하여 측정 |
 | TCN 조건별 불확도 우선 실행 | `PREREGISTRATION_B163_A2_TCN_FIRST.md`, `b163_intervals/run163_tcn_first.py` | 고정 BES-only TCN, 공통 보정·평가 방전, 동일 예측기의 조건별 폭·포함률 대응 비교 |
