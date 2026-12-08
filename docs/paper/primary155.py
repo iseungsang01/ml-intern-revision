@@ -49,7 +49,7 @@ def tokens(table):
         'TCN_BES':'Same TCN; BES input',
         'TCN_ECEI':'Same TCN; ECEI input'}
     names={'TCN_BES':'TCN, BES only','TCN_ECEI':'TCN, ECEI only','Snapshot':'Snapshot MLP',
-           'fixed_TCN_Mixer':'TCN + Mixer','TRAIN_mean':'Development mean',
+           'fixed_TCN_Mixer':'TCN + Mixer','TRAIN_mean':'Persistence',
            'HGB_snapshot':'Control 1: BES/ECEI snapshot',
            'HGB_history':'Control 2: BES/ECEI history summary'}
     def pair_name(pair):return ' / '.join(names.get(key,key) for key in pair.split('_vs_'))

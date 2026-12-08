@@ -1,0 +1,94 @@
+"""Render verified chronological follow-ups without fitting or scoring."""
+import json
+from pathlib import Path
+
+HERE = Path(__file__).resolve().parent
+
+
+def contrast(metric, field, scale=1, unit=''):
+    lo, hi = (scale*x for x in metric['ci95'])
+    assert metric['excludes_zero'] == (hi<0 or lo>0)
+    flag = 'yes' if metric['excludes_zero'] else 'no'
+    return f'{scale*metric[field]:+.2f}{unit} [{lo:+.2f}, {hi:+.2f}]; {flag}'
+
+
+def tokens(table):
+    data = json.loads((HERE/'evidence/extended_chronological.json').read_bytes())
+    auxiliary = data['auxiliary']
+    change = data['change']
+    uq = data['intervals']
+    trust = data['reliability']['results']['nearest_distance_0.50']
+    output = {}
+    for korean in (False, True):
+        suffix = '_KO' if korean else ''
+        current = change['100']
+        outcomes = [current[k]['models']['TCN']['value'] for k in ('up','down','mae')]
+        refs = [current[k]['models']['TCN_current']['value'] for k in ('up','down','mae')]
+        if korean:
+            output['CHANGE_SUMMARY'+suffix]=(f"100 ms 간격에서 이력 TCN의 상승 적중률은 {outcomes[0]:.1f}% 대 {refs[0]:.1f}%, "
+                f"하락 적중률은 {outcomes[1]:.1f}% 대 {refs[1]:.1f}%, 변화량 MAE는 {outcomes[2]:.0f} 대 {refs[2]:.0f} eV였다. "
+                "세 대응 차이의 95% 구간은 모두 0을 배제했다. 부록 S4는 세 시간 간격과 persistence 대조를 제시한다.")
+        else:
+            output['CHANGE_SUMMARY'+suffix]=(f"At 100 ms, the history TCN had upward and downward hit rates of {outcomes[0]:.1f}% and "
+                f"{outcomes[1]:.1f}%, compared with {refs[0]:.1f}% and {refs[1]:.1f}% for the current-sensor TCN. "
+                f"Change MAE was {outcomes[2]:.0f} versus {refs[2]:.0f} eV. The 95% intervals for all three paired differences excluded zero. "
+                "Appendix S4 reports the three lags and the persistence comparison.")
+        rows=[]
+        for lag, block in change.items():
+            for key, en, ko in [('up','Up','상승'),('down','Down','하락'),('mae','Change MAE','변화량 MAE')]:
+                item=block[key]
+                pair=item['contrasts']['TCN/TCN_current']
+                unit=' eV' if key=='mae' else '%'
+                rows.append([f"{lag} ms, {ko if korean else en}",f"{item['pairs']:,}",
+                   f"{item['models']['TCN']['value']:.2f}{unit} / {item['models']['TCN_current']['value']:.2f}{unit}",
+                   contrast(pair,'value',unit=' eV' if key=='mae' else ' pp')])
+        output['CHANGE_ROBUST_TABLE'+suffix]=table(
+            ['간격·지표','쌍','이력 / 현재값','차이 [95% 구간]'] if korean else ['Lag and metric','Pairs','History / current','Difference [95% interval]'],rows)
+        rows=[]
+        for lag, metrics in change.items():
+            item=metrics['mae']
+            rows.append([lag+' ms',f"{item['models']['TCN_BES']['value']:.2f} / {item['models']['TRAIN_mean']['value']:.2f}",
+                         contrast(item['contrasts']['TCN_BES/TRAIN_mean'],'value')])
+        output['CHANGE_PERSISTENCE_TABLE'+suffix]=table(
+            ['간격','변화량 MAE (eV)','차이 (eV) [95% 구간]'] if korean else ['Lag','Change MAE (eV)','Difference (eV) [95% interval]'],rows)
+        pairs=[('NBI_BES_vs_NBI','NBI+BES / NBI'),('NBI_BE_vs_NBI_BES','NBI+BES+ECEI / NBI+BES'),
+               ('BE_vs_BES','BES+ECEI / BES'),('BES_MC_vs_BES','BES+Mirnov / BES'),
+               ('BE_MC_vs_BE','BES+ECEI+Mirnov / BES+ECEI'),('NBI_vs_BES','NBI / BES')]
+        output['AUXILIARY_TABLE'+suffix]=table(
+            ['후보 / 기준','MSE 변화율 [95% 구간]'] if korean else ['Candidate / reference','MSE change [95% interval]'],
+            [[label,contrast(auxiliary['contrasts'][key],'MSE_change_percent',unit='%')] for key,label in pairs])
+        mae=trust['mae_eV']
+        tail=trust['large_error_rate']
+        f=100*trust['fraction']
+        if korean:
+            output['TRUST_SUMMARY'+suffix]=(f"보정 방전에서 정한 TRAIN 거리 기준으로 후기 평가 행의 {f:.1f}%를 선택했다. "
+                f"전체와 선택 행의 MAE는 각각 {mae['all']:.0f} 및 {mae['accepted']:.0f} eV였고, "
+                f"400 eV 초과 오차율은 {100*tail['all']:.1f}% 및 {100*tail['accepted']:.1f}%였다. "
+                "두 차이의 95% 대응 군집 구간은 0을 배제했다. 선택 행 오차가 작아도 전체 프레임 예측은 그대로다.")
+        else:
+            output['TRUST_SUMMARY'+suffix]=(f"A TRAIN-distance cutoff set on calibration discharges retained {f:.1f}% of later evaluation rows. "
+                f"MAE was {mae['all']:.0f} eV over all rows and {mae['accepted']:.0f} eV over retained rows. "
+                f"The fraction with absolute error above 400 eV was {100*tail['all']:.1f}% and {100*tail['accepted']:.1f}%, respectively. "
+                "Both paired cluster intervals excluded zero. The screening rule leaves the point estimator unchanged.")
+        output['TRUST_TABLE'+suffix]=table(
+            ['지표','선택 행과 전체의 차이 [95% 구간]'] if korean else ['Metric','Selected minus all [95% interval]'],
+            [['MAE',contrast({**mae['paired'],'difference':mae['difference']},'difference',unit=' eV')],
+             ['400 eV 초과 오차율' if korean else 'Absolute error above 400 eV',
+              contrast({**tail['paired'],'difference':tail['difference']},'difference',scale=100,unit=' pp')]])
+        labels={'constant':('TCN fixed width','TCN 고정 폭'),'conditional':('Elapsed time and TRAIN distance','시간·TRAIN 거리'),
+                'neighbour_scale':('TRAIN neighbours','TRAIN 이웃'),'sensor_cqr':('Optical CQR','광학 CQR'),
+                'magnetic_cqr':('CQR with Mirnov','Mirnov 포함 CQR'),'persistence':('Persistence fixed width','Persistence 고정 폭')}
+        rows=[]
+        for key,m in [('persistence',uq['persistence']),*uq['methods'].items()]:
+            rows.append([labels[key][korean],f"{100*m['coverage']['point']:.2f}%",f"{m['mean_width_eV']['point']:,.0f}",
+                         f"{m['interval_score']['point']:,.0f}"])
+        output['PREDICTION_INTERVAL_TABLE'+suffix]=table(
+            ['구간','실제 포함률','평균 폭 (eV)','구간 점수 (eV)'] if korean else ['Interval','Coverage','Mean width (eV)','Interval score (eV)'],rows)
+        latency=data['gpu_latency']
+        output['GPU_LATENCY_SUMMARY'+suffix] = (
+            f"로컬 RTX 5060의 {latency['rows']}개 프레임 재생에서 TCN 세 모델과 정확한 TRAIN 이웃 검색을 합친 지연의 "
+            f"p99는 {latency['p99']:.2f} ms, 관측 최대는 {latency['max']:.2f} ms였다. 센서 취득과 제어계 전송은 측정 범위 밖이다."
+            if korean else f"On a local RTX 5060, replay of {latency['rows']} frames yielded a p99 of {latency['p99']:.2f} ms and an "
+            f"observed maximum of {latency['max']:.2f} ms for the three TCN members and exact TRAIN-neighbour search. "
+            "Sensor acquisition and transfer to the control system were outside the measured scope.")
+    return output

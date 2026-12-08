@@ -126,7 +126,7 @@ def render(source, destination):
             out.append(r'{\small Research manuscript prepared for Plasma Physics and Controlled Fusion.}\par')
         elif s.startswith('## '):
             heading = re.sub(r'^\d+\.\s*', '', s[3:])
-            if heading in ('References','참고문헌'):
+            if heading in ('References','참고문헌') or heading.startswith('S5.'):
                 out.append(r'\clearpage')
             if heading == 'Abstract':
                 out.append(r'\section*{Abstract}')
@@ -175,6 +175,12 @@ def render(source, destination):
                 out.append(r'\begin{landscape}\pdfpageattr{/Rotate 90}')
             total = (240 if landscape else 162) - 1.42*(n-1)
             widths = [12] + [(total-12)/(n-1)]*(n-1)
+            if n == 4 and rows[0][0] in {'Interval', '구간'} and 'eV' in rows[0][-1]:
+                widths = [total*.39, total*.17, total*.21, total*.23]
+            if n == 4 and rows[0][0] in {'Lag and metric', '간격·지표'}:
+                widths = [total*.24, total*.12, total*.27, total*.37]
+            if n == 3 and rows[0][0] in {'Input support', '입력 지지집합'}:
+                widths = [total*.30, total*.38, total*.32]
             if n == 2:
                 widths = [total*.52,total*.48]
             if transposed:

@@ -30,5 +30,5 @@ def tokens(table):
         value=f"{v['MSE_change_percent']:+.{digits}f}% [{lo:+.{digits}f}, {hi:+.{digits}f}]; "+('yes' if v['excludes_zero'] else 'no')
         effects.append([' / '.join(names[k] for k in key.split('_vs_')),value])
     comparisons=table(['Candidate / reference','MSE change (%)'],effects)
-    return dict(CURRENT_TCN_RESULTS='**Table 4.** Matched TCN accuracy on the same chronological rows.\n\n'+metrics+'\n\n**Table 5.** Paired sensor-history and neural-control contrasts.\n\n'+comparisons,
-        CURRENT_TCN_RESULTS_KO='**표 4.** 같은 시간순 채점 행의 동일 구조 TCN 정확도.\n\n'+metrics+'\n\n**표 5.** 대응 센서 이력·신경망 대조.\n\n'+comparisons)
+    return dict(CURRENT_TCN_RESULTS='**Table 5.** Matched TCN accuracy on the same chronological rows.\n\n'+metrics+'\n\n**Table 6.** Paired sensor-history and neural-control contrasts.\n\n'+comparisons,
+        CURRENT_TCN_RESULTS_KO='**표 5.** 같은 시간순 채점 행의 동일 구조 TCN 정확도.\n\n'+metrics+'\n\n**표 6.** 대응 센서 이력·신경망 대조.\n\n'+comparisons)

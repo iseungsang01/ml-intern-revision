@@ -82,47 +82,17 @@ def tokens(table):
         'The matched history/current-sensor contrast separates temporal availability from architecture. '
         f"Its row-weighted MSE change is {prose_effect(temporal)}, while the group-equal change is {group}. "
         'The different interval conclusions show that the distribution of labelled rows across groups matters. '
-        'This supports examining temporal contribution by operating condition rather than assigning one universal memory benefit.\n\n'
-        f"In the exploratory initial 0--0.1 s cell, removing BES changes MSE by {prose_effect(early)}. "
-        f"In the latest chronological third, removing past sensor values changes MSE by {prose_effect(late)}. "
-        'All condition cells, including unfavourable and empty cells, are retained in Appendix S7. '
-        'These post-result readouts locate candidate operating dependencies; they do not establish a plasma mechanism.\n\n'
-        'The GP illustrations expose a separate estimator difference. GP conditions directly on past CES reports, '
-        'so an isolated report excursion can affect its subsequent local mean and extrapolation. '
-        'The sensor-only TCN has no such direct temperature-input path. Its smoother trace can reduce a delayed response to an isolated report, '
-        'but it can also miss a real excursion. The figures do not determine which excursions are physical. '
-        'The pooled GP comparison and the matched sensor controls therefore accompany the examples. '
-        'NBI-only versus NBI-plus-BES and the matched Mirnov additions are the next controls for distinguishing beam-state association from additional sensor information.')
+        'The following whole-cohort removals quantify the contribution of each information source under the fixed fitting procedure.')
     interpretation_ko=(
         '같은 TCN의 이력/현재 센서 대조는 시간 가용성과 구조 차이를 분리한다. '
         f"행 가중 MSE 변화율은 {prose_effect(temporal)}, 군집 균등 변화율은 {group}다. "
-        '구간 판정의 차이는 군집별 라벨 행 수가 해석에 영향을 준다는 뜻이다. 모든 운전 조건에 같은 시간 이득을 부여하기보다 작동 조건을 나누어 확인할 근거가 된다.\n\n'
-        f"탐색 분석에서 시작 후 0–0.1 s 구간의 BES 제거 MSE 변화율은 {prose_effect(early)}다. "
-        f"시간순 마지막 3분의 1에서 과거 센서를 제거한 변화율은 {prose_effect(late)}다. "
-        '불리한 셀과 빈 셀을 포함한 모든 조건은 부록 S7에 보고한다. 전체 결과 이후의 조건 분석은 의존 조건을 찾는 근거이며 플라즈마 메커니즘을 확정하지 않는다.\n\n'
-        'GP 사례는 별도의 추정기 차이를 보여준다. GP는 과거 CES 보고값에 직접 조건화하므로 단독으로 튄 보고값이 이후 국소 평균·외삽에 영향을 줄 수 있다. '
-        '센서 전용 TCN에는 그 온도 입력 경로가 없다. 매끄러운 추적은 단독 보고값 이후의 지연 반응을 줄일 수 있지만 실제 급변도 놓칠 수 있다. '
-        '그림만으로 어떤 튐이 물리적인지 구분하지 않는다. 따라서 전체 GP 비교와 동일 구조 센서 대조를 함께 제시한다. '
-        'NBI 단독/NBI＋BES 및 Mirnov 추가 대조로 빔 상태와 연관된 정보 이후에도 남는 센서 정보를 확인한다.')
+        '구간 판정의 차이는 군집별 라벨 행 수가 해석에 영향을 준다는 뜻이다. '
+        '아래 전체 집합 대조는 같은 학습 절차에서 각 정보를 제거했을 때의 오차 변화를 보여준다.')
     def reference_block(ko):
         labels={'TCN':'TCN','LSTM':'LSTM','fixed_TCN_Mixer':'TCN + Mixer','TCN_BES':'BES-only TCN'}
-        rows=[[labels[key],effect(v)] for key,v in fusion.items()]
-        text=('**표 6.** 고정 TCN＋LSTM 평균의 대응 대조.\n\n' if ko else '**Table 6.** Paired contrasts for the fixed TCN/LSTM half-average.\n\n')
-        text+=table(['Reference','Mixture / reference MSE change (%)'],rows)
-        text+='\n\n'+('**표 7.** 과거 CES를 받는 GP 참조. 지연별로 동일한 적용 가능 행을 비교한다.\n\n' if ko else '**Table 7.** Past-CES GP references. Each delay uses its identical applicable rows.\n\n')
-        text+=table(['Delay (ms)','Rows','TCN RMSE (eV)','GP RMSE (eV)','TCN / GP MSE change (%)'],
-            [[d,str(v['rows']),f"{v['candidate_RMSE_eV']:.1f}",f"{v['reference_RMSE_eV']:.1f}",effect(v)] for d,v in gp.items()])
-        text+='\n\n'+('GP만 과거 보정 CES를 받는다. 전체 평가에서는 GP의 RMSE 점추정이 더 작다. 아래는 전체 순위의 근거와 구분한 결과 기반 선택 사례다.' if ko else 'Only GP receives past processed CES. Its pooled RMSE point estimates are smaller. The following outcome-selected illustrations describe individual traces, separately from the cohort-level ranking.')
-        for i,v in enumerate(r['selected_examples'],1):
-            folder=HERE.parents[1]/'data/current/figures/gp_reference';array=folder/v['array']
-            assert hashlib.sha256(array.read_bytes()).hexdigest()==v['array_sha256']
-            assert (folder/f'gp_case_{i}.pdf').is_file()
-            text+=f"\n\n![TCN and past-CES GP](../../data/current/figures/gp_reference/gp_case_{i}.pdf)\n\n"
-            if ko:
-                text+=f"**그림 {i+3}.** 방전 {v['shot']}의 전체 적격 추적. TCN은 현재 방전 CES를 받지 않는다. 과거 CES를 받는 {v['selected_delay_ms']} ms 지연 GP 대비 {v['paired_rows']}개 대응 행의 MSE 변화율은 {v['selected_MSE_change_percent']:+.2f}%다. 아래 패널은 후행 100 ms 제곱오차 차이다."
-            else:
-                text+=f"**Figure {i+3}.** Complete eligible trace for discharge {v['shot']}. TCN receives no current-shot CES. Its MSE change relative to the {v['selected_delay_ms']} ms delayed, past-CES GP is {v['selected_MSE_change_percent']:+.2f}% on {v['paired_rows']} paired rows. The lower panel shows the trailing 100 ms squared-error difference."
-        return text
+        rows=[[labels[key],effect(value)] for key,value in fusion.items()]
+        caption='**표 7.** 고정 TCN＋LSTM 평균의 대응 대조.' if ko else '**Table 7.** Paired contrasts for the fixed TCN/LSTM half-average.'
+        return caption+'\n\n'+table(['Reference','Mixture / reference MSE change (%)'],rows)
     conditional=[]
     for key in ('past_sensors','BES','ECEI'):
         rows=[]
@@ -135,11 +105,11 @@ def tokens(table):
     abstract=(f"Across {primary['rows']:,} later-cohort rows, the BES/ECEI TCN has RMSE {m['RMSE_eV']:.1f} eV "
         f"[{lo:.1f}, {hi:.1f}], compared with {bes['RMSE_eV']:.1f} eV for the BES-only TCN. "
         f"Adding sensor history within the matched TCN changes row-weighted MSE by {prose_effect(temporal)}. "
-        'Conditional removals and past-CES GP references distinguish usable sensor information from universal architecture or modality claims.')
+        'Paired information removals distinguish usable sensor information from universal architecture or modality claims.')
     abstract_ko=(f"후기 집합 {primary['rows']:,}행에서 BES/ECEI TCN의 RMSE는 {m['RMSE_eV']:.1f} eV "
         f"[{lo:.1f}, {hi:.1f}], BES-only TCN은 {bes['RMSE_eV']:.1f} eV다. "
         f"같은 TCN에 센서 이력을 추가한 행 가중 MSE 변화율은 {prose_effect(temporal)}다. "
-        '조건별 제거와 과거 CES GP 참조로 실제 활용되는 센서 정보와 구조·진단의 보편적 우열 주장을 구분한다.')
+        '대응 정보 제거 대조로 실제 활용되는 센서 정보와 구조·진단의 보편적 우열 주장을 구분한다.')
     names={'past_sensors_minus_BES':'History removal - BES removal',
         'past_sensors_minus_ECEI':'History removal - ECEI removal',
         'BES_minus_ECEI':'BES removal - ECEI removal'}
@@ -151,7 +121,8 @@ def tokens(table):
     return dict(REFERENCE_RESULTS=reference_block(False),REFERENCE_RESULTS_KO=reference_block(True),
         CONDITIONAL_RESULTS_TABLE=conditional,INTERPRETATION_RESULTS=interpretation,INTERPRETATION_RESULTS_KO=interpretation_ko,
         ABSTRACT_OUTCOME=abstract,ABSTRACT_OUTCOME_KO=abstract_ko,
-        COMPONENT_ORDER_TABLE=table(['Paired removal contrast','Penalty difference (percentage points)'],ordering))
+        COMPONENT_ORDER_TABLE=table(['Paired removal contrast','Penalty difference (percentage points)'],ordering),
+        FULL_ABLATION_TABLE=table(['Removed information','Removal MSE change (%)'],[[label,effect(c['cells']['all']['component_removal_penalties'][key])] for key,label in [('past_sensors','Past sensor samples'),('BES','BES'),('ECEI','ECEI')]]))
 
 
 if __name__=='__main__':

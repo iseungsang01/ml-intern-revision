@@ -13,9 +13,9 @@ def render(base,current=None):
         lo,hi=v['ci95']
         return '오차 감소 방향의 구간' if hi<0 else '오차 증가 방향의 구간' if lo>0 else '차이 불분명'
     names={'TCN':'BES/ECEI 이력 TCN','LSTM':'LSTM','Mixer':'Mixer','Snapshot':'순간값 MLP',
-        'TCN_BES':'BES-only TCN','TCN_ECEI':'ECEI-only TCN','fixed_TCN_Mixer':'고정 TCN＋Mixer','TRAIN_mean':'개발 평균 상수'}
+        'TCN_BES':'BES-only TCN','TCN_ECEI':'ECEI-only TCN','fixed_TCN_Mixer':'고정 TCN＋Mixer','TRAIN_mean':'Persistence'}
     lines=['# 주장별 근거와 현재 결과','',
-        '현재 방전 CES 초기값·후속값·온도 되먹임 없이 추정한다. 아래는 같은 후기 채점 행의 검증된 결과다. 과거 V1–V4와 섞지 않는다.','',
+        '현재 방전 CES 초기값·후속값·온도 되먹임 없이 추정한다. 아래는 같은 후기 채점 행의 검증된 결과다.','',
         f"평가: 유한 정제 F {base['rows']:,}행, {base['clusters']}개 운전 군집, 공통 {base['selection']['common_epoch']} epoch, 신경망 계열별 모든 지정 seed 평균.",'',
         '## 1. 절대 정확도: 무엇을 얼마나 추정하는가','',
         '| 모델 | RMSE eV [95% 군집 구간] | MAE eV | 편향 eV |','|---|---|---|---|']
@@ -48,7 +48,7 @@ def render(base,current=None):
         '- 제거 손실 차이도 같은 군집 재표집으로 직접 비교한다. 그 구간이 0을 포함하면 기여 순위를 확정하지 않는다.',
         '- 초기 경과 시간, 개발 자료로 정한 센서 변화량, 학습 센서 분포 안/밖, 후기 평가의 시간순 군집 구간을 따로 평가한다. 각 조건의 행·군집 수와 대응 변화량을 함께 보고한다.',
         '- 이 조건별 분석은 전체 B155 결과 확인 후 설계한 탐색 분석이다. 유리한 조건을 고르거나 새 모델·전환 규칙을 학습하지 않는다.',
-        '- [하위 실험 전체 표와 GP 사례](SUBEXPERIMENTS.md)에 조건별 제거 손실·고정 TCN＋LSTM 결합·과거 CES GP 참조를 함께 보고한다. NBI·Mirnov 추가 대조로 빔 상태와 자기 요동의 기여를 분리한다.','',
+        '- [하위 실험 상세 수치](SUBEXPERIMENTS.md)에 조건별 제거 손실과 고정 TCN＋LSTM 결합을 보고한다. NBI·Mirnov 추가 대조로 빔 상태와 자기 요동의 기여를 분리한다.','',
         '모든 구간은 고정 예측기와 관측 군집에 조건부다. 새로운 캠페인이나 사전에 고정한 다른 학습·입력 절차는 현재의 불분명하거나 불리한 결과를 바꿀 수 있다.','']
     return '\n'.join(lines)
 

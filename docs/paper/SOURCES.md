@@ -4,6 +4,7 @@
 
 | 확인할 내용 | 원천과 독립 감사 | 실행 코드·등록 |
 |---|---|---|
+| 최신 시간순 후속 근거 | [검증 집계와 원천 해시](evidence/extended_chronological.json) | [원고 수치 생성기](extended_results.py). NBI·Mirnov 대조, 온도 변화, 프레임별 오차 위험, 예측 구간 및 GPU 지연 |
 | 전체 프레임 Ti 오차·변화량·큰 오차 개선 | `PREREGISTRATION_B169_LOSS.md`, `b169_loss/run169.py` | 기존 TCN 구조의 학습 손실만 바꿔 같은 평가 행과 동일 학습 예산으로 비교 |
 | 추론 시점의 Ti 신뢰도 판별 | `PREREGISTRATION_B168_TRUST.md`, `b168_trust/read168.py` | 보정 방전으로 정한 신뢰도 기준을 같은 독립 평가 구간에 적용해 사용률·오차·큰 오차율을 평가 |
 | FAIR MAST Zarr 수치 검증 복구 | `PREREGISTRATION_B167_A1_READER.md`, `b167_mast/preflight167_a1.py` | 설치 실패 로그를 보존하고 공개 Zarr v3 수치 블록을 표준 Zstandard로 읽음 |
@@ -19,7 +20,7 @@
 | 예측 구간 폭·포함률 | `b161_intervals/run161.py`, `PREREGISTRATION_B161.md` | 평균 예측은 고정하고 센서/Mirnov 잔차 분산·앙상블·고정 구간 비교. 보정·채점 방전 분리, OOD 후보별 포함률·폭. 기존 RMSE 신뢰구간과 별개 |
 | B159 로컬 분담 | 최종 NBI 세 입력의 지정 seed, 장치·전송 영수증은 ignored 실행 폴더 | `PREREGISTRATION_B159_A1_LOCAL.md`, `b159_dispatch/worker159.py`. 같은 학습 규칙·원천·TRAIN 상수를 유지하고 2시간 내 완료·부분 체크포인트를 비덮어쓰기 방식으로 Elice에 반환 |
 | TCN 하위 실험 통합 | `docs/paper/SUBEXPERIMENTS.md`, `evidence/b156_current_tcn.json`, `b156_checks.json`, `b157_claims.json`, `b157_checks.json`, `b158_reference.json`, `b158_checks.json` | `docs/paper/subexperiment_results.py`: 검증 JSON에서 표·문장·그림 캡션 생성. 실제 그림·추적 배열은 ignored `data/current/figures/gp_reference/`에 보관하며 보고 해시와 대조 |
-| 빔·Mirnov 정보의 동일 TCN 대조 | 향후 `evidence/b159_information.json`·`b159_checks.json`. 동일한 7개 입력 조합과 3개 seed | [B159 등록](../../ces_prediction/experiments/PREREGISTRATION_B159.md), `b159_information/{data159,models159,run159,verify159}.py`, `tests/test_b159_design.py`. 원본 NBI·MC의 행/시각 검증, TRAIN 통계, 공통 가용성 메타데이터. 현재 주 성적표와 동일 모델로 섞지 않음 |
+| 빔·Mirnov 정보의 동일 TCN 대조 | 완료·검증된 [후속 집계](evidence/extended_chronological.json). 동일한 7개 입력 조합과 3개 seed | [B159 등록](../../ces_prediction/experiments/PREREGISTRATION_B159.md), `b159_information/{data159,models159,run159,verify159}.py`, `tests/test_b159_design.py`. 원본 NBI·MC의 행/시각 검증, TRAIN 통계, 공통 가용성 메타데이터 |
 | TCN＋LSTM 고정 평균·GP 예시 | 검증 완료 `evidence/b158_reference.json`·`b158_checks.json`. 원시 추적 그림은 ignored 로컬 자료 | [B158 등록](../../ces_prediction/experiments/PREREGISTRATION_B158.md), `b158_reference/{run158,plot158}.py`, `tests/test_b158_reference.py`. GP는 명시한 지연의 과거 CES를 받는 다른 입력 조건. 전체 비교와 결과 기반 예시 선택을 구분 |
 | 주장별 서술과 현재 성적표 | [CLAIMS.md](CLAIMS.md), [RESULTS.md](RESULTS.md) | [claim_report.py](claim_report.py)·`build_results.py`가 검증 JSON에서 생성. 과거 결과는 [생성된 개발 보관본](../../archive/legacy_docs/paper/development_results_generated.md)에 네 설계를 함께 보존 |
 | 주장별 정보 가치·조건별 작동 범위 | 검증 완료 `evidence/b157_claims.json`·`b157_checks.json`. 전체 TCN 기준의 제거 손실·대응 순위·고정 조건별 변화 | [B157 등록](../../ces_prediction/experiments/PREREGISTRATION_B157.md), `b157_claims/readout157.py`. B155 전체 결과 확인 후 설계한 탐색 분석. 새 학습·모델 선택 없음 |

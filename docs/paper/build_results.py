@@ -164,7 +164,7 @@ def main():
         from subexperiment_results import render as render_subexperiments
         (HERE/'SUBEXPERIMENTS.md').write_text(render_subexperiments(),encoding='utf8')
         labels={'TCN':'BES/ECEI 이력 TCN','LSTM':'LSTM','Mixer':'Mixer','Snapshot':'순간값 MLP',
-                'TCN_BES':'BES-only TCN','TCN_ECEI':'ECEI-only TCN','fixed_TCN_Mixer':'고정 TCN＋Mixer','TRAIN_mean':'개발 평균 상수'}
+                'TCN_BES':'BES-only TCN','TCN_ECEI':'ECEI-only TCN','fixed_TCN_Mixer':'고정 TCN＋Mixer','TRAIN_mean':'Persistence'}
         lines=['# Ti 무CES 추정: 공통 시간순 결과','',
             '현재 방전 CES 초기값·후속 측정·온도 되먹임 없이 같은 후기 방전에서 비교했다. 검증된 새 결과만 아래에 제시한다.','',
             f"평가 {primary['rows']:,}행·{primary['clusters']}개 운전 군집. 공통 학습 길이 {primary['selection']['common_epoch']} epoch. 신경망은 지정한 모든 seed의 eV 평균.",'',
@@ -192,16 +192,10 @@ def main():
             lines.append('| BES/ECEI 이력 TCN / 현재 센서 TCN | '+show(current['contrasts']['TCN_vs_TCN_current'])+' |')
         for key,value in fusion['fusion_TCN_LSTM'].items():
             lines.append('| 고정 TCN＋LSTM / '+labels.get(key,key)+' | '+show(value)+' |')
-        lines+=['','## 과거 CES를 받는 GP 참조','',
-            'GP만 명시한 지연 이전의 과거 CES를 받는다. 무CES 신경망과 입력 조건이 다르며, 각 지연의 적용 가능 행에서 대응 비교한다.','',
-            '| GP 지연 ms | 대응 행 | TCN RMSE eV | GP RMSE eV | TCN / GP MSE 변화율 [95% 구간], 0 배제 |','|---|---|---|---|---|']
-        for delay,value in fusion['causal_GP_references'].items():
-            lines.append(f"| {delay} | {value['rows']:,} | {value['candidate_RMSE_eV']:.1f} | {value['reference_RMSE_eV']:.1f} | {show(value)} |")
         lines+=['','## 주장별 해석과 남은 작업','',
             '- [주장별 근거](CLAIMS.md): 절대 정확도·과거 센서·진단별 정보·시간 표현·고정 결합을 나누어 해석한다.',
             '- 동일 구조 현재 센서 TCN 대조는 '+('검증 완료.' if current is not None else '추가 학습·검증 중이다.'),
             '- 정보 제거 손실을 같은 완성형 TCN 기준으로 비교하고, 초기 구간·센서 변화·입력 분포·평가 시간대별 작동 범위를 탐색 분석한다.',
-            '- [과거 V1–V4 개발 결과](../../archive/legacy_docs/paper/development_results_generated.md)는 별도로 보관한다. 새 공통 평가와 합치거나 반복 검증으로 세지 않는다.',
             '- 새 평가도 이전에 연구한 캠페인의 일부다. 독립 캠페인 또는 실제 PCS 운용 검증으로 부르지 않는다.','']
     (HERE/'RESULTS.md').write_text('\n'.join(lines),encoding='utf8')
     (HERE/'summary.json').write_text(json.dumps(summary,indent=2,ensure_ascii=False)+'\n',encoding='utf8')

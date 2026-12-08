@@ -21,7 +21,7 @@
 \newcommand{\papertitle}[1]{{\LARGE\bfseries\color{sectionblue}#1\par}\vspace{8pt}}
 \begin{document}
 
-\papertitle{KSTAR의 CES 없는 이온 온도 가상 진단을 위한 시간·다중 진단 정보}
+\papertitle{고속 진단 이력을 이용한 KSTAR 페데스탈 상단의 CES 없는 이온 온도 추정}
 {\small PPCF용 영문 원고의 한국어 열람본. 결과·평가 범위는 영문판과 동일함.}\par
 
 \section*{초록}
@@ -29,7 +29,10 @@
 현재 방전의 CES 초기값·후속 측정 없이 BES/ECEI로 KSTAR 페데스탈 상단 측정선의 CES 보고 이온 온도를 인과적으로 추정한다. 공통 시간순 평가에서 인접 방전 군집을 보존하고 이전 개발 방전과 후기 평가 방전을 분리한다. 개발 집합 내부 군집 교차검증으로 공통 학습 종료점을 정한 뒤 모든 신경망을 개발 전체에서 다시 학습한다. TCN, 단일층 LSTM, 시간·특징 Mixer와 순간값 MLP는 무작위 초기화하며 매개변수 규모·학습 질의·업데이트 예산을 맞춘다. 같은 TCN의 센서 제거로 BES/ECEI 상보성을, 고정 TCN--Mixer 평균으로 모델 결합을 시험한다. 모든 최종 추정기는 같은 후기 방전의 같은 행에서 비교한다. 이 절차로 시간 정보·진단별 기여·학습 경로의 효과를 구분한다.
 
 
-후기 집합 47,817행에서 BES/ECEI TCN의 RMSE는 429.3 eV [376.3, 464.2], BES-only TCN은 396.0 eV다. 같은 TCN에 센서 이력을 추가한 행 가중 MSE 변화율은 -8.93\% [-17.44, +0.37]다. 조건별 제거와 과거 CES GP 참조로 실제 활용되는 센서 정보와 구조·진단의 보편적 우열 주장을 구분한다.
+후기 집합 47,817행에서 BES/ECEI TCN의 RMSE는 429.3 eV [376.3, 464.2], BES-only TCN은 396.0 eV다. 같은 TCN에 센서 이력을 추가한 행 가중 MSE 변화율은 -8.93\% [-17.44, +0.37]다. 대응 정보 제거 대조로 실제 활용되는 센서 정보와 구조·진단의 보편적 우열 주장을 구분한다.
+
+
+같은 TCN에서 광학 센서 이력이 현재값만 쓸 때보다 방전 내 변화 방향과 크기 추적을 개선했다. 빔 입력을 제공한 조건에서도 BES를 추가하면 전체 오차가 줄었다. 보정 방전에서 정한 입력 거리 기준은 큰 오차가 적은 부분집합을 식별했다.
 
 
 \textbf{주요어:} KSTAR; 이온 온도; 가상 진단; 인과 추정; 시간순 일반화.
@@ -37,19 +40,19 @@
 
 \section{서론}
 
-이온 온도 변화는 초전도 토카막 KSTAR의 가장자리 플라즈마를 이해하는 데 필요하다[7,8]. 전하 교환 분광(CES)은 충분한 광량과 기기 보정을 거친 분광 분석으로 온도·회전을 얻는다[5,9]. 검출기 신호가 취득되는 것과 처리된 온도가 추정기에 제공되는 것은 다르다. 빔 중단과 피팅 실패는 처리 기록에도 결측을 남긴다.
+이온 온도 변화는 초전도 토카막 KSTAR의 가장자리 플라즈마를 이해하는 데 필요하다[6,7]. 전하 교환 분광(CES)은 충분한 광량과 기기 보정을 거친 분광 분석으로 온도·회전을 얻는다[4,8]. 검출기 신호가 취득되는 것과 처리된 온도가 추정기에 제공되는 것은 다르다. 빔 중단과 피팅 실패는 처리 기록에도 결측을 남긴다.
 
 
 현재 방전의 CES 온도가 전혀 입력되지 않는 가상 진단을 다룬다. 이전 방전의 CES로 지도 학습하고 현재·과거 BES/ECEI로 절대 온도 수준과 변화를 추정한다. 실측 온도 기준점과 예측 온도 되먹임을 사용하지 않는다.
 
 
-BES는 밀도·밀도 요동과 관련된 빔 방출에 반응하며[10], ECEI는 전자 온도와 관련된 방출의 공간·시간 변화를 관측한다[11]. 이들은 공유 플라즈마 변화 정보를 담을 수 있지만 이온 온도를 직접 보정 측정하는 신호는 아니다. 시간 이력과 두 진단의 결합이 방전 및 캠페인 시간에 걸쳐 유용한 표적 정보를 주는지가 연구 질문이다.
+BES는 밀도·밀도 요동과 관련된 빔 방출에 반응하며[9], ECEI는 전자 온도와 관련된 방출의 공간·시간 변화를 관측한다[10]. 이들은 공유 플라즈마 변화 정보를 담을 수 있지만 이온 온도를 직접 보정 측정하는 신호는 아니다. 시간 이력과 두 진단의 결합이 방전 및 캠페인 시간에 걸쳐 유용한 표적 정보를 주는지가 연구 질문이다.
 
 
-RTCAKENN은 진단 결측에 대응하는 운동학 프로파일 복원을[1], NN-CES는 측정 스펙트럼에서의 매개변수 추론을 다룬다[5]. 여기서는 다른 국소 진단을 입력하여 CES 한 채널을 추정한다. TCN[2], 순환 처리[3], 시간·특징 MLP[6]를 현재 센서 전용 신경망 대조와 함께 비교한다.
+RTCAKENN은 진단 결측에 대응하는 운동학 프로파일 복원을[1], NN-CES는 측정 스펙트럼에서의 매개변수 추론을 다룬다[4]. 여기서는 다른 국소 진단을 입력하여 CES 한 채널을 추정한다. TCN[2], 순환 처리[3], 시간·특징 MLP[5]를 현재 센서 전용 신경망 대조와 함께 비교한다.
 
 
-평가는 하나의 공통 시간순 집합을 중심으로 구성한다. 같은 자료 경계, 새로운 초기화와 일치시킨 신경망 예산으로 모델·입력 비교를 해석한다. 이 절차의 동기가 된 과거 탐색 비교의 핵심 결과는 본문에서 해석하고 세부 통제는 부록에 보존한다.
+평가는 하나의 공통 시간순 집합에서 수행한다. 같은 자료 경계·무작위 초기화·학습 예산으로 모델과 입력 정보의 효과를 비교한다.
 
 
 \subsection{연구 범위와 대조 질문}
@@ -73,7 +76,7 @@ RTCAKENN은 진단 결측에 대응하는 운동학 프로파일 복원을[1], N
 원본 641개 방전 파일·247,207개 행에서 지정된 양 끝 관리용 행을 제거하면 245,925개 센서 격자 행이다. 센서는 명목 10 ms 격자의 단일 스냅샷이며 노출 창 평균이나 원래 대역폭의 파형이 아니다. 계측기 유지값과 3000 eV 초과 보고값은 지도 학습·채점에서 제외한다. 표적 결측은 그대로 유지한다. 새 주 평가 자료에는 선행 CES 이력이 필요 없는 초기 보고값까지 포함한 유한 정제 F 225,793개가 있다.
 
 
-CES는 기기 폭과 배경을 처리한 선형상에서 선폭을 추정한다[5,9]. 단순화한 열적 도플러 해석에서는 온도 성분이 상대 선폭의 제곱에 비례한다. 본 연구는 이 보정·피팅을 거쳐 저장된 CES 온도 보고값을 표적으로 사용한다.
+CES는 기기 폭과 배경을 처리한 선형상에서 선폭을 추정한다[4,8]. 단순화한 열적 도플러 해석에서는 온도 성분이 상대 선폭의 제곱에 비례한다. 본 연구는 이 보정·피팅을 거쳐 저장된 CES 온도 보고값을 표적으로 사용한다.
 
 
 \subsection{온도 되먹임 없는 인과 윈도}
@@ -128,7 +131,7 @@ TRAIN 전체 정규화는 개발 분포에 비해 개별 방전의 검출기 수
 
 \subsection{시간순 평가와 개발 내부 선택}
 
-전달 shot 번호를 정렬하고 연속 차이가 3 이하인 방전을 같은 군집으로 연결한다. 모든 학습·평가 경계에서 군집 전체를 유지한다. 마지막 30\%의 시간순 군집이 하나의 외부 평가 집합이며 모든 개발 방전은 평가 방전보다 앞선다. 이런 구조적 분할은 무작위 행 분할과 다른 일반화 질문이다[12].
+전달 shot 번호를 정렬하고 연속 차이가 3 이하인 방전을 같은 군집으로 연결한다. 모든 학습·평가 경계에서 군집 전체를 유지한다. 마지막 30\%의 시간순 군집이 하나의 외부 평가 집합이며 모든 개발 방전은 평가 방전보다 앞선다. 이런 구조적 분할은 무작위 행 분할과 다른 일반화 질문이다[11].
 
 
 개발 집합은 방전 30801--32076, 60개 군집·유한 F를 제공하는 443개 방전·지도 행 177,976개다. 공통 후기 집합은 32080--32751, 27개 군집·194개 방전·채점 행 47,817개다. 센서 통계에는 배정 TRAIN 군집의 라벨 없는 보존 행도 포함한다.
@@ -191,7 +194,7 @@ h_{\ell,k}&=h_{\ell-1,k}+\operatorname{Dropout}\!\left[\operatorname{GELU}\!\lef
 
 \subsection{다른 시간 표현과 순간값 대조}
 
-단일층 LSTM은 같은 센서 윈도를 순차적으로 읽어 은닉 상태에 압축한다[3]. Mixer는 같은 윈도 안에서 시간축·특징축 MLP를 번갈아 적용한다[6]. 두 모델 모두 현재 시점까지 이용 가능한 입력만 받는다. 순간값 MLP는 현재 센서값만 받아 이력 모델과 비교한다. 순환·혼합 연산의 수식은 부록 S1에 제시한다.
+단일층 LSTM은 같은 센서 윈도를 순차적으로 읽어 은닉 상태에 압축한다[3]. Mixer는 같은 윈도 안에서 시간축·특징축 MLP를 번갈아 적용한다[5]. 두 모델 모두 현재 시점까지 이용 가능한 입력만 받는다. 순간값 MLP는 현재 센서값만 받아 이력 모델과 비교한다. 순환·혼합 연산의 수식은 부록 S1에 제시한다.
 
 
 \subsection{공통 최적화와 전체 개발 재학습}
@@ -231,7 +234,7 @@ h_{\ell,k}&=h_{\ell-1,k}+\operatorname{Dropout}\!\left[\operatorname{GELU}\!\lef
 \widehat T^{\mathrm{mix}}_{i,k}=\tfrac12\widehat T^{\mathrm{TCN}}_{i,k}+\tfrac12\widehat T^{\mathrm{Mixer}}_{i,k}.
 \]
 
-이는 같은 개발 집합의 seed 앙상블이며 이전 V1--V4 모델들은 구성원이 아니다. 고정 결합은 해당 구성 전문가와 동일 행에서 직접 비교한다. 부록 S1에 최적화·전체 결합도를 제시한다.
+같은 개발 집합에서 학습한 seed들의 출력을 평균한다. 고정 결합은 해당 구성 전문가와 동일 행에서 직접 비교한다. 부록 S1에 최적화·전체 결합도를 제시한다.
 
 
 Seed 평균은 같은 자료·설정의 초기화 변동을 줄이는 결합이고, 계열 간 평균은 서로 다른 표현의 잔차를 결합한다. 둘을 구분해야 평균의 효과를 구조적 효과로 잘못 해석하지 않는다. 실제 운용 비용도 최종 결합 전체의 평가 횟수로 계산해야 하며 단일 모델의 연산 시간과 바꾸어 쓸 수 없다.
@@ -276,7 +279,7 @@ Snapshot MLP & 433.1 [379.3, 468.5] & 303.5 & -13.3 \\
 TCN, BES only & 396.0 [358.8, 426.9] & 259.9 & +12.4 \\
 TCN, ECEI only & 469.7 [403.4, 544.2] & 346.0 & +21.9 \\
 TCN + Mixer & 419.7 [371.8, 451.0] & 292.5 & -20.9 \\
-개발 전체 mean & 447.5 [401.1, 498.8] & 374.2 & +110.8 \\
+Persistence & 447.5 [401.1, 498.8] & 374.2 & +110.8 \\
 \bottomrule\end{tabular}}\end{minipage}\par
 
 
@@ -298,13 +301,29 @@ TCN + Mixer / Mixer & \textcolor{effectzero}{-2.26\% [-6.15, +0.69]} \\
 \bottomrule\end{tabular}}\end{minipage}\par
 
 
-모든 동시 비교 모델은 평가 지지집합과 학습 규칙을 공유한다. 이전 V1--V4 비교는 부록 S8에 네 설계를 함께 보존한 개발 근거다.
+\par\medskip\noindent\begin{minipage}{\linewidth}
+\textbf{표 4.} 공통 집합의 persistence 대비 대응 대조.
+
+
+{\small\setlength{\tabcolsep}{2pt}\begin{tabular}{@{}>{\raggedright\arraybackslash}p{83.50mm}>{\raggedright\arraybackslash}p{77.08mm}@{}}
+\toprule
+\textbf{추정기 / persistence} & \textbf{MSE change (\%)} \\
+\midrule
+현재 센서 MLP & \textcolor{effectzero}{-6.30\% [-25.60, +14.62]} \\
+BES/ECEI TCN & \textcolor{effectzero}{-7.95\% [-26.78, +14.64]} \\
+BES-only TCN & \textcolor{effectneg}{-21.68\% [-32.68, -10.35]} \\
+LSTM & \textcolor{effectzero}{-11.40\% [-34.62, +15.51]} \\
+Mixer & \textcolor{effectzero}{-10.00\% [-27.24, +9.12]} \\
+\bottomrule\end{tabular}}\end{minipage}\par
+
+
+모든 비교 모델은 같은 평가 지지집합과 학습 규칙을 공유한다.
 
 
 \subsection{동일 구조 시간 정보 대조}
 
 \par\medskip\noindent\begin{minipage}{\linewidth}
-\textbf{표 4.} 같은 시간순 채점 행의 동일 구조 TCN 정확도.
+\textbf{표 5.} 같은 시간순 채점 행의 동일 구조 TCN 정확도.
 
 
 {\small\setlength{\tabcolsep}{2pt}\begin{tabular}{@{}>{\raggedright\arraybackslash}p{50.00mm}>{\raggedright\arraybackslash}p{48.00mm}>{\raggedright\arraybackslash}p{29.87mm}>{\raggedright\arraybackslash}p{29.87mm}@{}}
@@ -317,7 +336,7 @@ TCN + Mixer / Mixer & \textcolor{effectzero}{-2.26\% [-6.15, +0.69]} \\
 
 
 \par\medskip\noindent\begin{minipage}{\linewidth}
-\textbf{표 5.} 대응 센서 이력·신경망 대조.
+\textbf{표 6.} 대응 센서 이력·신경망 대조.
 
 
 {\small\setlength{\tabcolsep}{2pt}\begin{tabular}{@{}>{\raggedright\arraybackslash}p{83.50mm}>{\raggedright\arraybackslash}p{77.08mm}@{}}
@@ -329,18 +348,24 @@ TCN + Mixer / Mixer & \textcolor{effectzero}{-2.26\% [-6.15, +0.69]} \\
 \bottomrule\end{tabular}}\end{minipage}\par
 
 
-\subsection{고정 결합과 과거 CES GP 참조}
+방전 내 변화 추적을 평가하기 위해 같은 방전의 CES 측정을 20, 100, 300 ms 간격으로 짝지었다. 시간 허용 범위는 ±5 ms다. 전체 쌍에서 변화량 절대오차를, 실측이 100 eV 이상 상승하거나 하락한 쌍에서 방향 적중률을 각각 계산했다.
 
-고정 TCN＋LSTM 평균은 이미 적합한 계열 평균을 절반씩 더하며 새 결합 가중치를 학습하지 않는다. 이 추가 결합과 GP 참조 분석은 주 평가 전체 결과를 확인한 뒤 정한 탐색 분석이다. GP 참조는 허용된 과거 CES 최대 16점에 국소 Matérn 커널을 적용하고 고정한 길이·잡음 격자에서 우도로 선택한다. 명시한 지연의 과거 보정 CES를 GP만 받는다. 신경망은 현재 방전 CES를 전혀 받지 않는다. 이 비교는 직접 온도 입력 없이 유지되는 정확도를 묻고, 입력을 맞춘 신경망 정보 대조와 분리한다.
+
+100 ms 간격에서 이력 TCN의 상승 적중률은 65.3\% 대 58.6\%, 하락 적중률은 60.3\% 대 54.6\%, 변화량 MAE는 184 대 214 eV였다. 세 대응 차이의 95\% 구간은 모두 0을 배제했다. 부록 S4는 세 시간 간격과 persistence 대조를 제시한다.
+
+
+\subsection{고정 모델 결합}
+
+고정 TCN＋LSTM 평균은 각 계열의 평균을 절반씩 더한다. 결합 가중치는 적합하지 않는다. 이 추가 결합은 전체 모델 결과를 확인한 뒤 정한 탐색 분석이다.
 
 
 \par\medskip\noindent\begin{minipage}{\linewidth}
-\textbf{표 6.} 고정 TCN＋LSTM 평균의 대응 대조.
+\textbf{표 7.} 고정 TCN＋LSTM 평균의 대응 대조.
 
 
 {\small\setlength{\tabcolsep}{2pt}\begin{tabular}{@{}>{\raggedright\arraybackslash}p{83.50mm}>{\raggedright\arraybackslash}p{77.08mm}@{}}
 \toprule
-\textbf{Reference} & \textbf{Mixture / reference MSE change (\%)} \\
+\textbf{기준 모델} & \textbf{결합 / 기준 MSE 변화율 (\%)} \\
 \midrule
 TCN & \textcolor{effectneg}{-5.79\% [-10.29, -2.06]} \\
 LSTM & \textcolor{effectzero}{-2.12\% [-6.59, +2.68]} \\
@@ -349,66 +374,103 @@ BES-only TCN & \textcolor{effectzero}{+10.72\% [-9.00, +38.53]} \\
 \bottomrule\end{tabular}}\end{minipage}\par
 
 
-\par\medskip\noindent\begin{minipage}{\linewidth}
-\textbf{표 7.} 과거 CES를 받는 GP 참조. 지연별로 동일한 적용 가능 행을 비교한다.
-
-
-{\small\setlength{\tabcolsep}{2pt}\begin{tabular}{@{}>{\raggedright\arraybackslash}p{12.00mm}>{\raggedright\arraybackslash}p{36.08mm}>{\raggedright\arraybackslash}p{36.08mm}>{\raggedright\arraybackslash}p{36.08mm}>{\raggedright\arraybackslash}p{36.08mm}@{}}
-\toprule
-\textbf{Delay (ms)} & \textbf{Rows} & \textbf{TCN RMSE (eV)} & \textbf{GP RMSE (eV)} & \textbf{TCN / GP MSE change (\%)} \\
-\midrule
-10 & 47623 & 429.2 & 282.1 & \textcolor{effectpos}{+131.48\% [+64.14, +208.88]} \\
-650 & 38024 & 448.2 & 391.6 & \textcolor{effectzero}{+31.01\% [-1.88, +96.35]} \\
-\bottomrule\end{tabular}}\end{minipage}\par
-
-
-GP만 과거 보정 CES를 받는다. 전체 평가에서는 GP의 RMSE 점추정이 더 작다. 아래는 전체 순위의 근거와 구분한 결과 기반 선택 사례다.
-
-
-\par\medskip\noindent\begin{minipage}{\linewidth}
-\begin{center}\includegraphics[width=\linewidth,height=.72\textheight,keepaspectratio]{data/current/figures/gp_reference/gp_case_1.pdf}\end{center}
-{\small \textbf{그림 4.} 방전 32748의 전체 적격 추적. TCN은 현재 방전 CES를 받지 않는다. 과거 CES를 받는 10 ms 지연 GP 대비 244개 대응 행의 MSE 변화율은 -14.78\%다. 아래 패널은 후행 100 ms 제곱오차 차이다.}\end{minipage}\par
-
-\par\medskip\noindent\begin{minipage}{\linewidth}
-\begin{center}\includegraphics[width=\linewidth,height=.72\textheight,keepaspectratio]{data/current/figures/gp_reference/gp_case_2.pdf}\end{center}
-{\small \textbf{그림 5.} 방전 32378의 전체 적격 추적. TCN은 현재 방전 CES를 받지 않는다. 과거 CES를 받는 10 ms 지연 GP 대비 221개 대응 행의 MSE 변화율은 -12.48\%다. 아래 패널은 후행 100 ms 제곱오차 차이다.}\end{minipage}\par
-
 \subsection{차이의 원인을 설명하는 근거}
 
-같은 TCN의 이력/현재 센서 대조는 시간 가용성과 구조 차이를 분리한다. 행 가중 MSE 변화율은 -8.93\% [-17.44, +0.37], 군집 균등 변화율은 -7.70\% [-14.12, -0.74]다. 구간 판정의 차이는 군집별 라벨 행 수가 해석에 영향을 준다는 뜻이다. 모든 운전 조건에 같은 시간 이득을 부여하기보다 작동 조건을 나누어 확인할 근거가 된다.
-
-
-탐색 분석에서 시작 후 0--0.1 s 구간의 BES 제거 MSE 변화율은 +40.30\% [+11.62, +77.24]다. 시간순 마지막 3분의 1에서 과거 센서를 제거한 변화율은 +17.68\% [+2.99, +38.45]다. 불리한 셀과 빈 셀을 포함한 모든 조건은 부록 S7에 보고한다. 전체 결과 이후의 조건 분석은 의존 조건을 찾는 근거이며 플라즈마 메커니즘을 확정하지 않는다.
-
-
-GP 사례는 별도의 추정기 차이를 보여준다. GP는 과거 CES 보고값에 직접 조건화하므로 단독으로 튄 보고값이 이후 국소 평균·외삽에 영향을 줄 수 있다. 센서 전용 TCN에는 그 온도 입력 경로가 없다. 매끄러운 추적은 단독 보고값 이후의 지연 반응을 줄일 수 있지만 실제 급변도 놓칠 수 있다. 그림만으로 어떤 튐이 물리적인지 구분하지 않는다. 따라서 전체 GP 비교와 동일 구조 센서 대조를 함께 제시한다. NBI 단독/NBI＋BES 및 Mirnov 추가 대조로 빔 상태와 연관된 정보 이후에도 남는 센서 정보를 확인한다.
+같은 TCN의 이력/현재 센서 대조는 시간 가용성과 구조 차이를 분리한다. 행 가중 MSE 변화율은 -8.93\% [-17.44, +0.37], 군집 균등 변화율은 -7.70\% [-14.12, -0.74]다. 구간 판정의 차이는 군집별 라벨 행 수가 해석에 영향을 준다는 뜻이다. 아래 전체 집합 대조는 같은 학습 절차에서 각 정보를 제거했을 때의 오차 변화를 보여준다.
 
 
 \par\medskip\noindent\begin{minipage}{\linewidth}
-\textbf{표 8.} 완성형 BES/ECEI TCN을 같은 분모로 사용한 정보 제거 손실의 대응 차이. 양수는 왼쪽 제거의 비용이 더 크다는 뜻이다. 고정 모델의 대조이며 더해서 해석할 수 있는 물리 기여량은 아니다.
+\textbf{표 8.} 센서 정보를 제거하고 학습했을 때의 전체 평가 MSE 변화율. 기준은 완성형 BES/ECEI TCN이다. 양수는 해당 정보 제거 후 오차 증가를 뜻한다.
 
 
 {\small\setlength{\tabcolsep}{2pt}\begin{tabular}{@{}>{\raggedright\arraybackslash}p{83.50mm}>{\raggedright\arraybackslash}p{77.08mm}@{}}
 \toprule
-\textbf{대응 제거 대조} & \textbf{제거 손실 차이 (\%p)} \\
+\textbf{제거한 정보} & \textbf{제거 후 MSE 변화율 (\%)} \\
 \midrule
-과거 센서 제거 - BES 제거 & \textcolor{effectzero}{-9.88 [-43.32, +12.30]} \\
-과거 센서 제거 - ECEI 제거 & \textcolor{effectpos}{+24.72 [+9.65, +36.71]} \\
-BES 제거 - ECEI 제거 & \textcolor{effectpos}{+34.60 [+10.00, +64.59]} \\
+과거 센서 값 & \textcolor{effectzero}{+9.81\% [-0.44, +21.14]} \\
+BES & \textcolor{effectzero}{+19.69\% [-8.63, +58.58]} \\
+ECEI & \textcolor{effectzero}{-14.91\% [-31.24, +2.21]} \\
 \bottomrule\end{tabular}}\end{minipage}\par
 
 
-이 학습 절차에서는 BES 제거 손실이 ECEI 제거 손실보다 크지만, 과거 센서 제거와 BES 제거 사이의 순서는 불분명하다. 대응 차이는 두 제거 구간을 독립으로 취급하지 않고 순위 질문을 직접 검정한다. 측정한 빔 상태 이후에도 BES 연관성이 얼마나 남는지는 NBI 조건부 대조로 확인해야 한다.
+같은 분모에서 제거 손실의 차이를 직접 비교한 결과는 부록 S2에 제시한다.
+
+
+\subsection{TRAIN 입력 지지집합과 큰 오차}
+
+현재값·과거 평균·표준편차·변화량·결측 지표와 문맥 길이로 BES 이력을 요약한다. TRAIN 통계로 표준화한 이 공간에서 다른 TRAIN 방전의 최근접 이웃 거리를 구한다. TRAIN에서 한 방전 전체를 제외하며 계산한 거리 분포의 상위 구간을 먼 입력으로 분류한다. 이 분류는 특정 요약 특징에 대한 지지집합 진단이다.
+
+
+\par\medskip\noindent\begin{minipage}{\linewidth}
+\textbf{표 9.} TRAIN 지지집합 안팎의 큰 예측 오차. 큰 오차 기준은 TRAIN 표적 표준편차(366.6 eV) 초과다. 비유효 측정 기록 수가 아닌 기술적 예측 오차 집계다.
+
+
+{\small\setlength{\tabcolsep}{2pt}\begin{tabular}{@{}>{\raggedright\arraybackslash}p{47.75mm}>{\raggedright\arraybackslash}p{60.48mm}>{\raggedright\arraybackslash}p{50.93mm}@{}}
+\toprule
+\textbf{입력 지지집합} & \textbf{큰 오차 / 채점 행} & \textbf{큰 오차 비율} \\
+\midrule
+TRAIN에 가까운 입력 & 9,369 / 41,376 & 22.6\% \\
+TRAIN에서 먼 입력 & 1,699 / 6,441 & 26.4\% \\
+\bottomrule\end{tabular}}\end{minipage}\par
+
+
+TRAIN과 가까운 요약 특징에서도 큰 오차가 나타난다. 따라서 큰 잔차를 모두 OOD로 볼 수 없다. 이웃 TRAIN의 온도 산포와 학습 예측 오차를 함께 확인해, 입력이 비슷해도 표적이 다른 경우와 모델 잔차를 구분한다.
+
+
+\subsection{측정한 빔 입력에 더해지는 정보}
+
+추가 센서 대조는 모든 TCN에 공통 가용성·시간 정보를 주고 측정 신호값의 조합을 바꿨다. 이 비교의 모든 대조는 같은 후기 방전 행에서 채점했다.
+
+
+\par\medskip\noindent\begin{minipage}{\linewidth}
+\textbf{표 10.} 공통 가용성 정보 아래의 대응 신호 대조. NBI는 중성입자 빔 주입 입력을 뜻한다.
+
+
+{\small\setlength{\tabcolsep}{2pt}\begin{tabular}{@{}>{\raggedright\arraybackslash}p{83.50mm}>{\raggedright\arraybackslash}p{77.08mm}@{}}
+\toprule
+\textbf{후보 / 기준} & \textbf{MSE 변화율 [95\% 구간]} \\
+\midrule
+NBI+BES / NBI & \textcolor{effectneg}{-39.25\% [-48.56, -17.39]} \\
+NBI+BES+ECEI / NBI+BES & \textcolor{effectzero}{+19.00\% [-2.27, +42.42]} \\
+BES+ECEI / BES & \textcolor{effectzero}{+13.81\% [-5.67, +43.88]} \\
+BES+Mirnov / BES & \textcolor{effectneg}{-11.05\% [-24.64, -0.94]} \\
+BES+ECEI+Mirnov / BES+ECEI & \textcolor{effectzero}{-0.41\% [-6.27, +5.99]} \\
+NBI / BES & \textcolor{effectzero}{+37.08\% [-4.39, +80.97]} \\
+\bottomrule\end{tabular}}\end{minipage}\par
+
+
+NBI에 BES를 추가하면 전체 오차가 줄었다. 관측한 빔 상태 변화 직후 100 ms에서는 이 대조의 구간이 0을 포함했다. Mirnov를 BES 단독 입력에 더하면 전체 오차가 줄었으나 군집 균등 감소율의 점추정은 더 작았다. 두 광학 입력을 모두 쓴 조건에서는 Mirnov 추가 효과가 불분명했다.
+
+
+\subsection{큰 오차가 날 수 있는 프레임 판별}
+
+시간순으로 앞선 보정 방전의 TRAIN 거리 중앙값에서 기준을 정하고, 이후 평가 방전에 적용했다. 추론 시 이 기준에는 센서 요약과 TRAIN 참조 정보가 들어간다.
+
+
+보정 방전에서 정한 TRAIN 거리 기준으로 후기 평가 행의 45.8\%를 선택했다. 전체와 선택 행의 MAE는 각각 209 및 167 eV였고, 400 eV 초과 오차율은 12.0\% 및 7.2\%였다. 두 차이의 95\% 대응 군집 구간은 0을 배제했다. 선택 행 오차가 작아도 전체 프레임 예측은 그대로다.
+
+
+\par\medskip\noindent\begin{minipage}{\linewidth}
+\textbf{표 11.} TRAIN 거리 기준이 고른 행과 전체 행의 대응 오차 차이.
+
+
+{\small\setlength{\tabcolsep}{2pt}\begin{tabular}{@{}>{\raggedright\arraybackslash}p{83.50mm}>{\raggedright\arraybackslash}p{77.08mm}@{}}
+\toprule
+\textbf{지표} & \textbf{선택 행과 전체의 차이 [95\% 구간]} \\
+\midrule
+MAE & \textcolor{effectneg}{-42.78 eV [-58.06, -20.33]} \\
+400 eV 초과 오차율 & \textcolor{effectneg}{-4.84 pp [-7.42, -1.03]} \\
+\bottomrule\end{tabular}}\end{minipage}\par
 
 
 \section{논의}
 
 \subsection{센서가 제공하는 정보}
 
-BES의 밀도 관련 빔 방출과 ECEI의 전자 방출에는 CES 보고값과 함께 변하는 가열 반응·가둠·가장자리 천이 정보가 담길 수 있다[8,10,11]. TRAIN 전체 정규화는 방전 사이의 신호 수준 차이를 보존하므로 절대 온도 수준을 추정하는 데에도 이용될 수 있다. 이 연관성의 전달 여부를 후기 방전의 공통 평가로 시험했다.
+BES의 밀도 관련 빔 방출과 ECEI의 전자 방출에는 CES 보고값과 함께 변하는 가열 반응·가둠·가장자리 천이 정보가 담길 수 있다[7,9,10]. TRAIN 전체 정규화는 방전 사이의 신호 수준 차이를 보존하므로 절대 온도 수준을 추정하는 데에도 이용될 수 있다. 이 연관성의 전달 여부를 후기 방전의 공통 평가로 시험했다.
 
 
-BES 제거와 ECEI 제거의 비용 차이는 이 입력·학습 절차에서 BES 정보의 상대적 가치를 보여준다. BES가 빔 상태를 반영한 것인지 그 이후의 플라즈마 정보까지 담은 것인지는 NBI 단독/NBI＋BES 대조가 구분해야 한다. Mirnov 추가 대조는 같은 조건에서 자기 요동 정보의 증분을 묻는다.
+NBI 대조는 기록된 빔 변수에 더해 BES가 제공하는 정보를 뒷받침한다. 이 변수는 기록된 빔 입력과 가용성을 나타낸다. 국소 에너지 침적과 플라즈마 상태 변화가 연관성에 기여할 수 있다. Mirnov 대조의 결과가 가용 광학 채널에 따라 다르므로 다른 캠페인에서 반복해 볼 필요가 있다.
 
 
 \subsection{시간 문맥과 모델 결합}
@@ -421,13 +483,13 @@ BES 제거와 ECEI 제거의 비용 차이는 이 입력·학습 절차에서 BE
 
 \subsection{한계와 후속 검증}
 
-이 캠페인은 이미 이전 모델 개발에 활용되었다. 새 학습·평가 경계가 현재 절차 안의 격리를 개선하지만 미사용 외부 연구를 만들지는 않는다. 과거 평가 재사용의 선택 낙관성은 남으며[13], 모든 방법 결정에서 제외된 다른 캠페인이 필요하다. 군집 백분위 구간은 고정 예측기·관측 군집에 조건부이고 재학습·선택 불확실성과 유한 군집 포함률 보장을 제공하지 않는다[14]. 재표집 횟수가 독립 군집 수를 늘리지는 않는다.
+단일 캠페인 안의 탐색적 평가이며[12], 독립 캠페인 검증이 필요하다. 군집 백분위 구간은 고정 예측기·관측 군집에 조건부이고 재학습·선택 불확실성과 유한 군집 포함률 보장을 제공하지 않는다[13]. 재표집 횟수가 독립 군집 수를 늘리지는 않는다.
 
 
 표적은 독립 주 이온 온도 기준이 아닌 C VI 분광·피팅 산포를 포함한다. 채널 식별자·상대 반경 정렬은 개별 센서 보정 좌표나 이동하는 페데스탈에 대한 일정 자속 위치를 보장하지 않는다. 정제 보고값이 있는 곳의 정확도는 실제 무표적 구간의 오차나 미시적 센서--온도 기전을 입증하지 않는다.
 
 
-신경망 용량·업데이트 예산을 맞췄지만 계열 전체의 성능 상한이나 동일 실시간 연산량을 비교하는 것은 아니다. LSTM도 질의 윈도의 유한 문맥을 사용한다. 자료는 원래 대역폭의 전체 파형이 아닌 보존 스냅샷이다. 인과 재생·유한 문맥은 실제 취득부터 출력까지의 지연이나 PCS 적용을 입증하지 않는다. Mirnov 조건부 불확도·온도 되먹임·회전은 별도 질문이다.
+신경망 용량과 업데이트 예산을 맞췄다. LSTM도 질의 윈도의 유한 문맥을 사용하고, 원자료에는 보존 스냅샷만 있다. 부록 S5에 예측 구간의 보정 결과와 로컬 계산 지연을 제시한다. 이웃 방식에서 구간 폭은 줄었으나 TCN 고정 폭보다 실제 포함률도 낮았다. 오차 판별과 예측 구간의 절충 관계는 독립 캠페인에서 검증할 필요가 있다.
 
 
 \section{결론}
@@ -435,7 +497,7 @@ BES 제거와 ECEI 제거의 비용 차이는 이 입력·학습 절차에서 BE
 현재 방전 CES 없이 이온 온도 보고값을 추정하는 데 필요한 정보와 모델 표현을 공통 시간순 집합에서 분리해 평가했다. BES-only TCN의 RMSE 점추정이 가장 작았고, 이력의 효과는 전체 행 가중 구간에서 불분명하지만 군집 균등 대조와 일부 운전 조건에서는 감소 방향으로 나타났다. 고정 TCN＋LSTM 결합은 TCN 단독의 오차를 줄였으나 LSTM이나 BES-only에 대한 일반적 우위까지 보여주지는 않았다.
 
 
-과거 CES를 받는 GP의 전체 오차는 더 작았다. 두 선택 사례에서 TCN의 오차가 작아진 현상은 직접 온도 조건화 경로와 센서 기반 추정의 차이를 검토할 근거다. 보고값의 단독 튐과 실제 플라즈마 급변을 구분하는 물리 근거는 추가로 필요하다. NBI·Mirnov 대조는 빔 상태 이후 남는 정보와 자기 진단의 추가 가치를 구분하는 다음 검증이다.
+동일 구조의 현재값 전용 TCN과 비교했을 때 광학 센서 이력은 변화 추적을 개선했다. 빔 입력 대조에서는 BES의 추가 기여가 관측됐고, TRAIN 거리 기준이 고른 프레임에서는 오차가 작았다. 이 결과는 해당 캠페인에서 어떤 정보가 정확도를 높이고 어떤 조건에서 오차가 작은지를 정량화한다.
 
 
 \section*{자료 이용}
@@ -455,36 +517,34 @@ KSTAR 측정값·예측 궤적은 자료 접근 권한을 따른다. 집계 프�
 [3] Hochreiter S and Schmidhuber J 1997 Long short-term memory \emph{Neural Computation} \textbf{9} 1735--1780. \href{https://doi.org/10.1162/neco.1997.9.8.1735}{doi:10.1162/neco.1997.9.8.1735}.
 
 
-[4] Braun S, Jordan M I, Bach F and Holzmüller D 2026 EpICL: Epistemic tabular foundation models for full Bayesian inference. \href{https://arxiv.org/abs/2612.04473}{arXiv:2612.04473}. Preprint; the evaluated implementation and pretrained configuration are pinned in the accompanying provenance.
+
+[4] Lee J K, Ko W H, Lee H H, Kim B, Lee Y H, Shin G W, Kim J and Lee J M 2026 Neural network-based analysis of charge exchange spectra in KSTAR \emph{Fusion Engineering and Design} \textbf{222} 115518. \href{https://doi.org/10.1016/j.fusengdes.2025.115518}{doi:10.1016/j.fusengdes.2025.115518}.
 
 
-[5] Lee J K, Ko W H, Lee H H, Kim B, Lee Y H, Shin G W, Kim J and Lee J M 2026 Neural network-based analysis of charge exchange spectra in KSTAR \emph{Fusion Engineering and Design} \textbf{222} 115518. \href{https://doi.org/10.1016/j.fusengdes.2025.115518}{doi:10.1016/j.fusengdes.2025.115518}.
+[5] Chen S-A, Li C-L, Yoder N, Arik S O and Pfister T 2023 TSMixer: An all-MLP architecture for time series forecasting. \href{https://arxiv.org/abs/2303.06053}{arXiv:2303.06053}.
 
 
-[6] Chen S-A, Li C-L, Yoder N, Arik S O and Pfister T 2023 TSMixer: An all-MLP architecture for time series forecasting. \href{https://arxiv.org/abs/2303.06053}{arXiv:2303.06053}.
+[6] Lee G S et al 2001 Design and construction of the KSTAR tokamak \emph{Nuclear Fusion} \textbf{41} 1515--1523. \href{https://doi.org/10.1088/0029-5515/41/10/318}{doi:10.1088/0029-5515/41/10/318}.
 
 
-[7] Lee G S et al 2001 Design and construction of the KSTAR tokamak \emph{Nuclear Fusion} \textbf{41} 1515--1523. \href{https://doi.org/10.1088/0029-5515/41/10/318}{doi:10.1088/0029-5515/41/10/318}.
+[7] Lee S G et al 2022 Overview and recent progress of KSTAR diagnostics \emph{Journal of Instrumentation} \textbf{17} C01065. \href{https://doi.org/10.1088/1748-0221/17/01/C01065}{doi:10.1088/1748-0221/17/01/C01065}.
 
 
-[8] Lee S G et al 2022 Overview and recent progress of KSTAR diagnostics \emph{Journal of Instrumentation} \textbf{17} C01065. \href{https://doi.org/10.1088/1748-0221/17/01/C01065}{doi:10.1088/1748-0221/17/01/C01065}.
+[8] Ko W-H, Lee H, Seo D and Kwon M 2010 Charge exchange spectroscopy system calibration for ion temperature measurement in KSTAR \emph{Review of Scientific Instruments} \textbf{81} 10D740. \href{https://doi.org/10.1063/1.3496991}{doi:10.1063/1.3496991}.
 
 
-[9] Ko W-H, Lee H, Seo D and Kwon M 2010 Charge exchange spectroscopy system calibration for ion temperature measurement in KSTAR \emph{Review of Scientific Instruments} \textbf{81} 10D740. \href{https://doi.org/10.1063/1.3496991}{doi:10.1063/1.3496991}.
+[9] Nam Y U, Zoletnik S, Lampert M, Kovácsik Á and Wi H M 2014 Edge electron density profiles and fluctuations measured by two-dimensional beam emission spectroscopy in the KSTAR \emph{Review of Scientific Instruments} \textbf{85} 11E434. \href{https://doi.org/10.1063/1.4894839}{doi:10.1063/1.4894839}.
 
 
-[10] Nam Y U, Zoletnik S, Lampert M, Kovácsik Á and Wi H M 2014 Edge electron density profiles and fluctuations measured by two-dimensional beam emission spectroscopy in the KSTAR \emph{Review of Scientific Instruments} \textbf{85} 11E434. \href{https://doi.org/10.1063/1.4894839}{doi:10.1063/1.4894839}.
+[10] Yun G S et al 2014 Quasi 3D ECE imaging system for study of MHD instabilities in KSTAR \emph{Review of Scientific Instruments} \textbf{85} 11D820. \href{https://doi.org/10.1063/1.4890401}{doi:10.1063/1.4890401}.
 
 
-[11] Yun G S et al 2014 Quasi 3D ECE imaging system for study of MHD instabilities in KSTAR \emph{Review of Scientific Instruments} \textbf{85} 11D820. \href{https://doi.org/10.1063/1.4890401}{doi:10.1063/1.4890401}.
+[11] Roberts D R et al 2017 Cross-validation strategies for data with temporal, spatial, hierarchical, or phylogenetic structure \emph{Ecography} \textbf{40} 913--929. \href{https://doi.org/10.1111/ecog.02881}{doi:10.1111/ecog.02881}.
 
 
-[12] Roberts D R et al 2017 Cross-validation strategies for data with temporal, spatial, hierarchical, or phylogenetic structure \emph{Ecography} \textbf{40} 913--929. \href{https://doi.org/10.1111/ecog.02881}{doi:10.1111/ecog.02881}.
+[12] Varma S and Simon R 2006 Bias in error estimation when using cross-validation for model selection \emph{BMC Bioinformatics} \textbf{7} 91. \href{https://doi.org/10.1186/1471-2105-7-91}{doi:10.1186/1471-2105-7-91}.
 
 
-[13] Varma S and Simon R 2006 Bias in error estimation when using cross-validation for model selection \emph{BMC Bioinformatics} \textbf{7} 91. \href{https://doi.org/10.1186/1471-2105-7-91}{doi:10.1186/1471-2105-7-91}.
-
-
-[14] Cameron A C and Miller D L 2015 A practitioner's guide to cluster-robust inference \emph{Journal of Human Resources} \textbf{50} 317--372. \href{https://doi.org/10.3368/jhr.50.2.317}{doi:10.3368/jhr.50.2.317}.
+[13] Cameron A C and Miller D L 2015 A practitioner's guide to cluster-robust inference \emph{Journal of Human Resources} \textbf{50} 317--372. \href{https://doi.org/10.3368/jhr.50.2.317}{doi:10.3368/jhr.50.2.317}.
 
 \end{document}

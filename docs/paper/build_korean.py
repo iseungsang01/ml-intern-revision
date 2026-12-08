@@ -34,6 +34,11 @@ PREAMBLE_KO = r'''\documentclass[11pt,a4paper]{article}
 '''
 
 LABELS = {
+    'Estimator / persistence':'추정기 / persistence','Current-sensor MLP':'현재 센서 MLP',
+    'Input support':'입력 지지집합','Large-error / scored rows':'큰 오차 / 채점 행','Large-error rate':'큰 오차 비율',
+    'TRAIN-support near':'TRAIN에 가까운 입력','TRAIN-support distant':'TRAIN에서 먼 입력',
+    'Removed information':'제거한 정보','Removal MSE change (%)':'제거 후 MSE 변화율 (%)','Past sensor samples':'과거 센서 값',
+    'Reference':'기준 모델','Mixture / reference MSE change (%)':'결합 / 기준 MSE 변화율 (%)',
     'History removal - BES removal':'과거 센서 제거 - BES 제거',
     'History removal - ECEI removal':'과거 센서 제거 - ECEI 제거',
     'BES removal - ECEI removal':'BES 제거 - ECEI 제거',
@@ -119,7 +124,7 @@ def main():
     tokens = dict(receipt['generated_tokens'])
     used = {}
     for key, value in tokens.items():
-        if key.endswith('_TABLE') or key in ('PRIMARY_RESULTS_KO','PRIMARY_DETAILS_KO','CURRENT_TCN_RESULTS_KO','REFERENCE_RESULTS_KO'):
+        if key.endswith(('_TABLE','_TABLE_KO')) or key in ('PRIMARY_RESULTS_KO','PRIMARY_DETAILS_KO','CURRENT_TCN_RESULTS_KO','REFERENCE_RESULTS_KO','PERSISTENCE_RESULTS_KO','SUPPORT_RESULTS_KO'):
             translated = value
             for a, b in LABELS.items():
                 translated = translated.replace(a, b)

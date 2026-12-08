@@ -123,20 +123,25 @@ def main():
             f'<div class="result"><span>시작 후 0.5–1초 · 이력 제거</span>{penalty("elapsed_0.5_1","past_sensors")}</div>'
             f'<div class="result"><span>시작 후 1–3초 · 이력 제거</span>{penalty("elapsed_1_3","past_sensors")}</div>'
             '<p class="interpret">경과 시간은 보존 센서열 시작 기준이다. 온도 되먹임이나 CES 관측 중단 길이를 뜻하지 않는다. 조건별 결과는 탐색적이다.</p>')+
-        leaf('2-1-2. 평균 준위인가, 시간 순서인가?','queued',
-            '<p>현재값을 고정하고 과거 센서값의 순서를 섞는 대조와 과거 평균만 남기는 대조를 수행한다. 같은 TCN과 학습 예산으로 비교한다.</p><p class="interpret">B166 · Elice 등록 완료. 앞선 B159 작업 뒤에 실행한다.</p>'))
+        leaf('2-1-2. 평균 준위인가, 시간 순서인가?','running',
+            '<p>B166 · 현재값을 고정하고 과거 센서값의 순서를 섞는 대조와 과거 평균만 남기는 대조를 같은 TCN과 학습 예산으로 비교한다.</p>'))
     b+=leaf('2-2. BES와 ECEI는 각각 무엇을 제공하는가?','partial',
         '<p>BES 제거·ECEI 제거를 따로 평가했다. 진단 추가가 모든 조건에서 오차를 줄이지는 않았다.</p>',
         leaf('2-2-1. ECEI가 어떤 조건에서 도움이 되거나 방해되는가?','done',
             '<p>완성형 TCN의 ECEI 제거 효과를 센서 활동도별로 분해했다. 음수는 ECEI 제거 후 오차 감소다.</p>'
             f'<div class="result"><span>중간 활동도 · ECEI 제거</span>{penalty("activity_middle","ECEI")}</div>'
             f'<div class="result"><span>높은 활동도 · ECEI 제거</span>{penalty("activity_high","ECEI")}</div>')+
-        leaf('2-2-2. ECEI의 빠른 변화와 시간 정렬이 어떤 영향을 주는가?','queued',
-            '<p>ECEI의 평활화·현재값 제한·지연을 각각 비교한다. 운전 시기와 ECEI 활동 수준에 따라 차이를 살펴본다.</p><p class="interpret">B166 · Elice 대기. 각 대조는 입력 표현에 대한 민감도를 측정한다.</p>'))
-    b+=leaf('2-3. BES는 빔 상태의 대리변수인 것뿐인가?','partial',
-        '<p><b>Elice B159</b> NBI 단독과 NBI+BES를 같은 TCN에서 비교한다. 빔 정보를 제공한 뒤에도 BES의 추가 정보가 남는지 본다.</p><p class="interpret">서버 최종 결과·검증 대기. 이 HTML은 서버를 조회하지 않는다.</p>')
-    b+=leaf('2-4. Mirnov가 추가 정보를 주는가?','partial',
-        '<p><b>Elice B159</b> 같은 광학 센서 구성에 Mirnov를 추가해 정확도 변화를 비교한다. 불확도에서의 기여는 아래 별도 실험으로 분리한다.</p>')
+        leaf('2-2-2. ECEI의 빠른 변화와 시간 정렬이 어떤 영향을 주는가?','running',
+            '<p>B166 · ECEI의 평활화·현재값 제한·지연을 각각 비교한다. 운전 시기와 ECEI 활동 수준에 따라 차이를 살펴본다.</p>'))
+    auxiliary=read(HERE/'evidence/extended_chronological.json')['auxiliary']['contrasts']
+    b+=leaf('2-3. 기록된 빔 정보 이후에도 BES가 기여하는가?','done',
+        '<p>같은 TCN과 공통 가용성 정보에서 NBI에 BES를 추가했다.</p>'
+        f'<div class="result"><span>NBI+BES / NBI</span>{interval(auxiliary["NBI_BES_vs_NBI"])}</div>'
+        '<p>빔 상태가 바뀐 직후의 대응 구간은 0을 포함했다.</p>')
+    b+=leaf('2-4. Mirnov가 추가 정보를 주는가?','done',
+        f'<div class="result"><span>BES+Mirnov / BES</span>{interval(auxiliary["BES_MC_vs_BES"])}</div>'
+        f'<div class="result"><span>BES+ECEI+Mirnov / BES+ECEI</span>{interval(auxiliary["BE_MC_vs_BE"])}</div>'
+        '<p>BES 단독 기준에서 보인 감소는 군집에 같은 가중을 주면 작아진다.</p>')
     c=leaf('3-1. TRAIN에서 먼 센서 상태라서 틀리는가?','done',
         '<p>TRAIN의 다른 방전에서 센서 이력 요약이 비슷한 사례를 찾아 거리와 오차를 대조했다. 먼 사례뿐 아니라, 가까운 사례에도 큰 오차가 존재한다.</p><p class="interpret">요약 특징의 근접성 진단이며 실제 물리 상태 전체의 OOD 판정은 아니다.</p>')
     c+=leaf('비슷한 센서 상태에 서로 다른 Ti가 대응하는가?','partial' if uq else 'queued',
@@ -179,7 +184,7 @@ def main():
                                     for metric in ('median','p95','p99','max')))])+
             '<p>GPU p99는 10 ms 이내였고 관측 최대는 10 ms를 넘었다. TCN 세 모델의 예측과 정확한 TRAIN 이웃 검색을 포함한다. 센서 취득과 제어계 전송은 측정 범위 밖이다.</p>')
     e=leaf('MAST에서도 같은 정보 기여가 반복되는가?','partial',
-        '<p>B167 · Elice에서 같은 방전의 BES·Ti, 시간 중첩, 측정 위치를 점검한다. 데이터 조건을 충족하면 장치 안에서 같은 입력과 학습 예산으로 현재값 전용 모델과 시간 이력 모델을 비교할 수 있다.</p><p>현재 단계는 공개 데이터 검사다. KSTAR 가중치를 그대로 적용하려면 장치 간 센서와 공간 좌표의 대응도 필요하다.</p>')
+        '<p>B167 · 같은 방전의 BES와 CXRS Ti 시간 중첩을 확인했다. BES 측정 위치를 검증할 수 있는 메타데이터가 확보되면 교차 장치 대조를 진행할 수 있다.</p>')
     sections=section('accuracy','01','추정 정확도','고속 센서로 실측 Ti를 얼마나 추정할 수 있는가?',a)
     sections+=section('information','02','정보의 기여','어떤 정보가, 어느 조건에서 오차를 줄이는가?',b)
     if changes:

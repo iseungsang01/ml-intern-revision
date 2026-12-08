@@ -14,7 +14,7 @@ Neural seed averages and the fixed TCN–Mixer combination are formed in eV. The
 
 ![Same-cohort seed aggregation](figures/primary_aggregation_en.pdf)
 
-**Figure S1.** Each temporal family contains freshly fitted seeds with the same development cohort and target statistics. Their absolute-temperature outputs are averaged. The optional fixed mixture averages the TCN-family and Mixer-family predictions. The earlier V1–V4 models are not ensemble members.
+**Figure S1.** Each temporal family contains freshly fitted seeds with the same development cohort and target statistics. Their absolute-temperature outputs are averaged. The optional fixed mixture averages the TCN-family and Mixer-family predictions.
 
 
 
@@ -102,191 +102,58 @@ A contrast is recomputed as a ratio of these paired errors. Resampling individua
 
 The leave-one-group-out range answers a complementary sensitivity question. It removes each observed group once and recomputes the contrast. A stable sign across those removals is evidence that no single observed group alone determines the direction. It is not an additional confidence interval or a guarantee against an unobserved campaign shift. Together with group-equal error and seed-level results, it helps readers assess how representative a pooled score is of the archive being evaluated.
 
-## S3. Historical development comparisons
 
-The following evidence predates the common chronological protocol. V1 is random discharge partitioning, V2 is discharge-cluster partitioning, V3 is rolling origin and V4 is a later chronological block. Each experiment has its own TRAIN and internal VAL. Within-experiment fitting/evaluation discharges are disjoint; memberships can overlap across experiments. Their internal VAL was repeatedly inspected during development. These are exploratory records, not the new common-cohort scores.
+**Table S3.** Paired differences in removal penalties with a common full-model denominator. Positive values mean the left removal is more costly.
 
-**Interval colours:** negative throughout; positive throughout; includes zero.
+| Paired removal contrast | Penalty difference (percentage points) |
+|---|---|
+| History removal - BES removal | -9.88 [-43.32, +12.30]; no |
+| History removal - ECEI removal | +24.72 [+9.65, +36.71]; yes |
+| BES removal - ECEI removal | +34.60 [+10.00, +64.59]; yes |
 
-**Table S3.** Historical scored support. These rows differ from the primary protocol, which admits all finite cleaned F without a CES-history requirement.
+## S3. Reproducibility
 
-| Design | Scored rows | Discharges | Resampling clusters |
+Data, split, fitting and weight hashes are retained. Checks establish TRAIN/evaluation isolation, fitting query/update counts and paired scoring support. Actual-input CPU replay verifies saved predictions. Manuscript values are generated from passing result reports.
+
+## S4. Direction and magnitude of temperature changes
+
+**Table S4.** Paired direction hit rates and change MAE for the history TCN versus the matched model using the current sensor sample. Directional scoring uses reported changes of at least 100 eV in the corresponding direction.
+
+| Lag and metric | Pairs | History / current | Difference [95% interval] |
 |---|---|---|---|
-| V1 | 29,787 | 73 | 38 |
-| V2 | 26,461 | 71 | 33 |
-| V3 | 28,448 | 58 | 7 |
-| V4 | 28,096 | 61 | 5 |
+| 20 ms, Up | 7,946 | 62.70% / 56.53% | +6.17 pp [+4.41, +8.39]; yes |
+| 20 ms, Down | 7,205 | 58.74% / 54.64% | +4.09 pp [+1.36, +6.21]; yes |
+| 20 ms, Change MAE | 43,932 | 152.53 eV / 183.60 eV | -31.07 eV [-42.87, -17.57]; yes |
+| 100 ms, Up | 9,176 | 65.30% / 58.57% | +6.73 pp [+5.03, +9.15]; yes |
+| 100 ms, Down | 8,497 | 60.26% / 54.63% | +5.63 pp [+2.83, +8.38]; yes |
+| 100 ms, Change MAE | 42,029 | 183.50 eV / 213.61 eV | -30.11 eV [-42.54, -16.78]; yes |
+| 300 ms, Up | 9,193 | 65.92% / 58.38% | +7.54 pp [+3.90, +11.47]; yes |
+| 300 ms, Down | 9,067 | 58.44% / 51.38% | +7.06 pp [+1.84, +11.91]; yes |
+| 300 ms, Change MAE | 38,368 | 211.05 eV / 246.63 eV | -35.58 eV [-48.63, -20.26]; yes |
 
-The principal historical error and ridge-information comparisons appear in Appendix S8 tables. The following tables retain the additional controls without repeating those results.
+**Table S5.** Change MAE for BES-only TCN versus the training-mean persistence reference. A constant reference predicts zero change at every lag. The positive differences at the two shorter lags indicate that the BES-only estimates introduce more change-magnitude error than that reference.
 
-**Table S4.** Historical matched branch and temporal-route comparisons. MSE change (%) with 95% paired intervals. These retain their original reference checkpoints.
-
-| Design | Slow / zero-input branch | TCN-long / TCN | Mixer / TCN |
-|---|---|---|---|
-| V1 | -0.42% [-0.89, +0.01]; no | +0.85% [-1.84, +5.16]; no | -6.08% [-20.81, +10.88]; no |
-| V2 | -0.24% [-0.43, -0.05]; yes | -6.96% [-13.25, -0.05]; yes | -5.90% [-10.76, -0.06]; yes |
-| V3 | -1.77% [-4.29, -0.28]; yes | +0.31% [-4.54, +13.17]; no | +3.23% [-16.92, +99.06]; no |
-| V4 | -0.56% [-0.99, +0.47]; no | +8.05% [-0.18, +12.27]; no | +20.20% [-7.98, +42.42]; no |
-
-**Table S5.** Historical fixed and learned combinations. MSE change (%) with 95% paired intervals. These combinations use their concurrent continued experts, rather than the checkpoints in Table S10.
-
-| Design | Half TCN-Mixer / TCN | Half / Mixer | Gate / uniform |
-|---|---|---|---|
-| V1 | -12.45% [-21.51, -3.85]; yes | -5.99% [-13.64, +0.97]; no | +2.88% [-5.20, +14.21]; no |
-| V2 | -6.46% [-11.59, -2.08]; yes | -7.52% [-10.87, -3.93]; yes | +4.60% [+0.54, +10.88]; yes |
-| V3 | -6.59% [-16.34, +27.04]; no | -9.23% [-32.17, -3.20]; yes | +20.49% [+13.07, +71.54]; yes |
-| V4 | -3.88% [-9.20, -0.27]; yes | -13.60% [-21.85, +1.25]; no | +14.65% [-12.34, +33.41]; no |
-
-**Table S6.** Historical additional estimators relative to the historical TCN. Scalar fusion is the sensor-vector adaptation inspired by RTCAKENN; EpICL uses its fixed pretrained tabular configuration [4]. These are not equal-budget primary comparisons or reproductions of the original RTCAKENN system.
-
-| Design | Scalar fusion / TCN | EpICL / TCN | Mixer / TCN |
-|---|---|---|---|
-| V1 | +10.11% [-6.67, +25.91]; no | +60.83% [+35.24, +89.55]; yes | -6.08% [-20.81, +10.88]; no |
-| V2 | +11.81% [-0.43, +23.94]; no | +74.21% [+34.71, +133.41]; yes | -5.90% [-10.76, -0.06]; yes |
-| V3 | +17.35% [-5.41, +76.28]; no | +38.90% [-5.92, +161.95]; no | +3.23% [-16.92, +99.06]; no |
-| V4 | +24.48% [-9.40, +48.31]; no | +46.28% [-2.83, +85.57]; no | +20.20% [-7.98, +42.42]; no |
-
-## S4. Earlier predictive-variance evidence
-
-Earlier variance controls held one temporal mean fixed and fitted Gaussian variance from BES/ECEI, with and without Mirnov. Their nominal predictive intervals undercovered, and error-variance changes depended on the partition. No primary-protocol uncertainty calibration is inferred from those fits.
-
-**Table S7.** Historical Mirnov-minus-BES/ECEI NLL and nominal interval coverage, point [95% interval].
-
-| Design | Mirnov minus BE NLL | BE coverage (%) | BE+Mirnov coverage (%) |
-|---|---|---|---|
-| V1 | 0.018 [0.003, 0.046]; yes | 86.82 [79.76, 92.44] | 86.78 [79.71, 92.39] |
-| V2 | 0.046 [-0.002, 0.160]; no | 87.82 [82.84, 91.64] | 87.79 [82.83, 91.63] |
-| V3 | 1.274 [0.060, 4.224]; yes | 72.51 [63.07, 90.77] | 71.94 [61.12, 90.93] |
-| V4 | -0.192 [-0.227, -0.126]; yes | 77.79 [71.22, 83.96] | 80.05 [73.93, 85.51] |
-
-**Table S8.** Historical interval widths and ensemble coverage. The ensemble here shares one frozen backbone and is distinct from the primary fresh-seed ensembles.
-
-| Design | BE width (eV) | BE+Mirnov width (eV) | Width difference (eV) | Ensemble coverage (%) |
-|---|---|---|---|---|
-| V1 | 730.20 [638.26, 881.83] | 728.90 [637.24, 880.06] | -1.29 [-2.35, -0.51]; yes | 90.11 [84.88, 94.25] |
-| V2 | 719.28 [630.82, 835.71] | 719.64 [631.00, 836.20] | 0.37 [-0.40, 1.14]; no | 88.54 [83.69, 92.31] |
-| V3 | 917.12 [844.88, 1167.15] | 914.09 [840.06, 1190.11] | -3.03 [-10.88, 28.00]; no | 76.79 [70.28, 90.72] |
-| V4 | 672.05 [649.22, 699.03] | 721.20 [696.17, 749.05] | 49.15 [46.95, 50.22]; yes | 85.46 [78.68, 89.05] |
-
-## S5. Historical sequential illustrations
-
-**Table S9.** Historical elapsed-time TCN RMSE (eV), point [95% interval], with scored row counts. Bins can contain different discharge supports.
-
-| Design | 0–100 ms | 100–500 ms | 500–1000 ms | 1000–3000 ms | >= 3000 ms |
-|---|---|---|---|---|---|
-| V1 | 177.4 [134.8, 214.2] (39) | 204.9 [173.3, 243.0] (2,395) | 245.5 [188.5, 312.6] (3,244) | 297.2 [243.5, 358.3] (10,125) | 261.8 [187.6, 357.1] (13,984) |
-| V2 | 296.1 [138.4, 489.3] (43) | 304.5 [197.8, 412.9] (2,387) | 270.8 [193.4, 365.4] (3,365) | 303.4 [237.3, 377.7] (10,276) | 257.2 [187.6, 345.4] (10,390) |
-| V3 | 287.8 [226.7, 306.5] (43) | 335.5 [303.5, 379.8] (2,038) | 342.8 [230.1, 374.0] (2,774) | 392.8 [305.5, 420.5] (9,867) | 441.7 [269.7, 458.9] (13,726) |
-| V4 | 298.2 [193.4, 327.5] (30) | 310.9 [282.2, 352.4] (2,286) | 316.8 [269.4, 382.6] (2,869) | 326.9 [304.2, 369.2] (9,602) | 309.1 [273.5, 369.9] (13,309) |
-
-## S6. Reproducibility and evidence boundaries
-
-The primary scientific registration and all executed model/data sources are committed before execution. Source hashes, normalization, fitting identities, common endpoint selection and final predictor hashes are retained. Aggregate arithmetic is separately recomputed, TRAIN/evaluation isolation and query/update counts are checked, and saved predictions are compared with CPU replay on actual inputs. A performance report is imported into the manuscript only with its passing verification receipt.
-
-The source grid fixes held-value removal and the high-temperature cutoff. Missing labels are never synthesized. The primary run retains actual sensor rows and elapsed times through internal gaps. The earlier protocol instead replayed retained continuous segments, so their sequence scope is explicitly separated.
-
-Full historical endpoint and uncertainty records remain in the accompanying source reports. No earlier score is relabelled as a new chronological result. Different devices, CES-input regimes and error definitions are not used as same-task rankings. The scalar RTCAKENN adaptation omits equilibrium/spatial inputs and multi-profile supervision of the published system; the primary snapshot MLP is a separate capacity control.
-
-
-## S7. Exploratory conditional information-removal analysis
-
-All cells use the complete sensor-history TCN as the denominator. Positive change means removal increases MSE. Conditions were specified after the pooled results were read; intervals are descriptive and unadjusted for multiple comparisons. At least one hundred rows and five run groups are required for interval interpretation. Empty cells retain their counts.
-
-**past sensors removal.**
-
-| Condition | Rows / groups | Removal MSE change (%) |
+| Lag | Change MAE (eV) | Difference (eV) [95% interval] |
 |---|---|---|
-| all | 47817 / 27 | +9.81% [-0.44, +21.14]; no |
-| elapsed 0 0.1 | 1693 / 27 | +0.10% [-6.94, +11.56]; no |
-| elapsed 0.1 0.5 | 5787 / 27 | +9.47% [-0.73, +20.13]; no |
-| elapsed 0.5 1 | 7058 / 27 | +16.20% [+0.62, +38.46]; yes |
-| elapsed 1 3 | 18332 / 26 | +28.80% [+14.05, +46.36]; yes |
-| elapsed 3 inf | 14947 / 16 | -9.92% [-24.77, +17.15]; no |
-| activity low | 25028 / 27 | +15.26% [-2.97, +34.20]; no |
-| activity middle | 11335 / 27 | -2.32% [-11.98, +8.48]; no |
-| activity high | 11206 / 27 | +15.26% [+3.27, +27.39]; yes |
-| activity unavailable | 248 / 27 | +4.80% [-0.91, +13.23]; no |
-| sensor in support | 41199 / 27 | +4.34% [-3.18, +15.23]; no |
-| sensor outside support | 6618 / 26 | +30.71% [+1.02, +44.46]; yes |
-| sensor unavailable | 0 / 0 | NO SCORED ROWS |
-| chronological 1 | 27834 / 9 | +15.69% [+4.27, +27.80]; yes |
-| chronological 2 | 13069 / 9 | -8.33% [-10.78, +4.08]; no |
-| chronological 3 | 6914 / 9 | +17.68% [+2.99, +38.45]; yes |
+| 20 ms | 156.55 / 147.26 | +9.29 [+5.12, +12.66]; yes |
+| 100 ms | 190.51 / 177.68 | +12.83 [+4.06, +19.75]; yes |
+| 300 ms | 218.96 / 204.48 | +14.48 [-0.20, +26.03]; no |
 
-**BES removal.**
+## S5. Prediction intervals and inference latency
 
-| Condition | Rows / groups | Removal MSE change (%) |
-|---|---|---|
-| all | 47817 / 27 | +19.69% [-8.63, +58.58]; no |
-| elapsed 0 0.1 | 1693 / 27 | +40.30% [+11.62, +77.24]; yes |
-| elapsed 0.1 0.5 | 5787 / 27 | +53.99% [+27.32, +97.16]; yes |
-| elapsed 0.5 1 | 7058 / 27 | +34.58% [+12.56, +66.20]; yes |
-| elapsed 1 3 | 18332 / 26 | +48.39% [+12.06, +81.82]; yes |
-| elapsed 3 inf | 14947 / 16 | -20.77% [-39.94, +19.14]; no |
-| activity low | 25028 / 27 | +17.03% [-13.57, +65.31]; no |
-| activity middle | 11335 / 27 | +9.43% [-20.33, +55.36]; no |
-| activity high | 11206 / 27 | +31.89% [-5.57, +76.89]; no |
-| activity unavailable | 248 / 27 | +14.46% [-9.70, +47.82]; no |
-| sensor in support | 41199 / 27 | +9.57% [-11.90, +51.54]; no |
-| sensor outside support | 6618 / 26 | +58.37% [+8.43, +89.92]; yes |
-| sensor unavailable | 0 / 0 | NO SCORED ROWS |
-| chronological 1 | 27834 / 9 | +25.64% [-8.50, +67.78]; no |
-| chronological 2 | 13069 / 9 | +11.05% [-28.25, +130.61]; no |
-| chronological 3 | 6914 / 9 | +2.35% [-6.98, +17.17]; no |
+Interval fitting, calibration and subsequent evaluation used chronologically separated groups. The interval variants used elapsed time and TRAIN distance, a scale estimated from TRAIN neighbours, or conformalized quantile regression (CQR) with optical inputs and optional Mirnov signals. Interval score combines width with a penalty for missed observations. Lower is better.
 
-**ECEI removal.**
+**Table S6.** Observed coverage, mean width and mean interval score on the common evaluation rows at nominal 95% coverage.
 
-| Condition | Rows / groups | Removal MSE change (%) |
-|---|---|---|
-| all | 47817 / 27 | -14.91% [-31.24, +2.21]; no |
-| elapsed 0 0.1 | 1693 / 27 | -18.05% [-38.00, +2.75]; no |
-| elapsed 0.1 0.5 | 5787 / 27 | -0.97% [-22.04, +18.59]; no |
-| elapsed 0.5 1 | 7058 / 27 | +1.24% [-15.84, +25.19]; no |
-| elapsed 1 3 | 18332 / 26 | -7.76% [-22.11, +15.18]; no |
-| elapsed 3 inf | 14947 / 16 | -29.41% [-49.30, +4.41]; no |
-| activity low | 25028 / 27 | +1.19% [-15.90, +23.40]; no |
-| activity middle | 11335 / 27 | -25.72% [-42.29, -6.45]; yes |
-| activity high | 11206 / 27 | -22.02% [-38.53, -6.48]; yes |
-| activity unavailable | 248 / 27 | -0.27% [-17.20, +23.67]; no |
-| sensor in support | 41199 / 27 | -17.91% [-35.64, +1.71]; no |
-| sensor outside support | 6618 / 26 | -3.47% [-19.00, +65.60]; no |
-| sensor unavailable | 0 / 0 | NO SCORED ROWS |
-| chronological 1 | 27834 / 9 | -9.98% [-17.88, +1.09]; no |
-| chronological 2 | 13069 / 9 | -36.93% [-55.12, +19.27]; no |
-| chronological 3 | 6914 / 9 | +9.41% [-4.50, +29.62]; no |
-
-## S8. Historical development comparisons
-
-### S8.1. What the completed development comparisons show
-
-The completed V1–V4 experiments provide the empirical starting point for the present protocol. V1 holds out random discharges, V2 holds out run-related discharge groups, V3 evaluates a rolling chronological unit and V4 evaluates a later block. The models within one design share scored rows, but the designs have different fitting histories and supports. These results therefore describe the earlier development setting rather than the common later-cohort assessment of the fresh models.
-
-**Table S10.** Historical zero-CES neural RMSE in eV, point [95% interval]. The LSTM column is the earlier short-adaptation comparator. All four development designs are reported together.
-
-| Design | TCN | LSTM-short |
-|---|---|---|
-| V1 | 268.7 [214.6, 334.2] | 331.4 [269.8, 418.7] |
-| V2 | 282.1 [226.1, 349.0] | 352.5 [278.6, 442.6] |
-| V3 | 409.0 [288.9, 430.4] | 322.4 [294.1, 378.9] |
-| V4 | 316.2 [293.7, 353.6] | 331.4 [304.2, 383.0] |
-
-The relative RMSE pattern differs across designs. The smaller LSTM point estimate in the rolling-origin comparison is relevant: this record does not select temporal convolution as the lowest-error architecture in every condition.
-
-The historical comparison contains practical evidence that fast-sensor histories can support an absolute CES-report estimate, but several factors can contribute to the model differences. The stored temporal models did not all share the same initialization, adaptation schedule or optimization exposure. This is why the new comparison restarts all neural families and matches their query/update budgets rather than treating further training of one historical checkpoint as a clean architecture test.
-
-### S8.2. Historical information controls and their interpretation
-
-**Table S11.** Historical same-family ridge contrasts for adding sensor history to a snapshot and combining the diagnostics relative to either modality. Entries are MSE change (%) with 95% paired intervals.
-
-| Design | History / snapshot | Both / BES | Both / ECEI |
+| Interval | Coverage | Mean width (eV) | Interval score (eV) |
 |---|---|---|---|
-| V1 | -17.85% [-29.11, -2.93]; yes | -15.91% [-26.67, -2.05]; yes | -15.33% [-25.03, -3.04]; yes |
-| V2 | -20.73% [-30.70, -8.71]; yes | -12.66% [-22.56, -0.74]; yes | -32.58% [-43.51, -17.23]; yes |
-| V3 | -12.18% [-18.96, +2.71]; no | +80.21% [-5.56, +295.13]; no | +5.53% [-16.24, +23.40]; no |
-| V4 | -7.79% [-10.94, -3.62]; yes | -10.45% [-25.54, +3.37]; no | -8.42% [-17.48, -1.49]; yes |
+| Persistence fixed width | 98.12% | 1,591 | 2,003 |
+| TCN fixed width | 96.72% | 1,634 | 2,283 |
+| Elapsed time and TRAIN distance | 95.95% | 1,527 | 2,269 |
+| TRAIN neighbours | 95.37% | 1,436 | 2,276 |
+| Optical CQR | 94.79% | 1,675 | 2,448 |
+| CQR with Mirnov | 95.08% | 1,827 | 2,472 |
 
-The history/snapshot point contrast is negative across the development designs. Within this ridge family, the comparison connects error reduction directly to added causal sensor summaries rather than to an increase from a linear predictor to a deep temporal model. The modality contrasts show a more conditional pattern. Combining diagnostics can reduce error, but the chronological estimates and their intervals do not support treating the same amount of complementarity as guaranteed across the campaign.
+The TRAIN-neighbour intervals were narrower than the fixed-width TCN intervals and their observed coverage was lower. The persistence interval had the lowest interval score in this evaluation. A width advantage at matched coverage remains to be established.
 
-The matched slow-state TCN branch in the appendix asks a narrower question: whether extra slow summaries add information after a temporal encoder is already available. Its incremental effect is smaller than the ridge history/snapshot contrast. Those quantities answer different questions and should not be added or interpreted as estimates of a single physical memory time. They motivate separating temporal availability, representation and modality in the fresh comparison.
-
-Historical fixed and learned mixtures and variance controls are also preserved in the appendix. They show why a fixed combination remains a candidate and why nominal predictive coverage cannot simply be assumed from a probabilistic output head. They do not determine the fresh protocol's final model by later-cohort error, and their uncertainty readouts are not transferred to its newly trained predictors.
+On a local RTX 5060, replay of 128 frames yielded a p99 of 9.01 ms and an observed maximum of 10.50 ms for the three TCN members and exact TRAIN-neighbour search. Sensor acquisition and transfer to the control system were outside the measured scope.
