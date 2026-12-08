@@ -21,7 +21,7 @@
 | Conditional TCN uncertainty | `b152_uncertainty/` | b152_uncertainty |
 | B152 short local V1 dispatch | `b152_dispatch/dispatch152.py`, `PREREGISTRATION_B152_A1_LOCAL.md` | same B152 audit |
 | Distributed execution | `compute_dispatch/dispatch.py`, `PREREGISTRATION_B151_B153_A2_DISTRIBUTED.md` | same B151-B153 audits |
-| Ensemble numeric precision | `b152_precision/readout.py`, `PREREGISTRATION_B152_A3_PRECISION.md` | same B152 audit |
+| Ensemble numeric precision | `b152_precision/readout.py`, `PREREGISTRATION_B152_A3_PRECISION.md` | B152 |
 | Sensor/feedback/delay controls | `b153_sensor_feedback/` | b153_sensor_feedback |
 | Frozen V1-V4 TCN ensemble | `b154_cross_design/` | b154_cross_design |
 | Fresh common chronological evaluation | `b155_validation/`, `PREREGISTRATION_B155.md` | b155_validation |
@@ -30,6 +30,6 @@
 | Claim/component/condition readout | `b157_claims/` | b157_claims |
 | Fixed TCN/LSTM mean and causal GP examples | `b158_reference/` | b158_reference |
 | Matched NBI/Mirnov information | `b159_information/` | b159_information |
-| B159 local share | `b159_dispatch/`; addendum A1 | same B159 audit |
+| B159 local share | `b159_dispatch/` | B159 |
 | TRAIN support and stepwise error | `b160_support/` | b160_support |
 | Calibrated prediction intervals | `b161_intervals/` | b161_intervals |
