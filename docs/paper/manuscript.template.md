@@ -120,6 +120,8 @@ We kept the Section 3.1 BES-only TCN fixed and set its input-distance cutoff at 
 
 {{TRUST_TABLE}}
 
+{{BES_P99_EN}}
+
 ## 4. Discussion
 
 ### 4.1. Information supplied by the sensors
@@ -180,7 +182,7 @@ where \(\ell_k\) is the number of available rows and \(\mu_T,\sigma_T\) are froz
 
 ![Causal sensor-to-temperature model](figures/method_overview_primary_en.pdf)
 
-**Figure 6.** Representative TCN path: sensor normalization, window construction and temperature prediction. The clock and padding indicator complete the model input. The CES branch supplies TRAIN supervision only. Tensor grids indicate axes rather than fabricated signal amplitudes.
+**Figure {{METHOD_FIGURE_OVERVIEW}}.** Representative TCN path: sensor normalization, window construction and temperature prediction. The clock and padding indicator complete the model input. The CES branch supplies TRAIN supervision only. Tensor grids indicate axes rather than fabricated signal amplitudes.
 
 Histories begin at the initial retained snapshot of each discharge. Label-missing rows remain available as sensor context. Internal time gaps do not trigger a new initialization; actual time differences enter the clock and no missing sensor samples are invented. The window is bounded in retained rows, rather than physical duration.
 
@@ -220,7 +222,7 @@ Ties use the earlier endpoint. Every final neural model is then initialized afre
 
 ![Common chronological validation](figures/primary_validation_en.pdf)
 
-**Figure 7.** One chronological boundary surrounds the complete development procedure. Inner group validation selects a common endpoint. Final refits use all development groups; frozen predictors then share the same later evaluation rows. The outer cohort does not feed normalization or endpoint selection.
+**Figure {{METHOD_FIGURE_SPLIT}}.** One chronological boundary surrounds the complete development procedure. Inner group validation selects a common endpoint. Final refits use all development groups; frozen predictors then share the same later evaluation rows. The outer cohort does not feed normalization or endpoint selection.
 
 **Table 11.** Inner fitting/validation support and final common evaluation. Shot counts refer to discharges contributing finite cleaned F.
 
@@ -243,7 +245,7 @@ The readout applies feature LayerNorm and a nonlinear scalar head. LayerNorm act
 
 ![Implemented TCN block and context](figures/tcn_architecture_primary_en.pdf)
 
-**Figure 8.** Dilated causal context and the implemented pre-normalized, single-convolution residual block. Detailed configurations are provided in Appendix S1. All temporal families share the same available input-window length.
+**Figure {{METHOD_FIGURE_BLOCK}}.** Dilated causal context and the implemented pre-normalized, single-convolution residual block. Detailed configurations are provided in Appendix S1. All temporal families share the same available input-window length.
 
 ### 5.7. Alternative temporal and snapshot representations
 

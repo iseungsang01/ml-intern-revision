@@ -218,6 +218,12 @@ def main():
     tokens.update(support_tokens(table))
     from extended_results import tokens as extended_tokens
     tokens.update(extended_tokens(table))
+    import build_bes_p99_figure as bes_p99
+    tokens.update(bes_p99.tokens())
+    figure_offset = int(bool(tokens['BES_P99_EN']))
+    tokens.update({key: str(number + figure_offset) for key, number in (
+        ('METHOD_FIGURE_OVERVIEW', 6), ('METHOD_FIGURE_SPLIT', 7), ('METHOD_FIGURE_BLOCK', 8),
+    )})
     template_path = HERE / 'manuscript.template.md'
     template = template_path.read_text(encoding='utf-8')
     required = set(re.findall(r'\{\{([A-Z0-9_]+)\}\}', template))
@@ -246,6 +252,8 @@ def main():
                        if not p.name.startswith(('baseline_metrics_', 'baseline_geometry_'))),
                *sorted((HERE/'figures').glob('*.pdf')), HERE/'figures/provenance.json',
                *sorted((HERE / 'evidence').glob('*.json'))]
+    if tokens['BES_P99_EN']:
+        sources.extend(bes_p99.sources())
     provenance = {
         'scope': 'Common chronological CES-free primary protocol; V1-V4 retained as historical development evidence',
         'primary_status': tokens['PRIMARY_STATUS'],

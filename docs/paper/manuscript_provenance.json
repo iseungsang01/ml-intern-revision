@@ -14,10 +14,10 @@
     "ces_prediction/experiments/b148_targeted/common148.py": "20e2eb51f2b4d567733fa3e5c28398a327f9f979f129daa88b2adbb3d1444f85",
     "docs/paper/references/nnces_source.json": "254b7d877d330b6d423c8346abd7ef931ac3ebe3e01c2361c9659bdb44432419",
     "docs/paper/references/revision_sources_20261207.json": "bac8dcdc719d7d1baaf3a5dfd3a9f03e0bccfaaece8030d5248313053f5485ce",
-    "docs/paper/manuscript.template.md": "124ab682a96bc7c04f9ba4aec10ab9cbd58463e0673cc75ca45a780c231777c0",
+    "docs/paper/manuscript.template.md": "e5393edfcffb414a9f94076344660453d7402d3feeeca74477915ece3f80f583",
     "docs/paper/supplement.template.md": "244b21136b540b387addfd532db7f5a370cd3d3977d39add2526654821d4ef26",
     "docs/paper/manuscript_updates.py": "864c04b7b32a58954fb85983a9b62450148879494ed39fd25b81c7c3ea06147d",
-    "docs/paper/build_manuscript.py": "024393abf3c52039d026472f036ab45ceaee371bd0d280540c417ac70f6fb327",
+    "docs/paper/build_manuscript.py": "4cfd5b975820e15fbe20abdbf54ca128990651718b88613e59b4746a7499aa54",
     "docs/paper/build_latex.py": "5e057f1e7cd1ab6f94262c049ef7e23b4dd2f4cb016fe1d8305d876379188762",
     "docs/paper/build_method_figures.py": "bd0b3a8bd9d80b391265c5c0e94226d41e33e57ca62e5a7439bed84186eed35e",
     "docs/paper/build_trace_figures.py": "3407ceb78d2e5acdf96d2de010c9576cc53bbd90f3c3ae2c6d0679af4a0422fe",
@@ -86,7 +86,12 @@
     "docs/paper/evidence/b158_reference.json": "ec6c897ecaeec051788ee2b6313634c00b532be8eadf7c2cf69a0735044a728a",
     "docs/paper/evidence/b160_checks.json": "4b7dcfa364e24d257b0b3258f0d80848ff56773c8b8c7b7da0e0926d0acbdc03",
     "docs/paper/evidence/b160_support.json": "faf5186c175bfbb366252f50d18857656103be391c13a1b90d976931a3975ea9",
-    "docs/paper/evidence/extended_chronological.json": "aad3db8eba1714cf9fcaf0dd539bd73257248fcad8ba94f8de4e4dd0141cbac1"
+    "docs/paper/evidence/extended_chronological.json": "aad3db8eba1714cf9fcaf0dd539bd73257248fcad8ba94f8de4e4dd0141cbac1",
+    "docs/paper/build_bes_p99_figure.py": "bb346d5d03918bdb385327b1dcc4eac9d62f4eb39c3b6118ca9ab222ed4ab4f0",
+    "data/current/b175_native_bes_p99/report.json": "9177bc8be00482a9587605fdfcbad49cf2836d32ca98da552e5ed0b0e3a33c5d",
+    "data/current/b175_native_bes_p99/checks.json": "f3e5c2700035a79b459d6afe647af77a8ee60e58c4d7809ca69a60edf7593272",
+    "data/current/figures/b175_native_bes_p99/intervals_en.pdf": "327d40c91d24c20090de70b552504a157357a4e92eb05ad38f25e1798580b4ff",
+    "data/current/figures/b175_native_bes_p99/intervals_ko.pdf": "2d8214a620ab79f568c8b2a5abbe226c5de6d7ff13f23e386458858333cf39c3"
   },
   "local_figure_manifest_sha256": "7a0b534c3594319cfa97a3e3989892a72cf48b91f5182ce4c860758e3723362b",
   "translated_trace_receipt_sha256": "e3636c6abb2f53c082ab0b1217f5a270cd53677b1b0ff37b3389690160b2519d",
@@ -234,13 +239,18 @@
     "TRUST_TABLE_KO": "| 지표 | 선택 행과 전체의 차이 [95% 구간] |\n|---|---|\n| MAE | -42.78 eV [-58.06, -20.33]; yes |\n| 400 eV 초과 오차율 | -4.84 pp [-7.42, -1.03]; yes |",
     "PREDICTION_INTERVAL_TABLE_KO": "| 구간 | 실제 포함률 | 평균 폭 (eV) | 구간 점수 (eV) |\n|---|---|---|---|\n| Persistence 고정 폭 | 98.12% | 1,591 | 2,003 |\n| TCN 고정 폭 | 96.72% | 1,634 | 2,283 |\n| 시간·TRAIN 거리 | 95.95% | 1,527 | 2,269 |\n| TRAIN 이웃 | 95.37% | 1,436 | 2,276 |\n| 광학 CQR | 94.79% | 1,675 | 2,448 |\n| Mirnov 포함 CQR | 95.08% | 1,827 | 2,472 |",
     "INTERVAL_MAIN_SUMMARY_KO": "고정 BES 단독 TCN에서 TRAIN 이웃 구간의 평균 폭과 실제 포함률은 1,436 eV와 95.37%였다. 고정 폭 구간은 1,634 eV와 96.72%였다. 같은 포함률에서 폭이 줄어드는지는 확인되지 않았다.",
-    "GPU_LATENCY_SUMMARY_KO": "로컬 RTX 5060의 128개 프레임 재생에서 TCN 세 모델과 정확한 TRAIN 이웃 검색을 합친 지연의 중앙값은 5.86 ms, p99는 9.01 ms, 관측 최대는 10.50 ms였다. 센서 취득과 제어계 전송은 측정 범위 밖이다."
+    "GPU_LATENCY_SUMMARY_KO": "로컬 RTX 5060의 128개 프레임 재생에서 TCN 세 모델과 정확한 TRAIN 이웃 검색을 합친 지연의 중앙값은 5.86 ms, p99는 9.01 ms, 관측 최대는 10.50 ms였다. 센서 취득과 제어계 전송은 측정 범위 밖이다.",
+    "BES_P99_EN": "### 3.8. Large errors with native-rate BES peak features\n\nWe supplied the per-channel BES maximum and its time within each trailing 10 ms window to a TCN. This comparison uses 1,517 scored frames from 3 reused evaluation discharges with native-rate BES. The empirical 99th percentile of absolute temperature error was 1,031 eV for the TCN and 1,285 eV for the fixed training-mean reference. At 10 ms, the corresponding change-error percentiles were 1,038 eV for the TCN and 1,038 eV for the zero-change reference.\n\n![Prediction intervals for native-rate BES and the temperature reference](../../data/current/figures/b175_native_bes_p99/intervals_en.pdf)\n\n**Figure 6.** Non-negative prediction intervals fitted on separate calibration discharges with a 99% target. Points are the CES reports at scored frames and curves are point estimates. The peak-feature TCN interval had a mean width of 2,329 eV and covered 96.51% of evaluation frames. The training-mean interval had a mean width of 2,373 eV and covered 99.41%. Lines break across gaps in scored frames.\n\nAt a matched 99% empirical coverage on the evaluation rows, the corresponding asymmetric widths were 1,672 and 1,972 eV. Those widths are a post hoc comparison. Calibration must be verified on independent discharges before the reduction can support an operating claim.\n",
+    "BES_P99_KO": "### 3.8. 고속 BES 피크 정보를 사용한 큰 오차 비교\n\n직전 10 ms 창에서 BES 채널별 최대값과 그 발생 시각을 TCN에 입력했다. 고속 BES가 있는 재사용 평가 방전 3개의 채점 프레임 1,517개를 비교했다. 온도 절대오차의 99번째 백분위수는 TCN 1,031 eV, 학습 평균 고정 기준 1,285 eV였다. 10 ms 변화량 절대오차의 99번째 백분위수는 TCN 1,038 eV, 변화량 0 기준 1,038 eV였다.\n\n![고속 BES TCN과 학습 평균 기준의 예측구간](../../data/current/figures/b175_native_bes_p99/intervals_ko.pdf)\n\n**그림 6.** 별도 보정 방전에서 99% 포함률을 목표로 구한 비음수 예측구간. 점은 채점 프레임의 CES 보고값이고 곡선은 점예측이다. 피크 정보를 쓴 TCN의 평균 구간 폭은 2,329 eV, 실제 포함률은 96.51%였다. 학습 평균 기준은 평균 폭 2,373 eV, 포함률 99.41%였다. 채점 프레임 사이에 공백이 있으면 선을 끊어 표시했다.\n\n평가 프레임의 실제 포함률을 99%로 맞춘 사후 비교에서 비대칭 구간 평균 폭은 TCN 1,672 eV, 학습 평균 기준 1,972 eV였다. 실제 운용에서 같은 폭 감소를 적용하려면 독립 방전의 보정 검증이 필요하다.\n",
+    "METHOD_FIGURE_OVERVIEW": "7",
+    "METHOD_FIGURE_SPLIT": "8",
+    "METHOD_FIGURE_BLOCK": "9"
   },
-  "manuscript_sha256": "983e6656aa13d608493c88923624e221b7da40054ae78633f64d60e554aeacb2",
+  "manuscript_sha256": "5d90da00abc979e1e2d5afcd29bf366ae7359292b47c0b4181f4999c04a530bc",
   "format_guidance": "https://publishingsupport.iopscience.iop.org/journals/plasma-physics-and-controlled-fusion/",
   "author_facing_format": "LaTeX; article layout, main and supplementary files",
   "latex_sha256": {
-    "manuscript.tex": "7724505240aa21f2b1b952d20399abbc5c8b77e4ab7c84a43dee55c2be232ebe",
+    "manuscript.tex": "2cca6cf58bba8eb0f3670394fe794b323562382b32d214537a6cb423540574fc",
     "supplement.tex": "385ba9f2db557aeebfb256a0f7ab4c99ff0cda41d8e9035d50f4fd023e048e5e",
     "build_latex.py": "5e057f1e7cd1ab6f94262c049ef7e23b4dd2f4cb016fe1d8305d876379188762"
   }

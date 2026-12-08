@@ -31,5 +31,3 @@
 | B159 local share | `b159_dispatch/`; addendum A1 | same B159 audit |
 | TRAIN support and stepwise error | `b160_support/` | b160_support |
 | Calibrated prediction intervals | `b161_intervals/` | b161_intervals |
-
-Source index: `docs/paper/SOURCES.md`.
