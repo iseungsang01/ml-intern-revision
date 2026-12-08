@@ -4,6 +4,7 @@ Start at `docs/paper/README.md`, `RESULTS.md`, `NEXT.md`. Open this index only f
 
 | Task | Implementation | Result stem |
 |---|---|---|
+| Native-rate BES maxima, peak timing and trend | [B170 registration](PREREGISTRATION_B170.md), `b170_native_bes/run170.py` | local `data/current/b170_native_bes/` |
 | Zero-CES TCN/LSTM/boosting | `b135_zero_ces/`, `b136_enhance/` | b136_enhance |
 | RTCAKENN-style adaptation | `b147_rtstyle/` | b147_rtstyle |
 | EpICL | `b144_epicl/`, `elice_epicl_import/` | b144_epicl |
