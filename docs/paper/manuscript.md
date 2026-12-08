@@ -4,7 +4,7 @@
 
 We estimate local CES-reported ion temperature in KSTAR from fast diagnostic histories, with no CES measurement from the current discharge available to the estimator. We distinguish temperature-level accuracy from rapid-change tracking on the CES reporting grid.
 
-In the high-rate subset, a fixed chronological split reserved 7 training, 2 validation and 3 test discharges. Adding the within-window BES peak time to the matched TCN changed the test RMSE from 415.6 to 379.4 eV. In a follow-up comparison on the same test frames, the TCN with peak times and 1 ms BES envelope summaries reached 325.9 eV. Adding Mirnov to that TCN gave 331.1 eV and reduced the 10 ms change MAE from 114.4 to 109.4 eV.
+Adding the within-window BES peak time to the matched TCN changed the test RMSE from 415.6 to 379.4 eV. In a follow-up comparison on the same test frames, the TCN with peak times and 1 ms BES envelope summaries reached 325.9 eV. Adding Mirnov to that TCN gave 331.1 eV and reduced the 10 ms change MAE from 114.4 to 109.4 eV.
 
 A larger chronological evaluation of detector snapshots tests the BES-only TCN against the training-mean reference. Adding BES also reduced pooled error in matched models already receiving measured beam inputs.
 
@@ -36,7 +36,7 @@ Run groups join successive delivered shot numbers separated by at most 3. Entire
 
 The native-rate subset comprises the 12 discharges delivered with complete native BES files for the registered comparison. BES was sampled at 500 kHz or 1 MHz. The chronological split reserved 7 TRAIN, 2 VAL and 3 TEST discharges (#32027, #32092, #32097). Across the retained labelled times, the recorded total injected NBI power ranged from 1.53–5.20 MW in TRAIN, 3.18–3.95 MW in VAL and 1.79–4.88 MW in TEST. These are recorded injection powers. The aligned archive has no verified per-frame plasma current, toroidal field or confinement-mode labels. Selection by waveform availability and reuse of the three TEST discharges limit the population represented by the high-rate results.
 
-At each query the estimator uses a causal sensor window and frozen TRAIN statistics. The high-rate snapshot TCN uses one instantaneous BES sample per grid step in a history of up to 31 retained rows. Its comparisons add waveform summaries at each step. The wider-cohort TCN receives at most 127 retained rows. Its current-sensor control masks all earlier sensor values. Auxiliary availability flags indicate which additional diagnostic inputs were present. The wider-cohort intervals use paired resampling of whole run groups.
+At each query the estimator uses a causal sensor window and frozen TRAIN statistics. The high-rate snapshot TCN uses one instantaneous BES sample per grid step in a history of up to 31 rows. Its comparisons add waveform summaries at each step. The wider-cohort TCN receives at most 127 rows. Its current-sensor control masks earlier values while retaining timing and validity indicators. Additional-diagnostic contrasts share signal-availability flags. Row-weighted error gives equal weight to frames. Group-equal error and paired intervals use run groups.
 
 ## 3. Results
 ### 3.1. High-rate BES inputs to the TCN
@@ -53,7 +53,9 @@ Figure 2 shows the largest snapshot-to-envelope RMSE reduction among the three t
 
 **Figure 2.** CES reports and four temperature estimates on the same 393 frames of discharge #32027. The four panels share their time and temperature scales. The 1 ms BES TCN is a follow-up fit, and its snapshot reference reuses the predictions from the peak-time experiment. The panel titles give discharge-level RMSE.
 
-The mean CES temperature of the training frames was 690.1 eV for the snapshot TCN and 719.1 eV for the 1 ms BES TCN, a difference of 29.0 eV. On #32027, the mean prediction moved from 612.5 to 956.1 eV, reducing the underestimation relative to the mean CES report of 1,061.4 eV.
+The 1 ms sensor comparison restricted its training frames to times that had complete causal windows for the additional diagnostics. The mean CES temperature was 690.1 eV across the snapshot training frames and 719.1 eV in this restricted subset, a difference of 29.0 eV. On #32027, the mean prediction moved from 612.5 to 956.1 eV, reducing the underestimation relative to the mean CES report of 1,061.4 eV.
+
+For the other two TEST discharges, the snapshot, peak-time and 1 ms BES models gave 323.9 / 310.6 / 287.0 eV on #32092 and 397.6 / 392.2 / 400.0 eV on #32097. The final RMSE decreased on two discharges, with the largest decrease on #32027.
 
 Figure 3 illustrates what a single snapshot can miss. At 4.442 s in #32097, CES rose by 153 eV over 10 ms. The snapshot TCN estimated 61 eV of this rise, the peak-time input gave 106 eV, and the amplitude-and-time input gave 195 eV. At 4.522 s, the BES peak preceded the CES grid point by 1.08 ms and the last causal sample retained only 3% of the peak excursion. CES rose by 839 eV, while the snapshot, peak-time and amplitude-and-time models gave rises of 52, 207 and 105 eV. The native signal establishes that the snapshot can miss a brief excursion. Event identification as an ELM would require an independent timing reference.
 
@@ -98,7 +100,7 @@ Figure 4 shows CES-reported temperatures and BES estimates for two discharges wi
 
 Appendix S2 gives the paired comparisons among alternative snapshot-cohort models.
 
-The primary model comparisons use the same scored frames and neural training budget. Figure 5 shows where the prediction of absolute temperature remains difficult across the cohort.
+The primary model comparisons use the same scored frames and neural training budget. Figure 5 shows that at the high end of the CES temperature range, predictions tend to fall below the equality line.
 
 ![Prediction versus reported temperature on all scored frames](../../data/current/figures/paper_baselines/baseline_parity_en.pdf)
 
@@ -187,6 +189,10 @@ The recorded beam-input control shows that BES contributes information after con
 
 Either mechanism could make a fixed ECEI channel less comparable across discharges. The high-rate comparison establishes the observed increase in error on these frames. Its physical cause requires per-discharge resonance mapping, optical-depth estimates and checks for density cutoff. These quantities were unavailable in the aligned archive.
 
+Plasma current, toroidal field and confinement-mode labels were outside the supplied synchronized data, so the fitted models could not condition on them. Time-aligned field and equilibrium inputs could locate an ECEI channel with respect to the pedestal and test whether the channel becomes more informative after alignment.
+
+Two explanations for the high-temperature underestimation in figure 5 are consistent with these results. Squared-error fitting can pull predictions toward more common temperatures when similar inputs have different targets. The optical signals can also be insufficient to distinguish different absolute ion temperatures at similar electron-diagnostic states. The present comparisons do not separate these explanations. A high-temperature holdout and a matched model with synchronized equilibrium inputs would test them.
+
 ### 4.3. Scope and conclusions
 
 The high-rate analysis uses a fixed chronological split within a small subset of one campaign. The wider snapshot result evaluates BES in a separate input setting. CES is the reference for the reported C VI temperature at one sampled channel, and validity filtering determines which frames contribute to the error estimate.
@@ -210,7 +216,7 @@ Let \(x_k\) contain the sensor channels and \(\log(1+\delta t_k)\), where \(\del
 At query \(k\), the shared temporal input is a window of at most 127 retained sensor rows from the same discharge. Each position has 9 BES values, 4 ECEI values, one elapsed-time value and one padding indicator, for 15 features. Single-modality controls mask the other diagnostic channels and retain this width. Available rows form a prefix followed by zero padding. No nonpadding entry is later than the query. The predictor is
 
 \[
-\widehat T_{i,k}=\mu_T+\sigma_T f_\theta(W_k,\ell_k),
+\hat{T}_{i,k}=\mu_T+\sigma_T f_\theta(W_k,\ell_k),
 \]
 
 where \(\ell_k\) is the number of available rows and \(\mu_T,\sigma_T\) are frozen TRAIN target statistics. The snapshot MLP reads only the current row. The other estimators receive the same bounded past window. No measured or predicted temperature is an input.
@@ -252,7 +258,7 @@ Development covers discharges 30801–32076, with 60 run groups, 443 discharges 
 Within development, 3 group folds provide internal validation. Whole-group assignment balances label counts without using their values or any model errors. Each inner fit estimates its normalization from that inner TRAIN alone. Candidate durations are specified in Appendix S1. One shared endpoint is selected from pooled inner-validation squared error across all neural arms and folds:
 
 \[
-E^*=\arg\min_{E\in\mathcal E}\sum_{j\in\mathcal J}\sum_{m\in\mathcal M}\sum_{k\in\mathcal V_j}(\widehat T^{(j,m,E)}_{i,k}-F_k)^2.
+E^*=\arg\min_{E\in\mathcal E}\sum_{j\in\mathcal J}\sum_{m\in\mathcal M}\sum_{k\in\mathcal V_j}(\hat{T}^{(j,m,E)}_{i,k}-F_k)^2.
 \]
 
 Ties use the earlier endpoint. Every final neural model is then initialized afresh and fitted on the full development cohort for the same \(E^*\), using the same learning-rate trajectory through that endpoint. Within the primary protocol, outer errors do not determine endpoints, seeds, mixture weights or input settings.
@@ -325,7 +331,7 @@ This contrast asks whether past sensor values contribute information conditional
 Each final neural family averages the absolute-temperature predictions from the same prespecified set of random seeds:
 
 \[
-\widehat T^{(m)}_{i,k}=\frac{1}{S}\sum_{s=1}^{S}\widehat T^{(m,s)}_{i,k}.
+\hat{T}^{(m)}_{i,k}=\frac{1}{S}\sum_{s=1}^{S}\hat{T}^{(m,s)}_{i,k}.
 \]
 
 This set of controls uses frozen predictions with identical scored rows. Additional snapshot-cohort model configurations are documented in Appendix S1.
@@ -335,7 +341,7 @@ This set of controls uses frozen predictions with identical scored rows. Additio
 On common eligible rows \(\mathcal Q\),
 
 \[
-\operatorname{MSE}(M)=\frac{1}{|\mathcal Q|}\sum_{k\in\mathcal Q}(\widehat T^M_{i,k}-F_k)^2,\quad
+\operatorname{MSE}(M)=\frac{1}{|\mathcal Q|}\sum_{k\in\mathcal Q}(\hat{T}^M_{i,k}-F_k)^2,\quad
 \operatorname{RMSE}(M)=\sqrt{\operatorname{MSE}(M)},\quad
 \Delta_{A:B}=100\left[\frac{\operatorname{MSE}(A)}{\operatorname{MSE}(B)}-1\right]\%.
 \]
@@ -370,15 +376,15 @@ Supplementary material S1–S5 accompanies this article. It documents optimizati
 
 [8] Shousha R, Seo J, Erickson K, Xing Z, Kim S K, Abbate J and Kolemen E 2024 Machine learning-based real-time kinetic profile reconstruction in DIII-D *Nuclear Fusion* **64** 026006. [doi:10.1088/1741-4326/ad142f](https://doi.org/10.1088/1741-4326/ad142f).
 
-[9] Bai S, Kolter J Z and Koltun V 2018 An empirical evaluation of generic convolutional and recurrent networks for sequence modeling. [arXiv:1803.01271](https://arxiv.org/abs/1803.01271).
+[9] Bai S, Kolter J Z and Koltun V 2018 An empirical evaluation of generic convolutional and recurrent networks for sequence modeling [arXiv:1803.01271](https://arxiv.org/abs/1803.01271).
 
 [10] Hochreiter S and Schmidhuber J 1997 Long short-term memory *Neural Computation* **9** 1735–1780. [doi:10.1162/neco.1997.9.8.1735](https://doi.org/10.1162/neco.1997.9.8.1735).
 
-[11] Chen S-A, Li C-L, Yoder N, Arik S O and Pfister T 2023 TSMixer: An all-MLP architecture for time series forecasting. *Transactions on Machine Learning Research*. [OpenReview](https://openreview.net/forum?id=wbpxTuXgm0).
+[11] Chen S-A, Li C-L, Yoder N C, Arik S O and Pfister T 2023 TSMixer: An all-MLP architecture for time series forecasting *Transactions on Machine Learning Research* (September) [published version](https://openreview.net/pdf?id=wbpxTuXgm0).
 
 [12] Yun G S et al 2011 Two-dimensional visualization of growth and burst of the edge-localized filaments in KSTAR H-mode plasmas *Physical Review Letters* **107** 045004. [doi:10.1103/PhysRevLett.107.045004](https://doi.org/10.1103/PhysRevLett.107.045004).
 
-[13] Yu G et al 2022 Diagnosing the pedestal magnetic field and magnetohydrodynamics radial structure with pedestal–scrape of layer electron cyclotron emission radiation inversion in H-mode plasma *Review of Scientific Instruments* **93** 103528. [doi:10.1063/5.0099348](https://doi.org/10.1063/5.0099348).
+[13] Yu G et al 2022 Diagnosing the pedestal magnetic field and magnetohydrodynamics radial structure with pedestal–scrape-off layer electron cyclotron emission radiation inversion in H-mode plasma *Review of Scientific Instruments* **93** 103528. [doi:10.1063/5.0099348](https://doi.org/10.1063/5.0099348).
 
 [14] Roberts D R et al 2017 Cross-validation strategies for data with temporal, spatial, hierarchical, or phylogenetic structure *Ecography* **40** 913–929. [doi:10.1111/ecog.02881](https://doi.org/10.1111/ecog.02881).
 

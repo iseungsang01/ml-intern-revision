@@ -114,13 +114,13 @@ def trace_data(primary):
 
 
 def trace_figure(examples, tr, lang):
-    fig = plt.figure(figsize=(6.6, 4.45))
+    fig = plt.figure(figsize=(6.6, 4.8))
     grid = fig.add_gridspec(2, 1, left=.142, right=.992, top=.895, bottom=.113, hspace=.42)
     errors = tuple({key: np.abs(pred[key] - truth) / 1000 for key in ("TCN_BES", "TRAIN_mean")}
                    for _, _, truth, pred in examples)
     error_max = np.ceil(2 * max(v.max() for pair in errors for v in pair.values())) / 2
     for i, ((shot, time, truth, pred), error) in enumerate(zip(examples, errors)):
-        row = grid[i].subgridspec(2, 1, height_ratios=(1.5, 1), hspace=.06)
+        row = grid[i].subgridspec(2, 1, height_ratios=(1.5, 1), hspace=.20)
         ax = fig.add_subplot(row[0])
         lower = fig.add_subplot(row[1], sharex=ax)
         assert np.all(np.diff(time) > 0)

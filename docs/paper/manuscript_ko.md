@@ -4,7 +4,7 @@
 
 현재 방전의 CES 입력 없이 고속 진단 이력으로 KSTAR 페데스탈 상단의 국소 CES 보고 온도를 추정했다. CES 보고 격자에서 온도 수준 정확도와 급격한 변화 추적을 각각 평가했다.
 
-고속 원자료는 시간순으로 TRAIN 7개, VAL 2개, TEST 3개 방전으로 나눴다. 같은 TCN에 창 내부 BES 피크 시각을 추가하자 TEST RMSE는 415.6에서 379.4 eV로 줄었다. 같은 TEST 프레임을 평가한 후속 비교에서 피크 시각과 1 ms BES 파형 요약을 쓴 TCN의 RMSE는 325.9 eV였다. 여기에 Mirnov를 더하면 온도 RMSE는 331.1 eV, 10 ms 변화량 MAE는 114.4에서 109.4 eV로 바뀌었다.
+같은 TCN에 창 내부 BES 피크 시각을 추가하자 TEST RMSE는 415.6에서 379.4 eV로 줄었다. 같은 TEST 프레임을 평가한 후속 비교에서 피크 시각과 1 ms BES 파형 요약을 쓴 TCN의 RMSE는 325.9 eV였다. 여기에 Mirnov를 더하면 온도 RMSE는 331.1 eV, 10 ms 변화량 MAE는 114.4에서 109.4 eV로 바뀌었다.
 
 더 큰 센서 스냅샷 코호트에서는 BES 단독 TCN을 학습 평균 기준과 비교했다. 같은 구조에 기록된 빔 입력을 공급한 조건에서도 BES를 추가하면 전체 오차가 줄었다.
 
@@ -36,7 +36,7 @@ BES는 밀도와 관련된 빔 방출에 반응하고[6], ECEI는 전자 온도�
 
 고속 원자료 하위 집합에는 등록된 비교에 사용할 BES 파일이 제공된 12개 방전이 포함된다. BES 원자료 표본화율은 500 kHz 또는 1 MHz였다. 시간순으로 TRAIN 7개, VAL 2개, TEST 3개 방전(#32027, #32092, #32097)을 배정했다. 유효 CES 보고가 있는 시각에서 기록된 전체 NBI 주입 전력의 범위는 TRAIN 1.53–5.20 MW, VAL 3.18–3.95 MW, TEST 1.79–4.88 MW였다. 정렬된 자료에는 검증된 프레임별 플라즈마 전류, 토로이달 자기장, 가둠 모드 라벨이 없다. 원파형의 가용성과 세 TEST 방전의 재사용은 고속 결과가 대표하는 모집단을 제한한다.
 
-모든 추정기는 해당 시각까지의 센서 윈도를 TRAIN 고정 통계량으로 정규화해 사용한다. 고속 실험의 스냅샷 TCN은 최대 31개 보존 프레임의 10 ms 격자점마다 BES 순간값을 하나씩 받으며, 대응 대조에서는 그 격자점 직전의 고속 파형 요약을 추가한다. 더 큰 코호트의 TCN은 최대 127개 보존 프레임을 사용하며, 현재 센서 대조군에서는 과거 센서값만 가린다. 보조 유효성 지표는 추가 진단 신호의 가용 여부를 표시한다. 더 큰 코호트의 대응 구간은 운전 군집 단위 재표집으로 계산했다.
+모든 추정기는 해당 시각까지의 센서 윈도를 TRAIN 고정 통계량으로 정규화해 사용한다. 고속 실험의 스냅샷 TCN은 최대 31개 보존 프레임의 10 ms 격자점마다 BES 순간값을 하나씩 받으며, 대응 대조에서는 각 격자점 직전의 고속 파형 요약을 추가한다. 더 큰 코호트의 TCN은 최대 127개 프레임을 사용한다. 현재 센서 대조군은 시간과 유효성 지표를 유지하고 과거 센서값만 가린다. 센서 추가 대조에서는 각 진단 신호의 가용 여부를 표시하는 지표를 공통으로 제공한다. 행 가중 오차는 평가 프레임마다, 군집 균등 오차는 운전 군집마다 같은 가중을 부여한다. 대응 구간은 군집 단위로 재표집해 계산했다.
 
 ## 3. 결과
 
@@ -54,7 +54,9 @@ BES는 밀도와 관련된 빔 방출에 반응하고[6], ECEI는 전자 온도�
 
 **그림 2.** 방전 #32027의 동일한 393개 프레임에서 CES 보고값과 네 추정값을 비교했다. 네 패널의 시간과 온도 축을 맞췄다. 1 ms BES TCN은 후속 학습 결과이며, 스냅샷 기준선은 피크 시각 실험에서 저장한 예측을 재사용했다. 제목은 방전별 RMSE를 표시한다.
 
-두 모델의 학습 프레임에서 CES 평균 온도는 스냅샷 TCN 690.1 eV, 1 ms BES TCN 719.1 eV로 29.0 eV 차이였다. #32027에서는 평균 예측이 612.5에서 956.1 eV로 올라, CES 평균 1,061.4 eV에 대한 저온 편향이 줄었다.
+1 ms 센서 대조의 학습 프레임은 추가 진단의 직전 구간이 온전히 확보된 경우로 제한했다. 학습 프레임의 CES 평균은 스냅샷 TCN에서 690.1 eV, 이 조건을 적용한 1 ms BES TCN에서 719.1 eV로 29.0 eV 차이였다. #32027에서는 평균 예측이 612.5에서 956.1 eV로 올라 CES 평균 1,061.4 eV에 대한 저온 편향이 줄었다.
+
+나머지 TEST 방전에서 스냅샷, 피크 시각, 1 ms BES 모델의 RMSE는 #32092에서 323.9 / 310.6 / 287.0 eV, #32097에서 397.6 / 392.2 / 400.0 eV였다. 최종 오차는 두 방전에서 줄었고, 감소 폭은 #32027에서 가장 컸다.
 
 그림 3은 한 시점의 센서 표본에서 빠질 수 있는 정보를 보여준다. #32097의 4.442초에서 CES는 10 ms 동안 153 eV 상승했다. 스냅샷 TCN은 61 eV, 피크 시각 추가 TCN은 106 eV, 크기·시각 추가 TCN은 195 eV 상승을 추정했다. 4.522초에는 채점 1.08 ms 전에 큰 BES 피크가 있었고 마지막 인과 표본에는 피크 상승분의 3%만 남았다. CES 상승은 839 eV였지만 세 TCN의 추정 상승은 각각 52, 207, 105 eV였다. 순간 표본으로 놓칠 수 있는 피크 정보를 추가하면 일부 상승은 더 잘 따라갔지만, 큰 상승의 오차는 남았다. ELM 여부를 판별하려면 독립적인 사건 시각이 필요하다.
 
@@ -99,7 +101,7 @@ BES는 밀도와 관련된 빔 방출에 반응하고[6], ECEI는 전자 온도�
 
 스냅샷 평가에서 모델 구조 간 대응 대조는 부록 S2에 제시한다.
 
-모델 간 비교는 같은 프레임에서 평가했고 신경망의 학습 예산을 맞췄다. 그림 5는 전체 평가 집합에서 절대 온도 추정이 어려운 구간을 보여준다.
+모델 간 비교는 같은 프레임에서 평가했고 신경망의 학습 예산을 맞췄다. 그림 5에서 높은 CES 보고 온도에 대응하는 예측값은 등가선 아래로 모이는 경향을 보였다.
 
 ![전체 채점 행의 예측값과 보고 온도 비교](../../data/current/figures/paper_baselines/baseline_parity_ko.pdf)
 
@@ -188,6 +190,10 @@ KSTAR에서는 ECEI로 가장자리 국소 모드 필라멘트의 성장과 붕�
 
 이 변화들은 같은 ECEI 채널을 방전 간에 비교하기 어렵게 만들 수 있다. 고속 대조에서 ECEI를 추가한 뒤 오차가 커졌으며, 물리적 원인을 구분하려면 방전별 공명 위치, 광학 두께와 밀도 컷오프를 점검해야 한다. 정렬된 자료에는 이를 판정할 정보가 없다.
 
+플라즈마 전류, 토로이달 자기장, 가둠 모드 라벨은 제공된 동기화 자료에 포함되지 않아 모델 입력에 사용하지 않았다. 시각을 맞춘 자기장과 평형 자료가 있으면 ECEI 공명층의 페데스탈 상대 위치를 구하고, 위치를 보정한 뒤 ECEI가 추정에 기여하는지 평가할 수 있다.
+
+그림 5의 고온 과소추정에는 두 가지 가능성이 있다. 비슷한 센서 입력에서 표적 온도가 달라지면 제곱오차로 학습한 예측이 더 자주 관측되는 온도 쪽으로 당겨질 수 있다. 또 비슷한 전자 진단 신호만으로 서로 다른 절대 이온 온도를 구분하기 어려울 수 있다. 현재 대조로 두 원인을 분리하기는 어렵다. 별도의 고온 평가 집합과 동기화된 평형 입력을 더한 대조로 각각 점검할 수 있다.
+
 ### 4.3. 평가 범위와 결론
 
 고속 원자료 대조에는 단일 캠페인의 소수 방전으로 구성한 고정 시간순 분할을 사용했다. 더 큰 스냅샷 코호트는 별도의 입력 조건에서 BES의 기여를 평가한다. 채점 기준은 한 측정 위치의 C VI CES 보고값이며, 유효한 보고가 남은 프레임에서 정확도를 산출했다.
@@ -211,7 +217,7 @@ CES는 기기 폭과 배경을 처리한 선형상에서 선폭을 추정한다[
 질의 \(k\)의 시간 입력은 같은 방전의 최근 최대 127개 보존 행이다. 각 위치에는 BES 9개, ECEI 4개, 시간 간격과 패딩 지표가 하나씩 있어 총 15개 특징이 들어간다. 단일 진단 대조는 다른 진단 채널을 가리고 같은 차원을 유지한다. 가용 행 뒤를 0으로 패딩하며, 패딩 이외의 모든 시점은 질의 이전 또는 현재다.
 
 \[
-\widehat T_{i,k}=\mu_T+\sigma_T f_\theta(W_k,\ell_k).
+\hat{T}_{i,k}=\mu_T+\sigma_T f_\theta(W_k,\ell_k).
 \]
 
 \(\ell_k\)는 가용 행 수, \(\mu_T,\sigma_T\)는 고정 TRAIN 표적 통계다. 순간값 MLP는 현재 행만 읽고 다른 추정기는 같은 유한 과거 윈도를 읽는다. 실측·예측 온도는 어느 입력에도 없다.
@@ -253,7 +259,7 @@ TRAIN 전체 정규화는 개발 분포에 비해 개별 방전의 검출기 수
 개발 안에서 3개 군집 fold로 내부 검증한다. 값·모델 오차를 보지 않고 라벨 개수로 전체 군집의 배정을 균형화한다. 각 내부 fit의 통계는 자체 TRAIN에서만 구한다. 학습 길이 후보는 부록 S1에 제시하며 모든 신경망·fold의 내부 검증 제곱오차 합으로 공통 종료점 하나를 정한다.
 
 \[
-E^*=\arg\min_{E\in\mathcal E}\sum_{j\in\mathcal J}\sum_{m\in\mathcal M}\sum_{k\in\mathcal V_j}(\widehat T^{(j,m,E)}_{i,k}-F_k)^2.
+E^*=\arg\min_{E\in\mathcal E}\sum_{j\in\mathcal J}\sum_{m\in\mathcal M}\sum_{k\in\mathcal V_j}(\hat{T}^{(j,m,E)}_{i,k}-F_k)^2.
 \]
 
 동률이면 앞선 종료점을 사용한다. 최종 신경망은 개발 전체에서 무작위 초기화하여 같은 \(E^*\)와 그 시점까지의 동일 학습률 궤적으로 재학습한다. 외부 오차로 종료점·seed·결합 가중치·입력을 정하지 않는다.
@@ -327,7 +333,7 @@ h_{\ell,k}&=h_{\ell-1,k}+\operatorname{Dropout}\!\left[\operatorname{GELU}\!\lef
 각 최종 신경망 계열은 사전에 정한 같은 seed들의 절대 온도 예측을 동일 가중으로 평균한다.
 
 \[
-\widehat T^{(m)}_{i,k}=\frac{1}{S}\sum_{s=1}^{S}\widehat T^{(m,s)}_{i,k}.
+\hat{T}^{(m)}_{i,k}=\frac{1}{S}\sum_{s=1}^{S}\hat{T}^{(m,s)}_{i,k}.
 \]
 
 이 대조에서는 채점 행을 공통으로 사용한다. 나머지 스냅샷 모델 구성은 부록 S1에 제시한다.
@@ -337,7 +343,7 @@ h_{\ell,k}&=h_{\ell-1,k}+\operatorname{Dropout}\!\left[\operatorname{GELU}\!\lef
 공통 적격 행 \(\mathcal Q\)에서
 
 \[
-\operatorname{MSE}(M)=\frac{1}{|\mathcal Q|}\sum_{k\in\mathcal Q}(\widehat T^M_{i,k}-F_k)^2,\quad
+\operatorname{MSE}(M)=\frac{1}{|\mathcal Q|}\sum_{k\in\mathcal Q}(\hat{T}^M_{i,k}-F_k)^2,\quad
 \operatorname{RMSE}(M)=\sqrt{\operatorname{MSE}(M)},\quad
 \Delta_{A:B}=100\left[\frac{\operatorname{MSE}(A)}{\operatorname{MSE}(B)}-1\right]\%.
 \]
@@ -372,15 +378,15 @@ KSTAR 측정값·예측 궤적은 자료 접근 권한을 따른다. 집계 프�
 
 [8] Shousha R, Seo J, Erickson K, Xing Z, Kim S K, Abbate J and Kolemen E 2024 Machine learning-based real-time kinetic profile reconstruction in DIII-D *Nuclear Fusion* **64** 026006. [doi:10.1088/1741-4326/ad142f](https://doi.org/10.1088/1741-4326/ad142f).
 
-[9] Bai S, Kolter J Z and Koltun V 2018 An empirical evaluation of generic convolutional and recurrent networks for sequence modeling. [arXiv:1803.01271](https://arxiv.org/abs/1803.01271).
+[9] Bai S, Kolter J Z and Koltun V 2018 An empirical evaluation of generic convolutional and recurrent networks for sequence modeling [arXiv:1803.01271](https://arxiv.org/abs/1803.01271).
 
 [10] Hochreiter S and Schmidhuber J 1997 Long short-term memory *Neural Computation* **9** 1735–1780. [doi:10.1162/neco.1997.9.8.1735](https://doi.org/10.1162/neco.1997.9.8.1735).
 
-[11] Chen S-A, Li C-L, Yoder N, Arik S O and Pfister T 2023 TSMixer: An all-MLP architecture for time series forecasting. *Transactions on Machine Learning Research*. [OpenReview](https://openreview.net/forum?id=wbpxTuXgm0).
+[11] Chen S-A, Li C-L, Yoder N C, Arik S O and Pfister T 2023 TSMixer: An all-MLP architecture for time series forecasting *Transactions on Machine Learning Research* (September) [published version](https://openreview.net/pdf?id=wbpxTuXgm0).
 
 [12] Yun G S et al 2011 Two-dimensional visualization of growth and burst of the edge-localized filaments in KSTAR H-mode plasmas *Physical Review Letters* **107** 045004. [doi:10.1103/PhysRevLett.107.045004](https://doi.org/10.1103/PhysRevLett.107.045004).
 
-[13] Yu G et al 2022 Diagnosing the pedestal magnetic field and magnetohydrodynamics radial structure with pedestal–scrape of layer electron cyclotron emission radiation inversion in H-mode plasma *Review of Scientific Instruments* **93** 103528. [doi:10.1063/5.0099348](https://doi.org/10.1063/5.0099348).
+[13] Yu G et al 2022 Diagnosing the pedestal magnetic field and magnetohydrodynamics radial structure with pedestal–scrape-off layer electron cyclotron emission radiation inversion in H-mode plasma *Review of Scientific Instruments* **93** 103528. [doi:10.1063/5.0099348](https://doi.org/10.1063/5.0099348).
 
 [14] Roberts D R et al 2017 Cross-validation strategies for data with temporal, spatial, hierarchical, or phylogenetic structure *Ecography* **40** 913–929. [doi:10.1111/ecog.02881](https://doi.org/10.1111/ecog.02881).
 

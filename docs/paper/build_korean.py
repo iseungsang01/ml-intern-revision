@@ -23,7 +23,7 @@ PREAMBLE_KO = r'''\documentclass[11pt,a4paper]{article}
 \definecolor{sectionblue}{RGB}{23,54,78}
 \definecolor{effectneg}{HTML}{00796B}
 \definecolor{effectpos}{HTML}{B5472B}
-\definecolor{effectzero}{HTML}{626A73}
+\definecolor{effectzero}{HTML}{292D31}
 \setlength{\parindent}{0pt}
 \setlength{\parskip}{6pt}
 \setlength{\emergencystretch}{3em}

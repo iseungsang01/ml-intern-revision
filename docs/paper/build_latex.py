@@ -90,12 +90,12 @@ PREAMBLE = r'''\documentclass[11pt,a4paper]{article}
 \definecolor{sectionblue}{RGB}{23,54,78}
 \definecolor{effectneg}{HTML}{00796B}
 \definecolor{effectpos}{HTML}{B5472B}
-\definecolor{effectzero}{HTML}{626A73}
+\definecolor{effectzero}{HTML}{292D31}
 \setlength{\parindent}{0pt}
 \setlength{\parskip}{5pt}
 \setlength{\emergencystretch}{3em}
 \renewcommand{\arraystretch}{1.22}
-\newcommand{\papertitle}[1]{\noindent\rule{\linewidth}{0.6pt}\par\vspace{3pt}{\LARGE\bfseries #1\par}\vspace{8pt}}
+\newcommand{\papertitle}[1]{\noindent\rule{\linewidth}{0.6pt}\par\vspace{3pt}{\Large\bfseries #1\par}\vspace{8pt}}
 \begin{document}
 '''
 
@@ -115,11 +115,10 @@ def render(source, destination):
             block.append(r'\]')
             out.append('\n'.join(block))
         elif s.startswith('# '):
-            out.append(r'\papertitle{' + inline(s[2:]) + '}')
+            title = inline(s[2:]).replace('beam emission', r'\mbox{beam emission}')
+            out.append(r'\papertitle{' + title + '}')
         elif s.startswith('## '):
             heading = re.sub(r'^\d+\.\s*', '', s[3:])
-            if heading in ('Results', '결과'):
-                out.append(r'\clearpage')
             if heading == 'Abstract':
                 out.append(r'\section*{Abstract}')
             elif heading in ('References', 'Data availability', 'Appendices') or heading.startswith('S'):

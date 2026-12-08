@@ -157,7 +157,7 @@ def build(tcn=False):
                              "pdf.fonttype": 42, "axes.unicode_minus": not ko,
                              "axes.spines.top": False, "axes.spines.right": False})
         fig = plt.figure(figsize=(8.5, 6.3), layout="constrained")
-        grid = fig.add_gridspec(3, 2, height_ratios=(1.5, 1, 1.6))
+        grid = fig.add_gridspec(3, 2, height_ratios=(1.5, 1, 1.6), hspace=.10)
         temperature = fig.add_subplot(grid[0, :])
         errors = fig.add_subplot(grid[1, :], sharex=temperature)
         window = (time_s >= 4.235) & (time_s <= 4.73)

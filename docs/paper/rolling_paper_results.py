@@ -130,6 +130,11 @@ def tokens(table):
     stats.update({key: len(value) for key, value in splits.items()})
     stats["rows"] = f"{rows:,}"
     stats["test_shots"] = ", ".join(f"#{shot}" for shot in splits["test"])
+    for shot in splits["test"]:
+        ref = timing["levels"][f"shot_{shot}"]["models"]
+        rich = fixed["levels"][f"shot_{shot}"]["models"]
+        stats[f"shot_{shot}"] = " / ".join(f'{record["rmse_eV"]:.1f}' for record in
+            (ref["SNAP"], ref["TIME_ONLY"], rich["TCN_BES"]))
     stats.update({f"beam_{phase}": value for phase, value in native_beam_ranges(splits, timing["rows"]).items()})
     stats["all_shots"] = sum(map(len, splits.values()))
     level = level_case()
@@ -162,10 +167,10 @@ SETUP_KO = """
 
 
 ABS_EN = """
-In the high-rate subset, a fixed chronological split reserved {train} training, {val} validation and {test} test discharges. Adding the within-window BES peak time to the matched TCN changed the test RMSE from {snap} to {time_only} eV. In a follow-up comparison on the same test frames, the TCN with peak times and 1 ms BES envelope summaries reached {bes} eV. Adding Mirnov to that TCN gave {mirnov} eV and reduced the 10 ms change MAE from {bes_mae} to {mirnov_mae} eV.
+Adding the within-window BES peak time to the matched TCN changed the test RMSE from {snap} to {time_only} eV. In a follow-up comparison on the same test frames, the TCN with peak times and 1 ms BES envelope summaries reached {bes} eV. Adding Mirnov to that TCN gave {mirnov} eV and reduced the 10 ms change MAE from {bes_mae} to {mirnov_mae} eV.
 """
 ABS_KO = """
-고속 원자료는 시간순으로 TRAIN {train}개, VAL {val}개, TEST {test}개 방전으로 나눴다. 같은 TCN에 창 내부 BES 피크 시각을 추가하자 TEST RMSE는 {snap}에서 {time_only} eV로 줄었다. 같은 TEST 프레임을 평가한 후속 비교에서 피크 시각과 1 ms BES 파형 요약을 쓴 TCN의 RMSE는 {bes} eV였다. 여기에 Mirnov를 더하면 온도 RMSE는 {mirnov} eV, 10 ms 변화량 MAE는 {bes_mae}에서 {mirnov_mae} eV로 바뀌었다.
+같은 TCN에 창 내부 BES 피크 시각을 추가하자 TEST RMSE는 {snap}에서 {time_only} eV로 줄었다. 같은 TEST 프레임을 평가한 후속 비교에서 피크 시각과 1 ms BES 파형 요약을 쓴 TCN의 RMSE는 {bes} eV였다. 여기에 Mirnov를 더하면 온도 RMSE는 {mirnov} eV, 10 ms 변화량 MAE는 {bes_mae}에서 {mirnov_mae} eV로 바뀌었다.
 """
 RESULTS_EN = """
 The fixed chronological split used {train} training discharges, reserved {val} discharges for validation and scored {rows} frames from {test} test discharges ({test_shots}). The input is a 10 ms trailing window of native BES samples ending at the CES grid time. We kept the TCN structure and scored frames fixed while changing the summary supplied from that window. The validation-selected training endpoint was held fixed in the follow-up comparisons.
@@ -178,7 +183,9 @@ Figure 2 shows the largest snapshot-to-envelope RMSE reduction among the three t
 
 **Figure 2.** CES reports and four temperature estimates on the same {example_rows} frames of discharge #32027. The four panels share their time and temperature scales. The 1 ms BES TCN is a follow-up fit, and its snapshot reference reuses the predictions from the peak-time experiment. The panel titles give discharge-level RMSE.
 
-The mean CES temperature of the training frames was {train_mean_snap} eV for the snapshot TCN and {train_mean_native} eV for the 1 ms BES TCN, a difference of {train_mean_delta} eV. On #32027, the mean prediction moved from {example_mean_snap} to {example_mean_tcn_bes} eV, reducing the underestimation relative to the mean CES report of {example_mean_ces} eV.
+The 1 ms sensor comparison restricted its training frames to times that had complete causal windows for the additional diagnostics. The mean CES temperature was {train_mean_snap} eV across the snapshot training frames and {train_mean_native} eV in this restricted subset, a difference of {train_mean_delta} eV. On #32027, the mean prediction moved from {example_mean_snap} to {example_mean_tcn_bes} eV, reducing the underestimation relative to the mean CES report of {example_mean_ces} eV.
+
+For the other two TEST discharges, the snapshot, peak-time and 1 ms BES models gave {shot_32092} eV on #32092 and {shot_32097} eV on #32097. The final RMSE decreased on two discharges, with the largest decrease on #32027.
 
 Figure 3 illustrates what a single snapshot can miss. At {t1} s in #32097, CES rose by {ces1} eV over 10 ms. The snapshot TCN estimated {snap1} eV of this rise, the peak-time input gave {time1} eV, and the amplitude-and-time input gave {both1} eV. At {t2} s, the BES peak preceded the CES grid point by {lag2} ms and the last causal sample retained only {remain2}% of the peak excursion. CES rose by {ces2} eV, while the snapshot, peak-time and amplitude-and-time models gave rises of {snap2}, {time2} and {both2} eV. The native signal establishes that the snapshot can miss a brief excursion. Event identification as an ELM would require an independent timing reference.
 
@@ -199,7 +206,9 @@ RESULTS_KO = """
 
 **그림 2.** 방전 #32027의 동일한 {example_rows}개 프레임에서 CES 보고값과 네 추정값을 비교했다. 네 패널의 시간과 온도 축을 맞췄다. 1 ms BES TCN은 후속 학습 결과이며, 스냅샷 기준선은 피크 시각 실험에서 저장한 예측을 재사용했다. 제목은 방전별 RMSE를 표시한다.
 
-두 모델의 학습 프레임에서 CES 평균 온도는 스냅샷 TCN {train_mean_snap} eV, 1 ms BES TCN {train_mean_native} eV로 {train_mean_delta} eV 차이였다. #32027에서는 평균 예측이 {example_mean_snap}에서 {example_mean_tcn_bes} eV로 올라, CES 평균 {example_mean_ces} eV에 대한 저온 편향이 줄었다.
+1 ms 센서 대조의 학습 프레임은 추가 진단의 직전 구간이 온전히 확보된 경우로 제한했다. 학습 프레임의 CES 평균은 스냅샷 TCN에서 {train_mean_snap} eV, 이 조건을 적용한 1 ms BES TCN에서 {train_mean_native} eV로 {train_mean_delta} eV 차이였다. #32027에서는 평균 예측이 {example_mean_snap}에서 {example_mean_tcn_bes} eV로 올라 CES 평균 {example_mean_ces} eV에 대한 저온 편향이 줄었다.
+
+나머지 TEST 방전에서 스냅샷, 피크 시각, 1 ms BES 모델의 RMSE는 #32092에서 {shot_32092} eV, #32097에서 {shot_32097} eV였다. 최종 오차는 두 방전에서 줄었고, 감소 폭은 #32027에서 가장 컸다.
 
 그림 3은 한 시점의 센서 표본에서 빠질 수 있는 정보를 보여준다. #32097의 {t1}초에서 CES는 10 ms 동안 {ces1} eV 상승했다. 스냅샷 TCN은 {snap1} eV, 피크 시각 추가 TCN은 {time1} eV, 크기·시각 추가 TCN은 {both1} eV 상승을 추정했다. {t2}초에는 채점 {lag2} ms 전에 큰 BES 피크가 있었고 마지막 인과 표본에는 피크 상승분의 {remain2}%만 남았다. CES 상승은 {ces2} eV였지만 세 TCN의 추정 상승은 각각 {snap2}, {time2}, {both2} eV였다. 순간 표본으로 놓칠 수 있는 피크 정보를 추가하면 일부 상승은 더 잘 따라갔지만, 큰 상승의 오차는 남았다. ELM 여부를 판별하려면 독립적인 사건 시각이 필요하다.
 

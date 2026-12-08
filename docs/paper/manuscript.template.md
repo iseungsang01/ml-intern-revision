@@ -36,7 +36,7 @@ Run groups join successive delivered shot numbers separated by at most {{PRIMARY
 
 {{NATIVE_SETUP_EN}}
 
-At each query the estimator uses a causal sensor window and frozen TRAIN statistics. The high-rate snapshot TCN uses one instantaneous BES sample per grid step in a history of up to 31 retained rows. Its comparisons add waveform summaries at each step. The wider-cohort TCN receives at most {{PRIMARY_CONTEXT}} retained rows. Its current-sensor control masks all earlier sensor values. Auxiliary availability flags indicate which additional diagnostic inputs were present. The wider-cohort intervals use paired resampling of whole run groups.
+At each query the estimator uses a causal sensor window and frozen TRAIN statistics. The high-rate snapshot TCN uses one instantaneous BES sample per grid step in a history of up to 31 rows. Its comparisons add waveform summaries at each step. The wider-cohort TCN receives at most {{PRIMARY_CONTEXT}} rows. Its current-sensor control masks earlier values while retaining timing and validity indicators. Additional-diagnostic contrasts share signal-availability flags. Row-weighted error gives equal weight to frames. Group-equal error and paired intervals use run groups.
 
 ## 3. Results
 ### 3.1. High-rate BES inputs to the TCN
@@ -61,7 +61,7 @@ Figure 4 shows CES-reported temperatures and BES estimates for two discharges wi
 
 Appendix S2 gives the paired comparisons among alternative snapshot-cohort models.
 
-The primary model comparisons use the same scored frames and neural training budget. Figure 5 shows where the prediction of absolute temperature remains difficult across the cohort.
+The primary model comparisons use the same scored frames and neural training budget. Figure 5 shows that at the high end of the CES temperature range, predictions tend to fall below the equality line.
 
 ![Prediction versus reported temperature on all scored frames](../../data/current/figures/paper_baselines/baseline_parity_en.pdf)
 
@@ -127,6 +127,10 @@ The recorded beam-input control shows that BES contributes information after con
 
 Either mechanism could make a fixed ECEI channel less comparable across discharges. The high-rate comparison establishes the observed increase in error on these frames. Its physical cause requires per-discharge resonance mapping, optical-depth estimates and checks for density cutoff. These quantities were unavailable in the aligned archive.
 
+Plasma current, toroidal field and confinement-mode labels were outside the supplied synchronized data, so the fitted models could not condition on them. Time-aligned field and equilibrium inputs could locate an ECEI channel with respect to the pedestal and test whether the channel becomes more informative after alignment.
+
+Two explanations for the high-temperature underestimation in figure 5 are consistent with these results. Squared-error fitting can pull predictions toward more common temperatures when similar inputs have different targets. The optical signals can also be insufficient to distinguish different absolute ion temperatures at similar electron-diagnostic states. The present comparisons do not separate these explanations. A high-temperature holdout and a matched model with synchronized equilibrium inputs would test them.
+
 ### 4.3. Scope and conclusions
 
 The high-rate analysis uses a fixed chronological split within a small subset of one campaign. The wider snapshot result evaluates BES in a separate input setting. CES is the reference for the reported C VI temperature at one sampled channel, and validity filtering determines which frames contribute to the error estimate.
@@ -150,7 +154,7 @@ Let \(x_k\) contain the sensor channels and \(\log(1+\delta t_k)\), where \(\del
 At query \(k\), the shared temporal input is a window of at most {{PRIMARY_CONTEXT}} retained sensor rows from the same discharge. Each position has {{BES_CHANNELS}} BES values, {{ECEI_CHANNELS}} ECEI values, one elapsed-time value and one padding indicator, for {{PRIMARY_INPUT}} features. Single-modality controls mask the other diagnostic channels and retain this width. Available rows form a prefix followed by zero padding. No nonpadding entry is later than the query. The predictor is
 
 \[
-\widehat T_{i,k}=\mu_T+\sigma_T f_\theta(W_k,\ell_k),
+\hat{T}_{i,k}=\mu_T+\sigma_T f_\theta(W_k,\ell_k),
 \]
 
 where \(\ell_k\) is the number of available rows and \(\mu_T,\sigma_T\) are frozen TRAIN target statistics. The snapshot MLP reads only the current row. The other estimators receive the same bounded past window. No measured or predicted temperature is an input.
@@ -192,7 +196,7 @@ Development covers discharges {{PRIMARY_DEV_RANGE}}, with {{PRIMARY_DEV_GROUPS}}
 Within development, {{PRIMARY_INNER_FOLDS}} group folds provide internal validation. Whole-group assignment balances label counts without using their values or any model errors. Each inner fit estimates its normalization from that inner TRAIN alone. Candidate durations are specified in Appendix S1. One shared endpoint is selected from pooled inner-validation squared error across all neural arms and folds:
 
 \[
-E^*=\arg\min_{E\in\mathcal E}\sum_{j\in\mathcal J}\sum_{m\in\mathcal M}\sum_{k\in\mathcal V_j}(\widehat T^{(j,m,E)}_{i,k}-F_k)^2.
+E^*=\arg\min_{E\in\mathcal E}\sum_{j\in\mathcal J}\sum_{m\in\mathcal M}\sum_{k\in\mathcal V_j}(\hat{T}^{(j,m,E)}_{i,k}-F_k)^2.
 \]
 
 Ties use the earlier endpoint. Every final neural model is then initialized afresh and fitted on the full development cohort for the same \(E^*\), using the same learning-rate trajectory through that endpoint. Within the primary protocol, outer errors do not determine endpoints, seeds, mixture weights or input settings.
@@ -256,7 +260,7 @@ This contrast asks whether past sensor values contribute information conditional
 Each final neural family averages the absolute-temperature predictions from the same prespecified set of random seeds:
 
 \[
-\widehat T^{(m)}_{i,k}=\frac{1}{S}\sum_{s=1}^{S}\widehat T^{(m,s)}_{i,k}.
+\hat{T}^{(m)}_{i,k}=\frac{1}{S}\sum_{s=1}^{S}\hat{T}^{(m,s)}_{i,k}.
 \]
 
 This set of controls uses frozen predictions with identical scored rows. Additional snapshot-cohort model configurations are documented in Appendix S1.
@@ -266,7 +270,7 @@ This set of controls uses frozen predictions with identical scored rows. Additio
 On common eligible rows \(\mathcal Q\),
 
 \[
-\operatorname{MSE}(M)=\frac{1}{|\mathcal Q|}\sum_{k\in\mathcal Q}(\widehat T^M_{i,k}-F_k)^2,\quad
+\operatorname{MSE}(M)=\frac{1}{|\mathcal Q|}\sum_{k\in\mathcal Q}(\hat{T}^M_{i,k}-F_k)^2,\quad
 \operatorname{RMSE}(M)=\sqrt{\operatorname{MSE}(M)},\quad
 \Delta_{A:B}=100\left[\frac{\operatorname{MSE}(A)}{\operatorname{MSE}(B)}-1\right]\%.
 \]
@@ -288,14 +292,14 @@ Supplementary material S1–S5 accompanies this article. It documents optimizati
 
 [1] Shousha R, Seo J, Erickson K, Xing Z, Kim S K, Abbate J and Kolemen E 2024 Machine learning-based real-time kinetic profile reconstruction in DIII-D *Nuclear Fusion* **64** 026006. [doi:10.1088/1741-4326/ad142f](https://doi.org/10.1088/1741-4326/ad142f).
 
-[2] Bai S, Kolter J Z and Koltun V 2018 An empirical evaluation of generic convolutional and recurrent networks for sequence modeling. [arXiv:1803.01271](https://arxiv.org/abs/1803.01271).
+[2] Bai S, Kolter J Z and Koltun V 2018 An empirical evaluation of generic convolutional and recurrent networks for sequence modeling [arXiv:1803.01271](https://arxiv.org/abs/1803.01271).
 
 [3] Hochreiter S and Schmidhuber J 1997 Long short-term memory *Neural Computation* **9** 1735–1780. [doi:10.1162/neco.1997.9.8.1735](https://doi.org/10.1162/neco.1997.9.8.1735).
 
 
 [4] Lee J K, Ko W H, Lee H H, Kim B, Lee Y H, Shin G W, Kim J and Lee J M 2026 Neural network-based analysis of charge exchange spectra in KSTAR *Fusion Engineering and Design* **222** 115518. [doi:10.1016/j.fusengdes.2025.115518](https://doi.org/10.1016/j.fusengdes.2025.115518).
 
-[5] Chen S-A, Li C-L, Yoder N, Arik S O and Pfister T 2023 TSMixer: An all-MLP architecture for time series forecasting. *Transactions on Machine Learning Research*. [OpenReview](https://openreview.net/forum?id=wbpxTuXgm0).
+[5] Chen S-A, Li C-L, Yoder N C, Arik S O and Pfister T 2023 TSMixer: An all-MLP architecture for time series forecasting *Transactions on Machine Learning Research* (September) [published version](https://openreview.net/pdf?id=wbpxTuXgm0).
 
 [6] Lee G S et al 2001 Design and construction of the KSTAR tokamak *Nuclear Fusion* **41** 1515–1523. [doi:10.1088/0029-5515/41/10/318](https://doi.org/10.1088/0029-5515/41/10/318).
 
@@ -317,4 +321,4 @@ Supplementary material S1–S5 accompanies this article. It documents optimizati
 
 [15] Yun G S et al 2011 Two-dimensional visualization of growth and burst of the edge-localized filaments in KSTAR H-mode plasmas *Physical Review Letters* **107** 045004. [doi:10.1103/PhysRevLett.107.045004](https://doi.org/10.1103/PhysRevLett.107.045004).
 
-[16] Yu G et al 2022 Diagnosing the pedestal magnetic field and magnetohydrodynamics radial structure with pedestal–scrape of layer electron cyclotron emission radiation inversion in H-mode plasma *Review of Scientific Instruments* **93** 103528. [doi:10.1063/5.0099348](https://doi.org/10.1063/5.0099348).
+[16] Yu G et al 2022 Diagnosing the pedestal magnetic field and magnetohydrodynamics radial structure with pedestal–scrape-off layer electron cyclotron emission radiation inversion in H-mode plasma *Review of Scientific Instruments* **93** 103528. [doi:10.1063/5.0099348](https://doi.org/10.1063/5.0099348).
