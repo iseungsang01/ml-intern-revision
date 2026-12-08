@@ -4,6 +4,8 @@
 
 | 확인할 내용 | 원천과 독립 감사 | 실행 코드·등록 |
 |---|---|---|
+| TRAIN 유사 사례·단계별 개선 | `b160_support/{run160,common160}.py`, `PREREGISTRATION_B160.md` | 고정 무CES 모델, TRAIN 교차 방전 최근접 거리, 오차 사례·단계별 대응 대조, 새 불확도 집합. 원시 feature pack·사례 그림은 ignored 자료 |
+| 예측 구간 폭·포함률 | `b161_intervals/run161.py`, `PREREGISTRATION_B161.md` | 평균 예측은 고정하고 센서/Mirnov 잔차 분산·앙상블·고정 구간 비교. 보정·채점 방전 분리, OOD 후보별 포함률·폭. 기존 RMSE 신뢰구간과 별개 |
 | B159 로컬 분담 | 최종 NBI 세 입력의 지정 seed, 장치·전송 영수증은 ignored 실행 폴더 | `PREREGISTRATION_B159_A1_LOCAL.md`, `b159_dispatch/worker159.py`. 같은 학습 규칙·원천·TRAIN 상수를 유지하고 2시간 내 완료·부분 체크포인트를 비덮어쓰기 방식으로 Elice에 반환 |
 | TCN 하위 실험 통합 | `docs/paper/SUBEXPERIMENTS.md`, `evidence/b156_current_tcn.json`, `b156_checks.json`, `b157_claims.json`, `b157_checks.json`, `b158_reference.json`, `b158_checks.json` | `docs/paper/subexperiment_results.py`: 검증 JSON에서 표·문장·그림 캡션 생성. 실제 그림·추적 배열은 ignored `data/current/figures/gp_reference/`에 보관하며 보고 해시와 대조 |
 | 빔·Mirnov 정보의 동일 TCN 대조 | 향후 `evidence/b159_information.json`·`b159_checks.json`. 동일한 7개 입력 조합과 3개 seed | [B159 등록](../../ces_prediction/experiments/PREREGISTRATION_B159.md), `b159_information/{data159,models159,run159,verify159}.py`, `tests/test_b159_design.py`. 원본 NBI·MC의 행/시각 검증, TRAIN 통계, 공통 가용성 메타데이터. 현재 주 성적표와 동일 모델로 섞지 않음 |
