@@ -142,6 +142,21 @@ def main():
     c+=leaf('비슷한 센서 상태에 서로 다른 Ti가 대응하는가?','partial' if uq else 'queued',
         '<p><b>B163 이웃 구간</b> 기존 TRAIN 이웃의 온도 산포와 고정 모델 예측값의 차이를 구간 크기에 반영한다. 현재 방전 CES 정답은 추론에 넣지 않는다.</p>'
         '<p>예상: 익숙한 입력이라도 대응 온도가 모호하면 좁은 구간을 강요하지 않는다. 실제 유효성은 보정과 평가를 분리해 검증한다.</p>')
+    trust=ROOT/'data/maintenance/b168_trust'
+    if (trust/'report.json').exists() and (trust/'run.log').exists():
+        trust_bytes=(trust/'report.json').read_bytes()
+        assert read(trust/'run.log')['report_sha256']==hashlib.sha256(trust_bytes).hexdigest()
+        measurement=json.loads(trust_bytes)['results']['nearest_distance_0.50']['cells']['all']
+        mae,tail=measurement['mae_eV'],measurement['large_error_rate']
+        c+=leaf('추론할 때 오차가 작은 프레임을 미리 알아볼 수 있는가?','partial',
+            f'<p>B168 · 보정 방전에서 정한 TRAIN 거리 기준을 평가 방전에 적용했다. 선택된 행은 전체의 {100*measurement["fraction"]:.1f}%다.</p>'+
+            table(('지표','전체 프레임','선택 프레임','차이 [95% 구간]'), [
+                (label,f'{scale*m["all"]:.2f}{unit}',f'{scale*m["accepted"]:.2f}{unit}',
+                 f'{scale*m["difference"]:+.2f}{diff_unit} [{scale*m["paired"]["ci95"][0]:+.2f}, {scale*m["paired"]["ci95"][1]:+.2f}]')
+                for label,m,scale,unit,diff_unit in [('평균절대오차',mae,1,' eV',' eV'),('400 eV 초과 오차율',tail,100,'%','%p')]])+
+            '<p>선택 결과다. 실제 운용에서 이 기준으로 전체 예측 오차가 줄어드는지는 전체 프레임을 유지한 결과와 구분한다.</p>')
+    c+=leaf('전체 프레임에서 오차를 줄일 수 있는가?','queued',
+        '<p>B169 · 같은 BES-only TCN을 같은 예산으로 이어 학습한다. 기본 MSE, 변화량을 더한 손실, 큰 오차 항을 더한 손실을 비교한다. 평가 행은 모두 유지하고 시간대·방전 시기별 오차 기여를 확인한다.</p><p class="interpret">Elice · B166 뒤에 실행.</p>')
     d=leaf('4-1. 기존 학습 분산은 고정 폭보다 유효했는가?','failed',
         '<p><b>B161 완료</b> 같은 TCN 평균 예측에서 학습 분산 구간은 고정 폭보다 넓고 포함률도 낮았다. 초기 개선 목표를 달성하지 못했다.</p><p>평균 예측 정확도와 구간 추정 성능은 별도의 결과다. 이 실패 결과를 보존한다.</p>')
     uq_table = ''
@@ -180,8 +195,7 @@ const nodes=[...document.querySelectorAll('details.node')];function showAll(){no
     sidebar = ('<a href="#change">03 방전 내 변화 추적</a>' if changes else '') + (
         '<a href="#failure">04 큰 오차의 원인</a><a href="#uncertainty">05 예측 신뢰도</a><a href="#external">06 장치 간 재현</a>')
     result=template.replace('{{TIME}}',now).replace('{{SECTIONS}}',sections)
-    result=result.replace('센서로 Ti를 추정하고,<br>어디서 왜 신뢰할 수 있는지 밝힌다.',
-                          '고속 센서로 Ti를 어디까지 추정할 수 있는가?')
+    result=result.replace('QUESTION → CONTROL → EVIDENCE','연구 목표')
     result=result.replace('<a href="#failure">03 큰 오차의 원인</a><a href="#uncertainty">04 예측 신뢰도</a><a href="#external">05 장치 간 재현</a>',sidebar)
     result=result.replace('<nav>', '<nav aria-label="목차"><div class="toc-title">목차</div>')
     result=result.replace('</style>', '''
