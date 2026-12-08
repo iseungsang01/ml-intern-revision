@@ -261,7 +261,17 @@ Seed 평균은 같은 자료·설정의 초기화 변동을 줄이는 결합이�
 
 \section{공통 시간순 평가}
 
-\subsection{같은 후기 집합의 정확도}
+\subsection{센서 미사용 기준 대비 정확도}
+
+먼저 BES를 사용했을 때 TRAIN 평균을 고정 출력하는 기준보다 온도 변화를 더 잘 따라가는지 살펴본다. 그림 4(a)에서 BES 단독 TCN은 높은 온도 수준과 후반 하강을 따라간다. 그림 4(b)에는 CES 라벨이 없는 구간이 있다. 그림 4(c)에서는 추정값이 방전 대부분에서 낮게 유지되어 일부 높은 온도 보고값을 놓친다.
+
+
+\par\medskip\noindent\begin{minipage}{\linewidth}
+\begin{center}\includegraphics[width=\linewidth,height=.72\textheight,keepaspectratio]{data/current/figures/paper_baselines/baseline_traces_ko.pdf}\end{center}
+{\small \textbf{그림 4.} CES 보고값(점), BES 단독 TCN(실선), TRAIN 평균 persistence(파선). (a)--(c)는 군집별 MSE 변화율의 15·50·85백분위에 가까운 군집에서 각각 채점 프레임이 가장 많은 방전이다. 채점 공백에서는 실선을 끊었다. 각 방전의 첫 채점 프레임을 시간 원점으로 삼았다.}\end{minipage}\par
+
+공통 평가 집합에서 TRAIN 평균 persistence 대비 BES 단독 TCN의 MSE 변화율은 -21.68\% [-32.68, -10.35]였고, 95\% 운전 군집 구간은 0을 배제했다.
+
 
 \par\medskip\noindent\begin{minipage}{\linewidth}
 \textbf{표 2.} 공통 시간순 TEST 정확도. 신경망은 지정한 모든 seed를 평균한다.
@@ -316,20 +326,12 @@ Mixer & \textcolor{effectzero}{-10.00\% [-27.24, +9.12]} \\
 \bottomrule\end{tabular}}\end{minipage}\par
 
 
-모든 추정기는 같은 프레임에서 평가했다. 신경망 학습에는 같은 개발 집합 경계와 업데이트 예산을 사용했다. 그림 4--6은 전체 정확도, 방전 내 추적, 예측과 CES 보고값의 결합 분포를 보여준다.
+모델 간 비교는 같은 프레임에서 평가했고 신경망의 학습 예산을 맞췄다. 그림 5는 전체 평가 집합에서 절대 온도 추정이 어려운 구간을 보여준다.
 
-
-\par\medskip\noindent\begin{minipage}{\linewidth}
-\begin{center}\includegraphics[width=\linewidth,height=.72\textheight,keepaspectratio]{data/current/figures/paper_baselines/baseline_metrics_ko.pdf}\end{center}
-{\small \textbf{그림 4.} 절대 RMSE와 95\% 운전 군집 구간, 주요 대응 MSE 비교. 오른쪽의 차이는 같은 채점 행에서 후보 MSE와 비교군 MSE를 비교한 상대 변화율이다.}\end{minipage}\par
-
-\par\medskip\noindent\begin{minipage}{\linewidth}
-\begin{center}\includegraphics[width=\linewidth,height=.72\textheight,keepaspectratio]{data/current/figures/paper_baselines/baseline_traces_ko.pdf}\end{center}
-{\small \textbf{그림 5.} 세 평가 방전의 CES 보고값과 고정 모델 예측. BES 단독 TCN의 persistence 대비 군집별 MSE 변화율에서 15·50·85백분위에 가까운 군집을 고르고, 각 군집에서 채점 프레임이 가장 많은 방전을 표시했다. 채점 공백에서는 선을 끊었다. 그림은 오차 개선이 다른 세 사례를 보여준다.}\end{minipage}\par
 
 \par\medskip\noindent\begin{minipage}{\linewidth}
 \begin{center}\includegraphics[width=\linewidth,height=.72\textheight,keepaspectratio]{data/current/figures/paper_baselines/baseline_parity_ko.pdf}\end{center}
-{\small \textbf{그림 6.} 평가 전체에서 예측 온도와 CES 보고 온도의 결합 밀도. 모든 패널에 같은 축·격자·로그 색상 척도를 사용했다. 점선은 두 값이 같은 경우다.}\end{minipage}\par
+{\small \textbf{그림 5.} 평가 전체에서 예측 온도와 CES 보고 온도의 결합 밀도. 모든 패널에 같은 축·격자·로그 색상 척도를 사용했다. 점선은 두 값이 같은 경우다.}\end{minipage}\par
 
 \subsection{동일 구조 시간 정보 대조}
 
@@ -367,7 +369,7 @@ Mixer & \textcolor{effectzero}{-10.00\% [-27.24, +9.12]} \\
 
 \par\medskip\noindent\begin{minipage}{\linewidth}
 \begin{center}\includegraphics[width=\linewidth,height=.72\textheight,keepaspectratio]{data/current/figures/paper_baselines/baseline_change_ko.pdf}\end{center}
-{\small \textbf{그림 7.} 동일 구조 TCN의 간격별 방향 적중률과 변화량 MAE. 부록 S4에는 대응 구간과 변화량을 0으로 두는 persistence 대조가 있다.}\end{minipage}\par
+{\small \textbf{그림 6.} 동일 구조 TCN의 간격별 방향 적중률과 변화량 MAE. 부록 S4에는 대응 구간과 변화량을 0으로 두는 persistence 대조가 있다.}\end{minipage}\par
 
 \subsection{고정 모델 결합}
 
@@ -431,7 +433,7 @@ TRAIN에서 먼 입력 & 1,699 / 6,441 & 26.4\% \\
 
 \par\medskip\noindent\begin{minipage}{\linewidth}
 \begin{center}\includegraphics[width=\linewidth,height=.72\textheight,keepaspectratio]{data/current/figures/paper_baselines/baseline_support_ko.pdf}\end{center}
-{\small \textbf{그림 8.} 고정 BES 단독 TCN의 절대오차와 최근접 TRAIN 입력 요약까지의 거리. 점선은 이 분석에서 사용한 TRAIN 지지집합 경계다.}\end{minipage}\par
+{\small \textbf{그림 7.} 고정 BES 단독 TCN의 절대오차와 최근접 TRAIN 입력 요약까지의 거리. 점선은 이 분석에서 사용한 TRAIN 지지집합 경계다.}\end{minipage}\par
 
 TRAIN과 가까운 요약 특징에서도 큰 오차가 나타난다. 따라서 큰 잔차를 모두 OOD로 볼 수 없다. 이웃 TRAIN의 온도 산포와 학습 예측 오차를 함께 확인해, 입력이 비슷해도 표적이 다른 경우와 모델 잔차를 구분한다.
 

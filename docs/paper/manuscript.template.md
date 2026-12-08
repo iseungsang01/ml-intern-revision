@@ -173,25 +173,25 @@ Row-weighted error represents an average scored timestamp; group-equal error rep
 
 ## 4. Common chronological assessment
 
-### 4.1. Accuracy on the common later cohort
+### 4.1. Accuracy relative to a sensor-free reference
+
+Figure 4 compares BES-based temperature traces with the constant TRAIN-mean estimate across three discharges. In panel (a), the BES-only TCN follows the elevated temperature and subsequent drop. Panel (b) shows an interval with unavailable CES labels. In panel (c), the estimates remain low through much of the discharge and miss several high reports.
+
+![CES and model traces on held-out discharges](../../data/current/figures/paper_baselines/baseline_traces_en.pdf)
+
+**Figure 4.** CES reports (points), BES-only TCN (solid) and TRAIN-mean persistence (dashed). Panels (a)–(c) show the discharge with most scored frames from the run groups nearest the 15th, 50th and 85th percentiles of the group-level MSE contrast, respectively. Solid lines break at gaps in scored frames. Time is measured from the initial scored frame of each discharge.
+
+{{PERSISTENCE_SUMMARY}}
 
 {{PRIMARY_RESULTS}}
 
 {{PERSISTENCE_RESULTS}}
 
-All estimators share the same scored frames. The neural fits share the development boundary and update budget. Figures 4–6 show pooled accuracy, within-discharge tracking and the joint distribution of predictions and CES reports.
-
-![Same-frame accuracy and paired baseline contrasts](../../data/current/figures/paper_baselines/baseline_metrics_en.pdf)
-
-**Figure 4.** Absolute RMSE with 95% run-group intervals and selected paired MSE contrasts. The paired intervals quantify differences on the same scored frames. The horizontal axis in panel (b) gives candidate minus reference on the relative MSE scale.
-
-![CES and model traces on held-out discharges](../../data/current/figures/paper_baselines/baseline_traces_en.pdf)
-
-**Figure 5.** CES reports and frozen predictions on three evaluation discharges. Run groups are selected near the 15th, 50th and 85th percentiles of the group-level BES-only TCN versus persistence MSE contrast. Each panel displays the discharge with the most scored frames in that group. Lines break at gaps in scored frames. The panels illustrate a range of outcomes and are descriptive.
+The primary model comparisons use the same scored frames and neural training budget. Figure 5 shows where the prediction of absolute temperature remains difficult across the cohort.
 
 ![Prediction versus reported temperature on all scored frames](../../data/current/figures/paper_baselines/baseline_parity_en.pdf)
 
-**Figure 6.** Joint density of prediction and CES-reported temperature across the full evaluation cohort. The axes, binning and logarithmic colour scale are common. The dashed line marks equal values.
+**Figure 5.** Joint density of prediction and CES-reported temperature across the full evaluation cohort. The axes, binning and logarithmic colour scale are common. The dashed line marks equal values.
 
 ### 4.2. Matched temporal-information control
 
@@ -203,7 +203,7 @@ To test within-discharge tracking, we paired two available CES reports within ea
 
 ![Temperature-change tracking with matched TCNs](../../data/current/figures/paper_baselines/baseline_change_en.pdf)
 
-**Figure 7.** Direction hit rates and change MAE versus lag for matched TCNs. Appendix S4 gives paired intervals and the zero-change persistence comparison.
+**Figure 6.** Direction hit rates and change MAE versus lag for matched TCNs. Appendix S4 gives paired intervals and the zero-change persistence comparison.
 
 ### 4.3. Fixed model combination
 
@@ -225,7 +225,7 @@ Appendix S2 directly compares these removal penalties using their common denomin
 
 ![Absolute prediction residual versus TRAIN input distance](../../data/current/figures/paper_baselines/baseline_support_en.pdf)
 
-**Figure 8.** Absolute residual of the frozen BES-only TCN versus distance to the nearest TRAIN input summary. The dashed line marks the TRAIN support boundary used in this analysis.
+**Figure 7.** Absolute residual of the frozen BES-only TCN versus distance to the nearest TRAIN input summary. The dashed line marks the TRAIN support boundary used in this analysis.
 
 BES history is summarized by current values, past means, standard deviations, changes, missingness indicators and context length. Distances to different TRAIN shots are computed after TRAIN-only feature standardization. The upper tail of the TRAIN leave-one-shot-out distance distribution defines support-distant inputs. This diagnoses support in the specified summary representation.
 

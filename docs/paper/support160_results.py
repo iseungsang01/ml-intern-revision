@@ -48,7 +48,7 @@ def import_verified(folder):
 def tokens(table):
     import build_results as B
     paths=[HERE/'evidence/b160_support.json',HERE/'evidence/b160_checks.json']
-    if not any(p.exists() for p in paths):return dict(PERSISTENCE_RESULTS='',PERSISTENCE_RESULTS_KO='',SUPPORT_RESULTS='',SUPPORT_RESULTS_KO='')
+    if not any(p.exists() for p in paths):return dict(PERSISTENCE_RESULTS='',PERSISTENCE_RESULTS_KO='',SUPPORT_RESULTS='',SUPPORT_RESULTS_KO='',PERSISTENCE_SUMMARY='',PERSISTENCE_SUMMARY_KO='')
     assert all(p.exists() for p in paths);r,_=B.audited('b160_support','b160_checks')
     names={'Snapshot':'Snapshot MLP','TCN':'BES/ECEI TCN','TCN_BES':'BES-only TCN','LSTM':'LSTM','Mixer':'Mixer'}
     rows=[]
@@ -63,9 +63,16 @@ def tokens(table):
     condition=table(['Input support','Large-error / scored rows','Large-error rate'],conditions)
     text='**Table 4.** Paired contrasts against persistence on the common cohort.\n\n'+comparison
     textko='**표 4.** 공통 집합의 persistence 대비 대응 대조.\n\n'+comparison
+    baseline=r['contrasts']['TCN_BES_vs_TRAIN_mean']
+    lo,hi=baseline['ci95']
+    estimate=f"{baseline['MSE_change_percent']:+.2f}% [{lo:+.2f}, {hi:+.2f}]"
+    assert baseline['excludes_zero'] and hi<0
+    summary=f"Across the common evaluation cohort, the paired MSE change for the BES-only TCN was {estimate} relative to TRAIN-mean persistence. The 95% run-group interval excluded zero."
+    summary_ko=f"공통 평가 집합에서 TRAIN 평균 persistence 대비 BES 단독 TCN의 MSE 변화율은 {estimate}였고, 95% 운전 군집 구간은 0을 배제했다."
     support=f"**Table 9.** Large residuals within and outside the defined TRAIN support. A large residual exceeds the TRAIN target SD ({r['target_sd']:.1f} eV). These are descriptive error counts, not invalid measurements.\n\n"+condition
     supportko=f"**표 9.** TRAIN 지지집합 안팎의 큰 예측 오차. 큰 오차 기준은 TRAIN 표적 표준편차({r['target_sd']:.1f} eV) 초과다. 비유효 측정 기록 수가 아닌 기술적 예측 오차 집계다.\n\n"+condition
-    return dict(PERSISTENCE_RESULTS=text,PERSISTENCE_RESULTS_KO=textko,SUPPORT_RESULTS=support,SUPPORT_RESULTS_KO=supportko)
+    return dict(PERSISTENCE_RESULTS=text,PERSISTENCE_RESULTS_KO=textko,SUPPORT_RESULTS=support,SUPPORT_RESULTS_KO=supportko,
+                PERSISTENCE_SUMMARY=summary,PERSISTENCE_SUMMARY_KO=summary_ko)
 
 
 if __name__=='__main__':

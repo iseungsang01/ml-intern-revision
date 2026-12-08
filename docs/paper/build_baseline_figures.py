@@ -7,13 +7,14 @@ import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 from matplotlib import font_manager
+from matplotlib.ticker import AutoMinorLocator, MaxNLocator
 import numpy as np
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
 EVIDENCE = HERE / "evidence"
 OUT = ROOT / "data/current/figures/paper_baselines"
-BLUE, GRAY, GREEN, ORANGE = "#1763a6", "#728194", "#087a67", "#b85023"
+BLUE, GRAY, ORANGE = "#1763a6", "#728194", "#b85023"
 
 
 def read(path):
@@ -40,59 +41,11 @@ def save(fig, name, lang):
     plt.close(fig)
 
 
-def metric_figure(primary, current, claims, tr, lang):
-    metrics = {**primary["metrics"], **current["metrics"]}
-    specs = [
-        ("TCN_BES", "BES-only TCN", "BES 단독 TCN"),
-        ("fixed_TCN_Mixer", "Fixed TCN + Mixer", "고정 TCN + Mixer"),
-        ("LSTM", "LSTM", "LSTM"),
-        ("Mixer", "Mixer", "Mixer"),
-        ("TCN", "BES/ECEI history TCN", "BES/ECEI 이력 TCN"),
-        ("Snapshot", "Snapshot MLP", "순간값 MLP"),
-        ("TRAIN_mean", "TRAIN-mean persistence", "TRAIN 평균 persistence"),
-        ("TCN_current", "Current-sensor TCN", "현재 센서 TCN"),
-        ("TCN_ECEI", "ECEI-only TCN", "ECEI 단독 TCN"),
-    ]
-    fig, axes = plt.subplots(1, 2, figsize=(8.1, 3.05), layout="constrained")
-    ax = axes[0]
-    for i, (key, en, ko) in enumerate(specs):
-        item = metrics[key]
-        point = item["RMSE_eV"]
-        color = BLUE if key == "TCN_BES" else GRAY
-        ax.hlines(i, *item["RMSE_ci95"], color=color, linewidth=1.5)
-        ax.scatter(point, i, c=color, s=22, zorder=3)
-    ax.set_yticks(range(len(specs)), [tr(en, ko) for _, en, ko in specs])
-    ax.invert_yaxis()
-    ax.set(xlabel="RMSE (eV)", title=tr("(a) Identical scored frames", "(a) 동일 채점 행의 오차"))
-    ax.grid(axis="x", alpha=.23)
-    ax = axes[1]
-    persistence = claims["cells"]["all"]["contrasts"]
-    pairs = [
-        (persistence["TCN_BES_vs_TRAIN_mean"], "BES TCN / persistence", "BES TCN / persistence"),
-        (current["contrasts"]["TCN_vs_TCN_current"], "History / current TCN", "이력 / 현재값 TCN"),
-        (primary["contrasts"]["TCN_vs_Snapshot"], "History TCN / snapshot", "이력 TCN / 순간값 MLP"),
-        (primary["contrasts"]["TCN_vs_LSTM"], "History TCN / LSTM", "이력 TCN / LSTM"),
-    ]
-    ax.axvline(0, color=GRAY, linewidth=.85, linestyle="--")
-    for i, (item, en, ko) in enumerate(pairs):
-        color = BLUE if item["excludes_zero"] else GRAY
-        ax.hlines(i, *item["ci95"], color=color, linewidth=1.6)
-        ax.scatter(item["MSE_change_percent"], i, color=color, s=24, zorder=3)
-    ax.set_yticks(range(len(pairs)), [tr(en, ko) for _, en, ko in pairs])
-    ax.invert_yaxis()
-    ax.set(xlabel=tr("Paired MSE change (%)", "대응 MSE 변화율 (%)"),
-           title=tr("(b) Candidate / reference", "(b) 후보 / 비교군"))
-    ax.grid(axis="x", alpha=.23)
-    save(fig, "baseline_metrics", lang)
-
-
-def trace_data(primary, current):
+def trace_data(primary):
     base = ROOT / "data/maintenance/local_162_163/base"
     grid_path = ROOT / "data/maintenance/b159_local_runtime/inputs/.b73/grid.npz"
-    current_path = ROOT / "data/maintenance/b165_change/predictions.npz"
     files = {base / "TEST_support.npz": primary["support_sha256"],
              base / "TEST_predictions.npz": primary["prediction_sha256"],
-             current_path: current["prediction_sha256"],
              grid_path: primary["protocol"]["grid_sha256"]}
     for path, expected in files.items():
         assert sha(path) == expected, path
@@ -102,9 +55,7 @@ def trace_data(primary, current):
         assert np.array_equal(grid["ti"][row], truth)
         time = grid["time"][row]
     with np.load(base / "TEST_predictions.npz") as pred:
-        predictions = {k: pred[k] for k in ("TCN_BES", "Snapshot", "TCN", "TRAIN_mean")}
-    with np.load(current_path) as pred:
-        predictions["TCN_current"] = pred["TCN_current"]
+        predictions = {k: pred[k] for k in ("TCN_BES", "Snapshot", "TRAIN_mean")}
     assert len(truth) == primary["rows"]
     assert all(v.shape == truth.shape and np.isfinite(v).all() for v in predictions.values())
     diffs = {int(k): 100 * (v["MSE_eV2"]["TCN_BES"] / v["MSE_eV2"]["TRAIN_mean"] - 1)
@@ -123,34 +74,34 @@ def trace_data(primary, current):
 
 
 def trace_figure(examples, tr, lang):
-    fig, axes = plt.subplots(3, 1, figsize=(7.1, 5.4), layout="constrained", sharey=True)
-    labels = [
-        ("(a) Lower group contrast", "(a) 오차 감소가 큰 군집"),
-        ("(b) Median group contrast", "(b) 변화율이 중간인 군집"),
-        ("(c) Higher group contrast", "(c) 감소가 작거나 오차가 늘어난 군집"),
-    ]
-    for ax, (time, truth, pred), (en, ko) in zip(axes, examples, labels):
+    fig, axes = plt.subplots(3, 1, figsize=(6.4, 4.9), sharey=True)
+    fig.subplots_adjust(left=.105, right=.988, top=.884, bottom=.115, hspace=.36)
+    for ax, (time, truth, pred), panel in zip(axes, examples, "abc"):
         assert np.all(np.diff(time) > 0)
         time = time - time[0]
-        ax.axhline(pred["TRAIN_mean"][0] / 1000, color="#7b6993", linewidth=1.3,
-                   linestyle=":", label=tr("TRAIN-mean persistence", "TRAIN 평균 persistence"))
-        ax.scatter(time, truth / 1000, color="#232b34", s=6, linewidths=0,
-                   alpha=.75, label=tr("CES report", "CES 보고값"), zorder=3)
-        for key, color, label, style in (
-            ("TCN", GREEN, tr("BES/ECEI history TCN", "BES/ECEI 이력 TCN"), "-."),
-            ("TCN_current", ORANGE, tr("Current-sensor TCN", "현재 센서 TCN"), "--"),
-            ("TCN_BES", BLUE, tr("BES-only TCN", "BES 단독 TCN"), "-"),
-        ):
-            values = pred[key] / 1000
-            for j, segment in enumerate(np.split(np.arange(len(time)), np.flatnonzero(np.diff(time) > .016) + 1)):
-                ax.plot(time[segment], values[segment], style, color=color, linewidth=1.25,
-                        marker="." if len(segment) == 1 else None, label=label if j == 0 else None)
-        ax.set(title=tr(en, ko), ylabel="$T_i$ (keV)")
-        ax.set_xlim(left=0)
-        ax.grid(alpha=.18)
+        reference = ax.scatter(time, truth / 1000, color="#1d2227", s=6, linewidths=0,
+                               alpha=.78, label=tr("CES report", "CES 보고값"), zorder=3)
+        persistence = ax.axhline(pred["TRAIN_mean"][0] / 1000, color="#565656", linewidth=.85,
+                                 linestyle=(0, (4, 2)), label=tr("TRAIN-mean persistence", "TRAIN 평균 persistence"))
+        breaks = np.flatnonzero(np.diff(time) > .016) + 1
+        for j, segment in enumerate(np.split(np.arange(len(time)), breaks)):
+            line, = ax.plot(time[segment], pred["TCN_BES"][segment] / 1000, color=BLUE, linewidth=1.15,
+                            marker="." if len(segment) == 1 else None)
+            if j == 0:
+                estimate = line
+                estimate.set_label(tr("BES-only TCN", "BES 단독 TCN"))
+        ax.text(.01, 1.025, f"({panel})", transform=ax.transAxes, fontsize=10, fontweight="bold")
+        ax.set_xlim(0, time[-1] * 1.015)
+        ax.xaxis.set_major_locator(MaxNLocator(nbins=7))
+        ax.xaxis.set_minor_locator(AutoMinorLocator(2))
+        ax.tick_params(direction="in", width=.65, length=4, labelsize=8.5)
+        ax.tick_params(which="minor", direction="in", width=.45, length=2)
+        for spine in ax.spines.values():
+            spine.set_linewidth(.65)
+    fig.supylabel(r"$T_i$ (keV)", x=.014, fontsize=10)
     axes[-1].set_xlabel(tr("Time since first scored frame (s)", "첫 채점 프레임 이후 시간 (s)"))
-    handles, legend = axes[0].get_legend_handles_labels()
-    fig.legend(handles, legend, loc="outside upper center", ncol=3, frameon=False)
+    fig.legend(handles=(reference, estimate, persistence), loc="upper center", bbox_to_anchor=(.55, .99),
+               ncol=3, frameon=False, handlelength=2.8)
     save(fig, "baseline_traces", lang)
 
 
@@ -258,11 +209,8 @@ def interval_figure(data, tr, lang):
 def main():
     OUT.mkdir(parents=True, exist_ok=True)
     primary = audited("b155_validation.json", "b155_checks.json")
-    current = audited("b156_current_tcn.json", "b156_checks.json")
-    claims = audited("b157_claims.json", "b157_checks.json")
-    assert current["support_sha256"] == primary["support_sha256"]
     extended = read(EVIDENCE / "extended_chronological.json")
-    examples, diffs, truth, predictions = trace_data(primary, current)
+    examples, diffs, truth, predictions = trace_data(primary)
     support = support_data()
     font_manager.fontManager.addfont("C:/Windows/Fonts/malgun.ttf")
     plt.rcParams.update({"pdf.fonttype": 42, "axes.spines.top": False,
@@ -272,14 +220,13 @@ def main():
         plt.rcParams["font.family"] = "Malgun Gothic" if lang == "ko" else "DejaVu Sans"
         def tr(en, ko):
             return ko if lang == "ko" else en
-        metric_figure(primary, current, claims, tr, lang)
         trace_figure(examples, tr, lang)
         group_figure(diffs, tr, lang)
         parity_figure(truth, predictions, tr, lang)
         support_figure(support, tr, lang)
         change_figure(extended["change"], tr, lang)
         interval_figure(extended["intervals"], tr, lang)
-    print("Plotted seven bilingual figures from verified reports and frozen traces")
+    print("Plotted six bilingual figures from verified reports and frozen traces")
 
 
 if __name__ == "__main__":
