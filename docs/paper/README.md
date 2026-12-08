@@ -21,4 +21,4 @@
 
 새 방법론의 핵심은 같은 후기 방전에서 비교하는 하나의 평가 경계, 개발 내부의 공통 종료점 선택, 무작위 초기화·매개변수 규모·질의/업데이트 예산의 일치다. 최종 결합은 같은 개발 집합의 seed 평균이며 과거 V1–V4 모델 평균과 다르다. 기존 캠페인의 재검증을 독립 캠페인 검증으로 부르지 않는다.
 
-고속 BES 피크 시각 대조 그림은 [build_native_bes_figure.py](build_native_bes_figure.py)로 생성한다. 검증된 로컬 B171·B172 그림과 결과는 `py docs/paper/build_research_tree.py`를 실행하면 연구 트리의 추정 정확도 절에 표시된다.
+고속 BES 피크 시각 대조 그림은 [build_native_bes_figure.py](build_native_bes_figure.py)로 생성한다. 검증된 로컬 B171·B172·B174 결과는 `py docs/paper/build_research_tree.py`를 실행하면 연구 트리의 추정 정확도 절에 표시된다.

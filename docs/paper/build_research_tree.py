@@ -3,7 +3,8 @@ from pathlib import Path
 from datetime import datetime
 from zoneinfo import ZoneInfo
 import hashlib,html,json
-from build_native_bes_figure import FIGURE as NATIVE_BES_FIGURE, INTERVALS as BES_INTERVALS, RUN as NATIVE_BES_RUN, verified_report
+from build_native_bes_figure import (FIGURE as NATIVE_BES_FIGURE, INTERVALS as BES_INTERVALS,
+                                     PHYSICAL as BES_PHYSICAL, RUN as NATIVE_BES_RUN, verified_report)
 
 HERE=Path(__file__).resolve().parent
 ROOT=HERE.parents[1]
@@ -122,7 +123,22 @@ def main():
             intervals = verified_report(BES_INTERVALS)
             assert intervals['b171_report_sha256'] == hashlib.sha256((NATIVE_BES_RUN/'report.json').read_bytes()).hexdigest()
             native_source_count += 1
-            caption += ' 음영은 피크 시각 TCN의 VAL 보정 예측구간이다.'
+            physical = verified_report(BES_PHYSICAL) if BES_PHYSICAL.is_dir() else None
+            interval_models = intervals['models']
+            if physical:
+                assert physical['b172_report_sha256'] == hashlib.sha256((BES_INTERVALS/'report.json').read_bytes()).hexdigest()
+                native_source_count += 1
+                interval_models = {
+                    name: {'width_eV': value['intervals']['asymmetric']['test']['mean_width_eV'],
+                           'test_coverage': value['intervals']['asymmetric']['test']['coverage']}
+                    for name, value in physical['models'].items()
+                }
+                caption += ' 확대 패널의 갈색 선과 음영은 피크 크기·시각 TCN과 그 예측구간이다.'
+                report = physical
+                models = report['levels']['all']['models']
+                before, after = (models[name]['rmse_eV'] for name in ('SNAP', 'TIME_ONLY'))
+            else:
+                caption += ' 음영은 피크 시각 TCN의 VAL 보정 예측구간이다.'
             variants = (
                 ('SNAP', '기존 스냅샷 TCN'), ('TRAIN_mean', '학습 자료 평균'),
                 ('WINDOW_MEAN', '+ 구간 평균'), ('MAX_ONLY', '+ 최대값 크기'),
@@ -132,19 +148,28 @@ def main():
             )
             rows = []
             for name, label in variants:
-                band = intervals['models'][name]
+                band = interval_models[name]
                 change = report['changes']['10']['models'][name]
                 rows.append((label, f"{models[name]['rmse_eV']:.1f}", f"{change['change_mae_eV']:.1f}",
                              f"{band['width_eV']:,.1f}", f"{band['test_coverage']:.2%}"))
-            baseline, timing = (intervals['models'][name] for name in ('SNAP', 'TIME_ONLY'))
+            focus = 'PEAK' if physical else 'TIME_ONLY'
+            adjusted = interval_models[focus]
+            original = intervals['models'][focus]
+            detail = (
+                '점예측과 구간 양 끝에 0 eV 하한을 적용했다. '
+                '피크 크기·시각 TCN에서 대칭 구간을 VAL 최적화 비대칭 구간으로 바꾸자 '
+                f'TEST 포함률은 {original["test_coverage"]:.2%}에서 {adjusted["test_coverage"]:.2%}로, '
+                f'평균 폭은 {original["width_eV"]:,.0f} eV에서 {adjusted["width_eV"]:,.0f} eV로 줄었다.'
+                if physical else
+                f'피크 시각 TCN의 TEST 포함률은 {adjusted["test_coverage"]:.2%}였으며 '
+                f'전체 폭은 {adjusted["width_eV"]:,.0f} eV였다.'
+            )
             interval_summary = (
                 '<p>모든 후보에 동일한 평가 프레임을 사용했다. '
                 f'예측구간은 VAL에서 각각 {intervals["nominal_coverage"]:.0%}를 목표로 보정했다. '
-                f'피크 시각 TCN의 TEST 포함률은 {timing["test_coverage"]:.2%}였으며 '
-                f'전체 폭은 {timing["width_eV"]:,.0f} eV였다. '
-                f'기존 TCN은 {baseline["test_coverage"]:.2%}, {baseline["width_eV"]:,.0f} eV였다.</p>'
+                + detail + '</p>'
                 + table(('입력·학습 조건', '온도 RMSE (eV)', '10 ms 변화량 MAE (eV)',
-                         '예측구간 전체 폭 (eV)', 'TEST 포함률'), rows)
+                         '예측구간 평균 폭 (eV)', 'TEST 포함률'), rows)
             )
         image = NATIVE_BES_FIGURE.with_suffix('.png')
         if not image.is_file():
