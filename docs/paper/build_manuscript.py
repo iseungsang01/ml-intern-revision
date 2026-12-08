@@ -241,8 +241,9 @@ def main():
                Path(__file__), HERE/'build_latex.py', HERE/'build_method_figures.py', HERE/'build_trace_figures.py',
                HERE/'build_primary_figures.py', HERE/'primary155.py', HERE/'current_tcn_results.py', HERE/'subexperiment_results.py', HERE/'support160_results.py', HERE/'data/primary155_protocol.json',
                HERE/'figures/primary_provenance.json', HERE/'extended_results.py', HERE/'build_baseline_figures.py',
+               figure_path.parent/'paper_baselines/author_diagnostic_layout.png',
                *sorted(p for p in (figure_path.parent/'paper_baselines').glob('baseline_*.pdf')
-                       if not p.name.startswith('baseline_metrics_')),
+                       if not p.name.startswith(('baseline_metrics_', 'baseline_geometry_'))),
                *sorted((HERE/'figures').glob('*.pdf')), HERE/'figures/provenance.json',
                *sorted((HERE / 'evidence').glob('*.json'))]
     provenance = {

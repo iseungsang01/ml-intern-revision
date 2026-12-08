@@ -26,9 +26,9 @@ The evaluation proceeds from absolute-temperature accuracy against persistence t
 
 The target is the reported C VI temperature from CES channel 18 at \(R=2.198\) m and \(Z=0.0\) m. The acquisition record identifies it as a pedestal-top channel. The inputs are 9 BES channels (105–107, 205–207, 305–307) and 4 ECEI channels (GT1103–GT1403), described as radially close to this channel (figure 1).
 
-![Documented radial geometry of the CES and optical inputs](../../data/current/figures/paper_baselines/baseline_geometry_en.pdf)
+![KSTAR diagnostic channel map in the R–Z plane](../../data/current/figures/paper_baselines/author_diagnostic_layout.png)
 
-**Figure 1. Reported diagnostic alignment in major radius.** The diamond marks the nominal CES channel. The band spans the largest radial offset reported for the selected BES and ECEI channels. Optical channel coordinates in \(Z\), their individual radial positions and the separatrix are unspecified by the acquisition record.
+**Figure 1. KSTAR diagnostic channel layout.** The supplied map shows labelled channel positions in the \(R\)–\(Z\) plane. The input channels and CES target used for this analysis are specified in the text. The map provides geometric context. Discharge-specific channel calibration and flux-surface alignment remain unverified.
 
 The archive covers the 2022 campaign, discharges 30801--32751. Optical inputs are detector snapshots on the nominal 10 ms grid. Only valid CES reports contribute a target for training or evaluation. Sensor frames with missing CES can still enter later causal input windows.
 
@@ -38,11 +38,11 @@ Run groups join successive delivered shot numbers separated by at most 3. Entire
 
 ### 3.1. Ion-temperature evolution in held-out discharges
 
-Figure 2 shows the CES-reported temperature and the estimate made from BES without current-discharge CES. In (a), the estimate follows the elevated temperature and its late decline. The error traces show that the largest separation from the constant reference occurs during the sustained high-temperature phase. In (b), errors are evaluated on either side of a gap in CES reports. In (c), the BES estimate stays below much of the reported trajectory and misses several high reports.
+Figure 2 shows CES-reported temperatures and BES estimates for two discharges with near-continuous scoring. In (a), the estimate follows the elevated temperature and its late decline. The separation from the constant reference is most apparent during the sustained high-temperature phase. Panel (b) shows how the same estimator tracks a shorter discharge interval. Figure 5 gives the full-cohort view of large errors.
 
 ![CES and model traces on held-out discharges](../../data/current/figures/paper_baselines/baseline_traces_en.pdf)
 
-**Figure 2. Temperature evolution and absolute error in three KSTAR discharges.** In each discharge, the upper trace shows the CES reports (points), BES-only TCN (blue) and TRAIN-mean persistence (dashed). The lower trace shows the absolute errors against the corresponding CES reports on the same time axis. Panels (a)–(c) use the discharge with the most scored frames from the run group nearest the 15th, 50th or 85th percentile of the group-level MSE contrast, respectively. Error curves break at gaps in scored frames.
+**Figure 2. Temperature evolution and absolute error in two KSTAR discharges.** For each discharge the upper panel shows CES reports (points), BES-only TCN (blue) and TRAIN-mean persistence (dashed). The lower panel shows absolute errors on the same time axis. For (a) and (b), we chose the run groups nearest the 15th and 50th percentile ranks of the group MSE contrast with an eligible discharge. Eligibility required at least 100 scored frames and no gap longer than 50 ms. The plotted discharge has the most eligible scored frames in its group. These are illustrative traces.
 
 Across the common evaluation cohort, the paired MSE change for the BES-only TCN was -21.68% [-32.68, -10.35] relative to TRAIN-mean persistence. The 95% run-group interval excluded zero.
 

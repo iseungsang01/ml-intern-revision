@@ -97,7 +97,7 @@ def main():
     now=datetime.now(ZoneInfo('Asia/Seoul')).strftime('%Y-%m-%d %H:%M KST')
     a=leaf('1-1. 센서를 쓰지 않는 기준보다 정확한가?','done',
         '<p>BES 단독 TCN과 TRAIN 평균을 계속 출력하는 persistence를 같은 평가 프레임에서 비교했다.</p>'+
-        result_figure('traces','각 KSTAR 방전의 위 패널은 온도 파형, 아래 패널은 같은 시각의 절대오차다. (a) 높은 온도와 후반 하강을 추적한 사례, (b) 채점 공백이 있는 사례, (c) 높은 보고값을 여러 번 놓친 사례.')+
+        result_figure('traces','채점 공백이 50 ms를 넘지 않는 두 평가 방전. 각 방전의 위 패널은 온도 파형, 아래 패널은 같은 시각의 절대오차다.')+
         f'<div class="result"><span>전체 평가 · BES 단독 TCN / persistence · MSE 변화율</span>{interval(base)}</div>'+
         '<details><summary>시간순 운전 군집별 MSE 변화율</summary>'+
         result_figure('groups','0 아래 막대는 BES 단독 TCN의 오차가 더 작은 군집이다.')+'</details>')

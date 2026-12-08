@@ -84,20 +84,29 @@ def trace_data(primary):
     assert set(diffs) == set(group)
     order = sorted(diffs, key=lambda g: (diffs[g], g))
     examples = []
-    for q in (.15, .5, .85):
-        g = order[round(q * (len(order) - 1))]
-        in_group = group == g
-        choices, counts = np.unique(shots[in_group], return_counts=True)
-        selected_file = choices[np.argmax(counts)]
-        selected = in_group & (shots == selected_file)
-        examples.append((shot_numbers[selected_file], time[selected], truth[selected],
-                         {k: v[selected] for k, v in predictions.items()}))
+    for q in (.15, .5):
+        rank = round(q * (len(order) - 1))
+        for j in sorted(range(len(order)), key=lambda j: (abs(j - rank), j)):
+            in_group = group == order[j]
+            candidates = []
+            for file_index in np.unique(shots[in_group]):
+                indices = np.flatnonzero(in_group & (shots == file_index))
+                if len(indices) >= 100 and np.max(np.diff(time[indices])) <= .05:
+                    candidates.append((indices, file_index))
+            if candidates:
+                indices, file_index = max(candidates, key=lambda item: (len(item[0]), -item[1]))
+                examples.append((shot_numbers[file_index], time[indices], truth[indices],
+                                 {k: v[indices] for k, v in predictions.items()}))
+                break
+        else:
+            raise ValueError("No plotted discharge has 100 scored frames and no gap above 50 ms")
+    assert len({shot for shot,*_ in examples}) == 2
     return examples, np.array([diffs[g] for g in sorted(diffs)]), truth, predictions
 
 
 def trace_figure(examples, tr, lang):
-    fig = plt.figure(figsize=(6.6, 6.0))
-    grid = fig.add_gridspec(3, 1, left=.142, right=.992, top=.912, bottom=.092, hspace=.41)
+    fig = plt.figure(figsize=(6.6, 4.45))
+    grid = fig.add_gridspec(2, 1, left=.142, right=.992, top=.895, bottom=.113, hspace=.42)
     errors = tuple({key: np.abs(pred[key] - truth) / 1000 for key in ("TCN_BES", "TRAIN_mean")}
                    for _, _, truth, pred in examples)
     error_max = np.ceil(2 * max(v.max() for pair in errors for v in pair.values())) / 2
@@ -120,7 +129,7 @@ def trace_figure(examples, tr, lang):
             if j == 0:
                 estimate = line
                 estimate.set_label(tr("BES-only TCN", "BES 단독 TCN"))
-        ax.set_title(f"({'abc'[i]})  KSTAR #{shot}", loc="left", pad=4, fontsize=9, fontweight="bold")
+        ax.set_title(f"({'ab'[i]})  KSTAR #{shot}", loc="left", pad=4, fontsize=9, fontweight="bold")
         ax.set(ylabel=r"$T_i$ (keV)", ylim=(-.05, 3.12), yticks=[0, 1, 2, 3])
         lower.set(ylabel=tr("Abs. error\n(keV)", "절대오차\n(keV)"), ylim=(-.03, error_max))
         lower.yaxis.set_major_locator(MaxNLocator(nbins=3, integer=True))
