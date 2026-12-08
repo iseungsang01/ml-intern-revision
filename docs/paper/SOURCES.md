@@ -4,6 +4,7 @@
 
 | 확인할 내용 | 원천과 독립 감사 | 실행 코드·등록 |
 |---|---|---|
+| TCN 조건별 불확도 우선 실행 | `PREREGISTRATION_B163_A2_TCN_FIRST.md`, `b163_intervals/run163_tcn_first.py` | 고정 BES-only TCN, 공통 보정·평가 방전, 동일 예측기의 조건별 폭·포함률 대응 비교 |
 | 동일 조건 RTCAKENN식 재비교 | `PREREGISTRATION_B162.md`, `b162_rtstyle/{models162,run162}.py`, `tests/test_local_162_163.py` | 원본 RTCAKENN 재현이 아닌 BES/BE scalar 적용판. B155 동일 분할·행·seed·32epoch·업데이트, 전체 NumPy 예측 검사. 로컬 GPU |
 | 조건별 구간 효율·두 추정기 공통 불확도 | `PREREGISTRATION_B163.md`, `PREREGISTRATION_B163_A1_EXECUTION.md`, `b163_intervals/{run163,run163_a1}.py`, `tests/test_local_162_163.py` | B162 검증 후 TCN/적용판에 같은 고정·조건별·이웃·CQR 구간 비교. A1은 실행 전 로컬 변수명 충돌만 고정 변환. B161 실패 보존 |
 | B160 수치 독립 검사·공개용 요약 | `PREREGISTRATION_B160_A1_VERIFY.md`, `docs/paper/support160_results.py` | 원래 producer 결과 보존 후 행/군집 수치·구간·이웃을 별도 확인. 개별 관측값을 제거한 `evidence/b160_support.json`·`b160_checks.json`만 논문에 반영 |
