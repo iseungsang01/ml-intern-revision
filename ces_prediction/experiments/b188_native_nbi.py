@@ -26,9 +26,10 @@ arms = ("BES", "NBI", "NBI_BES")
 def power_at(shot, time):
     path = root / "data/raw/nbi" / f"s{shot}_NBI.csv"
     with path.open(newline="", encoding="utf-8-sig") as stream:
-        rows = [(float(row["time"]), *(float(row[key]) for key in columns)) for row in csv.DictReader(stream)]
+        rows = [(float(row["time"]), *(float(row[key]) if row[key].strip() else np.nan for key in columns))
+                for row in csv.DictReader(stream)]
     values = np.asarray(rows)
-    assert np.isfinite(values).all() and (np.diff(values[:, 0]) > 0).all()
+    assert not np.isinf(values).any() and (np.diff(values[:, 0]) > 0).all()
     index = np.searchsorted(values[:, 0], time + .55e-6, side="right") - 1
     age = time - values[index, 0]
     assert (index >= 0).all() and ((age >= -.55e-6) & (age <= .0105)).all(), shot
@@ -61,10 +62,13 @@ def prepare():
             ages[stage][rows] = support[rows, 2] - grid[0, 1]
             retained[stage].append(power[np.unique(indices[valid])])
     training = np.concatenate(retained["train"])
-    center, spread = training.mean(axis=0), training.std(axis=0)
+    center, spread = np.nanmean(training, axis=0), np.nanstd(training, axis=0)
+    assert np.isfinite(center).all() and np.isfinite(spread).all()
     for stage, values in windows.items():
         valid = np.arange(values.shape[1]) < arrays[stage + "_length"][:, None]
-        windows[stage] = np.where(valid[..., None], (values - center) / np.where(spread > 0, spread, 1), 0).astype(np.float32)
+        available = valid[..., None] & np.isfinite(values)
+        normalized = np.where(available, (values - center) / np.where(spread > 0, spread, 1), 0)
+        windows[stage] = np.concatenate((normalized, available), axis=-1).astype(np.float32)
     manifest = {"pins": pins, "b183_cache_sha256": receipt["cache_sha256"],
                 "b185_cache_sha256": grids_receipt["cache_sha256"], "raw_sha256": hashes,
                 "training_mean": center.tolist(), "training_sd": spread.tolist()}
@@ -108,7 +112,9 @@ def run(out, device):
             if arm == "NBI":
                 x[..., :9] = 0
                 x[..., 11:39] = 0
-            nbi_values = np.zeros_like(nbi) if arm == "BES" else nbi
+            nbi_values = nbi.copy()
+            if arm == "BES":
+                nbi_values[..., :len(columns)] = 0
             parts[name] = torch.as_tensor(np.concatenate((x, nbi_values), axis=-1), device=device)
         members = []
         for seed in base.SEEDS:

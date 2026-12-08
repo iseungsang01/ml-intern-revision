@@ -1,0 +1,3 @@
+# B188 A1 — retained CSV blanks with explicit availability
+
+The initial B188 attempt stopped during input parsing before any fit because several source-power fields are blank, including entire channels on some discharges. Retain the original six registered power fields and the original common rows. A blank is unavailable. Estimate power means and scales on available TRAIN entries only. Encode unavailable standardized power as zero with a separate availability bit. Each arm receives the same six availability bits at real context positions, including the BES arm. Padding is zero in all columns. Preserve all other settings and endpoints in the B188 registration.
