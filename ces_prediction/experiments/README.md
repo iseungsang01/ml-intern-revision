@@ -6,6 +6,7 @@ Start at `docs/paper/README.md`, `RESULTS.md`, `NEXT.md`. Open this index only f
 |---|---|---|
 | Native-rate BES maxima, peak timing and trend | [B170 registration](PREREGISTRATION_B170.md), `b170_native_bes/run170.py` | local `data/current/b170_native_bes/` |
 | Native BES summary and change-loss ablation | [B171 registration](PREREGISTRATION_B171.md), `b171_bes_attribution/run171.py` | local `data/current/b171_bes_attribution/` |
+| Native BES intervals | [B172](PREREGISTRATION_B172.md), `b172_native_bes_intervals.py` | b172_native_bes_intervals |
 | Zero-CES TCN/LSTM/boosting | `b135_zero_ces/`, `b136_enhance/` | b136_enhance |
 | RTCAKENN-style adaptation | `b147_rtstyle/` | b147_rtstyle |
 | EpICL | `b144_epicl/`, `elice_epicl_import/` | b144_epicl |
@@ -30,8 +31,5 @@ Start at `docs/paper/README.md`, `RESULTS.md`, `NEXT.md`. Open this index only f
 | TRAIN support and stepwise error | `b160_support/` | b160_support |
 | Calibrated prediction intervals | `b161_intervals/` | b161_intervals |
 
-Registrations: `PREREGISTRATION_B*.md`. Full source/test wiring: `docs/paper/SOURCES.md`.
-
-Reports/audits: `docs/paper/evidence/`. Current work: `docs/paper/NEXT.md`. Registration alone does not mean execution.
-
-Frozen sources and registrations retain paths/hashes. Do not resume historical batches automatically. Earlier wiring: `archive/research_history/2026-12-07/ces_prediction/experiments/README.md`.
+Source and report index: `docs/paper/SOURCES.md`. Current work: `docs/paper/NEXT.md`.
+Earlier index: `archive/research_history/2026-12-07/ces_prediction/experiments/README.md`.

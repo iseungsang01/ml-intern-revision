@@ -1,0 +1,7 @@
+# B172 — prediction intervals for the native-rate BES ablation
+
+Use the frozen B170/B171 chronological 7/2/3 split, 24-epoch weights and three-seed averages, with zero current-shot CES inputs. Evaluate SNAP, TRAIN_mean, WINDOW_MEAN, MAX_ONLY, TIME_ONLY, PEAK, PEAK_DIR and PEAK_CHANGE. Reconstruct VAL predictions from frozen weights and checked input receipts. Verify exact TEST support and consume the saved audited TEST predictions. No refitting, model selection or alternative interval tuned on TEST. Original V1–V4 are NOT RUN.
+
+For each arm separately, calibrate a symmetric fixed half-width on pooled VAL absolute residuals using order statistic ascending rank ceil((n+1)×0.95). Compare full width and empirical TEST coverage on identical rows overall and by shot. Report absolute coverage and paired percentage-point coverage difference versus SNAP. Report the previously registered TEST point-error metrics alongside the interval findings. Pooled frame calibration does not establish 95% coverage for a new correlated shot; two VAL shots and three reused TEST shots support exploratory point summaries only. No coverage confidence interval or unseen-shot guarantee.
+
+CPU replay with four Torch threads, no training. Run `py ces_prediction/experiments/b172_native_bes_intervals.py` then the same command with `--verify`. Save calibration and audit artifacts under ignored `data/current/b172_native_bes_intervals/`. In plots show the unmodified band endpoints and identify the arm. Official Claude review unavailable under existing 401/no_retry provenance.
