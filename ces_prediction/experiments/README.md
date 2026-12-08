@@ -16,6 +16,7 @@
 | BES GRU | [B181](PREREGISTRATION_B181.md) | b181_native_bes_gru |
 | BES input × model | [B182](PREREGISTRATION_B182.md) | b182_native_bes_models |
 | BES/ECEI/Mirnov | [B183](PREREGISTRATION_B183.md) | b183_native_sensor_factorial |
+| Rise illustration | [B184](PREREGISTRATION_B184.md) | b184_rise_case |
 | Zero-CES TCN/LSTM/boosting | `b135_zero_ces/`, `b136_enhance/` | b136_enhance |
 | RTCAKENN-style adaptation | `b147_rtstyle/` | B147 |
 | EpICL | `b144_epicl/`, `elice_epicl_import/` | B144 |

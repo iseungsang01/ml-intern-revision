@@ -1,0 +1,7 @@
+# B184 — select an illustrative fast-rise waveform
+
+Read verified prediction archives for B180–B183 and use the identical TEST support. Compare enriched B180 models, the B181 GRU, the non-snapshot B182 arms and B183 factorial arms to persistence and the original snapshot TCN. Additionally require a B182 feature arm to clear its architecture-matched snapshot, and a B183 modality-added arm to clear its architecture-matched BES-only arm. For B181 also compare the B182 GRU snapshot on the identical support. All comparisons are point-readout only; V1–V4 NOT RUN.
+
+Enumerate 50 consecutive same-shot frames at 10 ms (±0.5 ms). Require at least five observed 30 ms rising pairs above the fixed B180 threshold and at least three of those captured, rising-pair precision of at least 60%, and at least 10% smaller level RMSE and 30 ms change MAE than every applicable reference. Among qualifying windows pick largest observed CES 90th–10th percentile range; then largest improvement in 30 ms MAE versus the strongest reference; then preserve enumeration order. No plot if none qualify. Selection is explicitly outcome-selected illustration on reused TEST and supplies no generalization claim. Preserve all case counts and the selected waveform or empty outcome.
+
+Run `py ces_prediction/experiments/b184_rise_case_readout.py` then `--verify` using local copies of completed reports/archives. Write ignored artifacts in `data/current/b184_rise_case/`. Official Claude review unavailable under existing 401/no_retry.
