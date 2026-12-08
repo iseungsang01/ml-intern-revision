@@ -54,6 +54,12 @@
       "audit": "docs/paper/evidence/b152_checks.json",
       "audited_sha256": "3e3443f1a5970ad60838cbe8b1b95da65e90fc548038cf88b44a754e4302953a",
       "checkout_CRLF_normalization_only": false
+    },
+    {
+      "report": "docs/paper/evidence/b156_current_tcn.json",
+      "audit": "docs/paper/evidence/b156_checks.json",
+      "audited_sha256": "6ef04fca2fce159d6cfad2203245e0b13516cbdccac44be91c96b09b870b43d4",
+      "checkout_CRLF_normalization_only": false
     }
   ],
   "new_fit_prediction_scoring_or_bootstrap": false,

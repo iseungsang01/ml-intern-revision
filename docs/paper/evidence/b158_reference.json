@@ -1,0 +1,212 @@
+{
+  "batch": "B158",
+  "source_manifest": {
+    "commit": "6ee8bee8bbacc73d303915dcf94500b500e0a7ab",
+    "sha256": {
+      "ces_prediction/experiments/PREREGISTRATION_B158.md": "74c61b6b526fdfcdb0aae387660f9a9855167d7c585a640428b9e6ef8b647f2b",
+      "ces_prediction/experiments/b158_reference/run158.py": "fdf38886decfb58535833dea1312cbc0ff997f7ee7117b7e444e996708d07534",
+      "ces_prediction/experiments/b158_reference/plot158.py": "2ef3b7ea7198d3cda799925a41017831d317bfa4f1410fd06d93908da3191bf9",
+      "ces_prediction/experiments/b131_residual_gate/gp131.py": "091f59ec34e6badb6ecacaff43e74fb994eb380e933453421e1c0d2a46f4d919"
+    }
+  },
+  "base_report_sha256": "047d482373a59a864c4406351d05fc1f4a78450f5c5d832496668903c772d640",
+  "support_sha256": "47c2614ac0f1f475e5b83835c6aff5bde173253b5a9dc0ba40eeed6968a5aa89",
+  "fusion_TCN_LSTM": {
+    "TCN": {
+      "rows": 47817,
+      "groups": 27,
+      "MSE_change_percent": -5.793292909623126,
+      "ci95": [
+        -10.285328710448596,
+        -2.055440915884444
+      ],
+      "excludes_zero": true,
+      "candidate_RMSE_eV": 416.6953315315578,
+      "reference_RMSE_eV": 429.31664123977504,
+      "candidate_RMSE_ci95": [
+        365.69766108598594,
+        450.67898169222065
+      ],
+      "reference_RMSE_ci95": [
+        377.5025716086555,
+        464.38367068469034
+      ],
+      "candidate_MAE_eV": 289.6286232418205,
+      "candidate_bias_eV": -22.397781920190994,
+      "group_equal_MSE_change_percent": -6.040007337246545,
+      "leave_one_group_out_range_percent": [
+        -7.4958064772284505,
+        -4.38642729183586
+      ]
+    },
+    "LSTM": {
+      "rows": 47817,
+      "groups": 27,
+      "MSE_change_percent": -2.1246805224919174,
+      "ci95": [
+        -6.5937815346303426,
+        2.6849629383488964
+      ],
+      "excludes_zero": false,
+      "candidate_RMSE_eV": 416.6953315315578,
+      "reference_RMSE_eV": 421.19386671982056,
+      "candidate_RMSE_ci95": [
+        364.5744390030609,
+        450.91189513235065
+      ],
+      "reference_RMSE_ci95": [
+        365.7940762724529,
+        458.49500228402025
+      ],
+      "candidate_MAE_eV": 289.6286232418205,
+      "candidate_bias_eV": -22.397781920190994,
+      "group_equal_MSE_change_percent": -1.4076917536642641,
+      "leave_one_group_out_range_percent": [
+        -3.201037414362218,
+        0.5734430647689859
+      ]
+    },
+    "fixed_TCN_Mixer": {
+      "rows": 47817,
+      "groups": 27,
+      "MSE_change_percent": -1.4196984307554117,
+      "ci95": [
+        -6.38469509679336,
+        3.199003835362825
+      ],
+      "excludes_zero": false,
+      "candidate_RMSE_eV": 416.6953315315578,
+      "reference_RMSE_eV": 419.685112409562,
+      "candidate_RMSE_ci95": [
+        365.3831170948729,
+        451.10238766045006
+      ],
+      "reference_RMSE_ci95": [
+        372.2007355228024,
+        451.05552449323943
+      ],
+      "candidate_MAE_eV": 289.6286232418205,
+      "candidate_bias_eV": -22.397781920190994,
+      "group_equal_MSE_change_percent": -2.429200376338325,
+      "leave_one_group_out_range_percent": [
+        -3.65791640414308,
+        -0.4041657748282357
+      ]
+    },
+    "TCN_BES": {
+      "rows": 47817,
+      "groups": 27,
+      "MSE_change_percent": 10.719136017719876,
+      "ci95": [
+        -9.001344815503115,
+        38.532113623052645
+      ],
+      "excludes_zero": false,
+      "candidate_RMSE_eV": 416.6953315315578,
+      "reference_RMSE_eV": 396.0110376289158,
+      "candidate_RMSE_ci95": [
+        365.9763997333622,
+        450.7573194933524
+      ],
+      "reference_RMSE_ci95": [
+        358.2172591265582,
+        426.8029982268583
+      ],
+      "candidate_MAE_eV": 289.6286232418205,
+      "candidate_bias_eV": -22.397781920190994,
+      "group_equal_MSE_change_percent": -3.073743577209276,
+      "leave_one_group_out_range_percent": [
+        -0.5783017830524262,
+        13.958338737243615
+      ]
+    }
+  },
+  "causal_GP_references": {
+    "10": {
+      "rows": 47623,
+      "groups": 27,
+      "MSE_change_percent": 131.478968383671,
+      "ci95": [
+        64.13598557484066,
+        208.8786076034277
+      ],
+      "excludes_zero": true,
+      "candidate_RMSE_eV": 429.237574194306,
+      "reference_RMSE_eV": 282.1252537602313,
+      "candidate_RMSE_ci95": [
+        377.6260959398274,
+        464.4754146267671
+      ],
+      "reference_RMSE_ci95": [
+        244.84220950615187,
+        325.1181428428801
+      ],
+      "candidate_MAE_eV": 300.65248663375496,
+      "candidate_bias_eV": -17.842512546033515,
+      "group_equal_MSE_change_percent": 65.51703828441111,
+      "leave_one_group_out_range_percent": [
+        101.93716079592944,
+        140.0118972479642
+      ]
+    },
+    "650": {
+      "rows": 38024,
+      "groups": 27,
+      "MSE_change_percent": 31.006554680724662,
+      "ci95": [
+        -1.8754285948600575,
+        96.35490615374707
+      ],
+      "excludes_zero": false,
+      "candidate_RMSE_eV": 448.19569853504066,
+      "reference_RMSE_eV": 391.58060359981454,
+      "candidate_RMSE_ci95": [
+        394.3082219626335,
+        485.73058398979384
+      ],
+      "reference_RMSE_ci95": [
+        309.1182759549174,
+        464.55248073939094
+      ],
+      "candidate_MAE_eV": 322.13363800194276,
+      "candidate_bias_eV": -9.975054195749648,
+      "group_equal_MSE_change_percent": 12.693870498771576,
+      "leave_one_group_out_range_percent": [
+        14.224108100913902,
+        45.20164436353229
+      ]
+    }
+  },
+  "selected_examples": [
+    {
+      "shot": 32748,
+      "group": 88,
+      "selected_delay_ms": 10,
+      "paired_rows": 244,
+      "TCN_MSE_eV2": 278360.06796302355,
+      "GP_MSE_eV2": 326651.2953008591,
+      "selected_MSE_change_percent": -14.783724428019596,
+      "array": "case_1.npz",
+      "array_sha256": "a0daa5b7d9fd3a26816f8833762c225fa31967e788f4e72d3d0a842ca4d8fddd"
+    },
+    {
+      "shot": 32378,
+      "group": 71,
+      "selected_delay_ms": 10,
+      "paired_rows": 221,
+      "TCN_MSE_eV2": 128690.07059106477,
+      "GP_MSE_eV2": 147043.8531415855,
+      "selected_MSE_change_percent": -12.481842768937955,
+      "array": "case_2.npz",
+      "array_sha256": "186d3c42845d30f851be4d9dd69b423863cae148d195f5173f82f3b49ec06f71"
+    }
+  ],
+  "GP_condition": "Past processed CES supplied at stated delay; neural estimators receive no current-shot CES",
+  "selection_scope": "Outcome-selected illustrative shots; aggregate comparisons remain primary",
+  "legacy_V1_V4": {
+    "V1": "Not rerun or pooled",
+    "V2": "Not rerun or pooled",
+    "V3": "Not rerun or pooled",
+    "V4": "Not rerun or pooled"
+  }
+}

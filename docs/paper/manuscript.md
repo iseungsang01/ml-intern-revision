@@ -1,10 +1,12 @@
 # Temporal and multimodal information for CES-free ion-temperature virtual sensing in KSTAR
 
-**Methods revision; primary chronological experiments in progress.**
+**Completed primary chronological evaluation; conditional intervals.**
 
 ## Abstract
 
 We study causal estimation of the CES-reported ion temperature at a KSTAR pedestal-top measurement channel when no CES value from the current discharge is supplied, including initialization. BES and ECEI provide the sensor input. A common chronological evaluation separates earlier development discharges from later evaluation discharges while preserving adjacent-shot run groups. Development-only group cross-validation fixes a shared training endpoint before all neural estimators are refitted on the full development cohort. Temporal convolutions, a single-layer LSTM, a time/channel Mixer and a snapshot MLP are trained from random initialization with matched parameter counts and identical query/update budgets. Matched TCN sensor removals test BES/ECEI complementarity, and a fixed TCN–Mixer mean tests model combination. All final estimators are compared on identical later-discharge rows. The protocol separates temporal information, modality contributions and training-route effects in a CES-free virtual diagnostic.
+
+Across 47,817 later-cohort rows, the BES/ECEI TCN has RMSE 429.3 eV [376.3, 464.2], compared with 396.0 eV for the BES-only TCN. Adding sensor history within the matched TCN changes row-weighted MSE by -8.93% [-17.44, +0.37]. Conditional removals and past-CES GP references distinguish usable sensor information from universal architecture or modality claims.
 
 **Keywords:** KSTAR; ion temperature; virtual diagnostic; causal estimation; chronological generalization.
 
@@ -18,7 +20,7 @@ BES is sensitive to beam emission associated with density and density fluctuatio
 
 RTCAKENN demonstrates diagnostic-tolerant kinetic-profile reconstruction [1], whereas NN-CES infers plasma parameters from measured spectra [5]. Here the input is a local set of other diagnostics and the output is one CES channel. We compare temporal convolutions [2], recurrent processing [3] and a time/channel MLP [6], together with current-sensor neural controls.
 
-The evaluation is organized around one common chronological cohort. A shared data boundary, fresh initialization and matched neural budgets make the model and input comparisons interpretable. Earlier exploratory comparisons motivated this protocol; their central results are presented as development evidence, with detailed controls in the appendix.
+The evaluation is organized around one common chronological cohort. A shared data boundary, fresh initialization and matched neural budgets make the model and input comparisons interpretable. Earlier exploratory comparisons motivated this protocol and are retained in the appendix. The main results concern the common chronological cohort and its matched information controls.
 
 ### 1.1. Diagnostic reconstruction, forecasting and virtual sensing
 
@@ -253,51 +255,90 @@ A contrast is recomputed as a ratio of these paired errors. Resampling individua
 
 The leave-one-group-out range answers a complementary sensitivity question. It removes each observed group once and recomputes the contrast. A stable sign across those removals is evidence that no single observed group alone determines the direction. It is not an additional confidence interval or a guarantee against an unobserved campaign shift. Together with group-equal error and seed-level results, it helps readers assess how representative a pooled score is of the archive being evaluated.
 
-## 4. Development evidence and chronological assessment
+## 4. Common chronological assessment
 
-### 4.1. What the completed development comparisons show
+### 4.1. Accuracy on the common later cohort
 
-The completed V1–V4 experiments provide the empirical starting point for the present protocol. V1 holds out random discharges, V2 holds out run-related discharge groups, V3 evaluates a rolling chronological unit and V4 evaluates a later block. The models within one design share scored rows, but the designs have different fitting histories and supports. These results therefore describe the earlier development setting rather than the common later-cohort assessment of the fresh models.
+**Table 3.** Common chronological TEST accuracy. Neural entries average all prespecified seeds.
 
-**Table 3.** Historical zero-CES neural RMSE in eV, point [95% interval]. The LSTM column is the earlier short-adaptation comparator. All four development designs are reported together.
-
-| Design | TCN | LSTM-short |
-|---|---|---|
-| V1 | 268.7 [214.6, 334.2] | 331.4 [269.8, 418.7] |
-| V2 | 282.1 [226.1, 349.0] | 352.5 [278.6, 442.6] |
-| V3 | 409.0 [288.9, 430.4] | 322.4 [294.1, 378.9] |
-| V4 | 316.2 [293.7, 353.6] | 331.4 [304.2, 383.0] |
-
-The relative RMSE pattern differs across designs. The smaller LSTM point estimate in the rolling-origin comparison is relevant: this record does not select temporal convolution as the lowest-error architecture in every condition.
-
-The historical comparison contains practical evidence that fast-sensor histories can support an absolute CES-report estimate, but several factors can contribute to the model differences. The stored temporal models did not all share the same initialization, adaptation schedule or optimization exposure. This is why the new comparison restarts all neural families and matches their query/update budgets rather than treating further training of one historical checkpoint as a clean architecture test.
-
-### 4.2. Historical information controls and their interpretation
-
-**Table 4.** Historical same-family ridge contrasts for adding sensor history to a snapshot and combining the diagnostics relative to either modality. Entries are MSE change (%) with 95% paired intervals.
-
-| Design | History / snapshot | Both / BES | Both / ECEI |
+| Estimator | RMSE (eV) | MAE (eV) | Bias (eV) |
 |---|---|---|---|
-| V1 | -17.85% [-29.11, -2.93]; yes | -15.91% [-26.67, -2.05]; yes | -15.33% [-25.03, -3.04]; yes |
-| V2 | -20.73% [-30.70, -8.71]; yes | -12.66% [-22.56, -0.74]; yes | -32.58% [-43.51, -17.23]; yes |
-| V3 | -12.18% [-18.96, +2.71]; no | +80.21% [-5.56, +295.13]; no | +5.53% [-16.24, +23.40]; no |
-| V4 | -7.79% [-10.94, -3.62]; yes | -10.45% [-25.54, +3.37]; no | -8.42% [-17.48, -1.49]; yes |
+| TCN | 429.3 [376.3, 464.2] | 300.5 | -18.3 |
+| LSTM | 421.2 [365.5, 458.5] | 290.5 | -26.5 |
+| Mixer | 424.5 [379.9, 453.6] | 295.0 | -23.4 |
+| Snapshot MLP | 433.1 [379.3, 468.5] | 303.5 | -13.3 |
+| TCN, BES only | 396.0 [358.8, 426.9] | 259.9 | +12.4 |
+| TCN, ECEI only | 469.7 [403.4, 544.2] | 346.0 | +21.9 |
+| TCN + Mixer | 419.7 [371.8, 451.0] | 292.5 | -20.9 |
+| Development mean | 447.5 [401.1, 498.8] | 374.2 | +110.8 |
 
-The history/snapshot point contrast is negative across the development designs. Within this ridge family, the comparison connects error reduction directly to added causal sensor summaries rather than to an increase from a linear predictor to a deep temporal model. The modality contrasts show a more conditional pattern. Combining diagnostics can reduce error, but the chronological estimates and their intervals do not support treating the same amount of complementarity as guaranteed across the campaign.
+**Table 4.** Paired primary contrasts.
 
-The matched slow-state TCN branch in the appendix asks a narrower question: whether extra slow summaries add information after a temporal encoder is already available. Its incremental effect is smaller than the ridge history/snapshot contrast. Those quantities answer different questions and should not be added or interpreted as estimates of a single physical memory time. They motivate separating temporal availability, representation and modality in the fresh comparison.
+| Candidate / reference | MSE change (%) |
+|---|---|
+| TCN / Snapshot MLP | -1.76% [-7.99, +6.00]; no |
+| TCN / TCN, BES only | +17.53% [-2.21, +45.59]; no |
+| TCN / TCN, ECEI only | -16.45% [-36.52, +9.61]; no |
+| TCN / LSTM | +3.89% [-4.48, +13.89]; no |
+| TCN / Mixer | +2.28% [-4.56, +7.18]; no |
+| TCN + Mixer / TCN | -4.44% [-6.19, -1.48]; yes |
+| TCN + Mixer / Mixer | -2.26% [-6.15, +0.69]; no |
 
-Historical fixed and learned mixtures and variance controls are also preserved in the appendix. They show why a fixed combination remains a candidate and why nominal predictive coverage cannot simply be assumed from a probabilistic output head. They do not determine the fresh protocol's final model by later-cohort error, and their uncertainty readouts are not transferred to its newly trained predictors.
+These concurrent estimators share the evaluation support and fitting protocol. Earlier V1–V4 comparisons are retained together in Appendix S8 as development evidence.
 
-### 4.3. Locked chronological comparison
+### 4.2. Matched temporal-information control
 
-Primary chronological results are pending completion of the fixed comparison. No earlier internal-validation score is substituted for this evaluation.
+**Table 5.** Matched TCN accuracy on the same chronological rows.
 
-The primary cohort admits early finite reports without a CES-history requirement and uses a different chronological boundary from the development experiments above. Consequently, a numerical change between a historical table and a future primary table would mix support, initialization and protocol changes. Primary contrasts are formed only between the concurrent predictors on their common rows. The earlier results supply motivation and context, not substitute values for the locked assessment.
+| Estimator | RMSE (eV) | MAE (eV) | Bias (eV) |
+|---|---|---|---|
+| Sensor-history TCN | 429.3 [376.3, 464.2] | 300.5 | -18.3 |
+| Current-sensor TCN | 449.9 [397.7, 488.1] | 324.7 | +20.5 |
 
-### 4.4. Matched removal of past sensor values
+**Table 6.** Paired sensor-history and neural-control contrasts.
 
-The additional matched current-sensor TCN comparison is pending. No error difference is inferred from its registration.
+| Candidate / reference | MSE change (%) |
+|---|---|
+| Sensor-history TCN / Current-sensor TCN | -8.93% [-17.44, +0.37]; no |
+| Current-sensor TCN / Snapshot MLP | +7.88% [-2.59, +18.41]; no |
+
+### 4.3. Fixed fusion and past-CES GP references
+
+The additional fixed TCN/LSTM half-average uses the already fitted family means and learns no combination weight. The GP reference uses a local Matérn kernel conditioned on up to sixteen eligible past CES reports, with likelihood selection among a fixed length/noise grid. It receives past processed CES at the stated delay; the neural estimators receive none. This comparison asks what performance is retained without the direct temperature input, separately from the matched neural-information controls.
+
+**Table 7.** Paired contrasts for the fixed TCN/LSTM half-average.
+
+| Reference | Mixture / reference MSE change (%) |
+|---|---|
+| TCN | -5.79% [-10.29, -2.06]; yes |
+| LSTM | -2.12% [-6.59, +2.68]; no |
+| TCN + Mixer | -1.42% [-6.38, +3.20]; no |
+| BES-only TCN | +10.72% [-9.00, +38.53]; no |
+
+**Table 8.** Past-CES GP references. Each delay uses its identical applicable rows.
+
+| Delay (ms) | Rows | TCN RMSE (eV) | GP RMSE (eV) | TCN / GP MSE change (%) |
+|---|---|---|---|---|
+| 10 | 47623 | 429.2 | 282.1 | +131.48% [+64.14, +208.88]; yes |
+| 650 | 38024 | 448.2 | 391.6 | +31.01% [-1.88, +96.35]; no |
+
+Only GP receives past processed CES. Its pooled RMSE point estimates are smaller. The following outcome-selected illustrations describe individual traces, separately from the cohort-level ranking.
+
+![TCN and past-CES GP](../../data/current/figures/gp_reference/gp_case_1.pdf)
+
+**Figure 4.** Complete eligible trace for discharge 32748. TCN receives no current-shot CES. Its MSE change relative to the 10 ms delayed, past-CES GP is -14.78% on 244 paired rows. The lower panel shows the trailing 100 ms squared-error difference.
+
+![TCN and past-CES GP](../../data/current/figures/gp_reference/gp_case_2.pdf)
+
+**Figure 5.** Complete eligible trace for discharge 32378. TCN receives no current-shot CES. Its MSE change relative to the 10 ms delayed, past-CES GP is -12.48% on 221 paired rows. The lower panel shows the trailing 100 ms squared-error difference.
+
+### 4.4. Evidence for the observed differences
+
+The matched history/current-sensor contrast separates temporal availability from architecture. Its row-weighted MSE change is -8.93% [-17.44, +0.37], while the group-equal change is -7.70% [-14.12, -0.74]. The different interval conclusions show that the distribution of labelled rows across groups matters. This supports examining temporal contribution by operating condition rather than assigning one universal memory benefit.
+
+In the exploratory initial 0--0.1 s cell, removing BES changes MSE by +40.30% [+11.62, +77.24]. In the latest chronological third, removing past sensor values changes MSE by +17.68% [+2.99, +38.45]. All condition cells, including unfavourable and empty cells, are retained in Appendix S7. These post-result readouts locate candidate operating dependencies; they do not establish a plasma mechanism.
+
+The GP illustrations expose a separate estimator difference. GP conditions directly on past CES reports, so an isolated report excursion can affect its subsequent local mean and extrapolation. The sensor-only TCN has no such direct temperature-input path. Its smoother trace can reduce a delayed response to an isolated report, but it can also miss a real excursion. The figures do not determine which excursions are physical. The pooled GP comparison and the matched sensor controls therefore accompany the examples. NBI-only versus NBI-plus-BES and the matched Mirnov additions are the next controls for distinguishing beam-state association from additional sensor information.
 
 ## 5. Discussion
 
@@ -352,9 +393,9 @@ The comparison matches neural capacity and update budgets, not algorithmic ceili
 
 ## 6. Conclusions
 
-The study defines a CES-free ion-temperature virtual diagnostic with controlled temporal and modality comparisons, development-only endpoint selection and one common chronological evaluation cohort. Matched initialization, parameter counts and update exposure address ambiguities in historical system comparisons. The completed development evidence supports investigating temporal and multimodal information, while its partition dependence motivates the shared chronological boundary. The fresh matched experiment determines estimator and input contrasts on that common population; no historical score is relabelled as its outcome.
+The common chronological comparison separates available sensor information from the temporal representation used to estimate CES-reported ion temperature without current-discharge CES. The BES-only TCN has the smallest RMSE point estimate. History contribution remains unresolved by the pooled row-weighted interval, while group-equal and some conditional contrasts indicate error reduction. Fixed TCN/LSTM averaging reduces error relative to TCN, without establishing an improvement over LSTM or BES-only TCN.
 
-The resulting interpretation links a practical virtual-sensor task to an explicit evidence chain: a spectroscopic report as the supervised target, causal auxiliary measurements as the input, controlled fitting as the comparison, and paired later-discharge errors as the assessment. This establishes what the model estimates and how its usefulness is judged, while keeping independent campaign transfer and complete live operation as separately measurable steps.
+The pooled GP references have smaller errors when past CES is supplied. Two selected traces with smaller TCN error motivate examining the distinction between direct temperature conditioning and sensor-based estimation. Their isolated excursions require additional physical evidence to distinguish report variability from real plasma changes. Matched NBI and Mirnov controls address the remaining questions of information beyond beam state and incremental magnetic-diagnostic value.
 
 ## Data availability
 

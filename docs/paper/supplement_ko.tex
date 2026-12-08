@@ -44,7 +44,19 @@
 
 \section*{S2. 주 평가의 견고성 결과}
 
-같은 주 평가의 seed별·군집별·경과 시간별 결과는 완료 후 제시한다.
+\par\medskip\noindent\begin{minipage}{\linewidth}
+{\small\setlength{\tabcolsep}{2pt}\begin{tabular}{@{}>{\raggedright\arraybackslash}p{60.00mm}>{\raggedright\arraybackslash}p{49.58mm}>{\raggedright\arraybackslash}p{49.58mm}@{}}
+\toprule
+\textbf{Contrast} & \textbf{Cluster-equal change (\%)} & \textbf{Leave-one-group-out range (\%)} \\
+\midrule
+TCN / Snapshot MLP & \textcolor{effectzero}{-2.19 [-6.77, +2.98]} & [-4.69, +1.28] \\
+TCN / TCN, BES only & \textcolor{effectzero}{+3.16 [-8.57, +16.04]} & [+6.10, +21.06] \\
+TCN / TCN, ECEI only & \textcolor{effectneg}{-17.79 [-29.95, -2.92]} & [-23.54, -6.54] \\
+TCN / LSTM & \textcolor{effectzero}{+4.93 [-1.71, +12.34]} & [+1.56, +8.72] \\
+TCN / Mixer & \textcolor{effectzero}{+0.62 [-5.19, +5.88]} & [+0.38, +4.08] \\
+TCN + Mixer / TCN & \textcolor{effectneg}{-3.70 [-6.31, -0.98]} & [-5.32, -3.82] \\
+TCN + Mixer / Mixer & \textcolor{effectneg}{-3.10 [-6.63, -0.24]} & [-3.46, -1.35] \\
+\bottomrule\end{tabular}}\end{minipage}\par
 
 
 사전 대조는 이력 TCN/현재 센서 TCN, TCN/순간값 MLP·단일 진단·다른 시간 모델, 고정 결합/구성원이다. 행 가중 오차와 함께 군집 균등 오차·군집 하나씩 제외한 범위·경과 시간 구간을 보고한다. 이 외부 결과로 이미 정한 모델·결합 규칙을 바꾸지 않는다.
@@ -73,7 +85,7 @@ V4 & 28,096 & 61 & 5 \\
 \bottomrule\end{tabular}}\end{minipage}\par
 
 
-핵심 과거 오차·ridge 정보 대조는 본문 표 3·4에 제시했다. 아래에는 이를 반복하지 않고 추가 통제 결과를 보존한다.
+핵심 과거 오차·ridge 정보 대조는 부록 S8 표에 제시했다. 아래에는 이를 반복하지 않고 추가 통제 결과를 보존한다.
 
 
 \par\medskip\noindent\begin{minipage}{\linewidth}
@@ -92,7 +104,7 @@ V4 & \textcolor{effectzero}{-0.56\% [-0.99, +0.47]} & \textcolor{effectzero}{+8.
 
 
 \par\medskip\noindent\begin{minipage}{\linewidth}
-\textbf{표 S3.} 과거 고정·학습 결합. 본문 표 3의 모델이 아닌 해당 추가 학습 전문가에 대한 MSE 변화율, 점추정 [95\% 대응 구간].
+\textbf{표 S3.} 과거 고정·학습 결합. 표 S8의 모델이 아닌 해당 추가 학습 전문가에 대한 MSE 변화율, 점추정 [95\% 대응 구간].
 
 
 {\small\setlength{\tabcolsep}{2pt}\begin{tabular}{@{}>{\raggedright\arraybackslash}p{12.00mm}>{\raggedright\arraybackslash}p{48.58mm}>{\raggedright\arraybackslash}p{48.58mm}>{\raggedright\arraybackslash}p{48.58mm}@{}}
@@ -183,5 +195,152 @@ V4 & 672.05 [649.22, 699.03] & 721.20 [696.17, 749.05] & \textcolor{effectpos}{4
 
 
 과거의 전체 종료점·불확도 기록은 원천 보고에 보존한다. 이전 점수를 새 시간순 결과로 바꾸지 않으며 다른 장치·CES 입력 조건·오차 정의로 같은 문제의 순위를 만들지 않는다. 스칼라 RTCAKENN 적용판은 원 시스템의 평형·공간 입력·다중 프로파일 지도를 제외한다. 새 주 실험의 순간값 MLP는 별도의 용량 대조다.
+
+
+
+\section*{S7. 탐색적 조건별 정보 제거 분석}
+
+모든 셀은 완성형 센서 이력 TCN을 같은 분모로 사용한다. 양수는 제거 후 오차 증가다. 조건은 전체 결과를 확인한 뒤 정했으며 구간은 다중 비교 보정 없는 기술적 구간이다. 최소 100행·5개 운전 군집이 있어야 구간을 해석한다. 빈 셀도 수를 남긴다.
+
+
+\textbf{past sensors removal.}
+
+
+{\small\setlength{\tabcolsep}{2pt}\begin{longtable}{@{}>{\raggedright\arraybackslash}p{55.00mm}>{\raggedright\arraybackslash}p{28.00mm}>{\raggedright\arraybackslash}p{76.16mm}@{}}
+\toprule
+\textbf{Condition} & \textbf{Rows / groups} & \textbf{Removal MSE change (\%)} \\
+\midrule\endfirsthead
+\toprule
+\textbf{Condition} & \textbf{Rows / groups} & \textbf{Removal MSE change (\%)} \\
+\midrule\endhead
+\bottomrule\endfoot
+all & 47817 / 27 & \textcolor{effectzero}{+9.81\% [-0.44, +21.14]} \\
+elapsed 0 0.1 & 1693 / 27 & \textcolor{effectzero}{+0.10\% [-6.94, +11.56]} \\
+elapsed 0.1 0.5 & 5787 / 27 & \textcolor{effectzero}{+9.47\% [-0.73, +20.13]} \\
+elapsed 0.5 1 & 7058 / 27 & \textcolor{effectpos}{+16.20\% [+0.62, +38.46]} \\
+elapsed 1 3 & 18332 / 26 & \textcolor{effectpos}{+28.80\% [+14.05, +46.36]} \\
+elapsed 3 inf & 14947 / 16 & \textcolor{effectzero}{-9.92\% [-24.77, +17.15]} \\
+activity low & 25028 / 27 & \textcolor{effectzero}{+15.26\% [-2.97, +34.20]} \\
+activity middle & 11335 / 27 & \textcolor{effectzero}{-2.32\% [-11.98, +8.48]} \\
+activity high & 11206 / 27 & \textcolor{effectpos}{+15.26\% [+3.27, +27.39]} \\
+activity unavailable & 248 / 27 & \textcolor{effectzero}{+4.80\% [-0.91, +13.23]} \\
+sensor in support & 41199 / 27 & \textcolor{effectzero}{+4.34\% [-3.18, +15.23]} \\
+sensor outside support & 6618 / 26 & \textcolor{effectpos}{+30.71\% [+1.02, +44.46]} \\
+sensor unavailable & 0 / 0 & NO SCORED ROWS \\
+chronological 1 & 27834 / 9 & \textcolor{effectpos}{+15.69\% [+4.27, +27.80]} \\
+chronological 2 & 13069 / 9 & \textcolor{effectzero}{-8.33\% [-10.78, +4.08]} \\
+chronological 3 & 6914 / 9 & \textcolor{effectpos}{+17.68\% [+2.99, +38.45]} \\
+\end{longtable}}
+
+\textbf{BES removal.}
+
+
+{\small\setlength{\tabcolsep}{2pt}\begin{longtable}{@{}>{\raggedright\arraybackslash}p{55.00mm}>{\raggedright\arraybackslash}p{28.00mm}>{\raggedright\arraybackslash}p{76.16mm}@{}}
+\toprule
+\textbf{Condition} & \textbf{Rows / groups} & \textbf{Removal MSE change (\%)} \\
+\midrule\endfirsthead
+\toprule
+\textbf{Condition} & \textbf{Rows / groups} & \textbf{Removal MSE change (\%)} \\
+\midrule\endhead
+\bottomrule\endfoot
+all & 47817 / 27 & \textcolor{effectzero}{+19.69\% [-8.63, +58.58]} \\
+elapsed 0 0.1 & 1693 / 27 & \textcolor{effectpos}{+40.30\% [+11.62, +77.24]} \\
+elapsed 0.1 0.5 & 5787 / 27 & \textcolor{effectpos}{+53.99\% [+27.32, +97.16]} \\
+elapsed 0.5 1 & 7058 / 27 & \textcolor{effectpos}{+34.58\% [+12.56, +66.20]} \\
+elapsed 1 3 & 18332 / 26 & \textcolor{effectpos}{+48.39\% [+12.06, +81.82]} \\
+elapsed 3 inf & 14947 / 16 & \textcolor{effectzero}{-20.77\% [-39.94, +19.14]} \\
+activity low & 25028 / 27 & \textcolor{effectzero}{+17.03\% [-13.57, +65.31]} \\
+activity middle & 11335 / 27 & \textcolor{effectzero}{+9.43\% [-20.33, +55.36]} \\
+activity high & 11206 / 27 & \textcolor{effectzero}{+31.89\% [-5.57, +76.89]} \\
+activity unavailable & 248 / 27 & \textcolor{effectzero}{+14.46\% [-9.70, +47.82]} \\
+sensor in support & 41199 / 27 & \textcolor{effectzero}{+9.57\% [-11.90, +51.54]} \\
+sensor outside support & 6618 / 26 & \textcolor{effectpos}{+58.37\% [+8.43, +89.92]} \\
+sensor unavailable & 0 / 0 & NO SCORED ROWS \\
+chronological 1 & 27834 / 9 & \textcolor{effectzero}{+25.64\% [-8.50, +67.78]} \\
+chronological 2 & 13069 / 9 & \textcolor{effectzero}{+11.05\% [-28.25, +130.61]} \\
+chronological 3 & 6914 / 9 & \textcolor{effectzero}{+2.35\% [-6.98, +17.17]} \\
+\end{longtable}}
+
+\textbf{ECEI removal.}
+
+
+{\small\setlength{\tabcolsep}{2pt}\begin{longtable}{@{}>{\raggedright\arraybackslash}p{55.00mm}>{\raggedright\arraybackslash}p{28.00mm}>{\raggedright\arraybackslash}p{76.16mm}@{}}
+\toprule
+\textbf{Condition} & \textbf{Rows / groups} & \textbf{Removal MSE change (\%)} \\
+\midrule\endfirsthead
+\toprule
+\textbf{Condition} & \textbf{Rows / groups} & \textbf{Removal MSE change (\%)} \\
+\midrule\endhead
+\bottomrule\endfoot
+all & 47817 / 27 & \textcolor{effectzero}{-14.91\% [-31.24, +2.21]} \\
+elapsed 0 0.1 & 1693 / 27 & \textcolor{effectzero}{-18.05\% [-38.00, +2.75]} \\
+elapsed 0.1 0.5 & 5787 / 27 & \textcolor{effectzero}{-0.97\% [-22.04, +18.59]} \\
+elapsed 0.5 1 & 7058 / 27 & \textcolor{effectzero}{+1.24\% [-15.84, +25.19]} \\
+elapsed 1 3 & 18332 / 26 & \textcolor{effectzero}{-7.76\% [-22.11, +15.18]} \\
+elapsed 3 inf & 14947 / 16 & \textcolor{effectzero}{-29.41\% [-49.30, +4.41]} \\
+activity low & 25028 / 27 & \textcolor{effectzero}{+1.19\% [-15.90, +23.40]} \\
+activity middle & 11335 / 27 & \textcolor{effectneg}{-25.72\% [-42.29, -6.45]} \\
+activity high & 11206 / 27 & \textcolor{effectneg}{-22.02\% [-38.53, -6.48]} \\
+activity unavailable & 248 / 27 & \textcolor{effectzero}{-0.27\% [-17.20, +23.67]} \\
+sensor in support & 41199 / 27 & \textcolor{effectzero}{-17.91\% [-35.64, +1.71]} \\
+sensor outside support & 6618 / 26 & \textcolor{effectzero}{-3.47\% [-19.00, +65.60]} \\
+sensor unavailable & 0 / 0 & NO SCORED ROWS \\
+chronological 1 & 27834 / 9 & \textcolor{effectzero}{-9.98\% [-17.88, +1.09]} \\
+chronological 2 & 13069 / 9 & \textcolor{effectzero}{-36.93\% [-55.12, +19.27]} \\
+chronological 3 & 6914 / 9 & \textcolor{effectzero}{+9.41\% [-4.50, +29.62]} \\
+\end{longtable}}
+
+\section*{S8. 과거 개발 비교}
+
+\subsection*{S8.1. 완료된 개발 비교가 보여주는 것}
+
+완료된 V1--V4 실험은 현재 절차의 경험적 출발점이다. V1은 무작위 방전, V2는 관련 방전 군집, V3는 rolling-origin 시간순 단위, V4는 후기 블록을 평가한다. 한 설계 안의 모델은 같은 채점 행을 공유하지만 설계 사이에는 학습 이력과 지지집합이 다르다. 따라서 새 모델의 공통 후기 평가와 구분하여 과거 개발 조건의 결과로 해석한다.
+
+
+\par\medskip\noindent\begin{minipage}{\linewidth}
+\textbf{표 S8.} 과거 무CES 신경망 RMSE(eV), 점추정 [95\% 구간]. LSTM은 이전의 짧은 적응 모델이다. 네 개발 설계를 함께 보고한다.
+
+
+{\small\setlength{\tabcolsep}{2pt}\begin{tabular}{@{}>{\raggedright\arraybackslash}p{12.00mm}>{\raggedright\arraybackslash}p{73.58mm}>{\raggedright\arraybackslash}p{73.58mm}@{}}
+\toprule
+\textbf{설계} & \textbf{TCN} & \textbf{LSTM-short} \\
+\midrule
+V1 & 268.7 [214.6, 334.2] & 331.4 [269.8, 418.7] \\
+V2 & 282.1 [226.1, 349.0] & 352.5 [278.6, 442.6] \\
+V3 & 409.0 [288.9, 430.4] & 322.4 [294.1, 378.9] \\
+V4 & 316.2 [293.7, 353.6] & 331.4 [304.2, 383.0] \\
+\bottomrule\end{tabular}}\end{minipage}\par
+
+
+상대 RMSE 양상은 설계마다 다르다. Rolling-origin에서 LSTM의 더 작은 RMSE 점추정도 중요하다. 이 기록으로 합성곱 구조가 모든 조건에서 최소 오차라고 선택하지 않는다.
+
+
+과거 비교는 고속 센서 이력으로 CES 보고 절대 수준을 추정할 수 있다는 실용적 근거다. 다만 저장 시간 모델들의 초기화·적응 일정·최적화 노출이 모두 같지는 않았다. 그래서 한 체크포인트를 더 학습한 결과를 순수한 구조 비교로 취급하지 않고 모든 신경망 계열을 새로 시작해 질의·업데이트 예산을 맞춘다.
+
+
+\subsection*{S8.2. 과거 정보 기여 대조의 해석}
+
+\par\medskip\noindent\begin{minipage}{\linewidth}
+\textbf{표 S9.} 동일 ridge 계열에서 순간값 대비 센서 이력, 단일 진단 대비 두 진단 결합의 과거 대조. MSE 변화율과 95\% 대응 구간이다.
+
+
+{\small\setlength{\tabcolsep}{2pt}\begin{tabular}{@{}>{\raggedright\arraybackslash}p{12.00mm}>{\raggedright\arraybackslash}p{48.58mm}>{\raggedright\arraybackslash}p{48.58mm}>{\raggedright\arraybackslash}p{48.58mm}@{}}
+\toprule
+\textbf{설계} & \textbf{이력 / 순간값} & \textbf{결합 / BES} & \textbf{결합 / ECEI} \\
+\midrule
+V1 & \textcolor{effectneg}{-17.85\% [-29.11, -2.93]} & \textcolor{effectneg}{-15.91\% [-26.67, -2.05]} & \textcolor{effectneg}{-15.33\% [-25.03, -3.04]} \\
+V2 & \textcolor{effectneg}{-20.73\% [-30.70, -8.71]} & \textcolor{effectneg}{-12.66\% [-22.56, -0.74]} & \textcolor{effectneg}{-32.58\% [-43.51, -17.23]} \\
+V3 & \textcolor{effectzero}{-12.18\% [-18.96, +2.71]} & \textcolor{effectzero}{+80.21\% [-5.56, +295.13]} & \textcolor{effectzero}{+5.53\% [-16.24, +23.40]} \\
+V4 & \textcolor{effectneg}{-7.79\% [-10.94, -3.62]} & \textcolor{effectzero}{-10.45\% [-25.54, +3.37]} & \textcolor{effectneg}{-8.42\% [-17.48, -1.49]} \\
+\bottomrule\end{tabular}}\end{minipage}\par
+
+
+이력/순간값 점추정은 네 개발 설계에서 음수다. 동일 ridge 계열 안의 대조이므로 선형 추정기에서 깊은 시간 모델로 바뀌는 효과 대신 인과적 센서 요약을 추가한 효과와 오차 감소를 연결한다. 진단 결합은 더 조건부인 양상이다. 두 진단을 함께 써 오차가 줄 수 있지만 시간순 점추정과 구간은 캠페인 전체에서 같은 상보성 크기가 보장된다고 뒷받침하지 않는다.
+
+
+부록의 동일 용량 느린 상태 TCN 분기는 이미 시간 인코더가 있는 상태에서 느린 요약을 추가하는 더 좁은 질문이다. 그 증분은 ridge의 이력/순간값 대조보다 작다. 서로 다른 조건부 질문의 수치를 더하거나 하나의 물리적 기억 시간으로 해석하지 않는다. 새 비교에서는 시간 가용성·표현·진단을 분리한다.
+
+
+과거 고정·학습 결합과 분산 대조도 부록에 보존한다. 고정 결합을 후보로 유지하는 이유와 확률 출력층만으로 명목 포함률을 가정할 수 없는 이유를 보여준다. 이 결과로 후기 오차에 맞춰 새 최종 모델을 고르지 않으며 과거의 불확도 성적을 새 예측기에 옮기지 않는다.
 
 \end{document}

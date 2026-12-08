@@ -1,0 +1,21 @@
+{
+  "all_pass": true,
+  "report_sha256": "ec6c897ecaeec051788ee2b6313634c00b532be8eadf7c2cf69a0735044a728a",
+  "equal_weight_seed_means": true,
+  "identical_support": true,
+  "GP": {
+    "10": {
+      "applicable_rows": 47623,
+      "excluded_startup_rows": 194,
+      "scalar_replay_max_eV": 1.1368683772161603e-13,
+      "strictly_past_sources": true
+    },
+    "650": {
+      "applicable_rows": 38024,
+      "excluded_startup_rows": 9793,
+      "scalar_replay_max_eV": 0.0,
+      "strictly_past_sources": true
+    }
+  },
+  "independent_group_sums": true
+}

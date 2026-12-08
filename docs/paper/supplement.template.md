@@ -30,13 +30,13 @@ The following evidence predates the common chronological protocol. V1 is random 
 
 {{SUPPORT_TABLE}}
 
-The principal historical error and ridge-information comparisons appear in main-text tables 3 and 4. The following tables retain the additional controls without repeating those results.
+The principal historical error and ridge-information comparisons appear in Appendix S8 tables. The following tables retain the additional controls without repeating those results.
 
 **Table S2.** Historical matched branch and temporal-route comparisons. MSE change (%) with {{CI_LEVEL}}% paired intervals. These retain their original reference checkpoints.
 
 {{MATCHED_MEMORY_TABLE}}
 
-**Table S3.** Historical fixed and learned combinations. MSE change (%) with {{CI_LEVEL}}% paired intervals. These combinations use their concurrent continued experts, rather than the checkpoints in main-text table 3.
+**Table S3.** Historical fixed and learned combinations. MSE change (%) with {{CI_LEVEL}}% paired intervals. These combinations use their concurrent continued experts, rather than the checkpoints in Table S8.
 
 {{FUSION_CHANGE_TABLE}}
 
@@ -69,3 +69,36 @@ The primary scientific registration and all executed model/data sources are comm
 The source grid fixes held-value removal and the high-temperature cutoff. Missing labels are never synthesized. The primary run retains actual sensor rows and elapsed times through internal gaps. The earlier protocol instead replayed retained continuous segments, so their sequence scope is explicitly separated.
 
 Full historical endpoint and uncertainty records remain in the accompanying source reports. No earlier score is relabelled as a new chronological result. Different devices, CES-input regimes and error definitions are not used as same-task rankings. The scalar RTCAKENN adaptation omits equilibrium/spatial inputs and multi-profile supervision of the published system; the primary snapshot MLP is a separate capacity control.
+
+
+## S7. Exploratory conditional information-removal analysis
+
+All cells use the complete sensor-history TCN as the denominator. Positive change means removal increases MSE. Conditions were specified after the pooled results were read; intervals are descriptive and unadjusted for multiple comparisons. At least one hundred rows and five run groups are required for interval interpretation. Empty cells retain their counts.
+
+{{CONDITIONAL_RESULTS_TABLE}}
+
+## S8. Historical development comparisons
+
+### S8.1. What the completed development comparisons show
+
+The completed V1–V4 experiments provide the empirical starting point for the present protocol. V1 holds out random discharges, V2 holds out run-related discharge groups, V3 evaluates a rolling chronological unit and V4 evaluates a later block. The models within one design share scored rows, but the designs have different fitting histories and supports. These results therefore describe the earlier development setting rather than the common later-cohort assessment of the fresh models.
+
+**Table S8.** Historical zero-CES neural RMSE in eV, point [{{CI_LEVEL}}% interval]. The LSTM column is the earlier short-adaptation comparator. All four development designs are reported together.
+
+{{NEURAL_RMSE_TABLE}}
+
+The relative RMSE pattern differs across designs. The smaller LSTM point estimate in the rolling-origin comparison is relevant: this record does not select temporal convolution as the lowest-error architecture in every condition.
+
+The historical comparison contains practical evidence that fast-sensor histories can support an absolute CES-report estimate, but several factors can contribute to the model differences. The stored temporal models did not all share the same initialization, adaptation schedule or optimization exposure. This is why the new comparison restarts all neural families and matches their query/update budgets rather than treating further training of one historical checkpoint as a clean architecture test.
+
+### S8.2. Historical information controls and their interpretation
+
+**Table S9.** Historical same-family ridge contrasts for adding sensor history to a snapshot and combining the diagnostics relative to either modality. Entries are MSE change (%) with {{CI_LEVEL}}% paired intervals.
+
+{{INFORMATION_TABLE}}
+
+The history/snapshot point contrast is negative across the development designs. Within this ridge family, the comparison connects error reduction directly to added causal sensor summaries rather than to an increase from a linear predictor to a deep temporal model. The modality contrasts show a more conditional pattern. Combining diagnostics can reduce error, but the chronological estimates and their intervals do not support treating the same amount of complementarity as guaranteed across the campaign.
+
+The matched slow-state TCN branch in the appendix asks a narrower question: whether extra slow summaries add information after a temporal encoder is already available. Its incremental effect is smaller than the ridge history/snapshot contrast. Those quantities answer different questions and should not be added or interpreted as estimates of a single physical memory time. They motivate separating temporal availability, representation and modality in the fresh comparison.
+
+Historical fixed and learned mixtures and variance controls are also preserved in the appendix. They show why a fixed combination remains a candidate and why nominal predictive coverage cannot simply be assumed from a probabilistic output head. They do not determine the fresh protocol's final model by later-cohort error, and their uncertainty readouts are not transferred to its newly trained predictors.

@@ -161,6 +161,8 @@ def main():
             assert current['support_sha256']==primary['support_sha256']
         from claim_report import render
         (HERE/'CLAIMS.md').write_text(render(primary,current),encoding='utf8')
+        from subexperiment_results import render as render_subexperiments
+        (HERE/'SUBEXPERIMENTS.md').write_text(render_subexperiments(),encoding='utf8')
         labels={'TCN':'BES/ECEI 이력 TCN','LSTM':'LSTM','Mixer':'Mixer','Snapshot':'순간값 MLP',
                 'TCN_BES':'BES-only TCN','TCN_ECEI':'ECEI-only TCN','fixed_TCN_Mixer':'고정 TCN＋Mixer','TRAIN_mean':'개발 평균 상수'}
         lines=['# Ti 무CES 추정: 공통 시간순 결과','',

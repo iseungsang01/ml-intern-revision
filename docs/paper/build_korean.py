@@ -107,7 +107,7 @@ def main():
     tokens = dict(receipt['generated_tokens'])
     used = {}
     for key, value in tokens.items():
-        if key.endswith('_TABLE') or key in ('PRIMARY_RESULTS_KO','PRIMARY_DETAILS_KO','CURRENT_TCN_RESULTS_KO'):
+        if key.endswith('_TABLE') or key in ('PRIMARY_RESULTS_KO','PRIMARY_DETAILS_KO','CURRENT_TCN_RESULTS_KO','REFERENCE_RESULTS_KO'):
             translated = value
             for a, b in LABELS.items():
                 translated = translated.replace(a, b)

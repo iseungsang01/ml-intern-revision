@@ -4,6 +4,7 @@
 
 | 확인할 내용 | 원천과 독립 감사 | 실행 코드·등록 |
 |---|---|---|
+| TCN 하위 실험 통합 | `docs/paper/SUBEXPERIMENTS.md`, `evidence/b156_current_tcn.json`, `b156_checks.json`, `b157_claims.json`, `b157_checks.json`, `b158_reference.json`, `b158_checks.json` | `docs/paper/subexperiment_results.py`: 검증 JSON에서 표·문장·그림 캡션 생성. 실제 그림·추적 배열은 ignored `data/current/figures/gp_reference/`에 보관하며 보고 해시와 대조 |
 | 빔·Mirnov 정보의 동일 TCN 대조 | 향후 `evidence/b159_information.json`·`b159_checks.json`. 동일한 7개 입력 조합과 3개 seed | [B159 등록](../../ces_prediction/experiments/PREREGISTRATION_B159.md), `b159_information/{data159,models159,run159,verify159}.py`, `tests/test_b159_design.py`. 원본 NBI·MC의 행/시각 검증, TRAIN 통계, 공통 가용성 메타데이터. 현재 주 성적표와 동일 모델로 섞지 않음 |
 | TCN＋LSTM 고정 평균·GP 예시 | 향후 `evidence/b158_reference.json`·`b158_checks.json`. 원시 추적 그림은 ignored 로컬 자료 | [B158 등록](../../ces_prediction/experiments/PREREGISTRATION_B158.md), `b158_reference/{run158,plot158}.py`, `tests/test_b158_reference.py`. GP는 명시한 지연의 과거 CES를 받는 다른 입력 조건. 전체 비교와 결과 기반 예시 선택을 구분 |
 | 주장별 서술과 현재 성적표 | [CLAIMS.md](CLAIMS.md), [RESULTS.md](RESULTS.md) | [claim_report.py](claim_report.py)·`build_results.py`가 검증 JSON에서 생성. 과거 결과는 [생성된 개발 보관본](../../archive/legacy_docs/paper/development_results_generated.md)에 네 설계를 함께 보존 |

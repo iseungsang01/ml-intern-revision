@@ -41,7 +41,19 @@ Neural seed averages and the fixed TCN--Mixer combination are formed in eV. The 
 
 \section*{S2. Primary robustness readouts}
 
-Primary seed-level, group-level and elapsed-time readouts are pending the same completed evaluation.
+\par\medskip\noindent\begin{minipage}{\linewidth}
+{\small\setlength{\tabcolsep}{2pt}\begin{tabular}{@{}>{\raggedright\arraybackslash}p{60.00mm}>{\raggedright\arraybackslash}p{49.58mm}>{\raggedright\arraybackslash}p{49.58mm}@{}}
+\toprule
+\textbf{Contrast} & \textbf{Cluster-equal change (\%)} & \textbf{Leave-one-group-out range (\%)} \\
+\midrule
+TCN / Snapshot MLP & \textcolor{effectzero}{-2.19 [-6.77, +2.98]} & [-4.69, +1.28] \\
+TCN / TCN, BES only & \textcolor{effectzero}{+3.16 [-8.57, +16.04]} & [+6.10, +21.06] \\
+TCN / TCN, ECEI only & \textcolor{effectneg}{-17.79 [-29.95, -2.92]} & [-23.54, -6.54] \\
+TCN / LSTM & \textcolor{effectzero}{+4.93 [-1.71, +12.34]} & [+1.56, +8.72] \\
+TCN / Mixer & \textcolor{effectzero}{+0.62 [-5.19, +5.88]} & [+0.38, +4.08] \\
+TCN + Mixer / TCN & \textcolor{effectneg}{-3.70 [-6.31, -0.98]} & [-5.32, -3.82] \\
+TCN + Mixer / Mixer & \textcolor{effectneg}{-3.10 [-6.63, -0.24]} & [-3.46, -1.35] \\
+\bottomrule\end{tabular}}\end{minipage}\par
 
 
 The primary paired comparisons are history TCN against current-sensor TCN, TCN against the snapshot MLP and single-modality controls, TCN against the other temporal families, and the fixed mixture against its constituents. Group-equal error, leave-one-group-out ranges and elapsed-time bins accompany row-weighted error. None of those outer readouts changes the already fixed model or combination rule.
@@ -70,7 +82,7 @@ V4 & 28,096 & 61 & 5 \\
 \bottomrule\end{tabular}}\end{minipage}\par
 
 
-The principal historical error and ridge-information comparisons appear in main-text tables 3 and 4. The following tables retain the additional controls without repeating those results.
+The principal historical error and ridge-information comparisons appear in Appendix S8 tables. The following tables retain the additional controls without repeating those results.
 
 
 \par\medskip\noindent\begin{minipage}{\linewidth}
@@ -89,7 +101,7 @@ V4 & \textcolor{effectzero}{-0.56\% [-0.99, +0.47]} & \textcolor{effectzero}{+8.
 
 
 \par\medskip\noindent\begin{minipage}{\linewidth}
-\textbf{Table S3.} Historical fixed and learned combinations. MSE change (\%) with 95\% paired intervals. These combinations use their concurrent continued experts, rather than the checkpoints in main-text table 3.
+\textbf{Table S3.} Historical fixed and learned combinations. MSE change (\%) with 95\% paired intervals. These combinations use their concurrent continued experts, rather than the checkpoints in Table S8.
 
 
 {\small\setlength{\tabcolsep}{2pt}\begin{tabular}{@{}>{\raggedright\arraybackslash}p{12.00mm}>{\raggedright\arraybackslash}p{48.58mm}>{\raggedright\arraybackslash}p{48.58mm}>{\raggedright\arraybackslash}p{48.58mm}@{}}
@@ -180,5 +192,152 @@ The source grid fixes held-value removal and the high-temperature cutoff. Missin
 
 
 Full historical endpoint and uncertainty records remain in the accompanying source reports. No earlier score is relabelled as a new chronological result. Different devices, CES-input regimes and error definitions are not used as same-task rankings. The scalar RTCAKENN adaptation omits equilibrium/spatial inputs and multi-profile supervision of the published system; the primary snapshot MLP is a separate capacity control.
+
+
+
+\section*{S7. Exploratory conditional information-removal analysis}
+
+All cells use the complete sensor-history TCN as the denominator. Positive change means removal increases MSE. Conditions were specified after the pooled results were read; intervals are descriptive and unadjusted for multiple comparisons. At least one hundred rows and five run groups are required for interval interpretation. Empty cells retain their counts.
+
+
+\textbf{past sensors removal.}
+
+
+{\small\setlength{\tabcolsep}{2pt}\begin{longtable}{@{}>{\raggedright\arraybackslash}p{55.00mm}>{\raggedright\arraybackslash}p{28.00mm}>{\raggedright\arraybackslash}p{76.16mm}@{}}
+\toprule
+\textbf{Condition} & \textbf{Rows / groups} & \textbf{Removal MSE change (\%)} \\
+\midrule\endfirsthead
+\toprule
+\textbf{Condition} & \textbf{Rows / groups} & \textbf{Removal MSE change (\%)} \\
+\midrule\endhead
+\bottomrule\endfoot
+all & 47817 / 27 & \textcolor{effectzero}{+9.81\% [-0.44, +21.14]} \\
+elapsed 0 0.1 & 1693 / 27 & \textcolor{effectzero}{+0.10\% [-6.94, +11.56]} \\
+elapsed 0.1 0.5 & 5787 / 27 & \textcolor{effectzero}{+9.47\% [-0.73, +20.13]} \\
+elapsed 0.5 1 & 7058 / 27 & \textcolor{effectpos}{+16.20\% [+0.62, +38.46]} \\
+elapsed 1 3 & 18332 / 26 & \textcolor{effectpos}{+28.80\% [+14.05, +46.36]} \\
+elapsed 3 inf & 14947 / 16 & \textcolor{effectzero}{-9.92\% [-24.77, +17.15]} \\
+activity low & 25028 / 27 & \textcolor{effectzero}{+15.26\% [-2.97, +34.20]} \\
+activity middle & 11335 / 27 & \textcolor{effectzero}{-2.32\% [-11.98, +8.48]} \\
+activity high & 11206 / 27 & \textcolor{effectpos}{+15.26\% [+3.27, +27.39]} \\
+activity unavailable & 248 / 27 & \textcolor{effectzero}{+4.80\% [-0.91, +13.23]} \\
+sensor in support & 41199 / 27 & \textcolor{effectzero}{+4.34\% [-3.18, +15.23]} \\
+sensor outside support & 6618 / 26 & \textcolor{effectpos}{+30.71\% [+1.02, +44.46]} \\
+sensor unavailable & 0 / 0 & NO SCORED ROWS \\
+chronological 1 & 27834 / 9 & \textcolor{effectpos}{+15.69\% [+4.27, +27.80]} \\
+chronological 2 & 13069 / 9 & \textcolor{effectzero}{-8.33\% [-10.78, +4.08]} \\
+chronological 3 & 6914 / 9 & \textcolor{effectpos}{+17.68\% [+2.99, +38.45]} \\
+\end{longtable}}
+
+\textbf{BES removal.}
+
+
+{\small\setlength{\tabcolsep}{2pt}\begin{longtable}{@{}>{\raggedright\arraybackslash}p{55.00mm}>{\raggedright\arraybackslash}p{28.00mm}>{\raggedright\arraybackslash}p{76.16mm}@{}}
+\toprule
+\textbf{Condition} & \textbf{Rows / groups} & \textbf{Removal MSE change (\%)} \\
+\midrule\endfirsthead
+\toprule
+\textbf{Condition} & \textbf{Rows / groups} & \textbf{Removal MSE change (\%)} \\
+\midrule\endhead
+\bottomrule\endfoot
+all & 47817 / 27 & \textcolor{effectzero}{+19.69\% [-8.63, +58.58]} \\
+elapsed 0 0.1 & 1693 / 27 & \textcolor{effectpos}{+40.30\% [+11.62, +77.24]} \\
+elapsed 0.1 0.5 & 5787 / 27 & \textcolor{effectpos}{+53.99\% [+27.32, +97.16]} \\
+elapsed 0.5 1 & 7058 / 27 & \textcolor{effectpos}{+34.58\% [+12.56, +66.20]} \\
+elapsed 1 3 & 18332 / 26 & \textcolor{effectpos}{+48.39\% [+12.06, +81.82]} \\
+elapsed 3 inf & 14947 / 16 & \textcolor{effectzero}{-20.77\% [-39.94, +19.14]} \\
+activity low & 25028 / 27 & \textcolor{effectzero}{+17.03\% [-13.57, +65.31]} \\
+activity middle & 11335 / 27 & \textcolor{effectzero}{+9.43\% [-20.33, +55.36]} \\
+activity high & 11206 / 27 & \textcolor{effectzero}{+31.89\% [-5.57, +76.89]} \\
+activity unavailable & 248 / 27 & \textcolor{effectzero}{+14.46\% [-9.70, +47.82]} \\
+sensor in support & 41199 / 27 & \textcolor{effectzero}{+9.57\% [-11.90, +51.54]} \\
+sensor outside support & 6618 / 26 & \textcolor{effectpos}{+58.37\% [+8.43, +89.92]} \\
+sensor unavailable & 0 / 0 & NO SCORED ROWS \\
+chronological 1 & 27834 / 9 & \textcolor{effectzero}{+25.64\% [-8.50, +67.78]} \\
+chronological 2 & 13069 / 9 & \textcolor{effectzero}{+11.05\% [-28.25, +130.61]} \\
+chronological 3 & 6914 / 9 & \textcolor{effectzero}{+2.35\% [-6.98, +17.17]} \\
+\end{longtable}}
+
+\textbf{ECEI removal.}
+
+
+{\small\setlength{\tabcolsep}{2pt}\begin{longtable}{@{}>{\raggedright\arraybackslash}p{55.00mm}>{\raggedright\arraybackslash}p{28.00mm}>{\raggedright\arraybackslash}p{76.16mm}@{}}
+\toprule
+\textbf{Condition} & \textbf{Rows / groups} & \textbf{Removal MSE change (\%)} \\
+\midrule\endfirsthead
+\toprule
+\textbf{Condition} & \textbf{Rows / groups} & \textbf{Removal MSE change (\%)} \\
+\midrule\endhead
+\bottomrule\endfoot
+all & 47817 / 27 & \textcolor{effectzero}{-14.91\% [-31.24, +2.21]} \\
+elapsed 0 0.1 & 1693 / 27 & \textcolor{effectzero}{-18.05\% [-38.00, +2.75]} \\
+elapsed 0.1 0.5 & 5787 / 27 & \textcolor{effectzero}{-0.97\% [-22.04, +18.59]} \\
+elapsed 0.5 1 & 7058 / 27 & \textcolor{effectzero}{+1.24\% [-15.84, +25.19]} \\
+elapsed 1 3 & 18332 / 26 & \textcolor{effectzero}{-7.76\% [-22.11, +15.18]} \\
+elapsed 3 inf & 14947 / 16 & \textcolor{effectzero}{-29.41\% [-49.30, +4.41]} \\
+activity low & 25028 / 27 & \textcolor{effectzero}{+1.19\% [-15.90, +23.40]} \\
+activity middle & 11335 / 27 & \textcolor{effectneg}{-25.72\% [-42.29, -6.45]} \\
+activity high & 11206 / 27 & \textcolor{effectneg}{-22.02\% [-38.53, -6.48]} \\
+activity unavailable & 248 / 27 & \textcolor{effectzero}{-0.27\% [-17.20, +23.67]} \\
+sensor in support & 41199 / 27 & \textcolor{effectzero}{-17.91\% [-35.64, +1.71]} \\
+sensor outside support & 6618 / 26 & \textcolor{effectzero}{-3.47\% [-19.00, +65.60]} \\
+sensor unavailable & 0 / 0 & NO SCORED ROWS \\
+chronological 1 & 27834 / 9 & \textcolor{effectzero}{-9.98\% [-17.88, +1.09]} \\
+chronological 2 & 13069 / 9 & \textcolor{effectzero}{-36.93\% [-55.12, +19.27]} \\
+chronological 3 & 6914 / 9 & \textcolor{effectzero}{+9.41\% [-4.50, +29.62]} \\
+\end{longtable}}
+
+\section*{S8. Historical development comparisons}
+
+\subsection*{S8.1. What the completed development comparisons show}
+
+The completed V1--V4 experiments provide the empirical starting point for the present protocol. V1 holds out random discharges, V2 holds out run-related discharge groups, V3 evaluates a rolling chronological unit and V4 evaluates a later block. The models within one design share scored rows, but the designs have different fitting histories and supports. These results therefore describe the earlier development setting rather than the common later-cohort assessment of the fresh models.
+
+
+\par\medskip\noindent\begin{minipage}{\linewidth}
+\textbf{Table S8.} Historical zero-CES neural RMSE in eV, point [95\% interval]. The LSTM column is the earlier short-adaptation comparator. All four development designs are reported together.
+
+
+{\small\setlength{\tabcolsep}{2pt}\begin{tabular}{@{}>{\raggedright\arraybackslash}p{12.00mm}>{\raggedright\arraybackslash}p{73.58mm}>{\raggedright\arraybackslash}p{73.58mm}@{}}
+\toprule
+\textbf{Design} & \textbf{TCN} & \textbf{LSTM-short} \\
+\midrule
+V1 & 268.7 [214.6, 334.2] & 331.4 [269.8, 418.7] \\
+V2 & 282.1 [226.1, 349.0] & 352.5 [278.6, 442.6] \\
+V3 & 409.0 [288.9, 430.4] & 322.4 [294.1, 378.9] \\
+V4 & 316.2 [293.7, 353.6] & 331.4 [304.2, 383.0] \\
+\bottomrule\end{tabular}}\end{minipage}\par
+
+
+The relative RMSE pattern differs across designs. The smaller LSTM point estimate in the rolling-origin comparison is relevant: this record does not select temporal convolution as the lowest-error architecture in every condition.
+
+
+The historical comparison contains practical evidence that fast-sensor histories can support an absolute CES-report estimate, but several factors can contribute to the model differences. The stored temporal models did not all share the same initialization, adaptation schedule or optimization exposure. This is why the new comparison restarts all neural families and matches their query/update budgets rather than treating further training of one historical checkpoint as a clean architecture test.
+
+
+\subsection*{S8.2. Historical information controls and their interpretation}
+
+\par\medskip\noindent\begin{minipage}{\linewidth}
+\textbf{Table S9.} Historical same-family ridge contrasts for adding sensor history to a snapshot and combining the diagnostics relative to either modality. Entries are MSE change (\%) with 95\% paired intervals.
+
+
+{\small\setlength{\tabcolsep}{2pt}\begin{tabular}{@{}>{\raggedright\arraybackslash}p{12.00mm}>{\raggedright\arraybackslash}p{48.58mm}>{\raggedright\arraybackslash}p{48.58mm}>{\raggedright\arraybackslash}p{48.58mm}@{}}
+\toprule
+\textbf{Design} & \textbf{History / snapshot} & \textbf{Both / BES} & \textbf{Both / ECEI} \\
+\midrule
+V1 & \textcolor{effectneg}{-17.85\% [-29.11, -2.93]} & \textcolor{effectneg}{-15.91\% [-26.67, -2.05]} & \textcolor{effectneg}{-15.33\% [-25.03, -3.04]} \\
+V2 & \textcolor{effectneg}{-20.73\% [-30.70, -8.71]} & \textcolor{effectneg}{-12.66\% [-22.56, -0.74]} & \textcolor{effectneg}{-32.58\% [-43.51, -17.23]} \\
+V3 & \textcolor{effectzero}{-12.18\% [-18.96, +2.71]} & \textcolor{effectzero}{+80.21\% [-5.56, +295.13]} & \textcolor{effectzero}{+5.53\% [-16.24, +23.40]} \\
+V4 & \textcolor{effectneg}{-7.79\% [-10.94, -3.62]} & \textcolor{effectzero}{-10.45\% [-25.54, +3.37]} & \textcolor{effectneg}{-8.42\% [-17.48, -1.49]} \\
+\bottomrule\end{tabular}}\end{minipage}\par
+
+
+The history/snapshot point contrast is negative across the development designs. Within this ridge family, the comparison connects error reduction directly to added causal sensor summaries rather than to an increase from a linear predictor to a deep temporal model. The modality contrasts show a more conditional pattern. Combining diagnostics can reduce error, but the chronological estimates and their intervals do not support treating the same amount of complementarity as guaranteed across the campaign.
+
+
+The matched slow-state TCN branch in the appendix asks a narrower question: whether extra slow summaries add information after a temporal encoder is already available. Its incremental effect is smaller than the ridge history/snapshot contrast. Those quantities answer different questions and should not be added or interpreted as estimates of a single physical memory time. They motivate separating temporal availability, representation and modality in the fresh comparison.
+
+
+Historical fixed and learned mixtures and variance controls are also preserved in the appendix. They show why a fixed combination remains a candidate and why nominal predictive coverage cannot simply be assumed from a probabilistic output head. They do not determine the fresh protocol's final model by later-cohort error, and their uncertainty readouts are not transferred to its newly trained predictors.
 
 \end{document}

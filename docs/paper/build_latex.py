@@ -175,6 +175,8 @@ def render(source, destination):
                 out.append(r'\begin{landscape}\pdfpageattr{/Rotate 90}')
             total = (240 if landscape else 162) - 1.42*(n-1)
             widths = [12] + [(total-12)/(n-1)]*(n-1)
+            if n == 2:
+                widths = [total*.52,total*.48]
             if transposed:
                 widths = [34] + [(total-34)/(n-1)]*(n-1)
             # Long route names and scientific-question columns need more room.
@@ -184,6 +186,12 @@ def render(source, destination):
                 widths = [25,48,25,25,total-123]
             elif rows[0][0] in ('Estimator', '추정기') and n == 3:
                 widths = [32, (total-32)/2, (total-32)/2]
+            elif rows[0][0] in ('Estimator','추정기') and n == 4:
+                widths = [50,48,(total-98)/2,(total-98)/2]
+            elif rows[0][0] in ('Condition','조건') and n == 3:
+                widths = [55,28,total-83]
+            elif rows[0][0] in ('Contrast','대조') and n == 3:
+                widths = [60,(total-60)/2,(total-60)/2]
             elif rows[0][1] == 'Route':
                 widths = [12, 47]+[(total-59)/(n-2)]*(n-2)
             spec = '@{}' + ''.join(r'>{\raggedright\arraybackslash}p{' + f'{w:.2f}mm' + '}' for w in widths) + '@{}'

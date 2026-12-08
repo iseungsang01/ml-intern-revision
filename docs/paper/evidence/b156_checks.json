@@ -1,0 +1,19 @@
+{
+  "all_pass": true,
+  "report_sha256": "6ef04fca2fce159d6cfad2203245e0b13516cbdccac44be91c96b09b870b43d4",
+  "seal_sha256": "30f7c2a2ffdbca94ddd32bfd4df56d7006c8c45bb5cff0b5efd2b1b6661d4b07",
+  "identical_support": true,
+  "train_only_normalization": true,
+  "paired_updates": {
+    "TCN_current_s15501": 44512,
+    "TCN_current_s15502": 44512,
+    "TCN_current_s15503": 44512
+  },
+  "independent_CPU_replay_max_eV": {
+    "TCN_current_s15501": 0.0002914001099725283,
+    "TCN_current_s15502": 0.00042674312442159135,
+    "TCN_current_s15503": 0.00044139306180568383
+  },
+  "independent_group_sums": true,
+  "baseline_metrics_reproduced": true
+}

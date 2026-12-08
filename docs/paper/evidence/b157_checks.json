@@ -1,0 +1,8 @@
+{
+  "all_pass": true,
+  "report_sha256": "2fddbcb35eec71b752b023049d7d6acf36936c5d0cfb625e4a203e224419e815",
+  "base_metrics_reproduced": true,
+  "independent_group_sums": true,
+  "identical_scoring_rows": true,
+  "TRAIN_only_thresholds": true
+}

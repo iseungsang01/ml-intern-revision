@@ -16,7 +16,15 @@ Neural seed averages and the fixed TCN–Mixer combination are formed in eV. The
 
 ## S2. Primary robustness readouts
 
-Primary seed-level, group-level and elapsed-time readouts are pending the same completed evaluation.
+| Contrast | Cluster-equal change (%) | Leave-one-group-out range (%) |
+|---|---|---|
+| TCN / Snapshot MLP | -2.19 [-6.77, +2.98]; no | [-4.69, +1.28] |
+| TCN / TCN, BES only | +3.16 [-8.57, +16.04]; no | [+6.10, +21.06] |
+| TCN / TCN, ECEI only | -17.79 [-29.95, -2.92]; yes | [-23.54, -6.54] |
+| TCN / LSTM | +4.93 [-1.71, +12.34]; no | [+1.56, +8.72] |
+| TCN / Mixer | +0.62 [-5.19, +5.88]; no | [+0.38, +4.08] |
+| TCN + Mixer / TCN | -3.70 [-6.31, -0.98]; yes | [-5.32, -3.82] |
+| TCN + Mixer / Mixer | -3.10 [-6.63, -0.24]; yes | [-3.46, -1.35] |
 
 The primary paired comparisons are history TCN against current-sensor TCN, TCN against the snapshot MLP and single-modality controls, TCN against the other temporal families, and the fixed mixture against its constituents. Group-equal error, leave-one-group-out ranges and elapsed-time bins accompany row-weighted error. None of those outer readouts changes the already fixed model or combination rule.
 
@@ -35,7 +43,7 @@ The following evidence predates the common chronological protocol. V1 is random 
 | V3 | 28,448 | 58 | 7 |
 | V4 | 28,096 | 61 | 5 |
 
-The principal historical error and ridge-information comparisons appear in main-text tables 3 and 4. The following tables retain the additional controls without repeating those results.
+The principal historical error and ridge-information comparisons appear in Appendix S8 tables. The following tables retain the additional controls without repeating those results.
 
 **Table S2.** Historical matched branch and temporal-route comparisons. MSE change (%) with 95% paired intervals. These retain their original reference checkpoints.
 
@@ -46,7 +54,7 @@ The principal historical error and ridge-information comparisons appear in main-
 | V3 | -1.77% [-4.29, -0.28]; yes | +0.31% [-4.54, +13.17]; no | +3.23% [-16.92, +99.06]; no |
 | V4 | -0.56% [-0.99, +0.47]; no | +8.05% [-0.18, +12.27]; no | +20.20% [-7.98, +42.42]; no |
 
-**Table S3.** Historical fixed and learned combinations. MSE change (%) with 95% paired intervals. These combinations use their concurrent continued experts, rather than the checkpoints in main-text table 3.
+**Table S3.** Historical fixed and learned combinations. MSE change (%) with 95% paired intervals. These combinations use their concurrent continued experts, rather than the checkpoints in Table S8.
 
 | Design | Half TCN-Mixer / TCN | Half / Mixer | Gate / uniform |
 |---|---|---|---|
@@ -104,3 +112,107 @@ The primary scientific registration and all executed model/data sources are comm
 The source grid fixes held-value removal and the high-temperature cutoff. Missing labels are never synthesized. The primary run retains actual sensor rows and elapsed times through internal gaps. The earlier protocol instead replayed retained continuous segments, so their sequence scope is explicitly separated.
 
 Full historical endpoint and uncertainty records remain in the accompanying source reports. No earlier score is relabelled as a new chronological result. Different devices, CES-input regimes and error definitions are not used as same-task rankings. The scalar RTCAKENN adaptation omits equilibrium/spatial inputs and multi-profile supervision of the published system; the primary snapshot MLP is a separate capacity control.
+
+
+## S7. Exploratory conditional information-removal analysis
+
+All cells use the complete sensor-history TCN as the denominator. Positive change means removal increases MSE. Conditions were specified after the pooled results were read; intervals are descriptive and unadjusted for multiple comparisons. At least one hundred rows and five run groups are required for interval interpretation. Empty cells retain their counts.
+
+**past sensors removal.**
+
+| Condition | Rows / groups | Removal MSE change (%) |
+|---|---|---|
+| all | 47817 / 27 | +9.81% [-0.44, +21.14]; no |
+| elapsed 0 0.1 | 1693 / 27 | +0.10% [-6.94, +11.56]; no |
+| elapsed 0.1 0.5 | 5787 / 27 | +9.47% [-0.73, +20.13]; no |
+| elapsed 0.5 1 | 7058 / 27 | +16.20% [+0.62, +38.46]; yes |
+| elapsed 1 3 | 18332 / 26 | +28.80% [+14.05, +46.36]; yes |
+| elapsed 3 inf | 14947 / 16 | -9.92% [-24.77, +17.15]; no |
+| activity low | 25028 / 27 | +15.26% [-2.97, +34.20]; no |
+| activity middle | 11335 / 27 | -2.32% [-11.98, +8.48]; no |
+| activity high | 11206 / 27 | +15.26% [+3.27, +27.39]; yes |
+| activity unavailable | 248 / 27 | +4.80% [-0.91, +13.23]; no |
+| sensor in support | 41199 / 27 | +4.34% [-3.18, +15.23]; no |
+| sensor outside support | 6618 / 26 | +30.71% [+1.02, +44.46]; yes |
+| sensor unavailable | 0 / 0 | NO SCORED ROWS |
+| chronological 1 | 27834 / 9 | +15.69% [+4.27, +27.80]; yes |
+| chronological 2 | 13069 / 9 | -8.33% [-10.78, +4.08]; no |
+| chronological 3 | 6914 / 9 | +17.68% [+2.99, +38.45]; yes |
+
+**BES removal.**
+
+| Condition | Rows / groups | Removal MSE change (%) |
+|---|---|---|
+| all | 47817 / 27 | +19.69% [-8.63, +58.58]; no |
+| elapsed 0 0.1 | 1693 / 27 | +40.30% [+11.62, +77.24]; yes |
+| elapsed 0.1 0.5 | 5787 / 27 | +53.99% [+27.32, +97.16]; yes |
+| elapsed 0.5 1 | 7058 / 27 | +34.58% [+12.56, +66.20]; yes |
+| elapsed 1 3 | 18332 / 26 | +48.39% [+12.06, +81.82]; yes |
+| elapsed 3 inf | 14947 / 16 | -20.77% [-39.94, +19.14]; no |
+| activity low | 25028 / 27 | +17.03% [-13.57, +65.31]; no |
+| activity middle | 11335 / 27 | +9.43% [-20.33, +55.36]; no |
+| activity high | 11206 / 27 | +31.89% [-5.57, +76.89]; no |
+| activity unavailable | 248 / 27 | +14.46% [-9.70, +47.82]; no |
+| sensor in support | 41199 / 27 | +9.57% [-11.90, +51.54]; no |
+| sensor outside support | 6618 / 26 | +58.37% [+8.43, +89.92]; yes |
+| sensor unavailable | 0 / 0 | NO SCORED ROWS |
+| chronological 1 | 27834 / 9 | +25.64% [-8.50, +67.78]; no |
+| chronological 2 | 13069 / 9 | +11.05% [-28.25, +130.61]; no |
+| chronological 3 | 6914 / 9 | +2.35% [-6.98, +17.17]; no |
+
+**ECEI removal.**
+
+| Condition | Rows / groups | Removal MSE change (%) |
+|---|---|---|
+| all | 47817 / 27 | -14.91% [-31.24, +2.21]; no |
+| elapsed 0 0.1 | 1693 / 27 | -18.05% [-38.00, +2.75]; no |
+| elapsed 0.1 0.5 | 5787 / 27 | -0.97% [-22.04, +18.59]; no |
+| elapsed 0.5 1 | 7058 / 27 | +1.24% [-15.84, +25.19]; no |
+| elapsed 1 3 | 18332 / 26 | -7.76% [-22.11, +15.18]; no |
+| elapsed 3 inf | 14947 / 16 | -29.41% [-49.30, +4.41]; no |
+| activity low | 25028 / 27 | +1.19% [-15.90, +23.40]; no |
+| activity middle | 11335 / 27 | -25.72% [-42.29, -6.45]; yes |
+| activity high | 11206 / 27 | -22.02% [-38.53, -6.48]; yes |
+| activity unavailable | 248 / 27 | -0.27% [-17.20, +23.67]; no |
+| sensor in support | 41199 / 27 | -17.91% [-35.64, +1.71]; no |
+| sensor outside support | 6618 / 26 | -3.47% [-19.00, +65.60]; no |
+| sensor unavailable | 0 / 0 | NO SCORED ROWS |
+| chronological 1 | 27834 / 9 | -9.98% [-17.88, +1.09]; no |
+| chronological 2 | 13069 / 9 | -36.93% [-55.12, +19.27]; no |
+| chronological 3 | 6914 / 9 | +9.41% [-4.50, +29.62]; no |
+
+## S8. Historical development comparisons
+
+### S8.1. What the completed development comparisons show
+
+The completed V1–V4 experiments provide the empirical starting point for the present protocol. V1 holds out random discharges, V2 holds out run-related discharge groups, V3 evaluates a rolling chronological unit and V4 evaluates a later block. The models within one design share scored rows, but the designs have different fitting histories and supports. These results therefore describe the earlier development setting rather than the common later-cohort assessment of the fresh models.
+
+**Table S8.** Historical zero-CES neural RMSE in eV, point [95% interval]. The LSTM column is the earlier short-adaptation comparator. All four development designs are reported together.
+
+| Design | TCN | LSTM-short |
+|---|---|---|
+| V1 | 268.7 [214.6, 334.2] | 331.4 [269.8, 418.7] |
+| V2 | 282.1 [226.1, 349.0] | 352.5 [278.6, 442.6] |
+| V3 | 409.0 [288.9, 430.4] | 322.4 [294.1, 378.9] |
+| V4 | 316.2 [293.7, 353.6] | 331.4 [304.2, 383.0] |
+
+The relative RMSE pattern differs across designs. The smaller LSTM point estimate in the rolling-origin comparison is relevant: this record does not select temporal convolution as the lowest-error architecture in every condition.
+
+The historical comparison contains practical evidence that fast-sensor histories can support an absolute CES-report estimate, but several factors can contribute to the model differences. The stored temporal models did not all share the same initialization, adaptation schedule or optimization exposure. This is why the new comparison restarts all neural families and matches their query/update budgets rather than treating further training of one historical checkpoint as a clean architecture test.
+
+### S8.2. Historical information controls and their interpretation
+
+**Table S9.** Historical same-family ridge contrasts for adding sensor history to a snapshot and combining the diagnostics relative to either modality. Entries are MSE change (%) with 95% paired intervals.
+
+| Design | History / snapshot | Both / BES | Both / ECEI |
+|---|---|---|---|
+| V1 | -17.85% [-29.11, -2.93]; yes | -15.91% [-26.67, -2.05]; yes | -15.33% [-25.03, -3.04]; yes |
+| V2 | -20.73% [-30.70, -8.71]; yes | -12.66% [-22.56, -0.74]; yes | -32.58% [-43.51, -17.23]; yes |
+| V3 | -12.18% [-18.96, +2.71]; no | +80.21% [-5.56, +295.13]; no | +5.53% [-16.24, +23.40]; no |
+| V4 | -7.79% [-10.94, -3.62]; yes | -10.45% [-25.54, +3.37]; no | -8.42% [-17.48, -1.49]; yes |
+
+The history/snapshot point contrast is negative across the development designs. Within this ridge family, the comparison connects error reduction directly to added causal sensor summaries rather than to an increase from a linear predictor to a deep temporal model. The modality contrasts show a more conditional pattern. Combining diagnostics can reduce error, but the chronological estimates and their intervals do not support treating the same amount of complementarity as guaranteed across the campaign.
+
+The matched slow-state TCN branch in the appendix asks a narrower question: whether extra slow summaries add information after a temporal encoder is already available. Its incremental effect is smaller than the ridge history/snapshot contrast. Those quantities answer different questions and should not be added or interpreted as estimates of a single physical memory time. They motivate separating temporal availability, representation and modality in the fresh comparison.
+
+Historical fixed and learned mixtures and variance controls are also preserved in the appendix. They show why a fixed combination remains a candidate and why nominal predictive coverage cannot simply be assumed from a probabilistic output head. They do not determine the fresh protocol's final model by later-cohort error, and their uncertainty readouts are not transferred to its newly trained predictors.

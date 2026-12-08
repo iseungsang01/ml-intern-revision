@@ -24,12 +24,15 @@
 \papertitle{KSTAR의 CES 없는 이온 온도 가상 진단을 위한 시간·다중 진단 정보}
 {\small PPCF용 영문 원고의 한국어 열람본. 결과·평가 범위는 영문판과 동일함.}\par
 
-\textbf{방법론 개정본: 공통 시간순 주 실험 진행 중.}
+\textbf{공통 시간순 주 평가 완료: 조건부 구간을 보고함.}
 
 
 \section*{초록}
 
 현재 방전의 CES 초기값·후속 측정 없이 BES/ECEI로 KSTAR 페데스탈 상단 측정선의 CES 보고 이온 온도를 인과적으로 추정한다. 공통 시간순 평가에서 인접 방전 군집을 보존하고 이전 개발 방전과 후기 평가 방전을 분리한다. 개발 집합 내부 군집 교차검증으로 공통 학습 종료점을 정한 뒤 모든 신경망을 개발 전체에서 다시 학습한다. TCN, 단일층 LSTM, 시간·특징 Mixer와 순간값 MLP는 무작위 초기화하며 매개변수 규모·학습 질의·업데이트 예산을 맞춘다. 같은 TCN의 센서 제거로 BES/ECEI 상보성을, 고정 TCN--Mixer 평균으로 모델 결합을 시험한다. 모든 최종 추정기는 같은 후기 방전의 같은 행에서 비교한다. 이 절차로 시간 정보·진단별 기여·학습 경로의 효과를 구분한다.
+
+
+후기 집합 47,817행에서 BES/ECEI TCN의 RMSE는 429.3 eV [376.3, 464.2], BES-only TCN은 396.0 eV다. 같은 TCN에 센서 이력을 추가한 행 가중 MSE 변화율은 -8.93\% [-17.44, +0.37]다. 조건별 제거와 과거 CES GP 참조로 실제 활용되는 센서 정보와 구조·진단의 보편적 우열 주장을 구분한다.
 
 
 \textbf{주요어:} KSTAR; 이온 온도; 가상 진단; 인과 추정; 시간순 일반화.
@@ -354,71 +357,131 @@ L^*(M)=\frac{\sum_g b_g n_g L_g(M)}{\sum_g b_g n_g}.
 군집 하나씩 제외한 범위는 다른 민감도 질문이다. 관측 군집을 차례로 빼고 대조를 다시 구한다. 모든 제외에서 부호가 같으면 관측된 어느 한 군집만으로 방향이 정해진 것은 아니라는 근거다. 이것은 추가 신뢰구간이나 미관측 캠페인 이동에 대한 보장은 아니다. 군집 균등 오차·seed별 결과와 함께 합산 점수의 대표성을 평가하도록 돕는다.
 
 
-\section{개발 근거와 시간순 평가}
+\section{공통 시간순 평가}
 
-\subsection{완료된 개발 비교가 보여주는 것}
-
-완료된 V1--V4 실험은 현재 절차의 경험적 출발점이다. V1은 무작위 방전, V2는 관련 방전 군집, V3는 rolling-origin 시간순 단위, V4는 후기 블록을 평가한다. 한 설계 안의 모델은 같은 채점 행을 공유하지만 설계 사이에는 학습 이력과 지지집합이 다르다. 따라서 새 모델의 공통 후기 평가와 구분하여 과거 개발 조건의 결과로 해석한다.
-
+\subsection{같은 후기 집합의 정확도}
 
 \par\medskip\noindent\begin{minipage}{\linewidth}
-\textbf{표 3.} 과거 무CES 신경망 RMSE(eV), 점추정 [95\% 구간]. LSTM은 이전의 짧은 적응 모델이다. 네 개발 설계를 함께 보고한다.
+\textbf{표 3.} 공통 시간순 TEST 정확도. 신경망은 지정한 모든 seed를 평균한다.
 
 
-{\small\setlength{\tabcolsep}{2pt}\begin{tabular}{@{}>{\raggedright\arraybackslash}p{12.00mm}>{\raggedright\arraybackslash}p{73.58mm}>{\raggedright\arraybackslash}p{73.58mm}@{}}
+{\small\setlength{\tabcolsep}{2pt}\begin{tabular}{@{}>{\raggedright\arraybackslash}p{50.00mm}>{\raggedright\arraybackslash}p{48.00mm}>{\raggedright\arraybackslash}p{29.87mm}>{\raggedright\arraybackslash}p{29.87mm}@{}}
 \toprule
-\textbf{설계} & \textbf{TCN} & \textbf{LSTM-short} \\
+\textbf{추정기} & \textbf{RMSE (eV)} & \textbf{MAE (eV)} & \textbf{Bias (eV)} \\
 \midrule
-V1 & 268.7 [214.6, 334.2] & 331.4 [269.8, 418.7] \\
-V2 & 282.1 [226.1, 349.0] & 352.5 [278.6, 442.6] \\
-V3 & 409.0 [288.9, 430.4] & 322.4 [294.1, 378.9] \\
-V4 & 316.2 [293.7, 353.6] & 331.4 [304.2, 383.0] \\
+TCN & 429.3 [376.3, 464.2] & 300.5 & -18.3 \\
+LSTM & 421.2 [365.5, 458.5] & 290.5 & -26.5 \\
+Mixer & 424.5 [379.9, 453.6] & 295.0 & -23.4 \\
+Snapshot MLP & 433.1 [379.3, 468.5] & 303.5 & -13.3 \\
+TCN, BES only & 396.0 [358.8, 426.9] & 259.9 & +12.4 \\
+TCN, ECEI only & 469.7 [403.4, 544.2] & 346.0 & +21.9 \\
+TCN + Mixer & 419.7 [371.8, 451.0] & 292.5 & -20.9 \\
+개발 전체 mean & 447.5 [401.1, 498.8] & 374.2 & +110.8 \\
 \bottomrule\end{tabular}}\end{minipage}\par
 
 
-상대 RMSE 양상은 설계마다 다르다. Rolling-origin에서 LSTM의 더 작은 RMSE 점추정도 중요하다. 이 기록으로 합성곱 구조가 모든 조건에서 최소 오차라고 선택하지 않는다.
-
-
-과거 비교는 고속 센서 이력으로 CES 보고 절대 수준을 추정할 수 있다는 실용적 근거다. 다만 저장 시간 모델들의 초기화·적응 일정·최적화 노출이 모두 같지는 않았다. 그래서 한 체크포인트를 더 학습한 결과를 순수한 구조 비교로 취급하지 않고 모든 신경망 계열을 새로 시작해 질의·업데이트 예산을 맞춘다.
-
-
-\subsection{과거 정보 기여 대조의 해석}
-
 \par\medskip\noindent\begin{minipage}{\linewidth}
-\textbf{표 4.} 동일 ridge 계열에서 순간값 대비 센서 이력, 단일 진단 대비 두 진단 결합의 과거 대조. MSE 변화율과 95\% 대응 구간이다.
+\textbf{표 4.} 대응 주 대조.
 
 
-{\small\setlength{\tabcolsep}{2pt}\begin{tabular}{@{}>{\raggedright\arraybackslash}p{12.00mm}>{\raggedright\arraybackslash}p{48.58mm}>{\raggedright\arraybackslash}p{48.58mm}>{\raggedright\arraybackslash}p{48.58mm}@{}}
+{\small\setlength{\tabcolsep}{2pt}\begin{tabular}{@{}>{\raggedright\arraybackslash}p{83.50mm}>{\raggedright\arraybackslash}p{77.08mm}@{}}
 \toprule
-\textbf{설계} & \textbf{이력 / 순간값} & \textbf{결합 / BES} & \textbf{결합 / ECEI} \\
+\textbf{Candidate / reference} & \textbf{MSE change (\%)} \\
 \midrule
-V1 & \textcolor{effectneg}{-17.85\% [-29.11, -2.93]} & \textcolor{effectneg}{-15.91\% [-26.67, -2.05]} & \textcolor{effectneg}{-15.33\% [-25.03, -3.04]} \\
-V2 & \textcolor{effectneg}{-20.73\% [-30.70, -8.71]} & \textcolor{effectneg}{-12.66\% [-22.56, -0.74]} & \textcolor{effectneg}{-32.58\% [-43.51, -17.23]} \\
-V3 & \textcolor{effectzero}{-12.18\% [-18.96, +2.71]} & \textcolor{effectzero}{+80.21\% [-5.56, +295.13]} & \textcolor{effectzero}{+5.53\% [-16.24, +23.40]} \\
-V4 & \textcolor{effectneg}{-7.79\% [-10.94, -3.62]} & \textcolor{effectzero}{-10.45\% [-25.54, +3.37]} & \textcolor{effectneg}{-8.42\% [-17.48, -1.49]} \\
+TCN / Snapshot MLP & \textcolor{effectzero}{-1.76\% [-7.99, +6.00]} \\
+TCN / TCN, BES only & \textcolor{effectzero}{+17.53\% [-2.21, +45.59]} \\
+TCN / TCN, ECEI only & \textcolor{effectzero}{-16.45\% [-36.52, +9.61]} \\
+TCN / LSTM & \textcolor{effectzero}{+3.89\% [-4.48, +13.89]} \\
+TCN / Mixer & \textcolor{effectzero}{+2.28\% [-4.56, +7.18]} \\
+TCN + Mixer / TCN & \textcolor{effectneg}{-4.44\% [-6.19, -1.48]} \\
+TCN + Mixer / Mixer & \textcolor{effectzero}{-2.26\% [-6.15, +0.69]} \\
 \bottomrule\end{tabular}}\end{minipage}\par
 
 
-이력/순간값 점추정은 네 개발 설계에서 음수다. 동일 ridge 계열 안의 대조이므로 선형 추정기에서 깊은 시간 모델로 바뀌는 효과 대신 인과적 센서 요약을 추가한 효과와 오차 감소를 연결한다. 진단 결합은 더 조건부인 양상이다. 두 진단을 함께 써 오차가 줄 수 있지만 시간순 점추정과 구간은 캠페인 전체에서 같은 상보성 크기가 보장된다고 뒷받침하지 않는다.
+모든 동시 비교 모델은 평가 지지집합과 학습 규칙을 공유한다. 이전 V1--V4 비교는 부록 S8에 네 설계를 함께 보존한 개발 근거다.
 
 
-부록의 동일 용량 느린 상태 TCN 분기는 이미 시간 인코더가 있는 상태에서 느린 요약을 추가하는 더 좁은 질문이다. 그 증분은 ridge의 이력/순간값 대조보다 작다. 서로 다른 조건부 질문의 수치를 더하거나 하나의 물리적 기억 시간으로 해석하지 않는다. 새 비교에서는 시간 가용성·표현·진단을 분리한다.
+\subsection{동일 구조 시간 정보 대조}
+
+\par\medskip\noindent\begin{minipage}{\linewidth}
+\textbf{표 5.} 같은 시간순 채점 행의 동일 구조 TCN 정확도.
 
 
-과거 고정·학습 결합과 분산 대조도 부록에 보존한다. 고정 결합을 후보로 유지하는 이유와 확률 출력층만으로 명목 포함률을 가정할 수 없는 이유를 보여준다. 이 결과로 후기 오차에 맞춰 새 최종 모델을 고르지 않으며 과거의 불확도 성적을 새 예측기에 옮기지 않는다.
+{\small\setlength{\tabcolsep}{2pt}\begin{tabular}{@{}>{\raggedright\arraybackslash}p{50.00mm}>{\raggedright\arraybackslash}p{48.00mm}>{\raggedright\arraybackslash}p{29.87mm}>{\raggedright\arraybackslash}p{29.87mm}@{}}
+\toprule
+\textbf{추정기} & \textbf{RMSE (eV)} & \textbf{MAE (eV)} & \textbf{Bias (eV)} \\
+\midrule
+센서 이력 TCN & 429.3 [376.3, 464.2] & 300.5 & -18.3 \\
+현재 센서 TCN & 449.9 [397.7, 488.1] & 324.7 & +20.5 \\
+\bottomrule\end{tabular}}\end{minipage}\par
 
 
-\subsection{고정된 공통 시간순 비교}
-
-고정된 비교의 공통 시간순 주 결과는 아직 완료되지 않았다. 이전 내부 검증 점수를 이 평가 결과로 대체하지 않는다.
-
-
-주 집합은 선행 CES 요건 없이 초기 유한 보고값도 허용하며 과거 실험과 다른 시간 경계를 쓴다. 따라서 과거 표와 향후 주 표의 수치 차이는 지지집합·초기화·절차 변경을 섞는다. 주 대조는 같은 행의 동시대 예측기 사이에서만 구성한다. 앞선 결과는 고정 평가의 동기와 맥락이며 대체 성적이 아니다.
+\par\medskip\noindent\begin{minipage}{\linewidth}
+\textbf{표 6.} 대응 센서 이력·신경망 대조.
 
 
-\subsection{같은 구조에서 과거 센서 값 제거}
+{\small\setlength{\tabcolsep}{2pt}\begin{tabular}{@{}>{\raggedright\arraybackslash}p{83.50mm}>{\raggedright\arraybackslash}p{77.08mm}@{}}
+\toprule
+\textbf{Candidate / reference} & \textbf{MSE change (\%)} \\
+\midrule
+센서 이력 TCN / 현재 센서 TCN & \textcolor{effectzero}{-8.93\% [-17.44, +0.37]} \\
+현재 센서 TCN / Snapshot MLP & \textcolor{effectzero}{+7.88\% [-2.59, +18.41]} \\
+\bottomrule\end{tabular}}\end{minipage}\par
 
-추가한 동일 구조 현재 센서 TCN 대조는 완료 전이다. 등록 사실로 오차 차이를 추론하지 않는다.
+
+\subsection{고정 결합과 과거 CES GP 참조}
+
+고정 TCN＋LSTM 평균은 이미 적합한 계열 평균을 절반씩 더하며 새 결합 가중치를 학습하지 않는다. GP 참조는 허용된 과거 CES 최대 16점에 국소 Matérn 커널을 적용하고 고정한 길이·잡음 격자에서 우도로 선택한다. 명시한 지연의 과거 보정 CES를 GP만 받는다. 신경망은 현재 방전 CES를 전혀 받지 않는다. 이 비교는 직접 온도 입력 없이 유지되는 정확도를 묻고, 입력을 맞춘 신경망 정보 대조와 분리한다.
+
+
+\par\medskip\noindent\begin{minipage}{\linewidth}
+\textbf{표 7.} 고정 TCN＋LSTM 평균의 대응 대조.
+
+
+{\small\setlength{\tabcolsep}{2pt}\begin{tabular}{@{}>{\raggedright\arraybackslash}p{83.50mm}>{\raggedright\arraybackslash}p{77.08mm}@{}}
+\toprule
+\textbf{Reference} & \textbf{Mixture / reference MSE change (\%)} \\
+\midrule
+TCN & \textcolor{effectneg}{-5.79\% [-10.29, -2.06]} \\
+LSTM & \textcolor{effectzero}{-2.12\% [-6.59, +2.68]} \\
+TCN + Mixer & \textcolor{effectzero}{-1.42\% [-6.38, +3.20]} \\
+BES-only TCN & \textcolor{effectzero}{+10.72\% [-9.00, +38.53]} \\
+\bottomrule\end{tabular}}\end{minipage}\par
+
+
+\par\medskip\noindent\begin{minipage}{\linewidth}
+\textbf{표 8.} 과거 CES를 받는 GP 참조. 지연별로 동일한 적용 가능 행을 비교한다.
+
+
+{\small\setlength{\tabcolsep}{2pt}\begin{tabular}{@{}>{\raggedright\arraybackslash}p{12.00mm}>{\raggedright\arraybackslash}p{36.08mm}>{\raggedright\arraybackslash}p{36.08mm}>{\raggedright\arraybackslash}p{36.08mm}>{\raggedright\arraybackslash}p{36.08mm}@{}}
+\toprule
+\textbf{Delay (ms)} & \textbf{Rows} & \textbf{TCN RMSE (eV)} & \textbf{GP RMSE (eV)} & \textbf{TCN / GP MSE change (\%)} \\
+\midrule
+10 & 47623 & 429.2 & 282.1 & \textcolor{effectpos}{+131.48\% [+64.14, +208.88]} \\
+650 & 38024 & 448.2 & 391.6 & \textcolor{effectzero}{+31.01\% [-1.88, +96.35]} \\
+\bottomrule\end{tabular}}\end{minipage}\par
+
+
+GP만 과거 보정 CES를 받는다. 전체 평가에서는 GP의 RMSE 점추정이 더 작다. 아래는 전체 순위의 근거와 구분한 결과 기반 선택 사례다.
+
+
+\par\medskip\noindent\begin{minipage}{\linewidth}
+\begin{center}\includegraphics[width=\linewidth,height=.72\textheight,keepaspectratio]{data/current/figures/gp_reference/gp_case_1.pdf}\end{center}
+{\small \textbf{그림 4.} 방전 32748의 전체 적격 추적. TCN은 현재 방전 CES를 받지 않는다. 과거 CES를 받는 10 ms 지연 GP 대비 244개 대응 행의 MSE 변화율은 -14.78\%다. 아래 패널은 후행 100 ms 제곱오차 차이다.}\end{minipage}\par
+
+\par\medskip\noindent\begin{minipage}{\linewidth}
+\begin{center}\includegraphics[width=\linewidth,height=.72\textheight,keepaspectratio]{data/current/figures/gp_reference/gp_case_2.pdf}\end{center}
+{\small \textbf{그림 5.} 방전 32378의 전체 적격 추적. TCN은 현재 방전 CES를 받지 않는다. 과거 CES를 받는 10 ms 지연 GP 대비 221개 대응 행의 MSE 변화율은 -12.48\%다. 아래 패널은 후행 100 ms 제곱오차 차이다.}\end{minipage}\par
+
+\subsection{차이의 원인을 설명하는 근거}
+
+같은 TCN의 이력/현재 센서 대조는 시간 가용성과 구조 차이를 분리한다. 행 가중 MSE 변화율은 -8.93\% [-17.44, +0.37], 군집 균등 변화율은 -7.70\% [-14.12, -0.74]다. 구간 판정의 차이는 군집별 라벨 행 수가 해석에 영향을 준다는 뜻이다. 모든 운전 조건에 같은 시간 이득을 부여하기보다 작동 조건을 나누어 확인할 근거가 된다.
+
+
+탐색 분석에서 시작 후 0--0.1 s 구간의 BES 제거 MSE 변화율은 +40.30\% [+11.62, +77.24]다. 시간순 마지막 3분의 1에서 과거 센서를 제거한 변화율은 +17.68\% [+2.99, +38.45]다. 불리한 셀과 빈 셀을 포함한 모든 조건은 부록 S7에 보고한다. 전체 결과 이후의 조건 분석은 의존 조건을 찾는 근거이며 플라즈마 메커니즘을 확정하지 않는다.
+
+
+GP 사례는 별도의 추정기 차이를 보여준다. GP는 과거 CES 보고값에 직접 조건화하므로 단독으로 튄 보고값이 이후 국소 평균·외삽에 영향을 줄 수 있다. 센서 전용 TCN에는 그 온도 입력 경로가 없다. 매끄러운 추적은 단독 보고값 이후의 지연 반응을 줄일 수 있지만 실제 급변도 놓칠 수 있다. 그림만으로 어떤 튐이 물리적인지 구분하지 않는다. 따라서 전체 GP 비교와 동일 구조 센서 대조를 함께 제시한다. NBI 단독/NBI＋BES 및 Mirnov 추가 대조로 빔 상태와 연관된 정보 이후에도 남는 센서 정보를 확인한다.
 
 
 \section{논의}
@@ -490,10 +553,10 @@ V4 & \textcolor{effectneg}{-7.79\% [-10.94, -3.62]} & \textcolor{effectzero}{-10
 
 \section{결론}
 
-무CES 이온 온도 가상 진단을 위해 시간·진단별 통제 대조, 개발 내부의 종료점 선택과 하나의 공통 시간순 평가를 구성했다. 초기화·매개변수 규모·업데이트 노출을 맞춰 과거 시스템 비교의 모호함을 줄인다. 완료된 개발 근거는 시간·다중 진단 정보를 검토할 이유를 제공하고 분할 민감성은 공통 시간순 경계의 필요성을 보여준다. 새로운 조건 일치 실험은 그 공통 모집단에서 추정기·입력 효과를 판정한다. 과거 점수를 그 결과로 다시 이름 붙이지 않는다.
+현재 방전 CES 없이 이온 온도 보고값을 추정하는 데 필요한 정보와 모델 표현을 공통 시간순 집합에서 분리해 평가했다. BES-only TCN의 RMSE 점추정이 가장 작았고, 이력의 효과는 전체 행 가중 구간에서 불분명하지만 군집 균등 대조와 일부 운전 조건에서는 감소 방향으로 나타났다. 고정 TCN＋LSTM 결합은 TCN 단독의 오차를 줄였으나 LSTM이나 BES-only에 대한 일반적 우위까지 보여주지는 않았다.
 
 
-이 해석은 분광 보고값이라는 지도 표적, 인과적 보조 측정이라는 입력, 통제 학습이라는 비교, 같은 후기 방전의 대응 오차라는 평가를 하나의 근거 흐름으로 연결한다. 무엇을 추정하며 유용성을 어떻게 판정하는지 명시하고, 독립 캠페인 전이와 전체 실시간 운용은 별도로 측정할 다음 단계로 둔다.
+과거 CES를 받는 GP의 전체 오차는 더 작았다. 두 선택 사례에서 TCN의 오차가 작아진 현상은 직접 온도 조건화 경로와 센서 기반 추정의 차이를 검토할 근거다. 보고값의 단독 튐과 실제 플라즈마 급변을 구분하는 물리 근거는 추가로 필요하다. NBI·Mirnov 대조는 빔 상태 이후 남는 정보와 자기 진단의 추가 가치를 구분하는 다음 검증이다.
 
 
 \section*{자료 이용}
