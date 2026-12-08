@@ -123,16 +123,16 @@ def main():
             f'<div class="result"><span>시작 후 0.5–1초 · 이력 제거</span>{penalty("elapsed_0.5_1","past_sensors")}</div>'
             f'<div class="result"><span>시작 후 1–3초 · 이력 제거</span>{penalty("elapsed_1_3","past_sensors")}</div>'
             '<p class="interpret">경과 시간은 보존 센서열 시작 기준이다. 온도 되먹임이나 CES 관측 중단 길이를 뜻하지 않는다. 조건별 결과는 탐색적이다.</p>')+
-        leaf('2-1-2. 평균 준위인가, 시간 순서인가?','plan',
-            '<p>현재값과 과거값의 분포를 유지하며 순서만 교란하는 대조를 검토한다. 이력 제거만으로는 순서 정보와 평활화·평균 수준의 효과를 구분할 수 없다.</p><p class="interpret">아직 미등록·미예약.</p>'))
+        leaf('2-1-2. 평균 준위인가, 시간 순서인가?','queued',
+            '<p>현재값을 고정하고 과거 센서값의 순서를 섞는 대조와 과거 평균만 남기는 대조를 수행한다. 같은 TCN과 학습 예산으로 비교한다.</p><p class="interpret">B166 · Elice 등록 완료. 앞선 B159 작업 뒤에 실행한다.</p>'))
     b+=leaf('2-2. BES와 ECEI는 각각 무엇을 제공하는가?','partial',
         '<p>BES 제거·ECEI 제거를 따로 평가했다. 진단 추가가 모든 조건에서 오차를 줄이지는 않았다.</p>',
         leaf('2-2-1. ECEI가 어떤 조건에서 도움이 되거나 방해되는가?','done',
             '<p>완성형 TCN의 ECEI 제거 효과를 센서 활동도별로 분해했다. 음수는 ECEI 제거 후 오차 감소다.</p>'
             f'<div class="result"><span>중간 활동도 · ECEI 제거</span>{penalty("activity_middle","ECEI")}</div>'
             f'<div class="result"><span>높은 활동도 · ECEI 제거</span>{penalty("activity_high","ECEI")}</div>')+
-        leaf('2-2-2. 정보 중복·잡음·분포 변화 중 무엇인가?','plan',
-            '<p>현재는 원인 후보다. 제거 결과만으로 ECEI 정보가 물리적으로 무의미하다고 결론내리지 않는다. 특정 원인을 주장하려면 그 원인을 바꾸는 별도 대조가 필요하다.</p>'))
+        leaf('2-2-2. ECEI의 빠른 변화와 시간 정렬이 어떤 영향을 주는가?','queued',
+            '<p>ECEI의 평활화·현재값 제한·지연을 각각 비교한다. 운전 시기와 ECEI 활동 수준에 따라 차이를 살펴본다.</p><p class="interpret">B166 · Elice 대기. 각 대조는 입력 표현에 대한 민감도를 측정한다.</p>'))
     b+=leaf('2-3. BES는 빔 상태의 대리변수인 것뿐인가?','partial',
         '<p><b>Elice B159</b> NBI 단독과 NBI+BES를 같은 TCN에서 비교한다. 빔 정보를 제공한 뒤에도 BES의 추가 정보가 남는지 본다.</p><p class="interpret">서버 최종 결과·검증 대기. 이 HTML은 서버를 조회하지 않는다.</p>')
     b+=leaf('2-4. Mirnov가 추가 정보를 주는가?','partial',
@@ -163,8 +163,8 @@ def main():
                 ('로컬 RTX 5060', *(f'{devices["cuda"]["total_ms"][metric]:.2f} ms'
                                     for metric in ('median','p95','p99','max')))])+
             '<p>GPU p99는 10 ms 이내였고 관측 최대는 10 ms를 넘었다. TCN 세 모델의 예측과 정확한 TRAIN 이웃 검색을 포함한다. 센서 취득과 제어계 전송은 측정 범위 밖이다.</p>')
-    e=leaf('5-1. MAST에서도 같은 정보 기여가 반복되는가?','optional',
-        '<p>같은 방전의 BES·Ti, 시간 동기와 측정 위치를 먼저 확인한다. 자료가 충족되면 장치 안에서 같은 분할·입력·학습 예산으로 구조와 정보 제거 대조를 반복한다.</p><p><b>재학습 후 재현성</b>과 <b>KSTAR 가중치를 그대로 옮기는 전이</b>는 별도 질문이다. 현재 학습 미시작이며 KSTAR 핵심 실험 뒤에 검토한다.</p>')
+    e=leaf('MAST에서도 같은 정보 기여가 반복되는가?','partial',
+        '<p>B167 · Elice에서 같은 방전의 BES·Ti, 시간 중첩, 측정 위치를 점검한다. 데이터 조건을 충족하면 장치 안에서 같은 입력과 학습 예산으로 현재값 전용 모델과 시간 이력 모델을 비교할 수 있다.</p><p>현재 단계는 공개 데이터 검사다. KSTAR 가중치를 그대로 적용하려면 장치 간 센서와 공간 좌표의 대응도 필요하다.</p>')
     sections=section('accuracy','01','추정 정확도','고속 센서로 실측 Ti를 얼마나 추정할 수 있는가?',a)
     sections+=section('information','02','정보의 기여','어떤 정보가, 어느 조건에서 오차를 줄이는가?',b)
     if changes:
@@ -180,6 +180,8 @@ const nodes=[...document.querySelectorAll('details.node')];function showAll(){no
     sidebar = ('<a href="#change">03 방전 내 변화 추적</a>' if changes else '') + (
         '<a href="#failure">04 큰 오차의 원인</a><a href="#uncertainty">05 예측 신뢰도</a><a href="#external">06 장치 간 재현</a>')
     result=template.replace('{{TIME}}',now).replace('{{SECTIONS}}',sections)
+    result=result.replace('센서로 Ti를 추정하고,<br>어디서 왜 신뢰할 수 있는지 밝힌다.',
+                          '고속 센서로 Ti를 어디까지 추정할 수 있는가?')
     result=result.replace('<a href="#failure">03 큰 오차의 원인</a><a href="#uncertainty">04 예측 신뢰도</a><a href="#external">05 장치 간 재현</a>',sidebar)
     result=result.replace('<nav>', '<nav aria-label="목차"><div class="toc-title">목차</div>')
     result=result.replace('</style>', '''
