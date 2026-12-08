@@ -1,0 +1,5 @@
+# B181 — matched single-layer GRU for BES rise tracking
+
+Compare a one-layer, 50-unit unidirectional GRU with the B180 ENVELOPE_CHANGE TCN under identical frozen inputs, split, normalizations, pairs, loss, seed values, mini-batch ordering, optimizer, learning-rate schedule and fixed 24 epochs. The GRU reads the same available causal history and applies a LayerNorm and 16-unit GELU readout at the final valid state. The approximate parameter budgets are matched and actual counts are recorded. Use B180's rapid-change scoring at 10 and 30 ms, including rise recall, false rises, and rise magnitude MAE, plus level RMSE. The targeted TCN is the primary comparator. All comparisons use the same B171/B180 rows; exploratory on the same three reused TEST shots. No test-informed tuning. Legacy V1–V4 are NOT RUN.
+
+Run after B180 passes verification on the same local CPU environment, four Torch threads. Execute `py ces_prediction/experiments/b181_native_bes_gru.py`, then `--verify`. Artifacts are ignored under `data/current/b181_native_bes_gru/`. Existing official Claude 401/no_retry provenance applies.

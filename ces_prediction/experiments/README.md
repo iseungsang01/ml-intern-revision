@@ -13,6 +13,7 @@
 | Elice control readout | [B178](PREREGISTRATION_B178.md) | b178_readout |
 | Dynamic BES window | [B179](PREREGISTRATION_B179.md) | b179_dynamic_bes_case |
 | BES rapid changes | [B180](PREREGISTRATION_B180.md) | b180_native_bes_uprise |
+| BES GRU | [B181](PREREGISTRATION_B181.md) | b181_native_bes_gru |
 | Zero-CES TCN/LSTM/boosting | `b135_zero_ces/`, `b136_enhance/` | b136_enhance |
 | RTCAKENN-style adaptation | `b147_rtstyle/` | B147 |
 | EpICL | `b144_epicl/`, `elice_epicl_import/` | B144 |
@@ -31,8 +32,8 @@
 | Matched TCN past-sensor removal | `b156_current_tcn/` | b156_current_tcn |
 | B155 neural recovery | `b155_neural_readout/`; addenda A1-A3 | B155 |
 | Claim/component/condition readout | `b157_claims/` | b157_claims |
-| Fixed TCN/LSTM mean and causal GP examples | `b158_reference/` | b158_reference |
+| TCN/LSTM and GP | `b158_reference/` | B158 |
 | NBI/Mirnov information | `b159_information/` | B159 |
 | B159 local share | `b159_dispatch/` | B159 |
-| TRAIN support and stepwise error | `b160_support/` | b160_support |
+| TRAIN support | `b160_support/` | B160 |
 | Calibrated prediction intervals | `b161_intervals/` | b161_intervals |
