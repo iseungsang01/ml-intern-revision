@@ -46,3 +46,11 @@ def test_quantiles_order_and_pinball_gradients():
     bounds=net(x);assert torch.all(bounds[:,1]>bounds[:,0])
     loss=m.pinball(bounds,target);loss.backward()
     assert torch.isfinite(loss) and all(torch.isfinite(p.grad).all() for p in net.parameters())
+
+
+def test_interval_execution_repair_preserves_nn_module_binding():
+    import ast
+    adapter=module('interval163_repair_test','ces_prediction/experiments/b163_intervals/run163_a1.py')
+    source=(ROOT/'ces_prediction/experiments/b163_intervals/run163.py').read_text(encoding='utf8')
+    tree=ast.parse(adapter.repaired_source(source));run=next(n for n in tree.body if isinstance(n,ast.FunctionDef) and n.name=='run')
+    assert not any(isinstance(n,ast.Name) and n.id=='nn' and isinstance(n.ctx,ast.Store) for n in ast.walk(run))
