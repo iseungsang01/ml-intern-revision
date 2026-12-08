@@ -1,7 +1,7 @@
 """Render the author's claim/subexperiment tree; no fits, scoring or resampling."""
 from pathlib import Path
 import hashlib,html,json
-from build_native_bes_figure import RUN as NATIVE_BES, TIMING_CASE, timing_example_shot, verified_report
+from build_native_bes_figure import RUN as NATIVE_BES, verified_report
 from build_bes_p99_figure import P99
 
 HERE=Path(__file__).resolve().parent
@@ -101,18 +101,12 @@ def main():
     if NATIVE_BES.is_dir():
         timing = verified_report(NATIVE_BES)
         native_source_count += 1
-        shot = timing_example_shot(timing)
-        cell = timing['levels'][f'shot_{shot}']
-        mean, before, time_only = (cell['models'][name]['rmse_eV'] for name in ('TRAIN_mean', 'SNAP', 'TIME_ONLY'))
         all_models = timing['levels']['all']['models']
         stages = (
             ('학습 평균', 'TRAIN_mean'), ('10 ms 스냅샷 TCN', 'SNAP'),
             ('스냅샷 + 고속 구간 평균', 'WINDOW_MEAN'), ('스냅샷 + 피크 세기', 'MAX_ONLY'),
             ('스냅샷 + 피크 시각', 'TIME_ONLY'), ('스냅샷 + 피크 세기와 시각', 'PEAK'),
         )
-        image = TIMING_CASE.with_suffix('.png')
-        if not image.is_file():
-            raise FileNotFoundError('Run py docs/paper/build_native_bes_figure.py before rendering the timing case')
         native+=leaf('피크가 발생한 시각은 스냅샷에 없는 정보를 더했다', 'partial',
             '<p>같은 TCN 구조에서 직전 10 ms 고속 BES 창을 요약하는 방법을 바꿨다. '
             f'세 평가 방전의 같은 {timing["rows"]["test"]:,}개 프레임에서 온도 RMSE를 비교했다.</p>'+
@@ -123,12 +117,6 @@ def main():
                   f'{all_models["TIME_ONLY"]["rmse_eV"]:.1f} eV로 줄었다. '
                   f'피크 세기만 추가한 경우는 {all_models["MAX_ONLY"]["rmse_eV"]:.1f} eV였다.',
                   '같은 세 방전을 재사용한 탐색적 점추정이다.'))
-        native+=leaf(f'파형 사례 · KSTAR #{shot}', 'partial',
-            figure('../../' + image.relative_to(ROOT).as_posix(),
-                   '위는 같은 CES 프레임의 학습 평균 기준·기존 TCN·피크 시각 추가 TCN, 아래는 같은 시각의 절대오차다.')+
-            scope(f'같은 채점 프레임의 RMSE는 학습 평균 기준 {mean:.1f} eV, 기존 스냅샷 {before:.1f} eV, '
-                  f'피크 시각 추가 {time_only:.1f} eV였다. 추가 입력은 직전 10 ms 창의 채널별 피크 시각이다.',
-                  '재사용한 평가 방전에서 두 기준과 비교해 고른 사례다. 큰 CES 급등은 피크 시각을 추가한 뒤에도 남았다.'))
     if P99.is_dir():
         report = verified_report(P99)
         native_source_count += 1
@@ -215,13 +203,13 @@ window.addEventListener('beforeprint',()=>nodes.forEach(n=>n.open=true));
         f'<p>{interval(auxiliary["NBI_BES_vs_NBI"])} MSE 변화</p></div>'
         '<div class="summary-card"><b>TCN에 더해지는 정보</b>'
         '<p><a href="#information">시간 이력과 채널 대조</a>에서 어떤 입력이 오차를 줄였는지 확인했다.</p>'
-        + (f'<p><a href="#native">고속 피크 시각 비교와 #{shot} 파형</a></p>' if NATIVE_BES.is_dir() else '')
+        + ('<p><a href="#native">고속 피크 시각 대조</a></p>' if native else '')
         + '</div></div>')
     cohort = f'후기 평가 · {primary["rows"]:,}개 프레임 · {primary["clusters"]}개 운전 군집'
     target = f'CES 채널 {setup["CES_channel"]} (R = {setup["radius_m"]} m)'
     result = (template.replace('{{COHORT}}', cohort).replace('{{LEADS}}', lead_cards)
               .replace('{{TARGET}}', target).replace('{{SECTIONS}}', sections)
-              .replace('{{NATIVE_NAV}}', '<a href="#native">04 고속 피크 시각과 파형</a>' if native else ''))
+              .replace('{{NATIVE_NAV}}', '<a href="#native">04 고속 피크 시각</a>' if native else ''))
     result=result.replace('</style>', '''
     .toc-title{font-weight:700;margin:0 0 8px 12px}.table-scroll{overflow-x:auto;margin:10px 0}
     table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}

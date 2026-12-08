@@ -26,3 +26,5 @@
 고속 BES의 99% 목표 구간 그림은 [별도 분석 생성기](build_bes_p99_figure.py)에 보존한다. 재현된 B175 점예측 수치만 영문·국문 본문에 반영한다.
 
 고정 배수 허용범위 그림은 검증된 B177 결과에서 [build_bes_tolerance_figure.py](build_bes_tolerance_figure.py)로 생성한다.
+
+급상승 파형 사례는 검증된 B184 결과에 사례가 있을 때만 [build_rise_case_figure.py](build_rise_case_figure.py)로 생성한다.
