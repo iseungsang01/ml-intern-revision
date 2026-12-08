@@ -3,8 +3,7 @@ from pathlib import Path
 from datetime import datetime
 from zoneinfo import ZoneInfo
 import hashlib,html,json
-from build_native_bes_figure import (FIGURE as NATIVE_BES_FIGURE, INTERVALS as BES_INTERVALS,
-                                     PHYSICAL as BES_PHYSICAL, RUN as NATIVE_BES_RUN, verified_report)
+from build_native_bes_figure import RUN as NATIVE_BES_RUN, verified_report
 
 HERE=Path(__file__).resolve().parent
 ROOT=HERE.parents[1]
@@ -116,70 +115,17 @@ def main():
         report = verified_report()
         native_source_count += 1
         models = report['levels']['all']['models']
-        before, after = (models[name]['mse_eV2'] ** .5 for name in ('SNAP', 'TIME_ONLY'))
-        caption = '재사용한 평가 방전 전체의 CES 보고값과 두 TCN 예측. 아래 패널은 BES 피크 지표가 가장 큰 시각을 확대했다.'
-        interval_summary = ''
-        if BES_INTERVALS.is_dir():
-            intervals = verified_report(BES_INTERVALS)
-            assert intervals['b171_report_sha256'] == hashlib.sha256((NATIVE_BES_RUN/'report.json').read_bytes()).hexdigest()
-            native_source_count += 1
-            physical = verified_report(BES_PHYSICAL) if BES_PHYSICAL.is_dir() else None
-            interval_models = intervals['models']
-            if physical:
-                assert physical['b172_report_sha256'] == hashlib.sha256((BES_INTERVALS/'report.json').read_bytes()).hexdigest()
-                native_source_count += 1
-                interval_models = {
-                    name: {'width_eV': value['intervals']['asymmetric']['test']['mean_width_eV'],
-                           'test_coverage': value['intervals']['asymmetric']['test']['coverage']}
-                    for name, value in physical['models'].items()
-                }
-                caption += ' 확대 패널의 갈색 선과 음영은 피크 크기·시각 TCN과 그 예측구간이다.'
-                report = physical
-                models = report['levels']['all']['models']
-                before, after = (models[name]['rmse_eV'] for name in ('SNAP', 'TIME_ONLY'))
-            else:
-                caption += ' 음영은 피크 시각 TCN의 VAL 보정 예측구간이다.'
-            variants = (
-                ('SNAP', '기존 스냅샷 TCN'), ('TRAIN_mean', '학습 자료 평균'),
-                ('WINDOW_MEAN', '+ 구간 평균'), ('MAX_ONLY', '+ 최대값 크기'),
-                ('TIME_ONLY', '+ 최대값 발생 시각'), ('PEAK', '+ 크기·시각'),
-                ('PEAK_DIR', '+ 크기·시각·채널 방향'),
-                ('PEAK_CHANGE', '+ 크기·시각 및 변화량 손실'),
-            )
-            rows = []
-            for name, label in variants:
-                band = interval_models[name]
-                change = report['changes']['10']['models'][name]
-                rows.append((label, f"{models[name]['rmse_eV']:.1f}", f"{change['change_mae_eV']:.1f}",
-                             f"{band['width_eV']:,.1f}", f"{band['test_coverage']:.2%}"))
-            focus = 'PEAK' if physical else 'TIME_ONLY'
-            adjusted = interval_models[focus]
-            original = intervals['models'][focus]
-            detail = (
-                '점예측과 구간 양 끝에 0 eV 하한을 적용했다. '
-                '피크 크기·시각 TCN에서 대칭 구간을 VAL 최적화 비대칭 구간으로 바꾸자 '
-                f'TEST 포함률은 {original["test_coverage"]:.2%}에서 {adjusted["test_coverage"]:.2%}로, '
-                f'평균 폭은 {original["width_eV"]:,.0f} eV에서 {adjusted["width_eV"]:,.0f} eV로 줄었다.'
-                if physical else
-                f'피크 시각 TCN의 TEST 포함률은 {adjusted["test_coverage"]:.2%}였으며 '
-                f'전체 폭은 {adjusted["width_eV"]:,.0f} eV였다.'
-            )
-            interval_summary = (
-                '<p>모든 후보에 동일한 평가 프레임을 사용했다. '
-                f'예측구간은 VAL에서 각각 {intervals["nominal_coverage"]:.0%}를 목표로 보정했다. '
-                + detail + '</p>'
-                + table(('입력·학습 조건', '온도 RMSE (eV)', '10 ms 변화량 MAE (eV)',
-                         '예측구간 평균 폭 (eV)', 'TEST 포함률'), rows)
-            )
-        image = NATIVE_BES_FIGURE.with_suffix('.png')
-        if not image.is_file():
-            raise FileNotFoundError('Run py docs/paper/build_native_bes_figure.py before rendering B171')
-        a+=leaf('1-3. 10 ms 사이의 BES 피크 시각이 온도 추정에 도움이 되는가?', 'partial',
-            figure('../../' + image.relative_to(ROOT).as_posix(), caption)+interval_summary+
-            scope(f"현재 방전 CES 없이 같은 {report['rows']['test']:,}개 프레임에서 비교했다. "
-                  f'피크 시각을 추가한 모델의 온도 RMSE는 {before:.1f} eV에서 {after:.1f} eV로 줄었다. '
-                  '가장 큰 BES 피크 주변의 CES 온도 급등은 두 모델 모두 따라가지 못했다.',
-                  '재사용한 세 방전의 탐색 결과다. 독립 방전에서의 재현성과 피크의 물리적 원인은 확인이 필요하다.'))
+        before, after = (models[name]['rmse_eV'] for name in ('SNAP', 'TIME_ONLY'))
+        labels = [('SNAP', '기존 스냅샷 TCN'), ('TRAIN_mean', '학습 평균 기준'),
+                  ('MAX_ONLY', '최대값 크기 추가'), ('TIME_ONLY', '최대값 발생 시각 추가'),
+                  ('PEAK', '크기·시각 추가')]
+        rows = [(label, f"{models[name]['rmse_eV']:.1f}",
+                 f"{report['changes']['10']['models'][name]['change_mae_eV']:.1f}") for name, label in labels]
+        a+=leaf('보조 분석 · 고속 BES의 피크 시각은 온도 수준 추정에 기여했는가?', 'partial',
+            table(('입력 조건', '온도 RMSE (eV)', '10 ms 변화량 MAE (eV)'), rows)+
+            scope(f"피크 시각을 더한 TCN의 RMSE가 {before:.1f}에서 {after:.1f} eV로 줄었다. "
+                  f"같은 {report['rows']['test']:,}개 평가 프레임을 비교했다.",
+                  '재사용한 세 방전의 결과다. 독립 방전에서 반복되는지와 급등 추적 효과는 확인이 필요하다.'))
     b=leaf('2-1. 과거 센서 이력이 추가 정보를 주는가?','partial',
         '<p><b>대조</b> 같은 BES/ECEI TCN에서 과거 센서값만 제거하고 현재값·시계·가용성 정보는 보존한다.</p>'
         f'<div class="result"><span>이력 TCN / 현재 센서 TCN · 전체 MSE 변화율</span>{interval(history)}</div>'+
@@ -190,8 +136,8 @@ def main():
             f'<div class="result"><span>시작 후 0.5–1초 · 이력 제거</span>{penalty("elapsed_0.5_1","past_sensors")}</div>'
             f'<div class="result"><span>시작 후 1–3초 · 이력 제거</span>{penalty("elapsed_1_3","past_sensors")}</div>'
             '<p class="interpret">경과 시간은 보존 센서열 시작 기준이다. 온도 되먹임이나 CES 관측 중단 길이를 뜻하지 않는다. 조건별 결과는 탐색적이다.</p>')+
-        leaf('2-1-2. 평균 준위인가, 시간 순서인가?','running',
-            '<p>B166 · 현재값을 고정하고 과거 센서값의 순서를 섞는 대조와 과거 평균만 남기는 대조를 같은 TCN과 학습 예산으로 비교한다.</p>'))
+        leaf('2-1-2. 평균 준위인가, 시간 순서인가?','optional',
+            '<p>시간 순서의 기여는 같은 이력에서 순서만 섞은 대조의 확인을 거쳐 판단한다.</p>'))
     b+=leaf('2-2. BES와 ECEI는 각각 무엇을 제공하는가?','partial',
         scope('BES 단독 TCN의 RMSE 점추정이 결합형보다 낮았다. 중간·높은 센서 활동도에서는 ECEI를 제거했을 때 오차가 감소했다.',
               '전체 ECEI 추가 효과와 오차 차이의 원인은 확정되지 않았다. 평활화·현재값·지연을 따로 비교하고 있다.'),
@@ -199,8 +145,8 @@ def main():
             '<p>완성형 TCN의 ECEI 제거 효과를 센서 활동도별로 분해했다. 음수는 ECEI 제거 후 오차 감소다.</p>'
             f'<div class="result"><span>중간 활동도 · ECEI 제거</span>{penalty("activity_middle","ECEI")}</div>'
             f'<div class="result"><span>높은 활동도 · ECEI 제거</span>{penalty("activity_high","ECEI")}</div>')+
-        leaf('2-2-2. ECEI의 빠른 변화와 시간 정렬이 어떤 영향을 주는가?','running',
-            '<p>B166 · ECEI의 평활화·현재값 제한·지연을 각각 비교한다. 운전 시기와 ECEI 활동 수준에 따라 차이를 살펴본다.</p>'))
+        leaf('2-2-2. ECEI의 빠른 변화와 시간 정렬이 어떤 영향을 주는가?','optional',
+            '<p>ECEI의 평활화·현재값 제한·지연 대조가 채널 효과의 해석에 필요하다.</p>'))
     auxiliary=followups['auxiliary']['contrasts']
     b+=leaf('2-3. 기록된 빔 정보 이후에도 BES가 기여하는가?','done',
         '<p>같은 TCN과 공통 가용성 정보에서 NBI에 BES를 추가했다.</p>'
@@ -210,6 +156,23 @@ def main():
         f'<div class="result"><span>BES+Mirnov / BES</span>{interval(auxiliary["BES_MC_vs_BES"])}</div>'
         f'<div class="result"><span>BES+ECEI+Mirnov / BES+ECEI</span>{interval(auxiliary["BE_MC_vs_BE"])}</div>'
         '<p>BES 단독 기준에서 보인 감소는 군집에 같은 가중을 주면 작아진다.</p>')
+    elice_path = ROOT/'data/current/b178_readout'
+    control = verified_report(elice_path) if elice_path.is_dir() else None
+    if control:
+        native_source_count += 1
+        order = control['order_mse_percent']
+        comparisons = (
+            ('과거 평균 / 순간값', 'ORDER_MEAN/TCN_current'),
+            ('과거 평균 / 순서 섞음', 'ORDER_MEAN/ORDER_SHUFFLE'),
+            ('과거 평균 / 원래 이력', 'ORDER_MEAN/TCN'),
+        )
+        b+=leaf('보조 분석 · 과거 구간의 평균 준위와 시간 순서','partial',
+            table(('대조', 'MSE 변화율 [95% 구간]'), [
+                (label, interval({**order[key], 'MSE_change_percent': order[key]['point']}))
+                for label, key in comparisons
+            ])+
+            scope('과거 평균을 제공한 모델은 순간값만 쓴 모델과 과거 순서를 섞은 모델보다 이 평가에서 오차가 작았다.',
+                  '과거 평균과 원래 이력 간 차이의 구간은 0을 포함했다. 정상 시간 순서의 추가 효과는 분리되지 않았다.'))
     c=leaf('3-1. TRAIN에서 먼 센서 상태라서 틀리는가?','done',
         '<p>TRAIN의 다른 방전에서 센서 이력 요약이 비슷한 사례를 찾아 거리와 오차를 대조했다.</p>'+
         result_figure('support','TRAIN에 가까운 센서 입력에서도 큰 온도 오차가 발생한다. 점선은 입력 거리 기준이다.'))
@@ -227,8 +190,13 @@ def main():
                 for label,m,scale,unit,diff_unit in [('평균절대오차',mae,1,' eV',' eV'),('400 eV 초과 오차율',tail,100,'%','%p')]])+
             scope('보정 방전에서 정한 거리 기준이 같은 후기 하위 평가 집합에서 오차가 작은 프레임을 선별했다.',
                   '전체 프레임의 점예측 오차가 줄어드는지는 이 실험에서 평가하지 않았다.'))
-    c+=leaf('전체 프레임에서 오차를 줄일 수 있는가?','queued',
-        '<p>B169 · 같은 BES-only TCN을 같은 예산으로 이어 학습한다. 기본 MSE, 변화량을 더한 손실, 큰 오차 항을 더한 손실을 비교한다. 평가 행은 모두 유지하고 시간대·방전 시기별 오차 기여를 확인한다.</p><p class="interpret">Elice · B166 뒤에 실행.</p>')
+    if control:
+        value = control['loss_differences']['point_change_tail/original']['p99']
+        lo, hi = value['ci95']
+        c+=leaf('원고의 개선 주장으로 채택하지 않은 손실 대조','failed',
+            '<p>변화량과 큰 오차에 벌점을 추가한 TCN의 절대오차 p99를 원래 TCN과 비교했다. '
+            f'차이는 {value["point"]:+.1f} eV [{lo:+.1f}, {hi:+.1f}]로 0을 포함했다. '
+            '모든 채점 프레임을 유지했다.</p>')
     d=leaf('4-1. 기존 학습 분산은 고정 폭보다 유효했는가?','failed',
         '<p><b>B161 완료</b> 같은 TCN 평균 예측에서 학습 분산 구간은 고정 폭보다 넓고 포함률도 낮았다. 초기 개선 목표를 달성하지 못했다.</p><p>평균 예측 정확도와 구간 추정 성능은 별도의 결과다. 이 실패 결과를 보존한다.</p>')
     intervals=followups['intervals']
@@ -243,6 +211,19 @@ def main():
         '<details><summary>폭·포함률·구간 점수</summary>'+uq_table+'</details>'+
         scope('TRAIN 이웃의 평균 폭이 가장 좁았다. 시간·거리 구간은 이웃 구간보다 포함률 점추정이 높았다.',
               '포함률을 같게 맞췄을 때 고정 폭보다 좁은지는 입증되지 않았다.'))
+    tolerance_run = ROOT/'data/current/b177_native_bes_tolerance'
+    if tolerance_run.is_dir():
+        tolerance = verified_report(tolerance_run)
+        native_source_count += 1
+        tcn, persistence = (tolerance['test'][k]['all'] for k in ('PEAK', 'TRAIN_mean'))
+        d+=leaf('원고에서 제외한 고속 BES 구간 대조','failed',
+            f'<p>같은 0.5~2배 범위에서 피크 TCN의 전체 적중률은 {tcn["coverage"]:.1%}, '
+            f'학습 평균 기준은 {persistence["coverage"]:.1%}였다. '
+            '99% 목표 구간도 독립 방전에서 성립한다는 근거가 부족하다.</p>'
+            '<details><summary>고정 배수 대조 그림</summary>'
+            +figure('../../data/current/figures/b177_native_bes_tolerance/factor_two.png',
+                    '고정 배수 범위와 상·하한을 벗어난 CES 보고값. 원고의 주장에서는 제외했다.')
+            +'</details>')
     latency_path=ROOT/'data/maintenance/b164_latency/report.json'
     if latency_path.exists():
         devices=read(latency_path)['devices']
@@ -269,6 +250,26 @@ const nodes=[...document.querySelectorAll('details.node')];function showAll(){no
         '<a href="#failure">04 큰 오차의 원인</a><a href="#uncertainty">05 예측 신뢰도</a><a href="#external">06 장치 간 재현</a>')
     result=template.replace('{{TIME}}',now).replace('{{SECTIONS}}',sections)
     result=result.replace('QUESTION → CONTROL → EVIDENCE','연구 목표')
+    result=result.replace(
+        '센서로 Ti를 추정하고,<br>어디서 왜 신뢰할 수 있는지 밝힌다.',
+        '현재 방전 CES 없이<br>KSTAR 가장자리 이온 온도 추정')
+    result=result.replace(
+        '현재 방전 CES 없이, 고속 센서로 pedestal-top Ti를 얼마나 정확하고 신뢰성 있게 추정할 수 있는가?',
+        f'한 개의 후기 평가 집합에서 {primary["rows"]:,}개 CES 보고 프레임을 비교했다. '
+        '온도 수준, 센서별 기여, 방전 내 변화 추적을 각각 평가했다.')
+    lead_cards = (
+        '<div class="summary-grid"><div class="summary-card"><b>핵심 · BES 이력으로 절대 온도 추정</b>'
+        '<p>CES 이력 없이 BES 단독 TCN을 학습 평균 기준과 비교했다.</p>'
+        f'<p>{interval(base)} MSE 변화</p></div>'
+        '<div class="summary-card"><b>핵심 · 기록된 NBI 입력에 더해지는 BES</b>'
+        '<p>같은 TCN과 공통 가용성 표시에서 센서값을 추가했다.</p>'
+        f'<p>{interval(auxiliary["NBI_BES_vs_NBI"])} MSE 변화</p></div>'
+        '<div class="summary-card"><b>적용 범위 · 온도 수준과 변화량</b>'
+        '<p>온도 수준의 개선은 짧은 시간의 변화량이나 구간 보정 개선으로 이어지지 않았다. '
+        '고속 BES 피크 분석은 보조 결과다.</p></div></div>')
+    left = result.index('<div class="summary-grid">')
+    right = result.index('<div class="toolbar">', left)
+    result = result[:left] + lead_cards + result[right:]
     result=result.replace('<a href="#failure">03 큰 오차의 원인</a><a href="#uncertainty">04 예측 신뢰도</a><a href="#external">05 장치 간 재현</a>',sidebar)
     result=result.replace('<nav>', '<nav aria-label="목차"><div class="toc-title">목차</div>')
     result=result.replace('</style>', '''

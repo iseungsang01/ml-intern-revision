@@ -15,8 +15,8 @@
 | RTCAKENN-style adaptation | `b147_rtstyle/` | b147_rtstyle |
 | EpICL | `b144_epicl/`, `elice_epicl_import/` | b144_epicl |
 | Stored scenario figures | `b146_figures/` | local `data/current/figures/` |
-| Targeted corrections | `b148_targeted/` | b148_targeted |
-| Long TCN/LSTM routes | `b149_neural/` | b149_neural |
+| Targeted corrections | `b148_targeted/` | B148 |
+| Long TCN/LSTM routes | `b149_neural/` | B149 |
 | TSMixer-style estimator | `b150_mixer/` | b150_mixer |
 | ZERO/past-ALL_CES fusion | `b151_fusion/` | b151_fusion |
 | Conditional TCN uncertainty | `b152_uncertainty/` | b152_uncertainty |
@@ -25,7 +25,7 @@
 | Ensemble numeric precision | `b152_precision/readout.py`, `PREREGISTRATION_B152_A3_PRECISION.md` | B152 |
 | Sensor/feedback/delay controls | `b153_sensor_feedback/` | b153_sensor_feedback |
 | Frozen V1-V4 TCN ensemble | `b154_cross_design/` | b154_cross_design |
-| Fresh common chronological evaluation | `b155_validation/`, `PREREGISTRATION_B155.md` | b155_validation |
+| Common chronological evaluation | `b155_validation/`, `PREREGISTRATION_B155.md` | B155 |
 | Matched TCN past-sensor removal | `b156_current_tcn/` | b156_current_tcn |
 | B155 neural readout recovery | `b155_neural_readout/`; registered addenda A1-A3 | same B155 neural report |
 | Claim/component/condition readout | `b157_claims/` | b157_claims |

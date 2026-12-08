@@ -191,13 +191,7 @@ The later screening subset contained 19,983 rows in 18 run groups. The TRAIN-dis
 
 ### 3.8. Large errors with native-rate BES peak features
 
-We supplied the per-channel BES maximum and its time within each trailing 10 ms window to a TCN. This comparison uses 1,517 scored frames from 3 reused evaluation discharges with native-rate BES. The empirical 99th percentile of absolute temperature error was 1,031 eV for the TCN and 1,285 eV for the fixed training-mean reference. At 10 ms, the corresponding change-error percentiles were 1,038 eV for the TCN and 1,038 eV for the zero-change reference.
-
-![Prediction intervals for native-rate BES and the temperature reference](../../data/current/figures/b175_native_bes_p99/intervals_en.pdf)
-
-**Figure 6.** Non-negative prediction intervals fitted on separate calibration discharges with a 99% target. Points are the CES reports at scored frames and curves are point estimates. The peak-feature TCN interval had a mean width of 2,329 eV and covered 96.51% of evaluation frames. The training-mean interval had a mean width of 2,373 eV and covered 99.41%. Lines break across gaps in scored frames.
-
-At a matched 99% empirical coverage on the evaluation rows, the corresponding asymmetric widths were 1,672 and 1,972 eV. Those widths are a post hoc comparison. Calibration must be verified on independent discharges before the reduction can support an operating claim.
+We supplied the per-channel BES maximum and its time within each trailing 10 ms window to a TCN. This exploratory comparison uses 1,517 scored frames from 3 reused evaluation discharges with native-rate BES. The empirical 99th percentile of absolute temperature error was 1,031 eV for the peak-feature TCN, 1,037 eV for the snapshot TCN and 1,285 eV for the fixed training-mean reference. At 10 ms, the corresponding change-error percentiles were 1,038 eV for the peak-feature TCN and 1,038 eV for the zero-change reference.
 
 
 ## 4. Discussion
@@ -260,7 +254,7 @@ where \(\ell_k\) is the number of available rows and \(\mu_T,\sigma_T\) are froz
 
 ![Causal sensor-to-temperature model](figures/method_overview_primary_en.pdf)
 
-**Figure 7.** Representative TCN path: sensor normalization, window construction and temperature prediction. The clock and padding indicator complete the model input. The CES branch supplies TRAIN supervision only. Tensor grids indicate axes rather than fabricated signal amplitudes.
+**Figure 6.** Representative TCN path: sensor normalization, window construction and temperature prediction. The clock and padding indicator complete the model input. The CES branch supplies TRAIN supervision only. Tensor grids indicate axes rather than fabricated signal amplitudes.
 
 Histories begin at the initial retained snapshot of each discharge. Label-missing rows remain available as sensor context. Internal time gaps do not trigger a new initialization; actual time differences enter the clock and no missing sensor samples are invented. The window is bounded in retained rows, rather than physical duration.
 
@@ -300,7 +294,7 @@ Ties use the earlier endpoint. Every final neural model is then initialized afre
 
 ![Common chronological validation](figures/primary_validation_en.pdf)
 
-**Figure 8.** One chronological boundary surrounds the complete development procedure. Inner group validation selects a common endpoint. Final refits use all development groups; frozen predictors then share the same later evaluation rows. The outer cohort does not feed normalization or endpoint selection.
+**Figure 7.** One chronological boundary surrounds the complete development procedure. Inner group validation selects a common endpoint. Final refits use all development groups; frozen predictors then share the same later evaluation rows. The outer cohort does not feed normalization or endpoint selection.
 
 **Table 11.** Inner fitting/validation support and final common evaluation. Shot counts refer to discharges contributing finite cleaned F.
 
@@ -332,7 +326,7 @@ The readout applies feature LayerNorm and a nonlinear scalar head. LayerNorm act
 
 ![Implemented TCN block and context](figures/tcn_architecture_primary_en.pdf)
 
-**Figure 9.** Dilated causal context and the implemented pre-normalized, single-convolution residual block. Detailed configurations are provided in Appendix S1. All temporal families share the same available input-window length.
+**Figure 8.** Dilated causal context and the implemented pre-normalized, single-convolution residual block. Detailed configurations are provided in Appendix S1. All temporal families share the same available input-window length.
 
 ### 5.7. Alternative temporal and snapshot representations
 

@@ -303,14 +303,7 @@ MAE & \textcolor{effectneg}{\textbf{-42.78 eV [-58.06, -20.33]}} \\
 
 \subsection{고속 BES 피크 정보를 사용한 큰 오차 비교}
 
-직전 10 ms 창에서 BES 채널별 최대값과 그 발생 시각을 TCN에 입력했다. 고속 BES가 있는 재사용 평가 방전 3개의 채점 프레임 1,517개를 비교했다. 온도 절대오차의 99번째 백분위수는 TCN 1,031 eV, 학습 평균 고정 기준 1,285 eV였다. 10 ms 변화량 절대오차의 99번째 백분위수는 TCN 1,038 eV, 변화량 0 기준 1,038 eV였다.
-
-
-\par\medskip\noindent\begin{minipage}{\linewidth}
-\begin{center}\includegraphics[width=\linewidth,height=.72\textheight,keepaspectratio]{data/current/figures/b175_native_bes_p99/intervals_ko.pdf}\end{center}
-{\small \textbf{그림 6.} 별도 보정 방전에서 99\% 포함률을 목표로 구한 비음수 예측구간. 점은 채점 프레임의 CES 보고값이고 곡선은 점예측이다. 피크 정보를 쓴 TCN의 평균 구간 폭은 2,329 eV, 실제 포함률은 96.51\%였다. 학습 평균 기준은 평균 폭 2,373 eV, 포함률 99.41\%였다. 채점 프레임 사이에 공백이 있으면 선을 끊어 표시했다.}\end{minipage}\par
-
-평가 프레임의 실제 포함률을 99\%로 맞춘 사후 비교에서 비대칭 구간 평균 폭은 TCN 1,672 eV, 학습 평균 기준 1,972 eV였다. 실제 운용에서 같은 폭 감소를 적용하려면 독립 방전의 보정 검증이 필요하다.
+직전 10 ms 창에서 BES 채널별 최대값과 그 발생 시각을 TCN에 입력했다. 고속 BES가 있는 재사용 평가 방전 3개의 채점 프레임 1,517개를 탐색적으로 비교했다. 온도 절대오차의 99번째 백분위수는 피크 TCN 1,031 eV, 스냅샷 TCN 1,037 eV, 학습 평균 고정 기준 1,285 eV였다. 10 ms 변화량 절대오차의 99번째 백분위수는 피크 TCN 1,038 eV, 변화량 0 기준 1,038 eV였다.
 
 
 
@@ -392,7 +385,7 @@ CES는 기기 폭과 배경을 처리한 선형상에서 선폭을 추정한다[
 
 \par\medskip\noindent\begin{minipage}{\linewidth}
 \begin{center}\includegraphics[width=\linewidth,height=.72\textheight,keepaspectratio]{docs/paper/figures/method_overview_primary_ko.pdf}\end{center}
-{\small \textbf{그림 7.} 대표 TCN의 센서 정규화·윈도 구성·온도 추정 경로. 시간 간격과 패딩 지시자가 입력을 완성한다. CES 분기는 TRAIN 지도 신호만 제공한다. 텐서 격자는 가상 신호 진폭이 아닌 축을 나타낸다.}\end{minipage}\par
+{\small \textbf{그림 6.} 대표 TCN의 센서 정규화·윈도 구성·온도 추정 경로. 시간 간격과 패딩 지시자가 입력을 완성한다. CES 분기는 TRAIN 지도 신호만 제공한다. 텐서 격자는 가상 신호 진폭이 아닌 축을 나타낸다.}\end{minipage}\par
 
 이력은 각 방전에 보존된 초기 센서에서 시작한다. 라벨 결측 행도 센서 문맥에 남는다. 방전 내부 시간 공백에서 초기화하지 않고 실제 시간 차이를 제공하며 관측하지 않은 중간 표본은 만들지 않는다. 윈도 한계는 물리적 시간이 아닌 보존 행 수다.
 
@@ -443,7 +436,7 @@ E^*=\arg\min_{E\in\mathcal E}\sum_{j\in\mathcal J}\sum_{m\in\mathcal M}\sum_{k\i
 
 \par\medskip\noindent\begin{minipage}{\linewidth}
 \begin{center}\includegraphics[width=\linewidth,height=.72\textheight,keepaspectratio]{docs/paper/figures/primary_validation_ko.pdf}\end{center}
-{\small \textbf{그림 8.} 시간순 경계 안에서 개발 절차 전체를 수행한다. 내부 군집 검증으로 공통 종료점을 정하고 개발 전체로 재학습한다. 고정 예측기에 같은 후기 채점 행을 제공하며 후기 집합은 정규화·종료점 선택으로 되돌아가지 않는다.}\end{minipage}\par
+{\small \textbf{그림 7.} 시간순 경계 안에서 개발 절차 전체를 수행한다. 내부 군집 검증으로 공통 종료점을 정하고 개발 전체로 재학습한다. 고정 예측기에 같은 후기 채점 행을 제공하며 후기 집합은 정규화·종료점 선택으로 되돌아가지 않는다.}\end{minipage}\par
 
 \par\medskip\noindent\begin{minipage}{\linewidth}
 \textbf{표 11.} 내부 학습·검증과 최종 공통 평가의 지지집합. 방전 수는 유한 정제 F를 제공하는 방전 수다.
@@ -484,7 +477,7 @@ h_{\ell,k}&=h_{\ell-1,k}+\operatorname{Dropout}\!\left[\operatorname{GELU}\!\lef
 
 \par\medskip\noindent\begin{minipage}{\linewidth}
 \begin{center}\includegraphics[width=\linewidth,height=.72\textheight,keepaspectratio]{docs/paper/figures/tcn_architecture_primary_ko.pdf}\end{center}
-{\small \textbf{그림 9.} 팽창 인과 문맥과 단일 합성곱의 사전 정규화 잔차 블록. 세부 구성은 부록 S1에 제시한다. 모든 시간 모델은 같은 가용 입력 윈도 길이를 사용한다.}\end{minipage}\par
+{\small \textbf{그림 8.} 팽창 인과 문맥과 단일 합성곱의 사전 정규화 잔차 블록. 세부 구성은 부록 S1에 제시한다. 모든 시간 모델은 같은 가용 입력 윈도 길이를 사용한다.}\end{minipage}\par
 
 \subsection{다른 시간 표현과 순간값 대조}
 

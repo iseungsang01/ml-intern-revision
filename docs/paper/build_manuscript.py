@@ -220,8 +220,7 @@ def main():
     tokens.update(extended_tokens(table))
     import build_bes_p99_figure as bes_p99
     tokens.update(bes_p99.tokens())
-    figure_offset = int(bool(tokens['BES_P99_EN']))
-    tokens.update({key: str(number + figure_offset) for key, number in (
+    tokens.update({key: str(number) for key, number in (
         ('METHOD_FIGURE_OVERVIEW', 6), ('METHOD_FIGURE_SPLIT', 7), ('METHOD_FIGURE_BLOCK', 8),
     )})
     template_path = HERE / 'manuscript.template.md'
