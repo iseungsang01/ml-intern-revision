@@ -149,6 +149,38 @@ def main():
             '## 그림과 원천','',
             '- 그림: [네 설계의 예시](../../data/current/figures/tcn_zero_overview.png), [시작 구간 확대](../../data/current/figures/tcn_zero_detail.png). 로컬 ignored 데이터이며 원자료 관측 추적을 공개 저장소에 복사하지 않는다.',
             '- 상세 출처를 확인할 때만 [SOURCES.md](SOURCES.md) 및 [summary.json](summary.json)을 연다. 기본 독서는 이 결과와 [README.md](README.md), [NEXT.md](NEXT.md)로 충분하다.','']
+    if summary['primary_status']=='VERIFIED':
+        historical=lines.index('## 과거 V1–V4 개발 결과')
+        archive_path=ROOT/'archive/legacy_docs/paper/development_results_generated.md'
+        archive_path.write_text('# 과거 개발 결과 — 생성된 보관본\n\n'+'\n'.join(lines[historical+1:]),encoding='utf8')
+        current=None
+        current_paths=[HERE/'evidence/b156_current_tcn.json',HERE/'evidence/b156_checks.json']
+        if any(p.exists() for p in current_paths):
+            assert all(p.exists() for p in current_paths),'Incomplete B156 import'
+            current,cs=audited('b156_current_tcn','b156_checks');summary['sources'].append(cs)
+            assert current['support_sha256']==primary['support_sha256']
+        from claim_report import render
+        (HERE/'CLAIMS.md').write_text(render(primary,current),encoding='utf8')
+        labels={'TCN':'BES/ECEI 이력 TCN','LSTM':'LSTM','Mixer':'Mixer','Snapshot':'순간값 MLP',
+                'TCN_BES':'BES-only TCN','TCN_ECEI':'ECEI-only TCN','fixed_TCN_Mixer':'고정 TCN＋Mixer','TRAIN_mean':'개발 평균 상수'}
+        lines=['# Ti 무CES 추정: 공통 시간순 결과','',
+            '현재 방전 CES 초기값·후속 측정·온도 되먹임 없이 같은 후기 방전에서 비교했다. 검증된 새 결과만 아래에 제시한다.','',
+            f"평가 {primary['rows']:,}행·{primary['clusters']}개 운전 군집. 공통 학습 길이 {primary['selection']['common_epoch']} epoch. 신경망은 지정한 모든 seed의 eV 평균.",'',
+            '| 모델 | RMSE eV [95% 군집 구간] | MAE eV | 편향 eV |','|---|---|---|---|']
+        for key,label in labels.items():
+            m=primary['metrics'][key];lo,hi=m['RMSE_ci95']
+            lines.append(f"| {label} | {m['RMSE_eV']:.1f} [{lo:.1f}, {hi:.1f}] | {m['MAE_eV']:.1f} | {m['bias_eV']:+.1f} |")
+        lines+=['','## 대응 대조','',
+            '변화율 = 100 × (후보 MSE / 기준 MSE − 1). 음수는 후보 오차가 작다는 뜻이다. 모든 구간은 고정 모델·관측 군집에 조건부다.','',
+            '| 후보 / 기준 | MSE 변화율 [95% 구간], 0 배제 |','|---|---|']
+        for key,v in primary['contrasts'].items():
+            if 'HGB' not in key:lines.append('| '+' / '.join(labels.get(k,k) for k in key.split('_vs_'))+' | '+show(v)+' |')
+        lines+=['','## 주장별 해석과 남은 작업','',
+            '- [주장별 근거](CLAIMS.md): 절대 정확도·과거 센서·진단별 정보·시간 표현·고정 결합을 나누어 해석한다.',
+            '- 동일 구조 현재 센서 TCN 대조는 '+('검증 완료.' if current is not None else '추가 학습·검증 중이다.'),
+            '- 정보 제거 손실을 같은 완성형 TCN 기준으로 비교하고, 초기 구간·센서 변화·입력 분포·평가 시간대별 작동 범위를 탐색 분석한다.',
+            '- [과거 V1–V4 개발 결과](../../archive/legacy_docs/paper/development_results_generated.md)는 별도로 보관한다. 새 공통 평가와 합치거나 반복 검증으로 세지 않는다.',
+            '- 새 평가도 이전에 연구한 캠페인의 일부다. 독립 캠페인 또는 실제 PCS 운용 검증으로 부르지 않는다.','']
     (HERE/'RESULTS.md').write_text('\n'.join(lines),encoding='utf8')
     (HERE/'summary.json').write_text(json.dumps(summary,indent=2,ensure_ascii=False)+'\n',encoding='utf8')
     print('Generated compact paper results; audited existing aggregates only')

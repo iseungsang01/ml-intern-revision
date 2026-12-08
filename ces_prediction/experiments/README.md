@@ -23,8 +23,8 @@ Start at `docs/paper/README.md`, `RESULTS.md`, `NEXT.md`. Open this index only f
 | B155 sealed neural readout recovery | `b155_neural_readout/{finish,complete,support_complete}.py`, `PREREGISTRATION_B155_A{1_NEURAL_READOUT,2_SCOPE,3_SUPPORT}.md`, `tests/test_b155_neural_readout.py` | same B155 neural report; tree estimators excluded |
 | Claim/component/condition readout | `b157_claims/readout157.py`, `PREREGISTRATION_B157.md`, `tests/test_b157_claims.py` | b157_claims |
 
-Each batch follows `PREREGISTRATION_B{number}.md`. B148-B153 directories contain `common{number}.py`, `run{number}.py`, `verify{number}.py`; B152 also has `data152.py`, `preflight152.py`. Full wiring: `docs/paper/SOURCES.md`.
+Registrations: `PREREGISTRATION_B*.md`. Full source/test wiring: `docs/paper/SOURCES.md`.
 
-Reports/audits: `docs/paper/evidence/{stem}.json`, `b{number}_checks.json`; generated explanations: `docs/paper/b{number}_*.md`. B148 verified complete. Live status: server `data/.b{number}/status.json`. B149 -> B150 -> B151 -> B152 -> B153 requires predecessor verification; failures stop pending work. Registration alone is not deployment; see `docs/paper/NEXT.md`.
+Reports/audits: `docs/paper/evidence/`. Current work: `docs/paper/NEXT.md`. Registration alone does not mean execution.
 
 Frozen sources and registrations retain paths/hashes. Do not resume historical batches automatically. Earlier wiring: `archive/research_history/2026-12-07/ces_prediction/experiments/README.md`.
