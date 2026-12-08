@@ -159,10 +159,10 @@ def main():
     if latency_path.exists():
         devices=read(latency_path)['devices']
         d+=leaf('한 프레임을 처리하는 데 걸린 시간','done',
-            table(('장치','중앙값','p95','최대'), [
-                (label, *(f'{devices[key]["total_ms"][metric]:.2f} ms' for metric in ('median','p95','max')))
-                for key,label in [('cpu','로컬 CPU 1스레드'),('cuda','로컬 RTX 5060')]])+
-            '<p>TCN 세 모델의 예측과 정확한 TRAIN 이웃 검색을 포함한다. 센서 취득과 제어계 전송은 측정 범위 밖이다.</p>')
+            table(('장치','중앙값','p95','p99','관측 최대'), [
+                ('로컬 RTX 5060', *(f'{devices["cuda"]["total_ms"][metric]:.2f} ms'
+                                    for metric in ('median','p95','p99','max')))])+
+            '<p>GPU p99는 10 ms 이내였고 관측 최대는 10 ms를 넘었다. TCN 세 모델의 예측과 정확한 TRAIN 이웃 검색을 포함한다. 센서 취득과 제어계 전송은 측정 범위 밖이다.</p>')
     e=leaf('5-1. MAST에서도 같은 정보 기여가 반복되는가?','optional',
         '<p>같은 방전의 BES·Ti, 시간 동기와 측정 위치를 먼저 확인한다. 자료가 충족되면 장치 안에서 같은 분할·입력·학습 예산으로 구조와 정보 제거 대조를 반복한다.</p><p><b>재학습 후 재현성</b>과 <b>KSTAR 가중치를 그대로 옮기는 전이</b>는 별도 질문이다. 현재 학습 미시작이며 KSTAR 핵심 실험 뒤에 검토한다.</p>')
     sections=section('accuracy','01','추정 정확도','고속 센서로 실측 Ti를 얼마나 추정할 수 있는가?',a)
