@@ -10,6 +10,7 @@
 | BES p99 | [B175](PREREGISTRATION_B175.md) | b175_native_bes_p99 |
 | BES relative intervals | [B176](PREREGISTRATION_B176.md) | b176_native_bes_relative_intervals |
 | Relative tolerance | [B177](PREREGISTRATION_B177.md) | b177_native_bes_tolerance |
+| Elice control readout | [B178](PREREGISTRATION_B178.md) | b178_readout |
 | Zero-CES TCN/LSTM/boosting | `b135_zero_ces/`, `b136_enhance/` | b136_enhance |
 | RTCAKENN-style adaptation | `b147_rtstyle/` | b147_rtstyle |
 | EpICL | `b144_epicl/`, `elice_epicl_import/` | b144_epicl |
@@ -20,7 +21,7 @@
 | ZERO/past-ALL_CES fusion | `b151_fusion/` | b151_fusion |
 | Conditional TCN uncertainty | `b152_uncertainty/` | b152_uncertainty |
 | B152 short local V1 dispatch | `b152_dispatch/dispatch152.py`, `PREREGISTRATION_B152_A1_LOCAL.md` | same B152 audit |
-| Distributed execution | `compute_dispatch/dispatch.py`, `PREREGISTRATION_B151_B153_A2_DISTRIBUTED.md` | same B151-B153 audits |
+| Distributed execution | `PREREGISTRATION_B151_B153_A2_DISTRIBUTED.md` | B151-B153 |
 | Ensemble numeric precision | `b152_precision/readout.py`, `PREREGISTRATION_B152_A3_PRECISION.md` | B152 |
 | Sensor/feedback/delay controls | `b153_sensor_feedback/` | b153_sensor_feedback |
 | Frozen V1-V4 TCN ensemble | `b154_cross_design/` | b154_cross_design |
