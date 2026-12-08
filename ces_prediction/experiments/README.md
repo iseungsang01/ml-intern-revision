@@ -14,10 +14,11 @@
 | Dynamic BES window | [B179](PREREGISTRATION_B179.md) | b179_dynamic_bes_case |
 | BES rapid changes | [B180](PREREGISTRATION_B180.md) · [recovery](PREREGISTRATION_B180_A1_WINDOWS_RECOVERY.md) | b180_native_bes_uprise |
 | BES GRU | [B181](PREREGISTRATION_B181.md) | b181_native_bes_gru |
+| BES input × model | [B182](PREREGISTRATION_B182.md) | b182_native_bes_models |
 | Zero-CES TCN/LSTM/boosting | `b135_zero_ces/`, `b136_enhance/` | b136_enhance |
 | RTCAKENN-style adaptation | `b147_rtstyle/` | B147 |
 | EpICL | `b144_epicl/`, `elice_epicl_import/` | B144 |
-| Stored scenario figures | `b146_figures/` | local `data/current/figures/` |
+| Scenario figures | `b146_figures/` | B146 |
 | Targeted corrections | `b148_targeted/` | B148 |
 | Long TCN/LSTM routes | `b149_neural/` | B149 |
 | TSMixer-style estimator | `b150_mixer/` | b150_mixer |
@@ -34,6 +35,5 @@
 | Claim readout | `b157_claims/` | B157 |
 | TCN/LSTM and GP | `b158_reference/` | B158 |
 | NBI/Mirnov information | `b159_information/` | B159 |
-| B159 local share | `b159_dispatch/` | B159 |
 | TRAIN support | `b160_support/` | B160 |
 | Calibrated prediction intervals | `b161_intervals/` | b161_intervals |
