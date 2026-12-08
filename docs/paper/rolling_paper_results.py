@@ -133,7 +133,7 @@ Figure 2 shows the largest snapshot-to-envelope RMSE reduction among the three t
 
 ![Persistence and BES TCN estimates on discharge 32027](../../data/current/figures/b185_rolling/shot_32027_tcn_progression_en.pdf)
 
-**Figure 2.** CES reports and four temperature estimates on the same {example_rows} frames of discharge #32027. The four panels share their time and temperature scales. The panel titles give discharge-level RMSE. We chose this discharge to illustrate the largest observed reduction from the snapshot to the 1 ms BES TCN.
+**Figure 2.** CES reports and four temperature estimates on the same {example_rows} frames of discharge #32027. The four panels share their time and temperature scales. The 1 ms BES TCN is a follow-up fit, and its snapshot reference reuses the predictions from the peak-time experiment. The panel titles give discharge-level RMSE.
 
 Figure 3 illustrates what a single snapshot can miss. At {t1} s in #32097, CES rose by {ces1} eV over 10 ms. The snapshot TCN estimated {snap1} eV of this rise, the peak-time input gave {time1} eV, and the amplitude-and-time input gave {both1} eV. At {t2} s, the BES peak preceded the CES grid point by {lag2} ms and the last causal sample retained only {remain2}% of the peak excursion. CES rose by {ces2} eV, while the snapshot, peak-time and amplitude-and-time models gave rises of {snap2}, {time2} and {both2} eV. The native signal establishes that the snapshot can miss a brief excursion. Event identification as an ELM would require an independent timing reference.
 
@@ -152,7 +152,7 @@ RESULTS_KO = """
 
 ![방전 32027의 persistence와 BES TCN 단계별 비교](../../data/current/figures/b185_rolling/shot_32027_tcn_progression_ko.pdf)
 
-**그림 2.** 방전 #32027의 동일한 {example_rows}개 프레임에서 CES 보고값과 네 추정값을 비교했다. 네 패널의 시간과 온도 축을 맞췄으며, 제목은 방전별 RMSE를 표시한다. 스냅샷 대비 1 ms BES TCN의 감소가 가장 큰 방전을 표시했다.
+**그림 2.** 방전 #32027의 동일한 {example_rows}개 프레임에서 CES 보고값과 네 추정값을 비교했다. 네 패널의 시간과 온도 축을 맞췄다. 1 ms BES TCN은 후속 학습 결과이며, 스냅샷 기준선은 피크 시각 실험에서 저장한 예측을 재사용했다. 제목은 방전별 RMSE를 표시한다.
 
 그림 3은 한 시점의 센서 표본에서 빠질 수 있는 정보를 보여준다. #32097의 {t1}초에서 CES는 10 ms 동안 {ces1} eV 상승했다. 스냅샷 TCN은 {snap1} eV, 피크 시각 추가 TCN은 {time1} eV, 크기·시각 추가 TCN은 {both1} eV 상승을 추정했다. {t2}초에는 채점 {lag2} ms 전에 큰 BES 피크가 있었고 마지막 인과 표본에는 피크 상승분의 {remain2}%만 남았다. CES 상승은 {ces2} eV였지만 세 TCN의 추정 상승은 각각 {snap2}, {time2}, {both2} eV였다. 순간 표본으로 놓칠 수 있는 피크 정보를 추가하면 일부 상승은 더 잘 따라갔지만, 큰 상승의 오차는 남았다. ELM 여부를 판별하려면 독립적인 사건 시각이 필요하다.
 

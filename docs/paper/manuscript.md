@@ -48,7 +48,7 @@ Figure 2 shows the largest snapshot-to-envelope RMSE reduction among the three t
 
 ![Persistence and BES TCN estimates on discharge 32027](../../data/current/figures/b185_rolling/shot_32027_tcn_progression_en.pdf)
 
-**Figure 2.** CES reports and four temperature estimates on the same 393 frames of discharge #32027. The four panels share their time and temperature scales. The panel titles give discharge-level RMSE. We chose this discharge to illustrate the largest observed reduction from the snapshot to the 1 ms BES TCN.
+**Figure 2.** CES reports and four temperature estimates on the same 393 frames of discharge #32027. The four panels share their time and temperature scales. The 1 ms BES TCN is a follow-up fit, and its snapshot reference reuses the predictions from the peak-time experiment. The panel titles give discharge-level RMSE.
 
 Figure 3 illustrates what a single snapshot can miss. At 4.442 s in #32097, CES rose by 153 eV over 10 ms. The snapshot TCN estimated 61 eV of this rise, the peak-time input gave 106 eV, and the amplitude-and-time input gave 195 eV. At 4.522 s, the BES peak preceded the CES grid point by 1.08 ms and the last causal sample retained only 3% of the peak excursion. CES rose by 839 eV, while the snapshot, peak-time and amplitude-and-time models gave rises of 52, 207 and 105 eV. The native signal establishes that the snapshot can miss a brief excursion. Event identification as an ELM would require an independent timing reference.
 
