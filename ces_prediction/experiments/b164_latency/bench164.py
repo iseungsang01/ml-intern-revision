@@ -122,7 +122,7 @@ def main():
                 x, length = cache.windows([row])
                 x = M.mask_modality(x, "TCN_BES")
                 pred = float(torch.stack([model(x, length) for model in models]).mean().cpu())
-                point = pred * stats["target_sd"] + stats["target_mean"]
+                point = pred * stats["target_sd"] + stats["target_mu"]
                 after_point = perf_counter_ns()
                 scale = max(.01 * source["target_sd"], np.sqrt(np.mean((pack["dev_truth"][chosen] - point)**2)))
                 radius = factor * np.clip(scale, low, high)
