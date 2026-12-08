@@ -80,24 +80,31 @@ BES는 밀도와 관련된 빔 방출에 반응하고[9], ECEI는 전자 온도�
 스냅샷 TCN의 RMSE는 415.6 eV였다. 고속 BES의 창 평균, 피크 크기, 피크 시각, 크기·시각을 추가했을 때 각각 415.6, 414.9, 379.4, 387.4 eV였다. 변수를 하나씩 추가한 대조에서 가장 큰 점오차 감소는 피크 시각에서 관측됐다.
 
 
-그림 2는 한 시점의 센서 표본에서 빠질 수 있는 정보를 보여준다. \#32097의 4.442초에서 CES는 10 ms 동안 153 eV 상승했다. 스냅샷 TCN은 61 eV, 피크 시각 추가 TCN은 106 eV, 크기·시각 추가 TCN은 195 eV 상승을 추정했다. 4.522초에는 채점 1.08 ms 전에 큰 BES 피크가 있었고 마지막 인과 표본에는 피크 상승분의 3\%만 남았다. CES 상승은 839 eV였지만 세 TCN의 추정 상승은 각각 52, 207, 105 eV였다. 순간 표본으로 놓칠 수 있는 피크 정보를 추가하면 일부 상승은 더 잘 따라갔지만, 큰 상승의 오차는 남았다. ELM 여부를 판별하려면 독립적인 사건 시각이 필요하다.
+그림 2의 \#32027은 세 TEST 방전 중 스냅샷에서 1 ms BES TCN으로 바꿨을 때 RMSE가 가장 크게 줄었다. 학습 평균 persistence는 405.0 eV, 스냅샷 TCN은 530.6 eV였다. 피크 시각을 추가하면 433.5 eV로 줄었고, 1 ms BES 파형 요약 TCN에서 224.0 eV까지 내려갔다.
+
+
+\par\medskip\noindent\begin{minipage}{\linewidth}
+\begin{center}\includegraphics[width=\linewidth,height=.72\textheight,keepaspectratio]{data/current/figures/b185_rolling/shot_32027_tcn_progression_ko.pdf}\end{center}
+{\small \textbf{그림 2.} 방전 \#32027의 동일한 393개 프레임에서 CES 보고값과 네 추정값을 비교했다. 네 패널의 시간과 온도 축을 맞췄으며, 제목은 방전별 RMSE를 표시한다. 스냅샷 대비 1 ms BES TCN의 감소가 가장 큰 방전을 표시했다.}\end{minipage}\par
+
+그림 3은 한 시점의 센서 표본에서 빠질 수 있는 정보를 보여준다. \#32097의 4.442초에서 CES는 10 ms 동안 153 eV 상승했다. 스냅샷 TCN은 61 eV, 피크 시각 추가 TCN은 106 eV, 크기·시각 추가 TCN은 195 eV 상승을 추정했다. 4.522초에는 채점 1.08 ms 전에 큰 BES 피크가 있었고 마지막 인과 표본에는 피크 상승분의 3\%만 남았다. CES 상승은 839 eV였지만 세 TCN의 추정 상승은 각각 52, 207, 105 eV였다. 순간 표본으로 놓칠 수 있는 피크 정보를 추가하면 일부 상승은 더 잘 따라갔지만, 큰 상승의 오차는 남았다. ELM 여부를 판별하려면 독립적인 사건 시각이 필요하다.
 
 
 \par\medskip\noindent\begin{minipage}{\linewidth}
 \begin{center}\includegraphics[width=\linewidth,height=.72\textheight,keepaspectratio]{data/current/figures/b185_rolling/shot_32097_native_tcn_ko.pdf}\end{center}
-{\small \textbf{그림 2.} 방전 \#32097에서 같은 구조를 쓴 세 TCN의 추정과 절대오차(a), 그리고 두 시점 직전의 500 kHz BES 9채널 평균 파형(b,c). 각 원파형에서 창의 초기 1 ms 평균을 뺐다. 원 표시는 피크와 마지막 인과 표본을 가리킨다. 두 확대 패널의 세로 축 범위는 다르다.}\end{minipage}\par
+{\small \textbf{그림 3.} 방전 \#32097에서 같은 구조를 쓴 세 TCN의 추정과 절대오차(a), 그리고 두 시점 직전의 500 kHz BES 9채널 평균 파형(b,c). 각 원파형에서 창의 초기 1 ms 평균을 뺐다. 원 표시는 피크와 마지막 인과 표본을 가리킨다. 두 확대 패널의 세로 축 범위는 다르다.}\end{minipage}\par
 
 같은 TEST 1,517개 프레임에서 후속 비교를 했다. BES 피크 시각과 1 ms 파형 요약을 쓴 TCN의 RMSE는 325.9 eV로, 피크 시각만 쓴 TCN보다 53.5 eV 작았다. 같은 설정에서 ECEI를 추가하면 391.2 eV, Mirnov를 추가하면 331.1 eV, 두 진단을 모두 추가하면 418.2 eV였다. 10 ms 변화량 MAE는 BES 단독 114.4 eV와 Mirnov 추가 109.4 eV였다. 고속 원자료 대조는 같은 세 TEST 방전을 재사용했다.
 
 
 \subsection{스냅샷 코호트에서의 BES 온도 추정}
 
-그림 4는 채점 프레임이 거의 연속인 두 방전의 CES 보고 온도와 BES 추정값을 보여준다. (a)에서 추정값은 높은 온도 수준과 후반 하강을 따라가며, 높은 온도가 유지되는 동안 고정 기준과의 차이가 두드러진다. (b)는 더 짧은 방전 구간에서 같은 모델의 추적을 보여준다.
+그림 3은 채점 프레임이 거의 연속인 두 방전의 CES 보고 온도와 BES 추정값을 보여준다. (a)에서 추정값은 높은 온도 수준과 후반 하강을 따라가며, 높은 온도가 유지되는 동안 고정 기준과의 차이가 두드러진다. (b)는 더 짧은 방전 구간에서 같은 모델의 추적을 보여준다.
 
 
 \par\medskip\noindent\begin{minipage}{\linewidth}
 \begin{center}\includegraphics[width=\linewidth,height=.72\textheight,keepaspectratio]{data/current/figures/paper_baselines/baseline_traces_ko.pdf}\end{center}
-{\small \textbf{그림 3. 두 KSTAR 방전의 이온 온도와 절대오차.} 위 패널은 CES 보고값(점), BES 단독 TCN(파란색), TRAIN 평균 persistence(파선)다. 아래 패널은 같은 방전 시각의 절대오차다. (a)와 (b)는 군집별 MSE 변화율의 15·50백분위 순위에 각각 가장 가까운 적격 군집에서 골랐다. 채점 프레임이 100개 이상이고 관측 공백이 50 ms를 넘지 않는 방전 중, 각 군집에서 채점 프레임이 가장 많은 방전을 표시했다.}\end{minipage}\par
+{\small \textbf{그림 4. 두 KSTAR 방전의 이온 온도와 절대오차.} 위 패널은 CES 보고값(점), BES 단독 TCN(파란색), TRAIN 평균 persistence(파선)다. 아래 패널은 같은 방전 시각의 절대오차다. (a)와 (b)는 군집별 MSE 변화율의 15·50백분위 순위에 각각 가장 가까운 적격 군집에서 골랐다. 채점 프레임이 100개 이상이고 관측 공백이 50 ms를 넘지 않는 방전 중, 각 군집에서 채점 프레임이 가장 많은 방전을 표시했다.}\end{minipage}\par
 
 공통 평가 집합에서 TRAIN 평균 persistence 대비 BES 단독 TCN의 MSE 변화율은 -21.68\% [-32.68, -10.35]였고, 95\% 운전 군집 구간은 0을 배제했다.
 
@@ -155,12 +162,12 @@ Mixer & \textcolor{effectzero}{-10.00\% [-27.24, +9.12]} \\
 \bottomrule\end{tabular}}\end{minipage}\par
 
 
-모델 간 비교는 같은 프레임에서 평가했고 신경망의 학습 예산을 맞췄다. 그림 5는 전체 평가 집합에서 절대 온도 추정이 어려운 구간을 보여준다.
+모델 간 비교는 같은 프레임에서 평가했고 신경망의 학습 예산을 맞췄다. 그림 4는 전체 평가 집합에서 절대 온도 추정이 어려운 구간을 보여준다.
 
 
 \par\medskip\noindent\begin{minipage}{\linewidth}
 \begin{center}\includegraphics[width=\linewidth,height=.72\textheight,keepaspectratio]{data/current/figures/paper_baselines/baseline_parity_ko.pdf}\end{center}
-{\small \textbf{그림 4.} 평가 전체에서 예측 온도와 CES 보고 온도의 결합 밀도. 모든 패널에 같은 축·격자·로그 색상 척도를 사용했다. 점선은 두 값이 같은 경우다.}\end{minipage}\par
+{\small \textbf{그림 5.} 평가 전체에서 예측 온도와 CES 보고 온도의 결합 밀도. 모든 패널에 같은 축·격자·로그 색상 척도를 사용했다. 점선은 두 값이 같은 경우다.}\end{minipage}\par
 
 \subsection{방전 내 온도 변화 추적}
 
@@ -201,7 +208,7 @@ BES 단독 TCN의 상승·하락 적중률은 20·100 ms에서 59.5--62.8\%였�
 
 \par\medskip\noindent\begin{minipage}{\linewidth}
 \begin{center}\includegraphics[width=\linewidth,height=.72\textheight,keepaspectratio]{data/current/figures/paper_baselines/baseline_change_ko.pdf}\end{center}
-{\small \textbf{그림 5.} 동일 구조 TCN의 간격별 방향 적중률과 변화량 MAE. 부록 S4에는 대응 구간과 변화량을 0으로 두는 persistence 대조가 있다.}\end{minipage}\par
+{\small \textbf{그림 6.} 동일 구조 TCN의 간격별 방향 적중률과 변화량 MAE. 부록 S4에는 대응 구간과 변화량을 0으로 두는 persistence 대조가 있다.}\end{minipage}\par
 
 \subsection{광학 진단과 과거 센서 이력의 기여}
 

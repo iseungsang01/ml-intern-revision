@@ -19,6 +19,66 @@ OUT = ROOT / "data/current/figures/b185_rolling"
 RECEIPT = OUT / "shot_32097_native.json"
 EXAMPLES = (4.332, 4.522)
 TCN_RECEIPT = OUT / "shot_32097_native_tcn.json"
+LEVEL_RECEIPT = OUT / "shot_32027_tcn_progression.json"
+FIXED = ROOT / "data/current/b183_native_sensor_factorial"
+
+
+def build_level_comparison():
+    shot = 32027
+    timing = verified_report(NATIVE)
+    fixed = verified_report(FIXED)
+    timing_path, fixed_path = (folder / "test_predictions.npz" for folder in (NATIVE, FIXED))
+    assert sha(timing_path) == timing["prediction_sha256"]
+    assert sha(fixed_path) == fixed["prediction_sha256"]
+    with np.load(timing_path, allow_pickle=False) as before, np.load(fixed_path, allow_pickle=False) as after:
+        assert np.array_equal(before["support"], after["support"])
+        rows = before["support"][:, 1] == shot
+        time_s, truth = before["support"][rows, 2:4].T
+        curves = {key: archive[key][rows] for key, archive in (
+            ("TRAIN_mean", before), ("SNAP", before), ("TIME_ONLY", before), ("TCN_BES", after))}
+    rmse = {key: float(np.sqrt(np.mean((values - truth)**2))) for key, values in curves.items()}
+    for record, keys in ((timing, ("TRAIN_mean", "SNAP", "TIME_ONLY")), (fixed, ("TCN_BES",))):
+        models = record["levels"][f"shot_{shot}"]["models"]
+        assert all(np.isclose(rmse[key], models[key]["rmse_eV"], atol=1e-8) for key in keys)
+    breaks = np.flatnonzero(np.diff(time_s) > .015) + 1
+    segments = np.split(np.arange(len(time_s)), breaks)
+    images = {}
+    OUT.mkdir(parents=True, exist_ok=True)
+    for lang in ("en", "ko"):
+        ko = lang == "ko"
+        plt.rcParams.update({"font.family": "Malgun Gothic" if ko else "DejaVu Sans", "font.size": 9,
+                             "pdf.fonttype": 42, "axes.unicode_minus": not ko, "axes.spines.top": False,
+                             "axes.spines.right": False})
+        fig, axes = plt.subplots(2, 2, figsize=(8.5, 4.3), sharex=True, sharey=True,
+                                 layout="constrained")
+        styles = (
+            ("TRAIN_mean", "학습 평균 persistence" if ko else "Training-mean persistence", "#686868", ":"),
+            ("SNAP", "스냅샷 TCN" if ko else "Snapshot TCN", "#a26630", "--"),
+            ("TIME_ONLY", "피크 시각 TCN" if ko else "Peak-time TCN", "#77699b", "-."),
+            ("TCN_BES", "1 ms BES TCN", "#006e9f", "-"),
+        )
+        for ax, (key, label, color, line) in zip(axes.flat, styles, strict=True):
+            ax.scatter(time_s, truth / 1000, s=7, color="#29333c", alpha=.56, label="CES", zorder=4)
+            for i, group in enumerate(segments):
+                t, pred = time_s[group], curves[key][group] / 1000
+                ax.plot(t, pred, color=color, ls=line, lw=1.4, label=label if i == 0 else None)
+            ax.set_title(f"{label}  |  RMSE {rmse[key]:.1f} eV", loc="left", fontsize=9)
+            ax.set_ylim(bottom=0)
+            ax.grid(axis="y", color="#dfe7ec", lw=.6)
+            ax.set_axisbelow(True)
+        axes[0, 0].legend(loc="upper right", frameon=False, fontsize=8)
+        for ax in axes[:, 0]:
+            ax.set_ylabel(r"$T_i$ (keV)")
+        for ax in axes[1, :]:
+            ax.set_xlabel("방전 시간 (s)" if ko else "Discharge time (s)")
+        for ext in (".png", ".pdf"):
+            path = OUT / f"shot_{shot}_tcn_progression_{lang}{ext}"
+            fig.savefig(path, dpi=220)
+            images[path.name] = sha(path)
+        plt.close(fig)
+    LEVEL_RECEIPT.write_text(json.dumps({"shot": shot, "rows": int(rows.sum()), "rmse_eV": rmse,
+                                        "predictions": {"timing": sha(timing_path), "fixed": sha(fixed_path)},
+                                        "images": images}, indent=2, allow_nan=False) + "\n", encoding="utf8")
 
 
 def build(tcn=False):
@@ -147,5 +207,11 @@ def build(tcn=False):
 
 if __name__ == "__main__":
     cli = argparse.ArgumentParser()
-    cli.add_argument("--tcn", action="store_true")
-    build(cli.parse_args().tcn)
+    modes = cli.add_mutually_exclusive_group()
+    modes.add_argument("--tcn", action="store_true")
+    modes.add_argument("--comparison", action="store_true")
+    args = cli.parse_args()
+    if args.comparison:
+        build_level_comparison()
+    else:
+        build(args.tcn)

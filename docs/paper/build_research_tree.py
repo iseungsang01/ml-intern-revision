@@ -4,7 +4,7 @@ import hashlib,html,json
 from build_native_bes_figure import RUN as NATIVE_BES, verified_report
 from build_bes_p99_figure import P99
 from build_rolling_case_figure import FIGURE as ROLLING_FIGURE, RUN as ROLLING_RUN, sha as rolling_sha
-from rolling_paper_results import TCN_RECEIPT, fixed_tcn, peak_case, read_results as read_rolling_results
+from rolling_paper_results import TCN_RECEIPT, fixed_tcn, level_case, peak_case, read_results as read_rolling_results
 
 HERE=Path(__file__).resolve().parent
 ROOT=HERE.parents[1]
@@ -190,6 +190,17 @@ def main():
     native_source_count += 1
     fixed_levels = fixed["levels"]["all"]["models"]
     fixed_changes = fixed["changes"]["10"]["models"]
+    example = level_case()
+    example_rmse = example["rmse_eV"]
+    example_figure = f'../../data/current/figures/b185_rolling/shot_{example["shot"]}_tcn_progression_ko.png'
+    success = leaf(f'#{example["shot"]} · 학습 평균에서 고속 BES TCN까지', 'partial',
+        figure(example_figure, f'같은 {example["rows"]}개 CES 프레임을 네 패널의 공통 축에서 비교했다.') +
+        table(('입력', '온도 RMSE (eV)'), [
+            (label, f'{example_rmse[key]:.1f}') for label, key in (
+                ('학습 평균 persistence', 'TRAIN_mean'), ('스냅샷 TCN', 'SNAP'),
+                ('피크 시각 TCN', 'TIME_ONLY'), ('1 ms BES TCN', 'TCN_BES'))
+        ]) + scope('세 TEST 방전 중 스냅샷에서 1 ms BES TCN으로 바꿨을 때 RMSE가 가장 크게 줄었다.',
+                   '다른 방전의 개선 폭은 전체 평가에 포함했다.'))
     native = leaf('고정 시간순 분할 · 고속 BES 입력과 센서 추가 TCN', 'partial',
         f'<p>TRAIN {len(split["train"])}개, VAL {len(split["val"])}개, TEST {len(split["test"])}개 방전. '
         f'TEST {fixed_rows:,}개 프레임을 공통 채점했다. 모든 TCN은 BES 피크 시각과 1 ms 파형 요약을 받는다.</p>' +
@@ -198,7 +209,7 @@ def main():
             for label, key in (('BES', 'TCN_BES'), ('BES+Mirnov', 'TCN_BES_MC'),
                                ('BES+ECEI', 'TCN_BES_ECEI'), ('BES+ECEI+Mirnov', 'TCN_BES_ECEI_MC'))
         ]) + scope('고속 BES 단독 TCN의 온도 RMSE가 가장 작았다. Mirnov 추가는 10 ms 변화량 MAE를 낮췄다.',
-                   '같은 세 TEST 방전을 사용한 탐색 결과다.')) + native
+                   '같은 세 TEST 방전을 사용한 탐색 결과다.')) + success + native
     b=leaf('과거 BES/ECEI 이력은 100 ms 온도 변화 추적에 기여한다','partial',
         history_change(followups)+
         scope('현재값·시계·가용성 정보를 같게 두고 과거 BES/ECEI 센서값의 기여를 확인했다.',
@@ -261,7 +272,7 @@ def main():
 <div class="toolbar"><button id="expand">모두 펼치기</button><button id="collapse">상위 주장만</button><button id="print">인쇄 / PDF</button><div class="legend"><span class="zero-out">● 95% 구간 0 배제</span><span class="zero-in">● 95% 구간 0 포함</span></div></div>
 {{SECTIONS}}
 <footer class="footer"><p>MSE 변화율은 100 × (후보 MSE / 기준 MSE − 1)이다. 95% 구간은 방전 군집을 반영한 대응 비교 구간이다.</p>
-<p><a href="pdf/v17_full_ko.pdf">한국어 원고</a><a href="pdf/v17_full.pdf">영문 원고</a><a href="https://publishingsupport.iopscience.iop.org/journals/plasma-physics-and-controlled-fusion/">PPCF 저널 범위</a></p></footer>
+<p><a href="pdf/v18_full_ko.pdf">한국어 원고</a><a href="pdf/v18_full.pdf">영문 원고</a><a href="https://publishingsupport.iopscience.iop.org/journals/plasma-physics-and-controlled-fusion/">PPCF 저널 범위</a></p></footer>
 </main></div><script>
 const nodes=[...document.querySelectorAll('details')];
 document.getElementById('expand').onclick=()=>{nodes.forEach(n=>n.open=true)};

@@ -77,24 +77,31 @@ The fixed chronological split used 7 training discharges, reserved 2 discharges 
 The snapshot TCN had an RMSE of 415.6 eV. Adding the window mean, peak amplitude, peak time, or both peak descriptors gave 415.6, 414.9, 379.4, and 387.4 eV, respectively. The single-feature comparisons show which input carried the larger point improvement.
 
 
-Figure 2 illustrates what a single snapshot can miss. At 4.442 s in \#32097, CES rose by 153 eV over 10 ms. The snapshot TCN estimated 61 eV of this rise, the peak-time input gave 106 eV, and the amplitude-and-time input gave 195 eV. At 4.522 s, the BES peak preceded the CES grid point by 1.08 ms and the last causal sample retained only 3\% of the peak excursion. CES rose by 839 eV, while the snapshot, peak-time and amplitude-and-time models gave rises of 52, 207 and 105 eV. The native signal establishes that the snapshot can miss a brief excursion. Event identification as an ELM would require an independent timing reference.
+Figure 2 shows the largest snapshot-to-envelope RMSE reduction among the three test discharges. On \#32027, persistence at the training mean gave 405.0 eV. The snapshot and peak-time TCNs gave 530.6 and 433.5 eV. The TCN using 1 ms BES waveform summaries gave 224.0 eV.
+
+
+\par\medskip\noindent\begin{minipage}{\linewidth}
+\begin{center}\includegraphics[width=\linewidth,height=.72\textheight,keepaspectratio]{data/current/figures/b185_rolling/shot_32027_tcn_progression_en.pdf}\end{center}
+{\small \textbf{Figure 2.} CES reports and four temperature estimates on the same 393 frames of discharge \#32027. The four panels share their time and temperature scales. The panel titles give discharge-level RMSE. We chose this discharge to illustrate the largest observed reduction from the snapshot to the 1 ms BES TCN.}\end{minipage}\par
+
+Figure 3 illustrates what a single snapshot can miss. At 4.442 s in \#32097, CES rose by 153 eV over 10 ms. The snapshot TCN estimated 61 eV of this rise, the peak-time input gave 106 eV, and the amplitude-and-time input gave 195 eV. At 4.522 s, the BES peak preceded the CES grid point by 1.08 ms and the last causal sample retained only 3\% of the peak excursion. CES rose by 839 eV, while the snapshot, peak-time and amplitude-and-time models gave rises of 52, 207 and 105 eV. The native signal establishes that the snapshot can miss a brief excursion. Event identification as an ELM would require an independent timing reference.
 
 
 \par\medskip\noindent\begin{minipage}{\linewidth}
 \begin{center}\includegraphics[width=\linewidth,height=.72\textheight,keepaspectratio]{data/current/figures/b185_rolling/shot_32097_native_tcn_en.pdf}\end{center}
-{\small \textbf{Figure 2.} Matched TCN estimates and absolute errors on discharge \#32097 (a), with two illustrative windows of the nine-channel mean BES waveform at 500 kHz (b,c). Each waveform is relative to its initial 1 ms mean. Circles mark the window maximum and final causal sample. Vertical scales differ between panels (b) and (c).}\end{minipage}\par
+{\small \textbf{Figure 3.} Matched TCN estimates and absolute errors on discharge \#32097 (a), with two illustrative windows of the nine-channel mean BES waveform at 500 kHz (b,c). Each waveform is relative to its initial 1 ms mean. Circles mark the window maximum and final causal sample. Vertical scales differ between panels (b) and (c).}\end{minipage}\par
 
 In the follow-up comparison on the same 1,517 test frames, the BES-only TCN with peak times and 1 ms envelope summaries reached 325.9 eV, a further 53.5 eV below the peak-time TCN. Adding ECEI, Mirnov, or both to the follow-up TCN yielded RMSEs of 391.2, 331.1, and 418.2 eV. The 10 ms change MAE was 114.4 eV with BES and 109.4 eV with BES+Mirnov. The three test discharges were reused across these comparisons.
 
 
 \subsection{Optical snapshot accuracy in the larger cohort}
 
-Figure 3 shows CES-reported temperatures and BES estimates for two discharges with near-continuous scoring. In (a), the estimate follows the elevated temperature and its late decline. The separation from the constant reference is most apparent during the sustained high-temperature phase. Panel (b) shows how the same estimator tracks a shorter discharge interval.
+Figure 4 shows CES-reported temperatures and BES estimates for two discharges with near-continuous scoring. In (a), the estimate follows the elevated temperature and its late decline. The separation from the constant reference is most apparent during the sustained high-temperature phase. Panel (b) shows how the same estimator tracks a shorter discharge interval.
 
 
 \par\medskip\noindent\begin{minipage}{\linewidth}
 \begin{center}\includegraphics[width=\linewidth,height=.72\textheight,keepaspectratio]{data/current/figures/paper_baselines/baseline_traces_en.pdf}\end{center}
-{\small \textbf{Figure 3. Temperature evolution and absolute error in two KSTAR discharges.} For each discharge the upper panel shows CES reports (points), BES-only TCN (blue) and TRAIN-mean persistence (dashed). The lower panel shows absolute errors on the same time axis. For (a) and (b), we chose the run groups nearest the 15th and 50th percentile ranks of the group MSE contrast with an eligible discharge. Eligibility required at least 100 scored frames and no gap longer than 50 ms. The plotted discharge has the most eligible scored frames in its group. These are illustrative traces.}\end{minipage}\par
+{\small \textbf{Figure 4. Temperature evolution and absolute error in two KSTAR discharges.} For each discharge the upper panel shows CES reports (points), BES-only TCN (blue) and TRAIN-mean persistence (dashed). The lower panel shows absolute errors on the same time axis. For (a) and (b), we chose the run groups nearest the 15th and 50th percentile ranks of the group MSE contrast with an eligible discharge. Eligibility required at least 100 scored frames and no gap longer than 50 ms. The plotted discharge has the most eligible scored frames in its group. These are illustrative traces.}\end{minipage}\par
 
 Across the common evaluation cohort, the paired MSE change for the BES-only TCN was -21.68\% [-32.68, -10.35] relative to TRAIN-mean persistence. The 95\% run-group interval excluded zero.
 
@@ -152,12 +159,12 @@ Mixer & \textcolor{effectzero}{-10.00\% [-27.24, +9.12]} \\
 \bottomrule\end{tabular}}\end{minipage}\par
 
 
-The primary model comparisons use the same scored frames and neural training budget. Figure 4 shows where the prediction of absolute temperature remains difficult across the cohort.
+The primary model comparisons use the same scored frames and neural training budget. Figure 5 shows where the prediction of absolute temperature remains difficult across the cohort.
 
 
 \par\medskip\noindent\begin{minipage}{\linewidth}
 \begin{center}\includegraphics[width=\linewidth,height=.72\textheight,keepaspectratio]{data/current/figures/paper_baselines/baseline_parity_en.pdf}\end{center}
-{\small \textbf{Figure 4.} Joint density of prediction and CES-reported temperature across the full evaluation cohort. The axes, binning and logarithmic colour scale are common. The dashed line marks equal values.}\end{minipage}\par
+{\small \textbf{Figure 5.} Joint density of prediction and CES-reported temperature across the full evaluation cohort. The axes, binning and logarithmic colour scale are common. The dashed line marks equal values.}\end{minipage}\par
 
 \subsection{Tracking changes within a discharge}
 
@@ -198,7 +205,7 @@ At 20 and 100 ms, the BES-only TCN's directional hit rates ranged from 59.5\% to
 
 \par\medskip\noindent\begin{minipage}{\linewidth}
 \begin{center}\includegraphics[width=\linewidth,height=.72\textheight,keepaspectratio]{data/current/figures/paper_baselines/baseline_change_en.pdf}\end{center}
-{\small \textbf{Figure 5.} Direction hit rates and change MAE versus lag for matched TCNs. Appendix S4 gives paired intervals and the zero-change persistence comparison.}\end{minipage}\par
+{\small \textbf{Figure 6.} Direction hit rates and change MAE versus lag for matched TCNs. Appendix S4 gives paired intervals and the zero-change persistence comparison.}\end{minipage}\par
 
 \subsection{Contributions of optical history and diagnostic channels}
 
