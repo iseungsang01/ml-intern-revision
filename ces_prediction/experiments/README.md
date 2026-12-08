@@ -1,4 +1,4 @@
-# Current experiment index
+# Experiments
 
 | Task | Implementation | Result stem |
 |---|---|---|

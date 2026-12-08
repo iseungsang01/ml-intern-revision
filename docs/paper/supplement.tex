@@ -25,21 +25,14 @@
 The selected common endpoint is 32 epochs.
 
 
-The original protocol uses 6 neural arms, 3 inner group folds and 3 final seeds per arm, giving 36 neural fits. The additional matched current-sensor TCN adds 3 final fits, with no additional endpoint search. All start from random weights. Inner fits run to the maximum candidate endpoint; one common endpoint from 32, 64, 128 is selected using pooled inner error. Every final fit restarts on the full development cohort and follows the same optimizer trajectory up to that endpoint.
+Grouped validation selected the shared endpoint. Final fits used all development data up to that endpoint.
 
 
 The loss is normalized-temperature squared error. Every finite TRAIN query is used once per epoch with the same permutation for matching model/seed comparisons. Sensor and target statistics are fitted only on the applicable TRAIN cohort. Table S2 collects the numerical settings.
 
 
-Parameter matching is label-free: recurrent/Mixer/snapshot widths are chosen by their distance from the fixed TCN parameter count. Sensor-removal TCNs preserve parameter count, random initialization and update exposure. Time and feature mixing use the query's bounded available window; no future observed signal enters a window.
+Final predictions average seed estimates in eV.
 
-
-Neural seed averages and the prespecified TCN--Mixer combination are formed in eV. The separate exploratory TCN--LSTM half-mean uses the frozen family predictions according to section 5.9. The additional current-sensor TCN uses the same frozen optimizer settings and endpoint, with past sensor values removed and timing/availability metadata retained.
-
-
-\par\medskip\noindent\begin{minipage}{\linewidth}
-\begin{center}\includegraphics[width=\linewidth,height=.72\textheight,keepaspectratio]{docs/paper/figures/primary_aggregation_en.pdf}\end{center}
-{\small \textbf{Figure S1.} Each temporal family contains freshly fitted seeds with the same development cohort and target statistics. Their absolute-temperature outputs are averaged. The prespecified fixed mixture averages the TCN-family and Mixer-family predictions.}\end{minipage}\par
 
 
 
@@ -52,9 +45,6 @@ Neural seed averages and the prespecified TCN--Mixer combination are formed in e
 \textbf{Estimator} & \textbf{Structure} & \textbf{Parameters} \\
 \midrule
 TCN & 6 residual blocks; width 128 & 307,841 \\
-LSTM & Single recurrent layer; width 264 & 314,289 \\
-Mixer & Time/feature MLP; width 120 & 309,517 \\
-Snapshot MLP & Current-row MLP; width 384 & 302,209 \\
 TCN, BES only & Same TCN; BES input & 307,841 \\
 TCN, ECEI only & Same TCN; ECEI input & 307,841 \\
 \bottomrule\end{tabular}}\end{minipage}\par
@@ -87,61 +77,7 @@ TCN kernel size & 3 \\
 TCN dilations & 1, 2, 4, 8, 16, 32 \\
 \end{longtable}}
 
-\subsection*{S1.1. Recurrent and mixing computations}
-
-The LSTM and Mixer apply the following computations to the same causal query window defined in the main text. Here \(u_j\) denotes a normalized input row, \(h_j,c_j\) are hidden and cell states, and \(i_j,f_j,o_j\) are gates. \(H\) is the projected input window.
-
-
-\[
-\begin{aligned}
-i_j&=\sigma(A_i u_j+B_i h_{j-1}+b_i),&f_j&=\sigma(A_f u_j+B_f h_{j-1}+b_f),\\
-o_j&=\sigma(A_o u_j+B_o h_{j-1}+b_o),&g_j&=\tanh(A_g u_j+B_g h_{j-1}+b_g),\\
-c_j&=f_j\odot c_{j-1}+i_j\odot g_j,&h_j&=o_j\odot\tanh(c_j).
-\end{aligned}
-\]
-
-\[
-H'=H+\mathcal T\!\left(\operatorname{LN}_t(H)\right),\qquad
-H''=H'+\mathcal C\!\left(\operatorname{LN}_c(H')\right).
-\]
-
 \section*{S2. Primary robustness readouts}
-
-\par\medskip\noindent\begin{minipage}{\linewidth}
-\textbf{Table S3.} Row-weighted paired MSE contrasts among the snapshot-cohort models. Bold denotes intervals excluding zero.
-
-
-{\small\setlength{\tabcolsep}{2pt}\begin{tabular}{@{}>{\raggedright\arraybackslash}p{83.50mm}>{\raggedright\arraybackslash}p{77.08mm}@{}}
-\toprule
-\textbf{Candidate / reference} & \textbf{MSE change (\%)} \\
-\midrule
-TCN / Snapshot MLP & \textcolor{effectzero}{-1.76\% [-7.99, +6.00]} \\
-TCN / TCN, BES only & \textcolor{effectzero}{+17.53\% [-2.21, +45.59]} \\
-TCN / TCN, ECEI only & \textcolor{effectzero}{-16.45\% [-36.52, +9.61]} \\
-TCN / LSTM & \textcolor{effectzero}{+3.89\% [-4.48, +13.89]} \\
-TCN / Mixer & \textcolor{effectzero}{+2.28\% [-4.56, +7.18]} \\
-TCN + Mixer / TCN & \textcolor{effectneg}{\textbf{-4.44\% [-6.19, -1.48]}} \\
-TCN + Mixer / Mixer & \textcolor{effectzero}{-2.26\% [-6.15, +0.69]} \\
-\bottomrule\end{tabular}}\end{minipage}\par
-
-
-\par\medskip\noindent\begin{minipage}{\linewidth}
-{\small\setlength{\tabcolsep}{2pt}\begin{tabular}{@{}>{\raggedright\arraybackslash}p{60.00mm}>{\raggedright\arraybackslash}p{49.58mm}>{\raggedright\arraybackslash}p{49.58mm}@{}}
-\toprule
-\textbf{Contrast} & \textbf{Cluster-equal change (\%)} & \textbf{Leave-one-group-out range (\%)} \\
-\midrule
-TCN / Snapshot MLP & \textcolor{effectzero}{-2.19 [-6.77, +2.98]} & [-4.69, +1.28] \\
-TCN / TCN, BES only & \textcolor{effectzero}{+3.16 [-8.57, +16.04]} & [+6.10, +21.06] \\
-TCN / TCN, ECEI only & \textcolor{effectneg}{\textbf{-17.79 [-29.95, -2.92]}} & [-23.54, -6.54] \\
-TCN / LSTM & \textcolor{effectzero}{+4.93 [-1.71, +12.34]} & [+1.56, +8.72] \\
-TCN / Mixer & \textcolor{effectzero}{+0.62 [-5.19, +5.88]} & [+0.38, +4.08] \\
-TCN + Mixer / TCN & \textcolor{effectneg}{\textbf{-3.70 [-6.31, -0.98]}} & [-5.32, -3.82] \\
-TCN + Mixer / Mixer & \textcolor{effectneg}{\textbf{-3.10 [-6.63, -0.24]}} & [-3.46, -1.35] \\
-\bottomrule\end{tabular}}\end{minipage}\par
-
-
-The primary paired comparisons are history TCN against current-sensor TCN, TCN against the snapshot MLP and single-modality controls, TCN against the other temporal families, and the fixed mixture against its constituents. Group-equal error, leave-one-group-out ranges and elapsed-time bins accompany row-weighted error. None of those outer readouts changes the already fixed model or combination rule.
-
 
 \subsection*{S2.1. Averaging and paired group resampling}
 
@@ -174,7 +110,7 @@ The leave-one-group-out range answers a complementary sensitivity question. It r
 
 
 \par\medskip\noindent\begin{minipage}{\linewidth}
-\textbf{Table S4.} Paired differences in removal penalties with a common full-model denominator. Positive values mean the left removal is more costly.
+\textbf{Table S3.} Paired differences in removal penalties with a common full-model denominator. Positive values mean the left removal is more costly.
 
 
 {\small\setlength{\tabcolsep}{2pt}\begin{tabular}{@{}>{\raggedright\arraybackslash}p{83.50mm}>{\raggedright\arraybackslash}p{77.08mm}@{}}
@@ -189,50 +125,9 @@ BES removal - ECEI removal & \textcolor{effectpos}{\textbf{+34.60 [+10.00, +64.5
 
 \par\medskip\noindent\begin{minipage}{\linewidth}
 \begin{center}\includegraphics[width=\linewidth,height=.72\textheight,keepaspectratio]{data/current/figures/paper_baselines/baseline_groups_en.pdf}\end{center}
-{\small \textbf{Figure S2.} BES-only TCN relative to TRAIN-mean persistence for every evaluation run group. Values below zero indicate lower MSE. Group-level values are descriptive.}\end{minipage}\par
+{\small \textbf{Figure S1.} BES-only TCN relative to TRAIN-mean persistence for every evaluation run group. Values below zero indicate lower MSE. Group-level values are descriptive.}\end{minipage}\par
 
-\section*{S3. Reproducibility}
-
-Data, split, fitting and weight hashes are retained. Checks establish TRAIN/evaluation isolation, fitting query/update counts and paired scoring support. Actual-input CPU replay verifies saved predictions. Manuscript values are generated from passing result reports.
-
-
-\section*{S4. Direction and magnitude of temperature changes}
-
-\par\medskip\noindent\begin{minipage}{\linewidth}
-\textbf{Table S5.} Paired direction hit rates and change MAE for the history TCN versus the matched model using the current sensor sample. Directional scoring uses reported changes of at least 100 eV in the corresponding direction.
-
-
-{\small\setlength{\tabcolsep}{2pt}\begin{tabular}{@{}>{\raggedright\arraybackslash}p{37.86mm}>{\raggedright\arraybackslash}p{18.93mm}>{\raggedright\arraybackslash}p{42.59mm}>{\raggedright\arraybackslash}p{58.36mm}@{}}
-\toprule
-\textbf{Lag and metric} & \textbf{Pairs} & \textbf{History / current} & \textbf{Difference [95\% interval]} \\
-\midrule
-20 ms, Up & 7,946 & 62.70\% / 56.53\% & \textcolor{effectpos}{\textbf{+6.17 pp [+4.41, +8.39]}} \\
-20 ms, Down & 7,205 & 58.74\% / 54.64\% & \textcolor{effectpos}{\textbf{+4.09 pp [+1.36, +6.21]}} \\
-20 ms, Change MAE & 43,932 & 152.53 eV / 183.60 eV & \textcolor{effectneg}{\textbf{-31.07 eV [-42.87, -17.57]}} \\
-100 ms, Up & 9,176 & 65.30\% / 58.57\% & \textcolor{effectpos}{\textbf{+6.73 pp [+5.03, +9.15]}} \\
-100 ms, Down & 8,497 & 60.26\% / 54.63\% & \textcolor{effectpos}{\textbf{+5.63 pp [+2.83, +8.38]}} \\
-100 ms, Change MAE & 42,029 & 183.50 eV / 213.61 eV & \textcolor{effectneg}{\textbf{-30.11 eV [-42.54, -16.78]}} \\
-300 ms, Up & 9,193 & 65.92\% / 58.38\% & \textcolor{effectpos}{\textbf{+7.54 pp [+3.90, +11.47]}} \\
-300 ms, Down & 9,067 & 58.44\% / 51.38\% & \textcolor{effectpos}{\textbf{+7.06 pp [+1.84, +11.91]}} \\
-300 ms, Change MAE & 38,368 & 211.05 eV / 246.63 eV & \textcolor{effectneg}{\textbf{-35.58 eV [-48.63, -20.26]}} \\
-\bottomrule\end{tabular}}\end{minipage}\par
-
-
-\par\medskip\noindent\begin{minipage}{\linewidth}
-\textbf{Table S6.} Change MAE for BES-only TCN versus the training-mean persistence reference. A constant reference predicts zero change at every lag. The positive differences at the two shorter lags indicate that the BES-only estimates introduce more change-magnitude error than that reference.
-
-
-{\small\setlength{\tabcolsep}{2pt}\begin{tabular}{@{}>{\raggedright\arraybackslash}p{12.00mm}>{\raggedright\arraybackslash}p{73.58mm}>{\raggedright\arraybackslash}p{73.58mm}@{}}
-\toprule
-\textbf{Lag} & \textbf{Change MAE (eV)} & \textbf{Difference (eV) [95\% interval]} \\
-\midrule
-20 ms & 156.55 / 147.26 & \textcolor{effectpos}{\textbf{+9.29 [+5.12, +12.66]}} \\
-100 ms & 190.51 / 177.68 & \textcolor{effectpos}{\textbf{+12.83 [+4.06, +19.75]}} \\
-300 ms & 218.96 / 204.48 & \textcolor{effectzero}{+14.48 [-0.20, +26.03]} \\
-\bottomrule\end{tabular}}\end{minipage}\par
-
-
-\section*{S5. Snapshot inference timing}
+\section*{S3. Snapshot inference timing}
 
 On a local RTX 5060, replay of 128 frames yielded a median of 5.86 ms, a p99 of 9.01 ms and an observed maximum of 10.50 ms for the three TCN members and exact TRAIN-neighbour search. Sensor acquisition and transfer to the control system were outside the measured scope.
 

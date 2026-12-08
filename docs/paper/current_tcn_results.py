@@ -21,14 +21,14 @@ def tokens(table):
     for key in ('TCN','TCN_current'):
         m=r['metrics'][key];lo,hi=m['RMSE_ci95']
         rows.append([names[key],f"{m['RMSE_eV']:.1f} [{lo:.1f}, {hi:.1f}]",f"{m['MAE_eV']:.1f}",f"{m['bias_eV']:+.1f}"])
-    metrics=table(['Estimator','RMSE (eV)','MAE (eV)','Bias (eV)'],rows)
+    metrics=table(['Estimator','RMSE (eV)','MAE (eV)','Mean bias (eV)'],rows)
     effects=[]
-    for key in ('TCN_vs_TCN_current','TCN_current_vs_Snapshot'):
+    for key in ('TCN_vs_TCN_current',):
         v=r['contrasts'][key];lo,hi=v['ci95'];assert v['excludes_zero']==bool(lo>0 or hi<0)
         digits=2
         while any(0<abs(x)<.5*10**(-digits) for x in (lo,hi)):digits+=1
         value=f"{v['MSE_change_percent']:+.{digits}f}% [{lo:+.{digits}f}, {hi:+.{digits}f}]; "+('yes' if v['excludes_zero'] else 'no')
         effects.append([' / '.join(names[k] for k in key.split('_vs_')),value])
     comparisons=table(['Candidate / reference','MSE change (%)'],effects)
-    return dict(CURRENT_TCN_RESULTS='**Table 3.** Matched TCN accuracy on the same chronological rows.\n\n'+metrics+'\n\n**Table 4.** Paired sensor-history and neural-control contrasts.\n\n'+comparisons,
-        CURRENT_TCN_RESULTS_KO='**표 3.** 같은 시간순 채점 행의 동일 구조 TCN 정확도.\n\n'+metrics+'\n\n**표 4.** 대응 센서 이력·신경망 대조.\n\n'+comparisons)
+    return dict(CURRENT_TCN_RESULTS='**Table 5.** Matched TCN accuracy on the same chronological rows.\n\n'+metrics+'\n\n**Table 6.** Paired sensor-history contrast.\n\n'+comparisons,
+        CURRENT_TCN_RESULTS_KO='**표 5.** 같은 시간순 채점 행의 동일 구조 TCN 정확도.\n\n'+metrics+'\n\n**표 6.** 센서 이력의 대응 대조.\n\n'+comparisons)

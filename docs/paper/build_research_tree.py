@@ -4,7 +4,7 @@ import hashlib,html,json
 from build_native_bes_figure import RUN as NATIVE_BES, verified_report
 from build_bes_p99_figure import P99
 from build_rolling_case_figure import FIGURE as ROLLING_FIGURE, RUN as ROLLING_RUN, sha as rolling_sha
-from rolling_paper_results import TCN_RECEIPT, fixed_tcn, level_case, peak_case, read_results as read_rolling_results
+from rolling_paper_results import fixed_tcn, level_case, read_results as read_rolling_results
 
 HERE=Path(__file__).resolve().parent
 ROOT=HERE.parents[1]
@@ -60,28 +60,6 @@ def table(headings, rows):
     return f'<div class="table-scroll"><table><thead><tr>{head}</tr></thead><tbody>{body}</tbody></table></div>'
 
 
-def history_change(followups):
-    change_at_100 = followups['change']['100']
-    change = change_at_100['mae']
-    values = change['models']
-    contrast = change['contrasts']['TCN/TCN_current']
-    lo, hi = contrast['ci95']
-    flag = 'zero-out' if contrast['excludes_zero'] else 'zero-in'
-    effect = f'<span class="numeric {flag}">{contrast["value"]:+.1f} eV [{lo:+.1f}, {hi:+.1f}]</span>'
-    directions = []
-    for key, label in (('up', '상승'), ('down', '하락')):
-        result = change_at_100[key]['contrasts']['TCN/TCN_current']
-        lower, upper = result['ci95']
-        directions.append(f'{label} {result["value"]:+.2f}%p [{lower:+.2f}, {upper:+.2f}]')
-    return (
-        '<p><b>100 ms 변화량</b> 같은 BES/ECEI TCN에 과거 센서 이력을 더하자 '
-        f'변화량 MAE가 {values["TCN_current"]["value"]:.1f}에서 '
-        f'{values["TCN"]["value"]:.1f} eV로 줄었다.</p>'
-        f'<div class="result"><span>이력 추가 후 변화량 MAE 차이 [95% 구간]</span>{effect}</div>'
-        f'<p>같은 간격의 방향 적중률 변화 [95% 구간]는 {" · ".join(directions)}였다.</p>'
-    )
-
-
 def main():
     primary=audited('b155_validation.json','b155_checks.json')
     claims=audited('b157_claims.json','b157_checks.json')
@@ -120,23 +98,6 @@ def main():
                   f'피크 세기만 추가한 경우는 {all_models["MAX_ONLY"]["rmse_eV"]:.1f} eV였다.',
                   '같은 세 방전을 재사용한 탐색적 점추정이다.'))
     rolling = read_rolling_results()
-    if TCN_RECEIPT.is_file():
-        rolling_peak = peak_case(TCN_RECEIPT)
-        first, missed = rolling_peak["events"]
-        shot = str(rolling_peak["shot"])
-        chart = f'../../data/current/figures/b185_rolling/shot_{shot}_native_tcn_ko.png'
-        native = leaf(f'#{shot} · 고속 피크 입력으로 더 따라간 상승과 놓친 상승', 'partial',
-            figure(chart, '온도와 절대오차 아래에 두 채점 시각 직전의 고속 BES 원파형을 표시했다.') +
-            table(('CES 채점 시각', '피크 선행 시간', '마지막 표본 / 피크',
-                   'CES 상승', '스냅샷 TCN', '피크 시각 TCN', '크기·시각 TCN'), [
-                (f'{event["query_s"]:.3f} s', f'{event["peak_age_ms"]:.2f} ms',
-                 f'{100*event["end_over_peak"]:.0f}%', f'{event["ces_change_eV"]:.0f} eV',
-                 *(f'{event["prediction_change_eV"][key]:.0f} eV' for key in ("SNAP", "TIME_ONLY", "PEAK")))
-                for event in (first, missed)
-            ]) +
-            scope(f'{rolling_peak["rate_hz"] / 1000:.0f} kHz 원파형에서는 마지막 표본보다 훨씬 큰 '
-                  '과도 신호가 보인다. 이 관찰이 직전 10 ms 창의 피크 시각·세기를 넣을 동기다.',
-                  '두 시점은 파형을 설명하기 위해 골랐다. ELM 식별에는 독립적인 사건 시각이 필요하다.')) + native
     if P99.is_dir():
         report = verified_report(P99)
         native_source_count += 1
@@ -179,10 +140,6 @@ def main():
                                     ('BES+Mirnov Attention', main_model),
                                     ('BES+ECEI+Mirnov Attention', rolling['all_sensors']))
             ]) +
-            '<details><summary>방전별 학습과 평가 수</summary>'+
-            table(('평가 방전', '학습 방전', '학습 프레임', '평가 프레임'), [
-                (f'#{shot}', str(n), f'{train:,}', f'{test:,}') for shot, n, train, test in rolling['folds']
-            ])+'</details>'+
             scope('1 ms 센서 요약을 사용한 Attention에 Mirnov를 더했을 때 전체 온도 수준 오차가 작았다.',
                   '고속 원자료가 있는 평가 집합의 결과다. 빠른 변화의 오차는 10 ms 변화량 MAE에 제시했다.')
         ).replace('<details class="node" open>', '<details class="node">', 1) + native
@@ -216,15 +173,11 @@ def main():
                                ('BES+ECEI', 'TCN_BES_ECEI'), ('BES+ECEI+Mirnov', 'TCN_BES_ECEI_MC'))
         ]) + scope('고속 BES 단독 TCN의 온도 RMSE가 가장 작았다. Mirnov 추가는 10 ms 변화량 MAE를 낮췄다.',
                    '같은 세 TEST 방전을 사용한 탐색 결과다.')) + success + native
-    b=leaf('과거 BES/ECEI 이력은 100 ms 온도 변화 추적에 기여한다','partial',
-        history_change(followups)+
-        scope('현재값·시계·가용성 정보를 같게 두고 과거 BES/ECEI 센서값의 기여를 확인했다.',
-              '이 결과의 범위는 동일한 BES/ECEI 구조에서 100 ms 온도 변화량을 추정하는 경우다.'),
-        leaf('시간대별 온도 수준 대조','done',
+    b=leaf('과거 센서 이력의 온도 수준 추정 기여','partial',
             '<p>같은 완성형 TCN에서 이력을 제거했을 때의 MSE 증가를 고정 시간대별로 평가했다.</p>'
             f'<div class="result"><span>시작 후 0.5–1초 · 이력 제거</span>{penalty("elapsed_0.5_1","past_sensors")}</div>'
             f'<div class="result"><span>시작 후 1–3초 · 이력 제거</span>{penalty("elapsed_1_3","past_sensors")}</div>'
-            '<p class="interpret">경과 시간은 보존 센서열 시작 기준이다. 시간대별 결과는 탐색적이다.</p>'))
+            + scope('경과 시간은 보존 센서열 시작 기준이다.', '시간대별 결과는 탐색적이다.'))
     control_path = ROOT/'data/current/b178_readout'
     if control_path.is_dir():
         order = verified_report(control_path)['order_mse_percent']
@@ -278,7 +231,7 @@ def main():
 <div class="toolbar"><button id="expand">모두 펼치기</button><button id="collapse">상위 주장만</button><button id="print">인쇄 / PDF</button><div class="legend"><span class="zero-out">● 95% 구간 0 배제</span><span class="zero-in">● 95% 구간 0 포함</span></div></div>
 {{SECTIONS}}
 <footer class="footer"><p>MSE 변화율은 100 × (후보 MSE / 기준 MSE − 1)이다. 95% 구간은 방전 군집을 반영한 대응 비교 구간이다.</p>
-<p><a href="pdf/v22_full_ko.pdf">한국어 원고</a><a href="pdf/v22_full.pdf">영문 원고</a><a href="https://publishingsupport.iopscience.iop.org/journals/plasma-physics-and-controlled-fusion/">PPCF 저널 범위</a></p></footer>
+<p><a href="pdf/v23_full_ko.pdf">한국어 원고</a><a href="pdf/v23_full.pdf">영문 원고</a><a href="https://publishingsupport.iopscience.iop.org/journals/plasma-physics-and-controlled-fusion/">PPCF 저널 범위</a></p></footer>
 </main></div><script>
 const nodes=[...document.querySelectorAll('details')];
 document.getElementById('expand').onclick=()=>{nodes.forEach(n=>n.open=true)};

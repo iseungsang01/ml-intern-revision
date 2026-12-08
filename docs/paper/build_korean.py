@@ -124,14 +124,14 @@ def main():
     tokens = dict(receipt['generated_tokens'])
     used = {}
     for key, value in tokens.items():
-        if key.endswith(('_TABLE','_TABLE_KO')) or key in ('PRIMARY_RESULTS_KO','PRIMARY_DETAILS_KO','CURRENT_TCN_RESULTS_KO','REFERENCE_RESULTS_KO','PERSISTENCE_RESULTS_KO','SUPPORT_RESULTS_KO'):
+        if key.endswith(('_TABLE','_TABLE_KO')) or key in ('PRIMARY_RESULTS_KO','PRIMARY_DETAILS_KO','PRIMARY_ARCHITECTURE_METRICS','CURRENT_TCN_RESULTS_KO','REFERENCE_RESULTS_KO','PERSISTENCE_RESULTS_KO','SUPPORT_RESULTS_KO'):
             translated = value
             for a, b in LABELS.items():
                 translated = translated.replace(a, b)
             # Signs, decimal metric values and interval endpoints are identical.
             metric = r'[-+]?\d+\.\d+'
             assert re.findall(metric, translated) == re.findall(metric, value), key
-            tokens[key] = translated
+            tokens[key] = translated.replace('Mean bias (eV)', '평균 편향 (eV)')
     tokens['HORIZON_READING'] = (
         'V1·V2·V4의 시간대별 RMSE 점추정은 단조 증가하지 않는다. V3에서는 후기 TCN 점추정이 크고 '
         '초기 LSTM의 후기 점추정은 더 작다(전체 집계 비교는 표 2). '

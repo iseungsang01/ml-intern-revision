@@ -72,6 +72,18 @@ def tokens(table):
         output['AUXILIARY_TABLE'+suffix]=table(
             ['후보 / 기준','MSE 변화율 [95% 구간]'] if korean else ['Candidate / reference','MSE change [95% interval]'],
             [[label,contrast(auxiliary['contrasts'][key],'MSE_change_percent',unit='%')] for key,label in pairs])
+        beam_metrics = auxiliary["metrics"]
+        beam_effect = contrast(auxiliary["contrasts"]["NBI_BES_vs_NBI"], "MSE_change_percent", unit="%")
+        output['NBI_MAIN_TABLE'+suffix] = table(
+            ['TCN 입력','온도 RMSE (eV)','NBI 단독 대비 MSE 변화율 [95% 구간]'] if korean
+            else ['TCN input','Temperature RMSE (eV)','MSE change versus NBI alone [95% interval]'],
+            [(('NBI 단독' if korean else 'NBI only'), f'{beam_metrics["NBI"]["RMSE_eV"]:.1f}', '—'),
+             ('NBI + BES', f'{beam_metrics["NBI_BES"]["RMSE_eV"]:.1f}', beam_effect)])
+        start = ("NBI는 방전 초반 센서 이력이 짧을 때 가열 상태를 추정하는 단서가 될 수 있다. "
+                 "시작 구간의 효과는 전체 프레임 비교로 판별할 수 없다." if korean else
+                 "NBI may supply information about heating near the start of a sensor record, when only a short history is available. "
+                 "The pooled comparison does not resolve the effect during that interval.")
+        output['NBI_START'+suffix] = start
         mae=trust['mae_eV']
         tail=trust['large_error_rate']
         f=100*trust['fraction']

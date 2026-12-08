@@ -220,8 +220,33 @@ def main():
     tokens.update(extended_tokens(table))
     import rolling_paper_results as rolling
     tokens.update(rolling.tokens(table))
+    labelled_shots = int(tokens["PRIMARY_DEV_SHOTS"]) + int(tokens["PRIMARY_TEST_SHOTS"])
+    radius = tokens["RADIUS_M"]
+    channel = tokens["CES_CHANNEL"]
+    year = tokens["CAMPAIGN_YEAR"]
+    t = tokens
+    tokens["DATASET_TABLE_EN"] = table(("Item", "KSTAR snapshot cohort", "KSTAR native-rate subset"), (
+        ("Discharges and size", f'{year} campaign; {labelled_shots} labelled discharges, {t["PRIMARY_ALL_ROWS"]} labelled frames',
+         f'{t["NATIVE_N_SHOTS"]} discharges from the same archive; {t["NATIVE_LABELLED_ROWS"]} labelled frames'),
+        ("Target", f'CES ion temperature (keV), channel {channel} at R = {radius} m', "Same CES target"),
+        ("Primary inputs", f'{t["BES_CHANNELS"]} BES and {t["ECEI_CHANNELS"]} ECEI channels; {t["CADENCE_MS"]} ms snapshots',
+         "Native BES at 500 kHz or 1 MHz, summarized before each CES-grid time"),
+        ("Auxiliary controls", "Mirnov and recorded NBI waveforms", "ECEI and Mirnov window summaries"),
+        ("Exclusions", f'Unlabelled, instrument-held or above {float(t["TARGET_CUT_EV"])/1000:.1f} keV CES reports',
+         "Same CES criteria; complete causal windows for scored comparisons"),
+    ))
+    tokens["DATASET_TABLE_KO"] = table(("항목", "KSTAR 스냅샷 코호트", "KSTAR 고속 원자료 하위 집합"), (
+        ("방전 및 자료 규모", f'{year}년 캠페인, 유효 표적 {labelled_shots}개 방전·{t["PRIMARY_ALL_ROWS"]}개 프레임',
+         f'같은 아카이브의 {t["NATIVE_N_SHOTS"]}개 방전, 유효 표적 {t["NATIVE_LABELLED_ROWS"]}개 프레임'),
+        ("표적", f'CES 채널 {channel}의 이온 온도 (keV), R = {radius} m', "같은 CES 표적"),
+        ("주 입력", f'BES {t["BES_CHANNELS"]}개·ECEI {t["ECEI_CHANNELS"]}개 채널의 {t["CADENCE_MS"]} ms 스냅샷',
+         "500 kHz 또는 1 MHz의 BES 파형에서 CES 격자 시각 이전을 요약"),
+        ("보조 대조", "Mirnov 및 기록된 NBI 파형", "ECEI·Mirnov 창 요약"),
+        ("제외 기준", f'결측·계측기 유지값·{float(t["TARGET_CUT_EV"])/1000:.1f} keV 초과 CES 보고값',
+         "동일한 CES 기준 적용, 채점에는 완전한 인과 윈도 사용"),
+    ))
     tokens.update({key: str(number) for key, number in (
-        ('METHOD_FIGURE_OVERVIEW', 7), ('METHOD_FIGURE_SPLIT', 8), ('METHOD_FIGURE_BLOCK', 9),
+        ('METHOD_FIGURE_OVERVIEW', 2), ('METHOD_FIGURE_SPLIT', 4), ('METHOD_FIGURE_BLOCK', 3),
     )})
     template_path = HERE / 'manuscript.template.md'
     template = template_path.read_text(encoding='utf-8')

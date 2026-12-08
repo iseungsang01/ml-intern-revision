@@ -53,7 +53,7 @@ def tokens(table):
            'HGB_snapshot':'Control 1: BES/ECEI snapshot',
            'HGB_history':'Control 2: BES/ECEI history summary'}
     def pair_name(pair):return ' / '.join(names.get(key,key) for key in pair.split('_vs_'))
-    model_rows=[[names.get(arm,arm),structures[arm],f"{m['parameters'][arm]:,}"] for arm in c['neural_arms']]
+    model_rows=[[names.get(arm,arm),structures[arm],f"{m['parameters'][arm]:,}"] for arm in c['neural_arms'] if arm in ('TCN', 'TCN_BES', 'TCN_ECEI')]
     out={
         'PRIMARY_SPLIT_TABLE':table(['Stage','Cohort','Run groups','Labelled shots','Labelled rows'],rows),
         'PRIMARY_MODEL_TABLE':table(['Estimator','Structure','Parameters'],model_rows),
@@ -101,6 +101,7 @@ def tokens(table):
             PRIMARY_RESULTS='Primary chronological results are pending completion of the fixed comparison. No earlier internal-validation score is substituted for this evaluation.',
             PRIMARY_RESULTS_KO='고정된 비교의 공통 시간순 주 결과는 아직 완료되지 않았다. 이전 내부 검증 점수를 이 평가 결과로 대체하지 않는다.',
             PRIMARY_ARCHITECTURE_TABLE='',
+            PRIMARY_ARCHITECTURE_METRICS='',
             PRIMARY_DETAILS='Primary seed-level, group-level and elapsed-time readouts are pending the same completed evaluation.',
             PRIMARY_DETAILS_KO='같은 주 평가의 seed별·군집별·경과 시간별 결과는 완료 후 제시한다.')
         return out
@@ -116,21 +117,23 @@ def tokens(table):
         digits=2
         while any(0<abs(x)<.5*10**(-digits) for x in (lo,hi)):digits+=1
         return f"{v['MSE_change_percent']:+.{digits}f}% [{lo:+.{digits}f}, {hi:+.{digits}f}]; "+('yes' if v['excludes_zero'] else 'no')
-    keys=['TCN','LSTM','Mixer','Snapshot','TCN_BES','TCN_ECEI','fixed_TCN_Mixer','TRAIN_mean']
+    keys=['TCN_BES','TRAIN_mean','TCN','TCN_ECEI','LSTM','Snapshot']
     metric_rows=[]
     for key in keys:
         v=r['metrics'][key];lo,hi=v['RMSE_ci95']
         metric_rows.append([names.get(key,key),f"{v['RMSE_eV']:.1f} [{lo:.1f}, {hi:.1f}]",f"{v['MAE_eV']:.1f}",f"{v['bias_eV']:+.1f}"])
-    main_pairs=['TCN_vs_Snapshot','TCN_vs_TCN_BES','TCN_vs_TCN_ECEI','TCN_vs_LSTM','TCN_vs_Mixer','fixed_TCN_Mixer_vs_TCN','fixed_TCN_Mixer_vs_Mixer']
+    main_pairs=['TCN_vs_Snapshot','TCN_vs_TCN_BES','TCN_vs_TCN_ECEI','TCN_vs_LSTM']
     contrasts=table(['Candidate / reference','MSE change (%)'],[[pair_name(p),effect(r['contrasts'][p])] for p in main_pairs])
-    metrics=table(['Estimator','RMSE (eV)','MAE (eV)','Bias (eV)'],metric_rows)
+    headers=['Estimator','RMSE (eV)','MAE (eV)','Mean bias (eV)']
+    metrics=table(headers,metric_rows[:2])
     out.update(PRIMARY_STATUS='Completed primary chronological evaluation; conditional intervals.',
         PRIMARY_STATUS_KO='공통 시간순 주 평가 완료: 조건부 구간을 보고함.',
-        PRIMARY_RESULTS='**Table 1.** Common chronological TEST accuracy. Neural entries average all prespecified seeds.\n\n'+metrics,
-        PRIMARY_RESULTS_KO='**표 1.** 공통 시간순 TEST 정확도. 신경망은 지정한 모든 seed를 평균한다.\n\n'+metrics,
+        PRIMARY_RESULTS='**Table 4.** BES-only TCN and persistence on the common chronological TEST cohort. Mean bias is prediction minus CES report, averaged over TEST.\n\n'+metrics,
+        PRIMARY_RESULTS_KO='**표 4.** 공통 시간순 TEST에서 BES 단독 TCN과 persistence를 비교했다. 평균 편향은 예측값에서 CES 보고값을 뺀 TEST 평균이다.\n\n'+metrics,
         PRIMARY_ARCHITECTURE_TABLE=contrasts,
+        PRIMARY_ARCHITECTURE_METRICS=table(headers, metric_rows[2:]),
         PRIMARY_DETAILS=table(['Contrast','Cluster-equal change (%)','Leave-one-group-out range (%)'],
             [[pair_name(p),f"{v['cluster_equal_MSE_change_percent']:+.2f} [{v['cluster_equal_ci95'][0]:+.2f}, {v['cluster_equal_ci95'][1]:+.2f}]; "+('yes' if v['cluster_equal_excludes_zero'] else 'no'),
-              f"[{v['leave_one_cluster_out_range_percent'][0]:+.2f}, {v['leave_one_cluster_out_range_percent'][1]:+.2f}]"] for p,v in r['contrasts'].items() if 'HGB' not in p]))
+              f"[{v['leave_one_cluster_out_range_percent'][0]:+.2f}, {v['leave_one_cluster_out_range_percent'][1]:+.2f}]"] for p,v in r['contrasts'].items() if 'HGB' not in p and 'Mixer' not in p]))
     out['PRIMARY_DETAILS_KO']=out['PRIMARY_DETAILS']
     return out

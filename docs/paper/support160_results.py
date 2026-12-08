@@ -52,7 +52,7 @@ def tokens(table):
     assert all(p.exists() for p in paths);r,_=B.audited('b160_support','b160_checks')
     names={'Snapshot':'Snapshot MLP','TCN':'BES/ECEI TCN','TCN_BES':'BES-only TCN','LSTM':'LSTM','Mixer':'Mixer'}
     rows=[]
-    for name in ('Snapshot','TCN','TCN_BES','LSTM','Mixer'):
+    for name in ('TCN_BES',):
         value=r['contrasts'][name+'_vs_TRAIN_mean'];lo,hi=value['ci95'];flag='yes' if value['excludes_zero'] else 'no'
         rows.append([names[name],f"{value['MSE_change_percent']:+.2f}% [{lo:+.2f}, {hi:+.2f}]; {flag}"])
     comparison=table(['Estimator / persistence','MSE change (%)'],rows)
@@ -61,14 +61,13 @@ def tokens(table):
         allrows=r['cells'][key]['rows'];bad=r['cells']['near_large_error' if key=='support_near' else 'distant_large_error']['rows']
         conditions.append([label,f'{bad:,} / {allrows:,}',f'{100*bad/allrows:.1f}%'])
     condition=table(['Input support','Large-error / scored rows','Large-error rate'],conditions)
-    text='**Table 2.** Paired contrasts against persistence on the common cohort. Bold denotes intervals excluding zero. Green indicates a negative interval, orange a positive interval and grey an interval containing zero.\n\n'+comparison
-    textko='**표 2.** 공통 집합의 persistence 대비 대응 대조. 굵은 글씨는 95% 구간의 0 배제를 뜻한다. 녹색은 전체가 음수, 주황색은 전체가 양수, 회색은 0을 포함하는 구간이다.\n\n'+comparison
+    text='**Table 5.** Paired contrast against persistence. Bold denotes a 95% interval excluding zero.\n\n'+comparison
+    textko='**표 5.** Persistence 대비 대응 대조. 굵은 글씨는 95% 구간의 0 배제를 뜻한다.\n\n'+comparison
     baseline=r['contrasts']['TCN_BES_vs_TRAIN_mean']
-    lo,hi=baseline['ci95']
-    estimate=f"{baseline['MSE_change_percent']:+.2f}% [{lo:+.2f}, {hi:+.2f}]"
+    hi=baseline['ci95'][1]
     assert baseline['excludes_zero'] and hi<0
-    summary=f"Across the common evaluation cohort, the paired MSE change for the BES-only TCN was {estimate} relative to TRAIN-mean persistence. The 95% run-group interval excluded zero."
-    summary_ko=f"공통 평가 집합에서 TRAIN 평균 persistence 대비 BES 단독 TCN의 MSE 변화율은 {estimate}였고, 95% 운전 군집 구간은 0을 배제했다."
+    summary="The BES-only TCN estimates temperature more accurately than TRAIN-mean persistence."
+    summary_ko="BES 단독 TCN이 학습 평균 persistence보다 온도를 더 정확하게 추정했다."
     support=f"**Table 8.** Large residuals within and outside the defined TRAIN support. A large residual exceeds the TRAIN target SD ({r['target_sd']:.1f} eV). These are descriptive error counts, not invalid measurements.\n\n"+condition
     supportko=f"**표 8.** TRAIN 지지집합 안팎의 큰 예측 오차. 큰 오차 기준은 TRAIN 표적 표준편차({r['target_sd']:.1f} eV) 초과다. 비유효 측정 기록 수가 아닌 기술적 예측 오차 집계다.\n\n"+condition
     return dict(PERSISTENCE_RESULTS=text,PERSISTENCE_RESULTS_KO=textko,SUPPORT_RESULTS=support,SUPPORT_RESULTS_KO=supportko,

@@ -85,7 +85,7 @@ def trace_data(primary):
         time = grid["time"][row]
         shot_numbers = grid["shot"]
     with np.load(base / "TEST_predictions.npz") as pred:
-        predictions = {k: pred[k] for k in ("TCN_BES", "Snapshot", "TRAIN_mean")}
+        predictions = {k: pred[k] for k in ("TCN_BES", "TRAIN_mean")}
     assert len(truth) == primary["rows"]
     assert all(v.shape == truth.shape and np.isfinite(v).all() for v in predictions.values())
     diffs = {int(k): 100 * (v["MSE_eV2"]["TCN_BES"] / v["MSE_eV2"]["TRAIN_mean"] - 1)
@@ -114,15 +114,14 @@ def trace_data(primary):
 
 
 def trace_figure(examples, tr, lang):
-    fig = plt.figure(figsize=(6.6, 4.8))
-    grid = fig.add_gridspec(2, 1, left=.142, right=.992, top=.895, bottom=.113, hspace=.42)
-    errors = tuple({key: np.abs(pred[key] - truth) / 1000 for key in ("TCN_BES", "TRAIN_mean")}
-                   for _, _, truth, pred in examples)
-    error_max = np.ceil(2 * max(v.max() for pair in errors for v in pair.values())) / 2
-    for i, ((shot, time, truth, pred), error) in enumerate(zip(examples, errors)):
-        row = grid[i].subgridspec(2, 1, height_ratios=(1.5, 1), hspace=.20)
-        ax = fig.add_subplot(row[0])
-        lower = fig.add_subplot(row[1], sharex=ax)
+    fig = plt.figure(figsize=(6.6, 2.9))
+    grid = fig.add_gridspec(2, 1, left=.142, right=.992, top=.82, bottom=.18,
+                           height_ratios=(1.5, 1), hspace=.22)
+    for shot, time, truth, pred in examples[:1]:
+        error = {key: np.abs(pred[key] - truth) / 1000 for key in ("TCN_BES", "TRAIN_mean")}
+        error_max = np.ceil(2 * max(v.max() for v in error.values())) / 2
+        ax = fig.add_subplot(grid[0])
+        lower = fig.add_subplot(grid[1], sharex=ax)
         assert np.all(np.diff(time) > 0)
         reference = ax.scatter(time, truth / 1000, color="#1d2227", s=4.5, linewidths=0,
                                alpha=.78, label=tr("CES report", "CES 보고값"), zorder=3)
@@ -138,7 +137,7 @@ def trace_figure(examples, tr, lang):
             if j == 0:
                 estimate = line
                 estimate.set_label(tr("BES-only TCN", "BES 단독 TCN"))
-        ax.set_title(f"({'ab'[i]})  KSTAR #{shot}", loc="left", pad=4, fontsize=9, fontweight="bold")
+        ax.set_title(f"KSTAR #{shot}", loc="left", pad=4, fontsize=9, fontweight="bold")
         ax.set(ylabel=r"$T_i$ (keV)", ylim=(-.05, 3.12), yticks=[0, 1, 2, 3])
         lower.set(ylabel=tr("Abs. error\n(keV)", "절대오차\n(keV)"), ylim=(-.03, error_max))
         lower.yaxis.set_major_locator(MaxNLocator(nbins=3, integer=True))
@@ -172,10 +171,10 @@ def group_figure(diffs, tr, lang):
 def parity_figure(truth, predictions, tr, lang):
     from matplotlib.colors import LogNorm
 
-    fig, axes = plt.subplots(1, 3, figsize=(7.8, 2.75), layout="constrained", sharex=True, sharey=True)
+    fig, axes = plt.subplots(1, 2, figsize=(6.6, 2.75), layout="constrained", sharex=True, sharey=True)
     hi = np.ceil(max(np.max(v) for v in (truth, *predictions.values())) / 500) * .5
-    for ax, key, (en, ko) in zip(axes, ("TCN_BES", "Snapshot", "TRAIN_mean"),
-                               (("BES-only TCN", "BES 단독 TCN"), ("Snapshot MLP", "순간값 MLP"),
+    for ax, key, (en, ko) in zip(axes, ("TCN_BES", "TRAIN_mean"),
+                               (("BES-only TCN", "BES 단독 TCN"),
                                 ("TRAIN-mean persistence", "TRAIN 평균 persistence"))):
         density = ax.hexbin(truth / 1000, predictions[key] / 1000, mincnt=1, gridsize=35,
                             extent=(0, hi, 0, hi), norm=LogNorm(vmin=1, vmax=len(truth)),

@@ -179,6 +179,10 @@ def render(source, destination):
             # Long route names and scientific-question columns need more room.
             if rows[0][0] == 'Scientific question':
                 widths = [total*49/162, total*53/162, total*60/162]
+            elif rows[0][0] in ('Item','항목') and n == 3:
+                widths = [29, (total-29)/2, (total-29)/2]
+            elif rows[0][0] in ('TCN input','TCN 입력') and n == 3:
+                widths = [55, 33, total-88]
             elif rows[0][0] in ('Stage','단계') and n==5:
                 widths = [25,48,25,25,total-123]
             elif rows[0][0] in ('Estimator', '추정기') and n == 3:
