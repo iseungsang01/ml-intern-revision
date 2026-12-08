@@ -18,6 +18,7 @@
 | BES/ECEI/Mirnov | [B183](PREREGISTRATION_B183.md) | b183_native_sensor_factorial |
 | Rise illustration | [B184](PREREGISTRATION_B184.md) | b184_rise_case |
 | Five-hour study | [B185](PREREGISTRATION_B185.md) | b185_elice_rolling |
+| One CES | [B186](PREREGISTRATION_B186.md) | b186_one_ces_replay |
 | Zero-CES TCN/LSTM/boosting | `b135_zero_ces/`, `b136_enhance/` | b136_enhance |
 | RTCAKENN-style adaptation | `b147_rtstyle/` | B147 |
 | EpICL | `b144_epicl/`, `elice_epicl_import/` | B144 |
@@ -28,11 +29,11 @@
 | CES fusion | `b151_fusion/` | B151 |
 | TCN intervals | `b152_uncertainty/` | B152 |
 | B152 run controls | A1, A2 and A3 registrations | B152 |
-| Sensor/feedback/delay controls | `b153_sensor_feedback/` | b153_sensor_feedback |
+| Sensor and feedback | `b153_sensor_feedback/` | B153 |
 | Frozen V1-V4 TCN ensemble | `b154_cross_design/` | b154_cross_design |
 | Chronological evaluation | `b155_validation/`, `PREREGISTRATION_B155.md` | B155 |
 | TCN history control | `b156_current_tcn/` | B156 |
-| B155 neural recovery | `b155_neural_readout/`; addenda A1-A3 | B155 |
+| B155 recovery | `b155_neural_readout/` | B155 |
 | Claim readout | `b157_claims/` | B157 |
 | TCN/LSTM and GP | `b158_reference/` | B158 |
 | NBI/Mirnov information | `b159_information/` | B159 |
