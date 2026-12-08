@@ -119,11 +119,17 @@ def main():
                   f'{all_models["TIME_ONLY"]["rmse_eV"]:.1f} eV로 줄었다. '
                   f'피크 세기만 추가한 경우는 {all_models["MAX_ONLY"]["rmse_eV"]:.1f} eV였다.',
                   '같은 세 방전을 재사용한 탐색적 점추정이다.'))
-    if PEAK_RECEIPT.is_file():
+    rolling = read_rolling_results()
+    if rolling and PEAK_RECEIPT.is_file():
         rolling_peak = peak_case()
         first, missed = rolling_peak["events"]
+        shot = str(rolling_peak["shot"])
+        model, reference = (rolling[key]["shot"][shot] for key in ("mirnov", "ref"))
         chart = f'../../data/current/figures/b185_rolling/shot_{rolling_peak["shot"]}_native_ko.png'
-        native = leaf(f'#{rolling_peak["shot"]} · 센서 표본 사이에 지나간 과도 신호', 'partial',
+        native = leaf(f'#{shot} · 빠른 온도 변화 추적 실패', 'partial',
+            f'<p>10 ms 변화량 MAE는 BES+Mirnov Attention {model["10"]["mae"]:.1f} eV, '
+            f'변화량 0 기준 {reference["10"]["mae"]:.1f} eV였다. 방전 전체의 온도 RMSE는 '
+            f'Attention {model["rmse"]:.1f} eV, 학습 평균 {reference["rmse"]:.1f} eV였다.</p>' +
             figure(chart, '온도와 절대오차 아래에 두 채점 시각 직전의 고속 BES 원파형을 표시했다.') +
             table(('CES 채점 시각', 'BES 피크 선행 시간', '마지막 표본에 남은 피크 상승분',
                    'CES 상승', 'BES+Mirnov Attention 상승'), [
@@ -143,7 +149,6 @@ def main():
             f'온도 절대오차 p99는 학습 평균 기준 {ref:,.1f} eV, 스냅샷 TCN {snap:,.1f} eV, '
             f'피크 크기·시각 TCN {peak:,.1f} eV였다.</p></div></details>')
     rolling_title = ''
-    rolling = read_rolling_results()
     if ROLLING_RUN.is_dir():
         comparison = verified_report(ROLLING_RUN)
         chart = ROLLING_FIGURE.with_suffix('.png')

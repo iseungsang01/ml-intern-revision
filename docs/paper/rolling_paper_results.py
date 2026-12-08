@@ -78,6 +78,10 @@ def tokens(table):
     fields["ecei"] = f'{study["ecei"]["rmse"]:.1f}'
     fields["all_sensors"] = f'{study["all_sensors"]["rmse"]:.1f}'
     case = peak_case()
+    for tag, record in (("ref", ref), ("model", model)):
+        shot_score = record["shot"][str(case["shot"])]
+        fields[f"local_rmse_{tag}"] = f'{shot_score["rmse"]:.1f}'
+        fields[f"local_mae_{tag}"] = f'{shot_score["10"]["mae"]:.1f}'
     fields["peak_rows"] = f'{case["attribution_rows"]:,}'
     fields["bes_rate"] = f'{case["rate_hz"] / 1000:.0f}'
     fields.update({key.lower(): f"{value:.1f}" for key, value in case["attribution_rmse_eV"].items()})
@@ -112,7 +116,7 @@ The BES+Mirnov Attention achieved an RMSE of {c} eV across all {rows} test frame
 
 Under the same Attention setup, BES+ECEI and BES+ECEI+Mirnov gave RMSEs of {ecei} and {all_sensors} eV, respectively. The 10 ms change MAEs were {model10} eV for BES+Mirnov, {bes10} eV for BES and {ref10} eV for zero change. At 30 ms these were {model30}, {bes30} and {ref30} eV.
 
-The BES waveforms in figure 3 motivate retaining sub-frame timing. At {time1} s the BES peak preceded the CES grid time by {age1} ms, and {end1}% of the peak excursion remained in the final causal sample. The reported temperature increased by {actual1} eV and Attention estimated an increase of {pred1} eV. At {time2} s the peak preceded the grid point by {age2} ms and the final sample retained {end2}% of the excursion. The CES report increased by {actual2} eV and Attention by {pred2} eV. This local comparison illustrates how a snapshot can miss a transient. Identifying it as an ELM would require independent event timing.
+Discharge #32097 illustrates a failure to track rapid changes (figure 3). Across the discharge, BES+Mirnov Attention had a level RMSE of {local_rmse_model} eV versus {local_rmse_ref} eV for the training mean. Its 10 ms change MAE was {local_mae_model} eV versus {local_mae_ref} eV for predicting zero change. At {time1} s the BES peak preceded the CES grid time by {age1} ms, and {end1}% of the peak excursion remained in the final causal sample. The reported temperature increased by {actual1} eV and Attention estimated an increase of {pred1} eV. At {time2} s the peak preceded the grid point by {age2} ms and the final sample retained {end2}% of the excursion. The CES report increased by {actual2} eV and Attention by {pred2} eV. This local comparison illustrates how a snapshot can miss a transient and how large temperature errors can persist with high-rate inputs. Identifying the transient as an ELM would require independent event timing.
 
 ![Temperature, error and native BES at two times in discharge 32097](../../data/current/figures/b185_rolling/shot_32097_native_en.pdf)
 
@@ -135,7 +139,7 @@ RESULTS_KO = """
 
 같은 Attention 설정에서 BES+ECEI와 BES+ECEI+Mirnov의 RMSE는 각각 {ecei}, {all_sensors} eV였다. 10 ms 변화량 MAE는 BES+Mirnov {model10} eV, BES 단독 {bes10} eV, 변화량 0 기준 {ref10} eV였다. 30 ms에서는 각각 {model30}, {bes30}, {ref30} eV였다.
 
-그림 3은 프레임 사이의 BES 피크 시각을 보존할 동기를 보여준다. {time1}초에는 CES 채점 시각 {age1} ms 전에 BES 피크가 나타났고 마지막 인과 표본에도 피크 상승분의 {end1}%가 남았다. CES 보고값은 {actual1} eV 상승했고 Attention은 {pred1} eV 상승을 추정했다. {time2}초에는 채점보다 {age2} ms 앞서 피크가 나타났고 마지막 표본에는 상승분의 {end2}%가 남았다. CES 보고값과 Attention의 상승은 각각 {actual2}, {pred2} eV였다. 이 사례는 순간 표본에서 과도 신호가 약해질 수 있음을 보여준다. ELM으로 식별하려면 독립적인 사건 시각 자료가 필요하다.
+#32097은 빠른 온도 변화 추적에 실패한 사례다(그림 3). 방전 전체의 온도 RMSE는 BES+Mirnov Attention {local_rmse_model} eV, 학습 평균 {local_rmse_ref} eV였다. 10 ms 변화량 MAE는 Attention {local_mae_model} eV, 변화량 0 기준 {local_mae_ref} eV였다. {time1}초에는 CES 채점 시각 {age1} ms 전에 BES 피크가 나타났고 마지막 인과 표본에도 피크 상승분의 {end1}%가 남았다. CES 보고값은 {actual1} eV 상승했고 Attention은 {pred1} eV 상승을 추정했다. {time2}초에는 채점보다 {age2} ms 앞서 피크가 나타났고 마지막 표본에는 상승분의 {end2}%가 남았다. CES 보고값과 Attention의 상승은 각각 {actual2}, {pred2} eV였다. 이 사례는 순간 표본에서 과도 신호가 약해질 수 있고, 고속 입력을 사용해도 큰 온도 오차가 남을 수 있음을 보여준다. ELM으로 식별하려면 독립적인 사건 시각 자료가 필요하다.
 
 ![방전 32097의 온도와 절대오차, 두 시점의 고속 BES 파형](../../data/current/figures/b185_rolling/shot_32097_native_ko.pdf)
 
