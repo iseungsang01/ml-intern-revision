@@ -24,3 +24,5 @@
 고속 BES 피크 시각 대조 그림은 [build_native_bes_figure.py](build_native_bes_figure.py)로 생성한다. 검증된 로컬 B171·B172·B174 결과는 `py docs/paper/build_research_tree.py`를 실행하면 연구 트리의 추정 정확도 절에 표시된다.
 
 고속 BES의 99% 목표 예측구간 그림은 검증된 B175 결과에서 [build_bes_p99_figure.py](build_bes_p99_figure.py)로 생성한다. 로컬 B175 결과가 있으면 영문·국문 빌드가 본문에 포함한다.
+
+고정 배수 허용범위 그림은 검증된 B177 결과에서 [build_bes_tolerance_figure.py](build_bes_tolerance_figure.py)로 생성한다.
