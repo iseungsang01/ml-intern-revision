@@ -16,6 +16,7 @@ RUN = ROOT / "data/current/b171_bes_attribution"
 INTERVALS = ROOT / "data/current/b172_native_bes_intervals"
 PHYSICAL = ROOT / "data/current/b174_native_bes_nonnegative"
 FIGURE = ROOT / "data/current/figures/b171_bes_attribution/peak_timing"
+TIMING_CASE = FIGURE.with_name("timing_case_ko")
 
 
 def verified_report(folder=RUN):
@@ -26,6 +27,58 @@ def verified_report(folder=RUN):
     return json.loads(report_bytes)
 
 
+def timing_example_shot(report):
+    shots = (name for name in report["levels"] if name.startswith("shot_"))
+
+    def reduction(name):
+        models = report["levels"][name]["models"]
+        best_reference = min(models[key]["rmse_eV"] for key in ("SNAP", "TRAIN_mean"))
+        return best_reference - models["TIME_ONLY"]["rmse_eV"]
+
+    return int(max(shots, key=reduction).removeprefix("shot_"))
+
+
+def plot_timing_case(report, shots, time, values, persistence):
+    shot = timing_example_shot(report)
+    rows = shots == shot
+    elapsed = time[rows] - time[rows][0]
+    ces, snapshot, timing = values[rows, :3].T
+    segments = np.split(np.arange(len(elapsed)), np.flatnonzero(np.diff(elapsed) > .015) + 1)
+    metrics = report["levels"][f"shot_{shot}"]["models"]
+    mean, before, after = (metrics[name]["rmse_eV"] for name in ("TRAIN_mean", "SNAP", "TIME_ONLY"))
+    with plt.rc_context({"font.family": "Malgun Gothic", "font.size": 9, "pdf.fonttype": 42,
+                         "axes.spines.top": False, "axes.spines.right": False}):
+        fig, (trace, error) = plt.subplots(2, 1, figsize=(8.5, 4.1), sharex=True,
+                                          height_ratios=(2.1, 1), layout="constrained")
+        trace.scatter(elapsed, ces, c="#26333a", s=8, alpha=.72, label="CES 보고값",
+                      linewidths=0, zorder=3)
+        for i, segment in enumerate(segments):
+            for series, label, color, line in (
+                (persistence[rows], "학습 평균 기준", "#9b682d", ":"),
+                (snapshot, "기존 스냅샷 TCN", "#627586", "--"),
+                (timing, "고속 BES 피크 시각 추가", "#006ea8", "-"),
+            ):
+                trace.plot(elapsed[segment], series[segment], ls=line, color=color, lw=1.25,
+                           label=label if i == 0 else None)
+                error.plot(elapsed[segment], abs(series[segment] - ces[segment]), ls=line,
+                           color=color, lw=1.05)
+        trace.set(title=f"KSTAR #{shot}   |   RMSE (eV)   학습 평균 {mean:.0f} · 스냅샷 {before:.0f} · 피크 시각 {after:.0f}",
+                  ylabel=r"$T_i$ (keV)")
+        trace.title.set_horizontalalignment("left")
+        trace.title.set_position((0, 1))
+        trace.legend(loc="upper right", frameon=False, ncol=4)
+        error.set(ylabel="절대오차 (keV)", xlabel="첫 채점 프레임 이후 시간 (s)",
+                  xlim=(elapsed[0] - .015, elapsed[-1] + .015))
+        for ax in (trace, error):
+            ax.set_ylim(bottom=0)
+            ax.grid(axis="y", color="#dde4e9", lw=.65)
+            ax.set_axisbelow(True)
+        TIMING_CASE.parent.mkdir(parents=True, exist_ok=True)
+        fig.savefig(TIMING_CASE.with_suffix(".png"), dpi=230)
+        fig.savefig(TIMING_CASE.with_suffix(".pdf"))
+        plt.close(fig)
+
+
 def main():
     report = verified_report()
     predictions_path = RUN / "test_predictions.npz"
@@ -34,9 +87,11 @@ def main():
     with np.load(predictions_path, allow_pickle=False) as predictions:
         _, shots, time, observed, strength, _ = predictions["support"].T
         values = np.column_stack((observed, predictions["SNAP"], predictions["TIME_ONLY"], predictions["PEAK"])) / 1000
+        persistence = predictions["TRAIN_mean"] / 1000
 
     if len(time) != report["rows"]["test"]:
         raise ValueError("Unexpected B171 TEST row count")
+    plot_timing_case(report, shots, time, values, persistence)
     peak = np.argmax(strength)
     band = None
     if PHYSICAL.is_dir():

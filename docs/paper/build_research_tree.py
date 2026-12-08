@@ -1,7 +1,7 @@
 """Render the author's claim/subexperiment tree; no fits, scoring or resampling."""
 from pathlib import Path
 import hashlib,html,json
-from build_native_bes_figure import verified_report
+from build_native_bes_figure import RUN as NATIVE_BES, TIMING_CASE, timing_example_shot, verified_report
 from build_bes_p99_figure import P99
 
 HERE=Path(__file__).resolve().parent
@@ -89,6 +89,21 @@ def main():
         '<details><summary>시간순 운전 군집별 MSE 변화율</summary>'+
         result_figure('groups','0 아래 막대는 BES 단독 TCN의 오차가 더 작은 군집이다.')+'</details>')
     native_source_count = 0
+    if NATIVE_BES.is_dir():
+        timing = verified_report(NATIVE_BES)
+        native_source_count += 1
+        shot = timing_example_shot(timing)
+        cell = timing['levels'][f'shot_{shot}']
+        mean, before, time_only = (cell['models'][name]['rmse_eV'] for name in ('TRAIN_mean', 'SNAP', 'TIME_ONLY'))
+        image = TIMING_CASE.with_suffix('.png')
+        if not image.is_file():
+            raise FileNotFoundError('Run py docs/paper/build_native_bes_figure.py before rendering the timing case')
+        a+=leaf(f'사례 · KSTAR #{shot}에서 고속 BES 피크 시각을 추가하면', 'partial',
+            figure('../../' + image.relative_to(ROOT).as_posix(),
+                   '위는 같은 CES 프레임의 학습 평균 기준·기존 TCN·피크 시각 추가 TCN, 아래는 같은 시각의 절대오차다.')+
+            scope(f'같은 채점 프레임의 RMSE는 학습 평균 기준 {mean:.1f} eV, 기존 스냅샷 {before:.1f} eV, '
+                  f'피크 시각 추가 {time_only:.1f} eV였다. 추가 입력은 직전 10 ms 창의 채널별 피크 시각이다.',
+                  '재사용한 평가 방전에서 두 기준과 비교해 고른 사례다. 큰 CES 급등은 피크 시각을 추가한 뒤에도 남았다.'))
     if P99.is_dir():
         report = verified_report(P99)
         native_source_count += 1
