@@ -1,0 +1,5 @@
+# B187 — causal TCN followed by attention
+
+Compare a serial causal convolution and attention network with the independent B185 Attention and TCN references, using the same 1 ms BES and BES+Mirnov arrays, six rolling origins, seed values, 96 epochs, joint 10/30 ms loss, normalization and exactly paired query rows. The hybrid keeps B185 Attention's encoder and adds a residual block of two depthwise causal temporal convolutions with kernel size three and dilations one and two. These are the only new trainable stages. No Mixer arms or TEST-based selection. Report actual parameter counts, point RMSE and change MAE with paired per-shot contrasts. V1–V4 are NOT RUN. This is exploratory within the same campaign.
+
+Run the 36 fits on the Elice MIG slice after B185 has saved verified results. An independent CPU-only source and padding preflight may run during B185. The hybrid scores averaged seed predictions on the exact same rows as the frozen TCN and Attention. Preserve individual predictions and hashes. Run `b187_serial_attention.py --stage preflight|train|verify --parent <B185 input> --out <new output>`. Existing Claude 401/no_retry provenance applies.

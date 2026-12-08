@@ -30,7 +30,7 @@
 | TCN intervals | `b152_uncertainty/` | B152 |
 | B152 run controls | A1, A2 and A3 registrations | B152 |
 | Sensor and feedback | `b153_sensor_feedback/` | B153 |
-| Frozen V1-V4 TCN ensemble | `b154_cross_design/` | b154_cross_design |
+| V1-V4 ensemble | `b154_cross_design/` | B154 |
 | Chronological evaluation | `PREREGISTRATION_B155.md` | B155 |
 | TCN history control | `b156_current_tcn/` | B156 |
 | B155 recovery | `b155_neural_readout/` | B155 |
@@ -38,4 +38,5 @@
 | TCN/LSTM and GP | `b158_reference/` | B158 |
 | NBI/Mirnov information | `b159_information/` | B159 |
 | TRAIN support | `b160_support/` | B160 |
-| Calibrated prediction intervals | `b161_intervals/` | b161_intervals |
+| Calibrated intervals | `b161_intervals/` | B161 |
+| TCN-attention | `b187_serial_attention.py` | B187 |
