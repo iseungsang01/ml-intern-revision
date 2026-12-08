@@ -24,6 +24,7 @@ Start at `docs/paper/README.md`, `RESULTS.md`, `NEXT.md`. Open this index only f
 | Claim/component/condition readout | `b157_claims/` | b157_claims |
 | Fixed TCN/LSTM mean and causal GP examples | `b158_reference/` | b158_reference |
 | Matched NBI/Mirnov information | `b159_information/` | b159_information |
+| B159 local share | `b159_dispatch/`; addendum A1 | same B159 audit |
 
 Registrations: `PREREGISTRATION_B*.md`. Full source/test wiring: `docs/paper/SOURCES.md`.
 
