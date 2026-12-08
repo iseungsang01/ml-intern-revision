@@ -51,6 +51,21 @@ def tokens(table):
                          contrast(item['contrasts']['TCN_BES/TRAIN_mean'],'value')])
         output['CHANGE_PERSISTENCE_TABLE'+suffix]=table(
             ['간격','변화량 MAE (eV)','차이 (eV) [95% 구간]'] if korean else ['Lag','Change MAE (eV)','Difference (eV) [95% interval]'],rows)
+        short_lags=('20','100')
+        rates=[change[lag][key]['models']['TCN_BES']['value'] for lag in short_lags for key in ('up','down')]
+        effects=[change[lag]['mae']['contrasts']['TCN_BES/TRAIN_mean'] for lag in short_lags]
+        assert all(m['excludes_zero'] and m['ci95'][0]>0 for m in effects)
+        assert not change['300']['mae']['contrasts']['TCN_BES/TRAIN_mean']['excludes_zero']
+        changes=[f"{m['value']:+.1f} [{m['ci95'][0]:+.1f}, {m['ci95'][1]:+.1f}]" for m in effects]
+        output['CHANGE_BASELINE_SUMMARY'+suffix] = (
+            f"BES 단독 TCN의 상승·하락 적중률은 20·100 ms에서 {min(rates):.1f}–{max(rates):.1f}%였다. "
+            f"같은 간격의 변화량 MAE는 변화량을 0으로 두는 persistence보다 각각 {changes[0]} eV, {changes[1]} eV 컸다. "
+            "두 95% 구간은 0을 배제했고, 300 ms 구간은 0을 포함했다."
+            if korean else
+            f"At 20 and 100 ms, the BES-only TCN's directional hit rates ranged from {min(rates):.1f}% to {max(rates):.1f}%. "
+            f"Its change MAE exceeded that of zero-change persistence by {changes[0]} and {changes[1]} eV, respectively. "
+            "Both 95% intervals excluded zero. The interval at 300 ms included zero."
+        )
         pairs=[('NBI_BES_vs_NBI','NBI+BES / NBI'),('NBI_BE_vs_NBI_BES','NBI+BES+ECEI / NBI+BES'),
                ('BE_vs_BES','BES+ECEI / BES'),('BES_MC_vs_BES','BES+Mirnov / BES'),
                ('BE_MC_vs_BE','BES+ECEI+Mirnov / BES+ECEI'),('NBI_vs_BES','NBI / BES')]
@@ -86,11 +101,21 @@ def tokens(table):
                          f"{m['interval_score']['point']:,.0f}"])
         output['PREDICTION_INTERVAL_TABLE'+suffix]=table(
             ['구간','실제 포함률','평균 폭 (eV)','구간 점수 (eV)'] if korean else ['Interval','Coverage','Mean width (eV)','Interval score (eV)'],rows)
+        fixed, neighbour=(uq['methods'][key] for key in ('constant','neighbour_scale'))
+        fw,nw=(m['mean_width_eV']['point'] for m in (fixed,neighbour))
+        fc,nc=(100*m['coverage']['point'] for m in (fixed,neighbour))
+        output['INTERVAL_MAIN_SUMMARY'+suffix] = (
+            f"고정 BES 단독 TCN에서 TRAIN 이웃 구간의 평균 폭과 실제 포함률은 {nw:,.0f} eV와 {nc:.2f}%였다. "
+            f"고정 폭 구간은 {fw:,.0f} eV와 {fc:.2f}%였다. 같은 포함률에서 폭이 줄어드는지는 확인되지 않았다."
+            if korean else
+            f"For the frozen BES-only TCN, TRAIN-neighbour intervals had mean width {nw:,.0f} eV and observed coverage {nc:.2f}%. "
+            f"The fixed-width intervals gave {fw:,.0f} eV and {fc:.2f}%. An interval-width advantage at matched coverage remains to be established."
+        )
         latency=data['gpu_latency']
         output['GPU_LATENCY_SUMMARY'+suffix] = (
             f"로컬 RTX 5060의 {latency['rows']}개 프레임 재생에서 TCN 세 모델과 정확한 TRAIN 이웃 검색을 합친 지연의 "
-            f"p99는 {latency['p99']:.2f} ms, 관측 최대는 {latency['max']:.2f} ms였다. 센서 취득과 제어계 전송은 측정 범위 밖이다."
-            if korean else f"On a local RTX 5060, replay of {latency['rows']} frames yielded a p99 of {latency['p99']:.2f} ms and an "
+            f"중앙값은 {latency['median']:.2f} ms, p99는 {latency['p99']:.2f} ms, 관측 최대는 {latency['max']:.2f} ms였다. 센서 취득과 제어계 전송은 측정 범위 밖이다."
+            if korean else f"On a local RTX 5060, replay of {latency['rows']} frames yielded a median of {latency['median']:.2f} ms, a p99 of {latency['p99']:.2f} ms and an "
             f"observed maximum of {latency['max']:.2f} ms for the three TCN members and exact TRAIN-neighbour search. "
             "Sensor acquisition and transfer to the control system were outside the measured scope.")
     return output

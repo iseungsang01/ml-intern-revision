@@ -22,16 +22,6 @@ def escape(s):
 
 
 def inline(s):
-    if s.startswith('**Interval colours:**'):
-        return (r'\textbf{Interval colours:} '
-                r'\textcolor{effectneg}{negative throughout}; '
-                r'\textcolor{effectpos}{positive throughout}; '
-                r'\textcolor{effectzero}{includes zero}.')
-    if s.startswith('**구간 색상:**'):
-        return (r'\textbf{구간 색상:} '
-                r'\textcolor{effectneg}{구간 전체 음수}; '
-                r'\textcolor{effectpos}{구간 전체 양수}; '
-                r'\textcolor{effectzero}{0 포함}.')
     protected = []
 
     def keep(match):
@@ -67,7 +57,10 @@ def table_cell(s):
     lo,hi=map(float,bounds[-1]);excluded=flag[1] in ('excludes zero','yes','0 배제')
     assert excluded==(hi<0 or lo>0),'Rounded interval conflicts with zero status'
     color='effectneg' if hi<0 else 'effectpos' if lo>0 else 'effectzero'
-    return r'\textcolor{'+color+'}{'+inline(core)+'}'
+    interval=inline(core)
+    if excluded:
+        interval=r'\textbf{'+interval+'}'
+    return r'\textcolor{'+color+'}{'+interval+'}'
 
 
 def keep_small_tables(text):
@@ -129,7 +122,7 @@ def render(source, destination):
                 out.append(r'\clearpage')
             if heading == 'Abstract':
                 out.append(r'\section*{Abstract}')
-            elif heading in ('References', 'Data availability') or heading.startswith('S'):
+            elif heading in ('References', 'Data availability', 'Appendices') or heading.startswith('S'):
                 out.append(r'\section*{' + inline(heading) + '}')
             else:
                 out.append(r'\section{' + inline(heading) + '}')

@@ -74,8 +74,17 @@ def tokens(table):
     current,_=B.audited('b156_current_tcn','b156_checks')
     primary,_=B.audited('b155_validation','b155_checks')
     temporal=current['contrasts']['TCN_vs_TCN_current']
-    early=c['cells']['elapsed_0_0.1']['component_removal_penalties']['BES']
-    late=c['cells']['chronological_3']['component_removal_penalties']['past_sensors']
+    selected=[c['cells'][cell]['component_removal_penalties'][component] for cell,component in
+              (('elapsed_0.5_1','past_sensors'),('elapsed_1_3','past_sensors'),
+               ('activity_middle','ECEI'),('activity_high','ECEI'))]
+    assert all(value['excludes_zero'] for value in selected)
+    early,late,middle,high=map(prose_effect,selected)
+    strata=(f"In exploratory strata, removing history changed MSE by {early} at 0.5–1 s and {late} at 1–3 s after the retained sequence began. "
+            f"Removing ECEI changed MSE by {middle} at intermediate sensor activity and {high} at high activity. "
+            "All four 95% intervals excluded zero before adjustment for multiple comparisons.")
+    strata_ko=(f"탐색적 층화에서 과거 이력을 제거했을 때 MSE 변화율은 보존 센서열 시작 후 0.5–1초에 {early}, 1–3초에 {late}였다. "
+               f"ECEI를 제거했을 때는 중간 센서 활동도에서 {middle}, 높은 활동도에서 {high}였다. "
+               "네 95% 구간은 다중 비교 보정 전 0을 배제했다.")
     lo,hi=temporal['cluster_equal_ci95']
     group=f"{temporal['cluster_equal_MSE_change_percent']:+.2f}% [{lo:+.2f}, {hi:+.2f}]"
     interpretation=(
@@ -101,15 +110,18 @@ def tokens(table):
             rows.append([name.replace('_',' '),f"{cell['rows']} / {cell['groups']}",value])
         conditional.append('**'+key.replace('_',' ')+' removal.**\n\n'+table(['Condition','Rows / groups','Removal MSE change (%)'],rows))
     conditional='\n\n'.join(conditional)
-    m=primary['metrics']['TCN'];lo,hi=m['RMSE_ci95'];bes=primary['metrics']['TCN_BES']
-    abstract=(f"Across {primary['rows']:,} later-cohort rows, the BES/ECEI TCN has RMSE {m['RMSE_eV']:.1f} eV "
-        f"[{lo:.1f}, {hi:.1f}], compared with {bes['RMSE_eV']:.1f} eV for the BES-only TCN. "
-        f"Adding sensor history within the matched TCN changes row-weighted MSE by {prose_effect(temporal)}. "
-        'Paired information removals distinguish usable sensor information from universal architecture or modality claims.')
-    abstract_ko=(f"후기 집합 {primary['rows']:,}행에서 BES/ECEI TCN의 RMSE는 {m['RMSE_eV']:.1f} eV "
-        f"[{lo:.1f}, {hi:.1f}], BES-only TCN은 {bes['RMSE_eV']:.1f} eV다. "
-        f"같은 TCN에 센서 이력을 추가한 행 가중 MSE 변화율은 {prose_effect(temporal)}다. "
-        '대응 정보 제거 대조로 실제 활용되는 센서 정보와 구조·진단의 보편적 우열 주장을 구분한다.')
+    metrics=primary['metrics']
+    bes, persistence=(metrics[key]['RMSE_eV'] for key in ('TCN_BES','TRAIN_mean'))
+    baseline=c['cells']['all']['contrasts']['TCN_BES_vs_TRAIN_mean']
+    lo,hi=baseline['ci95']
+    assert baseline['excludes_zero'] and hi<0
+    effect_text=f"{baseline['MSE_change_percent']:+.2f}% [{lo:+.2f}, {hi:+.2f}]"
+    abstract=(f"On {primary['rows']:,} evaluation frames, the BES-only TCN achieved an RMSE of {bes:.1f} eV "
+        f"versus {persistence:.1f} eV for TRAIN-mean persistence. The paired MSE change was {effect_text} "
+        f"(95% run-group interval). Within the matched BES/ECEI TCN, the row-weighted MSE change from adding history was {prose_effect(temporal)}.")
+    abstract_ko=(f"후기 평가 {primary['rows']:,}행에서 BES 단독 TCN의 RMSE는 {bes:.1f} eV, "
+        f"TRAIN 평균 persistence는 {persistence:.1f} eV였다. 대응 MSE 변화율은 {effect_text} "
+        f"(95% 운전 군집 구간)였다. 같은 BES/ECEI TCN에 이력을 추가한 행 가중 MSE 변화율은 {prose_effect(temporal)}다.")
     names={'past_sensors_minus_BES':'History removal - BES removal',
         'past_sensors_minus_ECEI':'History removal - ECEI removal',
         'BES_minus_ECEI':'BES removal - ECEI removal'}
@@ -121,6 +133,7 @@ def tokens(table):
     return dict(REFERENCE_RESULTS=reference_block(False),REFERENCE_RESULTS_KO=reference_block(True),
         CONDITIONAL_RESULTS_TABLE=conditional,INTERPRETATION_RESULTS=interpretation,INTERPRETATION_RESULTS_KO=interpretation_ko,
         ABSTRACT_OUTCOME=abstract,ABSTRACT_OUTCOME_KO=abstract_ko,
+        CONDITIONAL_SUMMARY=strata,CONDITIONAL_SUMMARY_KO=strata_ko,
         COMPONENT_ORDER_TABLE=table(['Paired removal contrast','Penalty difference (percentage points)'],ordering),
         FULL_ABLATION_TABLE=table(['Removed information','Removal MSE change (%)'],[[label,effect(c['cells']['all']['component_removal_penalties'][key])] for key,label in [('past_sensors','Past sensor samples'),('BES','BES'),('ECEI','ECEI')]]))
 

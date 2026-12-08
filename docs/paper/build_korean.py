@@ -151,7 +151,7 @@ def main():
         md.write_text(text, encoding='utf8')
         build_latex.render(md, tex)
         rendered = tex.read_text(encoding='utf8').replace(build_latex.PREAMBLE, PREAMBLE_KO, 1)
-        for heading in ('초록', '자료 이용', '참고문헌'):
+        for heading in ('초록', '자료 이용', '부록 안내', '참고문헌'):
             rendered = rendered.replace(r'\section{'+heading+'}', r'\section*{'+heading+'}')
         rendered = rendered.replace(r'\pdfpageattr{/Rotate 90}', r'\special{pdf:put @thispage << /Rotate 90 >>}')
         rendered = rendered.replace(r'\pdfpageattr{}', '')

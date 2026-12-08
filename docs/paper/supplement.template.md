@@ -10,11 +10,11 @@ The loss is normalized-temperature squared error. Every finite TRAIN query is us
 
 Parameter matching is label-free: recurrent/Mixer/snapshot widths are chosen by their distance from the fixed TCN parameter count. Sensor-removal TCNs preserve parameter count, random initialization and update exposure. Time and feature mixing use the query's bounded available window; no future observed signal enters a window.
 
-Neural seed averages and the fixed TCN–Mixer combination are formed in eV. The additional current-sensor TCN uses the same frozen optimizer settings and endpoint, with past sensor values removed and timing/availability metadata retained.
+Neural seed averages and the prespecified TCN–Mixer combination are formed in eV. The separate exploratory TCN–LSTM half-mean uses the frozen family predictions according to section 5.9. The additional current-sensor TCN uses the same frozen optimizer settings and endpoint, with past sensor values removed and timing/availability metadata retained.
 
 ![Same-cohort seed aggregation](figures/primary_aggregation_en.pdf)
 
-**Figure S1.** Each temporal family contains freshly fitted seeds with the same development cohort and target statistics. Their absolute-temperature outputs are averaged. The optional fixed mixture averages the TCN-family and Mixer-family predictions.
+**Figure S1.** Each temporal family contains freshly fitted seeds with the same development cohort and target statistics. Their absolute-temperature outputs are averaged. The prespecified fixed mixture averages the TCN-family and Mixer-family predictions.
 
 
 

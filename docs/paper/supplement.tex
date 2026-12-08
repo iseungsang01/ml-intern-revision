@@ -34,12 +34,12 @@ The loss is normalized-temperature squared error. Every finite TRAIN query is us
 Parameter matching is label-free: recurrent/Mixer/snapshot widths are chosen by their distance from the fixed TCN parameter count. Sensor-removal TCNs preserve parameter count, random initialization and update exposure. Time and feature mixing use the query's bounded available window; no future observed signal enters a window.
 
 
-Neural seed averages and the fixed TCN--Mixer combination are formed in eV. The additional current-sensor TCN uses the same frozen optimizer settings and endpoint, with past sensor values removed and timing/availability metadata retained.
+Neural seed averages and the prespecified TCN--Mixer combination are formed in eV. The separate exploratory TCN--LSTM half-mean uses the frozen family predictions according to section 5.9. The additional current-sensor TCN uses the same frozen optimizer settings and endpoint, with past sensor values removed and timing/availability metadata retained.
 
 
 \par\medskip\noindent\begin{minipage}{\linewidth}
 \begin{center}\includegraphics[width=\linewidth,height=.72\textheight,keepaspectratio]{docs/paper/figures/primary_aggregation_en.pdf}\end{center}
-{\small \textbf{Figure S1.} Each temporal family contains freshly fitted seeds with the same development cohort and target statistics. Their absolute-temperature outputs are averaged. The optional fixed mixture averages the TCN-family and Mixer-family predictions.}\end{minipage}\par
+{\small \textbf{Figure S1.} Each temporal family contains freshly fitted seeds with the same development cohort and target statistics. Their absolute-temperature outputs are averaged. The prespecified fixed mixture averages the TCN-family and Mixer-family predictions.}\end{minipage}\par
 
 
 
@@ -114,11 +114,11 @@ H''=H'+\mathcal C\!\left(\operatorname{LN}_c(H')\right).
 \midrule
 TCN / Snapshot MLP & \textcolor{effectzero}{-2.19 [-6.77, +2.98]} & [-4.69, +1.28] \\
 TCN / TCN, BES only & \textcolor{effectzero}{+3.16 [-8.57, +16.04]} & [+6.10, +21.06] \\
-TCN / TCN, ECEI only & \textcolor{effectneg}{-17.79 [-29.95, -2.92]} & [-23.54, -6.54] \\
+TCN / TCN, ECEI only & \textcolor{effectneg}{\textbf{-17.79 [-29.95, -2.92]}} & [-23.54, -6.54] \\
 TCN / LSTM & \textcolor{effectzero}{+4.93 [-1.71, +12.34]} & [+1.56, +8.72] \\
 TCN / Mixer & \textcolor{effectzero}{+0.62 [-5.19, +5.88]} & [+0.38, +4.08] \\
-TCN + Mixer / TCN & \textcolor{effectneg}{-3.70 [-6.31, -0.98]} & [-5.32, -3.82] \\
-TCN + Mixer / Mixer & \textcolor{effectneg}{-3.10 [-6.63, -0.24]} & [-3.46, -1.35] \\
+TCN + Mixer / TCN & \textcolor{effectneg}{\textbf{-3.70 [-6.31, -0.98]}} & [-5.32, -3.82] \\
+TCN + Mixer / Mixer & \textcolor{effectneg}{\textbf{-3.10 [-6.63, -0.24]}} & [-3.46, -1.35] \\
 \bottomrule\end{tabular}}\end{minipage}\par
 
 
@@ -164,8 +164,8 @@ The leave-one-group-out range answers a complementary sensitivity question. It r
 \textbf{Paired removal contrast} & \textbf{Penalty difference (percentage points)} \\
 \midrule
 History removal - BES removal & \textcolor{effectzero}{-9.88 [-43.32, +12.30]} \\
-History removal - ECEI removal & \textcolor{effectpos}{+24.72 [+9.65, +36.71]} \\
-BES removal - ECEI removal & \textcolor{effectpos}{+34.60 [+10.00, +64.59]} \\
+History removal - ECEI removal & \textcolor{effectpos}{\textbf{+24.72 [+9.65, +36.71]}} \\
+BES removal - ECEI removal & \textcolor{effectpos}{\textbf{+34.60 [+10.00, +64.59]}} \\
 \bottomrule\end{tabular}}\end{minipage}\par
 
 
@@ -188,15 +188,15 @@ Data, split, fitting and weight hashes are retained. Checks establish TRAIN/eval
 \toprule
 \textbf{Lag and metric} & \textbf{Pairs} & \textbf{History / current} & \textbf{Difference [95\% interval]} \\
 \midrule
-20 ms, Up & 7,946 & 62.70\% / 56.53\% & \textcolor{effectpos}{+6.17 pp [+4.41, +8.39]} \\
-20 ms, Down & 7,205 & 58.74\% / 54.64\% & \textcolor{effectpos}{+4.09 pp [+1.36, +6.21]} \\
-20 ms, Change MAE & 43,932 & 152.53 eV / 183.60 eV & \textcolor{effectneg}{-31.07 eV [-42.87, -17.57]} \\
-100 ms, Up & 9,176 & 65.30\% / 58.57\% & \textcolor{effectpos}{+6.73 pp [+5.03, +9.15]} \\
-100 ms, Down & 8,497 & 60.26\% / 54.63\% & \textcolor{effectpos}{+5.63 pp [+2.83, +8.38]} \\
-100 ms, Change MAE & 42,029 & 183.50 eV / 213.61 eV & \textcolor{effectneg}{-30.11 eV [-42.54, -16.78]} \\
-300 ms, Up & 9,193 & 65.92\% / 58.38\% & \textcolor{effectpos}{+7.54 pp [+3.90, +11.47]} \\
-300 ms, Down & 9,067 & 58.44\% / 51.38\% & \textcolor{effectpos}{+7.06 pp [+1.84, +11.91]} \\
-300 ms, Change MAE & 38,368 & 211.05 eV / 246.63 eV & \textcolor{effectneg}{-35.58 eV [-48.63, -20.26]} \\
+20 ms, Up & 7,946 & 62.70\% / 56.53\% & \textcolor{effectpos}{\textbf{+6.17 pp [+4.41, +8.39]}} \\
+20 ms, Down & 7,205 & 58.74\% / 54.64\% & \textcolor{effectpos}{\textbf{+4.09 pp [+1.36, +6.21]}} \\
+20 ms, Change MAE & 43,932 & 152.53 eV / 183.60 eV & \textcolor{effectneg}{\textbf{-31.07 eV [-42.87, -17.57]}} \\
+100 ms, Up & 9,176 & 65.30\% / 58.57\% & \textcolor{effectpos}{\textbf{+6.73 pp [+5.03, +9.15]}} \\
+100 ms, Down & 8,497 & 60.26\% / 54.63\% & \textcolor{effectpos}{\textbf{+5.63 pp [+2.83, +8.38]}} \\
+100 ms, Change MAE & 42,029 & 183.50 eV / 213.61 eV & \textcolor{effectneg}{\textbf{-30.11 eV [-42.54, -16.78]}} \\
+300 ms, Up & 9,193 & 65.92\% / 58.38\% & \textcolor{effectpos}{\textbf{+7.54 pp [+3.90, +11.47]}} \\
+300 ms, Down & 9,067 & 58.44\% / 51.38\% & \textcolor{effectpos}{\textbf{+7.06 pp [+1.84, +11.91]}} \\
+300 ms, Change MAE & 38,368 & 211.05 eV / 246.63 eV & \textcolor{effectneg}{\textbf{-35.58 eV [-48.63, -20.26]}} \\
 \bottomrule\end{tabular}}\end{minipage}\par
 
 
@@ -208,8 +208,8 @@ Data, split, fitting and weight hashes are retained. Checks establish TRAIN/eval
 \toprule
 \textbf{Lag} & \textbf{Change MAE (eV)} & \textbf{Difference (eV) [95\% interval]} \\
 \midrule
-20 ms & 156.55 / 147.26 & \textcolor{effectpos}{+9.29 [+5.12, +12.66]} \\
-100 ms & 190.51 / 177.68 & \textcolor{effectpos}{+12.83 [+4.06, +19.75]} \\
+20 ms & 156.55 / 147.26 & \textcolor{effectpos}{\textbf{+9.29 [+5.12, +12.66]}} \\
+100 ms & 190.51 / 177.68 & \textcolor{effectpos}{\textbf{+12.83 [+4.06, +19.75]}} \\
 300 ms & 218.96 / 204.48 & \textcolor{effectzero}{+14.48 [-0.20, +26.03]} \\
 \bottomrule\end{tabular}}\end{minipage}\par
 
@@ -243,6 +243,6 @@ CQR with Mirnov & 95.08\% & 1,827 & 2,472 \\
 The TRAIN-neighbour intervals were narrower than the fixed-width TCN intervals and their observed coverage was lower. The persistence interval had the lowest interval score in this evaluation. A width advantage at matched coverage remains to be established.
 
 
-On a local RTX 5060, replay of 128 frames yielded a p99 of 9.01 ms and an observed maximum of 10.50 ms for the three TCN members and exact TRAIN-neighbour search. Sensor acquisition and transfer to the control system were outside the measured scope.
+On a local RTX 5060, replay of 128 frames yielded a median of 5.86 ms, a p99 of 9.01 ms and an observed maximum of 10.50 ms for the three TCN members and exact TRAIN-neighbour search. Sensor acquisition and transfer to the control system were outside the measured scope.
 
 \end{document}

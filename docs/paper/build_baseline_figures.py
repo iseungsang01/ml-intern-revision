@@ -41,6 +41,26 @@ def save(fig, name, lang):
     plt.close(fig)
 
 
+def geometry_figure(setup, tr, lang):
+    radius = setup["radius_m"]
+    z = setup["target_midplane_Z_m"]
+    band = max(setup["sensor_radial_alignment_cm"]) / 100
+    fig, ax = plt.subplots(figsize=(6.6, 1.6), layout="constrained")
+    ax.axvspan(radius - band, radius + band, color="#e9f1f6", zorder=0)
+    ax.axvline(radius, color="#9aa7b5", linewidth=.8, linestyle="--")
+    ax.scatter(radius, 1.05, marker="D", s=27, color=BLUE, zorder=3)
+    ax.annotate(f"CES {setup['CES_channel']} · $Z={z:.1f}$ m", (radius, 1.05),
+                xytext=(0, 9), textcoords="offset points", ha="center", fontsize=9)
+    ax.hlines(.43, radius - band, radius + band, color=GRAY, linewidth=1.2)
+    ax.vlines([radius-band, radius+band], .34, .52, color=GRAY, linewidth=.9)
+    ax.text(radius, .19, tr("Reported radial proximity of BES and ECEI", "취득 기록에 따른 BES·ECEI의 반경 근접 범위"),
+            ha="center", va="center")
+    ax.set(xlim=(radius-1.6*band, radius+1.6*band), ylim=(0, 1.45),
+           xticks=[radius-band, radius, radius+band], yticks=[], xlabel="$R$ (m)")
+    ax.spines["left"].set_visible(False)
+    save(fig, "baseline_geometry", lang)
+
+
 def trace_data(primary):
     base = ROOT / "data/maintenance/local_162_163/base"
     grid_path = ROOT / "data/maintenance/b159_local_runtime/inputs/.b73/grid.npz"
@@ -225,6 +245,7 @@ def main():
     OUT.mkdir(parents=True, exist_ok=True)
     primary = audited("b155_validation.json", "b155_checks.json")
     extended = read(EVIDENCE / "extended_chronological.json")
+    setup = read(HERE / "data/acquisition_setup.json")
     examples, diffs, truth, predictions = trace_data(primary)
     support = support_data()
     font_manager.fontManager.addfont("C:/Windows/Fonts/malgun.ttf")
@@ -235,13 +256,14 @@ def main():
         plt.rcParams["font.family"] = "Malgun Gothic" if lang == "ko" else "DejaVu Sans"
         def tr(en, ko):
             return ko if lang == "ko" else en
+        geometry_figure(setup, tr, lang)
         trace_figure(examples, tr, lang)
         group_figure(diffs, tr, lang)
         parity_figure(truth, predictions, tr, lang)
         support_figure(support, tr, lang)
         change_figure(extended["change"], tr, lang)
         interval_figure(extended["intervals"], tr, lang)
-    print("Plotted six bilingual figures from verified reports and frozen traces")
+    print("Plotted bilingual diagnostic and results figures from documented inputs")
 
 
 if __name__ == "__main__":
