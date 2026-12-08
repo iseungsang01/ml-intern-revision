@@ -18,17 +18,17 @@
 \newcommand{\papertitle}[1]{\noindent\rule{\linewidth}{0.6pt}\par\vspace{3pt}{\LARGE\bfseries #1\par}\vspace{8pt}}
 \begin{document}
 
-\papertitle{CES-free ion-temperature estimation at the KSTAR pedestal top with BES and Mirnov histories}
+\papertitle{CES-free ion-temperature estimation at the KSTAR pedestal top with temporal convolution and beam emission}
 
 \section*{Abstract}
 
 We estimate local CES-reported ion temperature in KSTAR from fast diagnostic histories, with no CES measurement from the current discharge available to the estimator. We distinguish temperature-level accuracy from rapid-change tracking on the CES reporting grid.
 
 
-In the native-rate subset, Attention with 1 ms BES and Mirnov summaries had an RMSE of 345.8 eV across 2,928 scored frames from 6 later discharges, versus 415.3 eV for the training-mean reference and 372.4 eV for BES-only Attention. Its 10 ms change MAE was 123.5 eV versus 111.7 eV for a zero-change reference.
+In the high-rate subset, a fixed chronological split reserved 7 training, 2 validation and 3 test discharges. Adding the within-window BES peak time to the matched TCN changed the test RMSE from 415.6 to 379.4 eV. A richer BES representation with peak times and 1 ms envelope summaries gave an RMSE of 325.9 eV in a separate comparison. Adding Mirnov to that TCN gave 331.1 eV and reduced the 10 ms change MAE from 114.4 to 109.4 eV.
 
 
-A larger chronological evaluation of detector snapshots provides a complementary BES-only TCN comparison. Adding BES also reduced pooled error in matched models already receiving measured beam inputs. The experiments quantify the diagnostic information available for level estimation and the remaining limits in short-time tracking.
+A larger chronological evaluation of detector snapshots tests the BES-only TCN against the training-mean reference. Adding BES also reduced pooled error in matched models already receiving measured beam inputs.
 
 
 \textbf{Keywords:} KSTAR; ion temperature; BES; Mirnov; virtual diagnostic; chronological evaluation.
@@ -48,7 +48,7 @@ BES responds to density-related beam emission [9], and ECEI observes electron-te
 We use constant TRAIN-mean persistence as the sensor-free reference. Temporal convolution [2], recurrent processing [3] and time/channel mixing [5] test how neural estimators use the available window. Within the TCN, matched history and channel removals isolate the information supplied by past samples and by each diagnostic.
 
 
-We evaluate two data regimes within the campaign. The native-rate subset tests whether magnetic information improves on BES under identical model and scoring conditions. The larger snapshot cohort evaluates how broadly optical information supports temperature estimation and how it adds to recorded beam variables. Both regimes compare temperatures on the CES reporting grid. Point error and rapid-change accuracy are quantified separately.
+We evaluate two data regimes within the campaign. The native-rate subset compares the information supplied by BES window summaries and by additional diagnostics within one TCN architecture. The larger snapshot cohort evaluates how broadly optical information supports temperature estimation and how it adds to recorded beam variables. Both regimes compare temperatures on the CES reporting grid.
 
 
 \section{Experimental setup and evaluation cohort}
@@ -69,56 +69,32 @@ Run groups join successive delivered shot numbers separated by at most 3. Entire
 \clearpage
 \section{Results}
 
-\subsection{Native-rate BES and Mirnov on the 10 ms CES grid}
+\subsection{High-rate BES inputs to the TCN}
 
-The native-rate subset comprises 12 discharges. We evaluated each of the 6 later discharges using a separate model trained on the preceding discharges. The inputs summarize BES and Mirnov in 1 ms bins within a trailing 10 ms window. BES summaries include peak timing and intensity evolution; Mirnov summaries use the root mean square signal within each bin. All models predict on the 10 ms CES grid. The Attention estimator uses a causal history of sensor windows, with a point MSE and weighted signed-change loss at 10 and 30 ms. Its comparison with BES-only Attention keeps the architecture, training schedule and scored frames common. We average the three seed predictions within each held-out discharge before computing pooled errors.
-
-
-\textbf{Training and evaluation counts for the native-rate subset.}
+The fixed chronological split used 7 training discharges, reserved 2 discharges for validation and scored 1,517 frames from 3 test discharges (\#32027, \#32092, \#32097). The input is a 10 ms trailing window of native BES samples ending at the CES grid time. We kept the TCN structure and scored frames fixed while changing the summary supplied from that window. The validation-selected training endpoint was held fixed in the follow-up comparisons.
 
 
-\par\medskip\noindent\begin{minipage}{\linewidth}
-{\small\setlength{\tabcolsep}{2pt}\begin{tabular}{@{}>{\raggedright\arraybackslash}p{12.00mm}>{\raggedright\arraybackslash}p{48.58mm}>{\raggedright\arraybackslash}p{48.58mm}>{\raggedright\arraybackslash}p{48.58mm}@{}}
-\toprule
-\textbf{Evaluation shot} & \textbf{Training shots} & \textbf{Training frames} & \textbf{Evaluation frames} \\
-\midrule
-\#31902 & 6 & 2,598 & 579 \\
-\#31921 & 7 & 3,177 & 445 \\
-\#31923 & 8 & 3,622 & 387 \\
-\#32027 & 9 & 4,009 & 393 \\
-\#32092 & 10 & 4,402 & 495 \\
-\#32097 & 11 & 4,897 & 629 \\
-\bottomrule\end{tabular}}\end{minipage}\par
+The snapshot TCN had an RMSE of 415.6 eV. Adding the window mean, peak amplitude, peak time, or both peak descriptors gave 415.6, 414.9, 379.4, and 387.4 eV, respectively. The single-feature comparisons show which input carried the larger point improvement.
 
 
-The BES+Mirnov Attention achieved an RMSE of 345.8 eV across all 2,928 test frames, compared with 372.4 eV for BES-only Attention and 415.3 eV for the fold-specific training mean. The latter comparison corresponds to a 30.7\% reduction in pooled MSE. The held-out discharge in figure 2 illustrates this pattern. Its RMSE was 415.5 eV for the training mean, 222.6 eV with BES and 166.3 eV with BES+Mirnov.
+Figure 2 illustrates what a single snapshot can miss. At 4.442 s in \#32097, CES rose by 153 eV over 10 ms. The snapshot TCN estimated 61 eV of this rise, the peak-time input gave 106 eV, and the amplitude-and-time input gave 195 eV. At 4.522 s, the BES peak preceded the CES grid point by 1.08 ms and the last causal sample retained only 3\% of the peak excursion. CES rose by 839 eV, while the snapshot, peak-time and amplitude-and-time models gave rises of 52, 207 and 105 eV. The native signal establishes that the snapshot can miss a brief excursion. Event identification as an ELM would require an independent timing reference.
 
 
 \par\medskip\noindent\begin{minipage}{\linewidth}
-\begin{center}\includegraphics[width=\linewidth,height=.72\textheight,keepaspectratio]{data/current/figures/b185_rolling/shot_32027_en.pdf}\end{center}
-{\small \textbf{Figure 2.} Held-out discharge \#32027 (393 scored frames). The upper panel compares CES reports and the three point estimates. The lower panel gives absolute errors. This discharge was chosen to illustrate a large observed change in level error.}\end{minipage}\par
+\begin{center}\includegraphics[width=\linewidth,height=.72\textheight,keepaspectratio]{data/current/figures/b185_rolling/shot_32097_native_tcn_en.pdf}\end{center}
+{\small \textbf{Figure 2.} Matched TCN estimates and absolute errors on discharge \#32097 (a), with two illustrative windows of the nine-channel mean BES waveform at 500 kHz (b,c). Each waveform is relative to its initial 1 ms mean. Circles mark the window maximum and final causal sample. Vertical scales differ between panels (b) and (c).}\end{minipage}\par
 
-Under the same Attention setup, BES+ECEI and BES+ECEI+Mirnov gave RMSEs of 408.5 and 395.5 eV, respectively. The 10 ms change MAEs were 123.5 eV for BES+Mirnov, 130.9 eV for BES and 111.7 eV for zero change. At 30 ms these were 143.6, 154.9 and 134.4 eV.
-
-
-Discharge \#32097 illustrates a failure to track rapid changes (figure 3). Across the discharge, BES+Mirnov Attention had a level RMSE of 395.3 eV versus 467.3 eV for the training mean. Its 10 ms change MAE was 136.1 eV versus 122.2 eV for predicting zero change. At 4.332 s the BES peak preceded the CES grid time by 0.07 ms, and 51\% of the peak excursion remained in the final causal sample. The reported temperature increased by 271 eV and Attention estimated an increase of 101 eV. At 4.522 s the peak preceded the grid point by 1.08 ms and the final sample retained 3\% of the excursion. The CES report increased by 839 eV and Attention by 37 eV. This local comparison illustrates how a snapshot can miss a transient and how large temperature errors can persist with high-rate inputs. Identifying the transient as an ELM would require independent event timing.
-
-
-\par\medskip\noindent\begin{minipage}{\linewidth}
-\begin{center}\includegraphics[width=\linewidth,height=.72\textheight,keepaspectratio]{data/current/figures/b185_rolling/shot_32097_native_en.pdf}\end{center}
-{\small \textbf{Figure 3.} KSTAR discharge \#32097. (a) CES reports, Attention estimates and their absolute errors. (b,c) The 500 kHz BES signal averaged across nine channels within the preceding 10 ms, relative to the mean of the initial millisecond. The markers identify the peak and final causal sample. The two times were chosen for illustration.}\end{minipage}\par
-
-In a separate matched TCN comparison on 1,517 frames from three reused evaluation discharges, the snapshot RMSE was 415.6 eV. Adding the native BES window mean, peak amplitude, peak time, or both peak descriptors gave 415.6, 414.9, 379.4, and 387.4 eV, respectively. The point estimates motivate retaining peak timing for temperature-level estimation.
+In a separate matched sensor comparison, all TCNs received BES peak times and 1 ms envelope summaries from the trailing window. BES-only reached an RMSE of 325.9 eV. Adding ECEI, Mirnov, or both yielded 391.2, 331.1, and 418.2 eV. The corresponding 10 ms change MAE for BES and BES+Mirnov was 114.4 and 109.4 eV. The Mirnov contrast therefore depended on the endpoint. The snapshot-to-envelope difference combines the richer input with the change-aware training objective used in the sensor comparison. The three test discharges were reused across the high-rate experiments, so the results characterize this subset.
 
 
 \subsection{Optical snapshot accuracy in the larger cohort}
 
-Figure 4 shows CES-reported temperatures and BES estimates for two discharges with near-continuous scoring. In (a), the estimate follows the elevated temperature and its late decline. The separation from the constant reference is most apparent during the sustained high-temperature phase. Panel (b) shows how the same estimator tracks a shorter discharge interval.
+Figure 3 shows CES-reported temperatures and BES estimates for two discharges with near-continuous scoring. In (a), the estimate follows the elevated temperature and its late decline. The separation from the constant reference is most apparent during the sustained high-temperature phase. Panel (b) shows how the same estimator tracks a shorter discharge interval.
 
 
 \par\medskip\noindent\begin{minipage}{\linewidth}
 \begin{center}\includegraphics[width=\linewidth,height=.72\textheight,keepaspectratio]{data/current/figures/paper_baselines/baseline_traces_en.pdf}\end{center}
-{\small \textbf{Figure 4. Temperature evolution and absolute error in two KSTAR discharges.} For each discharge the upper panel shows CES reports (points), BES-only TCN (blue) and TRAIN-mean persistence (dashed). The lower panel shows absolute errors on the same time axis. For (a) and (b), we chose the run groups nearest the 15th and 50th percentile ranks of the group MSE contrast with an eligible discharge. Eligibility required at least 100 scored frames and no gap longer than 50 ms. The plotted discharge has the most eligible scored frames in its group. These are illustrative traces.}\end{minipage}\par
+{\small \textbf{Figure 3. Temperature evolution and absolute error in two KSTAR discharges.} For each discharge the upper panel shows CES reports (points), BES-only TCN (blue) and TRAIN-mean persistence (dashed). The lower panel shows absolute errors on the same time axis. For (a) and (b), we chose the run groups nearest the 15th and 50th percentile ranks of the group MSE contrast with an eligible discharge. Eligibility required at least 100 scored frames and no gap longer than 50 ms. The plotted discharge has the most eligible scored frames in its group. These are illustrative traces.}\end{minipage}\par
 
 Across the common evaluation cohort, the paired MSE change for the BES-only TCN was -21.68\% [-32.68, -10.35] relative to TRAIN-mean persistence. The 95\% run-group interval excluded zero.
 
@@ -176,12 +152,12 @@ Mixer & \textcolor{effectzero}{-10.00\% [-27.24, +9.12]} \\
 \bottomrule\end{tabular}}\end{minipage}\par
 
 
-The primary model comparisons use the same scored frames and neural training budget. Figure 5 shows where the prediction of absolute temperature remains difficult across the cohort.
+The primary model comparisons use the same scored frames and neural training budget. Figure 4 shows where the prediction of absolute temperature remains difficult across the cohort.
 
 
 \par\medskip\noindent\begin{minipage}{\linewidth}
 \begin{center}\includegraphics[width=\linewidth,height=.72\textheight,keepaspectratio]{data/current/figures/paper_baselines/baseline_parity_en.pdf}\end{center}
-{\small \textbf{Figure 5.} Joint density of prediction and CES-reported temperature across the full evaluation cohort. The axes, binning and logarithmic colour scale are common. The dashed line marks equal values.}\end{minipage}\par
+{\small \textbf{Figure 4.} Joint density of prediction and CES-reported temperature across the full evaluation cohort. The axes, binning and logarithmic colour scale are common. The dashed line marks equal values.}\end{minipage}\par
 
 \subsection{Tracking changes within a discharge}
 
@@ -222,7 +198,7 @@ At 20 and 100 ms, the BES-only TCN's directional hit rates ranged from 59.5\% to
 
 \par\medskip\noindent\begin{minipage}{\linewidth}
 \begin{center}\includegraphics[width=\linewidth,height=.72\textheight,keepaspectratio]{data/current/figures/paper_baselines/baseline_change_en.pdf}\end{center}
-{\small \textbf{Figure 6.} Direction hit rates and change MAE versus lag for matched TCNs. Appendix S4 gives paired intervals and the zero-change persistence comparison.}\end{minipage}\par
+{\small \textbf{Figure 5.} Direction hit rates and change MAE versus lag for matched TCNs. Appendix S4 gives paired intervals and the zero-change persistence comparison.}\end{minipage}\par
 
 \subsection{Contributions of optical history and diagnostic channels}
 
@@ -278,7 +254,7 @@ Adding BES to NBI reduced pooled error. The interval for this contrast in the 10
 
 \subsection{Temperature level and rapid changes}
 
-The comparison between matched Attention models on the native-rate subset shows that Mirnov changes the information available to the estimator. It can improve the estimated temperature level while short-time changes and isolated high CES points remain difficult. The plotted discharge shows both behaviours. Magnetic and optical signals can reflect changes in plasma state, but the comparison does not identify a microscopic route from any one channel to C VI temperature.
+The peak-time comparison indicates that the location of a transient within the BES window can inform temperature-level estimation. Mirnov slightly reduced the 10 ms change error in the matched high-rate TCN while increasing its pooled level RMSE. A larger set of unseen discharges with synchronized diagnostics would test whether this dependence on the endpoint persists.
 
 
 \subsection{Diagnostic information in the larger cohort}
@@ -288,10 +264,10 @@ The recorded beam-input control shows that BES contributes information after con
 
 \subsection{Scope and conclusions}
 
-The high-rate analysis is based on rolling-origin evaluation within a small subset of one campaign. Each evaluated discharge comes after its training discharges. The wider snapshot result establishes the value of BES in a different input setting. CES is the reference for the reported C VI temperature at one sampled channel, and validity filtering determines which frames contribute to the error estimate.
+The high-rate analysis uses a fixed chronological split within a small subset of one campaign. The wider snapshot result evaluates BES in a separate input setting. CES is the reference for the reported C VI temperature at one sampled channel, and validity filtering determines which frames contribute to the error estimate.
 
 
-The central result is accurate estimation of the local temperature level without current-discharge CES, with additional information from Mirnov in the matched high-rate Attention comparison. Rapid-rise detection remains limited at the 10 ms output cadence, and independent campaign data are needed to establish transportability.
+The TCN estimates local temperature without current-discharge CES. High-rate BES peak timing reduced level error in the controlled input comparison. Independent campaign data are needed to test how widely the observed improvement applies.
 
 
 \section{Methods}

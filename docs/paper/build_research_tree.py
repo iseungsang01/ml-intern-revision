@@ -4,7 +4,7 @@ import hashlib,html,json
 from build_native_bes_figure import RUN as NATIVE_BES, verified_report
 from build_bes_p99_figure import P99
 from build_rolling_case_figure import FIGURE as ROLLING_FIGURE, RUN as ROLLING_RUN, sha as rolling_sha
-from rolling_paper_results import PEAK_RECEIPT, peak_case, read_results as read_rolling_results
+from rolling_paper_results import TCN_RECEIPT, fixed_tcn, peak_case, read_results as read_rolling_results
 
 HERE=Path(__file__).resolve().parent
 ROOT=HERE.parents[1]
@@ -120,22 +120,19 @@ def main():
                   f'피크 세기만 추가한 경우는 {all_models["MAX_ONLY"]["rmse_eV"]:.1f} eV였다.',
                   '같은 세 방전을 재사용한 탐색적 점추정이다.'))
     rolling = read_rolling_results()
-    if rolling and PEAK_RECEIPT.is_file():
-        rolling_peak = peak_case()
+    if TCN_RECEIPT.is_file():
+        rolling_peak = peak_case(TCN_RECEIPT)
         first, missed = rolling_peak["events"]
         shot = str(rolling_peak["shot"])
-        model, reference = (rolling[key]["shot"][shot] for key in ("mirnov", "ref"))
-        chart = f'../../data/current/figures/b185_rolling/shot_{rolling_peak["shot"]}_native_ko.png'
-        native = leaf(f'#{shot} · 빠른 온도 변화 추적 실패', 'partial',
-            f'<p>10 ms 변화량 MAE는 BES+Mirnov Attention {model["10"]["mae"]:.1f} eV, '
-            f'변화량 0 기준 {reference["10"]["mae"]:.1f} eV였다. 방전 전체의 온도 RMSE는 '
-            f'Attention {model["rmse"]:.1f} eV, 학습 평균 {reference["rmse"]:.1f} eV였다.</p>' +
+        chart = f'../../data/current/figures/b185_rolling/shot_{shot}_native_tcn_ko.png'
+        native = leaf(f'#{shot} · 고속 피크 입력으로 더 따라간 상승과 놓친 상승', 'partial',
             figure(chart, '온도와 절대오차 아래에 두 채점 시각 직전의 고속 BES 원파형을 표시했다.') +
-            table(('CES 채점 시각', 'BES 피크 선행 시간', '마지막 표본에 남은 피크 상승분',
-                   'CES 상승', 'BES+Mirnov Attention 상승'), [
+            table(('CES 채점 시각', '피크 선행 시간', '마지막 표본 / 피크',
+                   'CES 상승', '스냅샷 TCN', '피크 시각 TCN', '크기·시각 TCN'), [
                 (f'{event["query_s"]:.3f} s', f'{event["peak_age_ms"]:.2f} ms',
                  f'{100*event["end_over_peak"]:.0f}%', f'{event["ces_change_eV"]:.0f} eV',
-                 f'{event["attention_change_eV"]:.0f} eV') for event in (first, missed)
+                 *(f'{event["prediction_change_eV"][key]:.0f} eV' for key in ("SNAP", "TIME_ONLY", "PEAK")))
+                for event in (first, missed)
             ]) +
             scope(f'{rolling_peak["rate_hz"] / 1000:.0f} kHz 원파형에서는 마지막 표본보다 훨씬 큰 '
                   '과도 신호가 보인다. 이 관찰이 직전 10 ms 창의 피크 시각·세기를 넣을 동기다.',
@@ -168,10 +165,11 @@ def main():
                    '위에는 CES 보고값과 세 온도 추정값, 아래에는 프레임별 절대오차를 표시했다.')+
             table(('입력', '온도 RMSE (eV)'), rows)+
             scope('이 방전에서는 같은 Attention에 Mirnov를 더한 뒤 온도 수준의 오차가 줄었다.',
-                  '온도 오차가 크게 줄어든 방전의 사례다. 두 모델 모두 가장 큰 CES 급등을 낮게 추정했다.'))+native
+                  '온도 오차가 크게 줄어든 방전의 사례다. 두 모델 모두 가장 큰 CES 급등을 낮게 추정했다.')
+        ).replace('<details class="node" open>', '<details class="node">', 1) + native
     if rolling:
         main_model, bes_only, reference = (rolling[key] for key in ('mirnov', 'bes', 'ref'))
-        native = leaf('주 결과 · 1 ms BES+Mirnov Attention', 'partial',
+        native = leaf('참고 · 다른 분할에서의 Attention 비교', 'partial',
             f'<p>고속 원자료가 있는 {rolling["shots"]}개 방전 중 후기 {len(rolling["folds"])}개를 '
             f'각각 평가했다. 총 {main_model["rows"]:,}개 프레임을 같은 10 ms CES 격자에서 채점했다.</p>'+
             table(('모델', '온도 RMSE (eV)', '10 ms 변화량 MAE (eV)'), [
@@ -186,7 +184,21 @@ def main():
                 (f'#{shot}', str(n), f'{train:,}', f'{test:,}') for shot, n, train, test in rolling['folds']
             ])+'</details>'+
             scope('1 ms 센서 요약을 사용한 Attention에 Mirnov를 더했을 때 전체 온도 수준 오차가 작았다.',
-                  '고속 원자료가 있는 평가 집합의 결과다. 빠른 변화의 오차는 10 ms 변화량 MAE에 제시했다.')) + native
+                  '고속 원자료가 있는 평가 집합의 결과다. 빠른 변화의 오차는 10 ms 변화량 MAE에 제시했다.')
+        ).replace('<details class="node" open>', '<details class="node">', 1) + native
+    fixed, timing_result, split, fixed_rows = fixed_tcn()
+    native_source_count += 1
+    fixed_levels = fixed["levels"]["all"]["models"]
+    fixed_changes = fixed["changes"]["10"]["models"]
+    native = leaf('고정 시간순 분할 · 고속 BES 입력과 센서 추가 TCN', 'partial',
+        f'<p>TRAIN {len(split["train"])}개, VAL {len(split["val"])}개, TEST {len(split["test"])}개 방전. '
+        f'TEST {fixed_rows:,}개 프레임을 공통 채점했다. 모든 TCN은 BES 피크 시각과 1 ms 파형 요약을 받는다.</p>' +
+        table(('입력', '온도 RMSE (eV)', '10 ms 변화량 MAE (eV)'), [
+            (label, f'{fixed_levels[key]["rmse_eV"]:.1f}', f'{fixed_changes[key]["change_mae_eV"]:.1f}')
+            for label, key in (('BES', 'TCN_BES'), ('BES+Mirnov', 'TCN_BES_MC'),
+                               ('BES+ECEI', 'TCN_BES_ECEI'), ('BES+ECEI+Mirnov', 'TCN_BES_ECEI_MC'))
+        ]) + scope('고속 BES 단독 TCN의 온도 RMSE가 가장 작았다. Mirnov 추가는 10 ms 변화량 MAE를 낮췄다.',
+                   '같은 세 TEST 방전을 사용한 탐색 결과다.')) + native
     b=leaf('과거 BES/ECEI 이력은 100 ms 온도 변화 추적에 기여한다','partial',
         history_change(followups)+
         scope('현재값·시계·가용성 정보를 같게 두고 과거 BES/ECEI 센서값의 기여를 확인했다.',
@@ -240,7 +252,7 @@ def main():
 </aside>
 <main><header class="hero">
 <div class="eyebrow">KSTAR 페데스탈 진단</div>
-<h1>BES+Mirnov Attention으로<br>페데스탈 이온 온도를 추정한다</h1>
+<h1>BES와 시간 합성곱으로<br>페데스탈 이온 온도를 추정한다</h1>
 <p>현재 방전 CES를 입력으로 쓰지 않고, {{TARGET}}의 보고 온도를 10 ms마다 추정한다.</p>
 <p class="meta">{{COHORT}}</p>
 </header>
@@ -249,7 +261,7 @@ def main():
 <div class="toolbar"><button id="expand">모두 펼치기</button><button id="collapse">상위 주장만</button><button id="print">인쇄 / PDF</button><div class="legend"><span class="zero-out">● 95% 구간 0 배제</span><span class="zero-in">● 95% 구간 0 포함</span></div></div>
 {{SECTIONS}}
 <footer class="footer"><p>MSE 변화율은 100 × (후보 MSE / 기준 MSE − 1)이다. 95% 구간은 방전 군집을 반영한 대응 비교 구간이다.</p>
-<p><a href="pdf/v16_full_ko.pdf">한국어 원고</a><a href="pdf/v16_full.pdf">영문 원고</a><a href="https://publishingsupport.iopscience.iop.org/journals/plasma-physics-and-controlled-fusion/">PPCF 저널 범위</a></p></footer>
+<p><a href="pdf/v17_full_ko.pdf">한국어 원고</a><a href="pdf/v17_full.pdf">영문 원고</a><a href="https://publishingsupport.iopscience.iop.org/journals/plasma-physics-and-controlled-fusion/">PPCF 저널 범위</a></p></footer>
 </main></div><script>
 const nodes=[...document.querySelectorAll('details')];
 document.getElementById('expand').onclick=()=>{nodes.forEach(n=>n.open=true)};
@@ -257,9 +269,11 @@ document.getElementById('collapse').onclick=()=>{nodes.forEach(n=>n.open=n.match
 document.getElementById('print').onclick=()=>{nodes.forEach(n=>n.open=true);window.print()};
 window.addEventListener('beforeprint',()=>nodes.forEach(n=>n.open=true));
 </script></body></html>'''
-    main_card = ((f'<div class="summary-card"><b>고속 원자료 · BES+Mirnov Attention</b>'
-                  f'<p>학습 평균 {reference["rmse"]:.1f} → {main_model["rmse"]:.1f} eV. '
-                  f'<a href="#native">{rolling_title or "고속 원자료 평가"}</a></p></div>') if rolling else '')
+    timing_models = timing_result["levels"]["all"]["models"]
+    main_card = (f'<div class="summary-card"><b>고속 BES · 피크 시각 TCN</b>'
+                 f'<p>스냅샷 {timing_models["SNAP"]["rmse_eV"]:.1f} → '
+                 f'{timing_models["TIME_ONLY"]["rmse_eV"]:.1f} eV. '
+                 '<a href="#native">고속 원자료 대조</a></p></div>')
     lead_cards = (
         '<div class="summary-grid">'+main_card+'<div class="summary-card"><b>스냅샷 코호트 · BES TCN</b>'
         '<p>BES 이력 TCN을 학습 평균 기준과 비교했다.</p>'
@@ -268,8 +282,8 @@ window.addEventListener('beforeprint',()=>nodes.forEach(n=>n.open=true));
         '<p>NBI 입력이 같은 대조에서 BES 신호를 추가했다.</p>'
         f'<p>{interval(auxiliary["NBI_BES_vs_NBI"])} MSE 변화</p></div>'
         + '</div>')
-    cohort = (f'고속 평가 · {len(rolling["folds"])}개 방전 / {main_model["rows"]:,} 프레임 · '
-              if rolling else '') + f'스냅샷 평가 · {primary["rows"]:,} 프레임 / {primary["clusters"]}개 운전 군집'
+    cohort = (f'고속 고정 TEST · {len(split["test"])}개 방전 / {fixed_rows:,} 프레임 · '
+              f'스냅샷 평가 · {primary["rows"]:,} 프레임 / {primary["clusters"]}개 운전 군집')
     target = f'CES 채널 {setup["CES_channel"]} (R = {setup["radius_m"]} m)'
     result = (template.replace('{{COHORT}}', cohort).replace('{{LEADS}}', lead_cards)
               .replace('{{TARGET}}', target).replace('{{SECTIONS}}', sections)

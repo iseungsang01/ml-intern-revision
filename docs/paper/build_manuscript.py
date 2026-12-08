@@ -252,7 +252,7 @@ def main():
                *sorted((HERE/'figures').glob('*.pdf')), HERE/'figures/provenance.json',
                *sorted((HERE / 'evidence').glob('*.json'))]
     if tokens['ROLL_RESULTS_EN']:
-        sources.extend([HERE / 'rolling_paper_results.py', HERE / 'build_rolling_case_figure.py', *rolling.sources()])
+        sources.extend([HERE / 'rolling_paper_results.py', HERE / 'build_native_peak_case.py', *rolling.sources()])
     provenance = {
         'scope': 'Common chronological CES-free primary protocol; V1-V4 retained as historical development evidence',
         'primary_status': tokens['PRIMARY_STATUS'],

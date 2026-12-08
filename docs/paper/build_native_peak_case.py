@@ -1,5 +1,6 @@
 """Render a descriptive #32097 case using saved predictions and clock-guarded BES samples."""
 
+import argparse
 import json
 
 import matplotlib
@@ -17,14 +18,31 @@ NATIVE = ROOT / "data/current/b171_bes_attribution"
 OUT = ROOT / "data/current/figures/b185_rolling"
 RECEIPT = OUT / "shot_32097_native.json"
 EXAMPLES = (4.332, 4.522)
+TCN_RECEIPT = OUT / "shot_32097_native_tcn.json"
 
 
-def build():
-    support, models, _, predictions = read_case(SHOT, RUN)
+def build(tcn=False):
+    if tcn:
+        report = verified_report(NATIVE)
+        path = NATIVE / "test_predictions.npz"
+        assert sha(path) == report["prediction_sha256"]
+        with np.load(path, allow_pickle=False) as archive:
+            mask = archive["support"][:, 1] == SHOT
+            support = archive["support"][mask]
+            models = {name: archive[name][mask] for name in ("SNAP", "TIME_ONLY", "PEAK")}
+        predictions = {path.name: report["prediction_sha256"]}
+        raw_hash = load(ROOT / "data/current/b170_native_bes/input_receipt.json")["shot_sources"][str(SHOT)]["sha256"]
+        examples = (4.442, 4.522)
+        receipt = TCN_RECEIPT
+    else:
+        support, models, _, predictions = read_case(SHOT, RUN)
+        raw_hash = load(RUN / "cache_receipt.json")["source_cache_sha256"][str(SHOT)]["BES"]
+        examples = EXAMPLES
+        receipt = RECEIPT
     time_s, truth = support[:, 2:4].T
     cache = ROOT / f"data/raw/fast_diagnostics/.cache/s{SHOT}_BES.npz"
     digest = sha(cache)
-    assert digest == load(RUN / "cache_receipt.json")["source_cache_sha256"][str(SHOT)]["BES"]
+    assert digest == raw_hash
     with np.load(cache, allow_pickle=False) as archive:
         meta = json.loads(archive["meta"].item())
         raw = archive["x"]
@@ -35,7 +53,7 @@ def build():
     assert 0 < margin < 20e-6
     signal = raw.mean(axis=1, dtype=np.float64)
     events = []
-    for center in EXAMPLES:
+    for center in examples:
         index = int(np.argmin(abs(time_s - center)))
         query = time_s[index]
         assert abs(query - center) < .0005 and abs(query - time_s[index - 1] - .01) < .0005
@@ -47,13 +65,16 @@ def build():
         relative = window - window[:int(rate / 1000)].mean()
         peak = int(relative.argmax())
         assert relative[peak] > 0
+        delta = {name: float(values[index] - values[index - 1]) for name, values in models.items()}
         events.append((relative_s * 1000, relative, peak, {
             "query_s": float(query), "peak_age_ms": float(-1000 * relative_s[peak]),
             "end_over_peak": float(relative[-1] / relative[peak]),
             "peak_amplitude": float(relative[peak]),
             "ces_change_eV": float(truth[index] - truth[index - 1]),
-            "attention_change_eV": float(models["BES_MC"][index] - models["BES_MC"][index - 1]),
+            "prediction_change_eV": delta,
         }))
+        if not tcn:
+            events[-1][3]["attention_change_eV"] = delta["BES_MC"]
 
     OUT.mkdir(parents=True, exist_ok=True)
     images = {}
@@ -69,11 +90,16 @@ def build():
         window = (time_s >= 4.235) & (time_s <= 4.73)
         t, y = time_s[window], truth[window] / 1000
         temperature.scatter(t, y, s=15, color="#29333c", label="CES", zorder=4)
-        for name, label, color, style in (
+        styles = (
             ("TRAIN_mean", "학습 평균" if ko else "Training mean", "#816e60", ":"),
             ("BES", "BES Attention", "#647a91", "--"),
             ("BES_MC", "BES+Mirnov Attention", "#126e9f", "-"),
-        ):
+        ) if not tcn else (
+            ("SNAP", "스냅샷 TCN" if ko else "Snapshot TCN", "#816e60", ":"),
+            ("TIME_ONLY", "+ 피크 시각" if ko else "+ Peak time", "#126e9f", "-"),
+            ("PEAK", "+ 크기·시각" if ko else "+ Peak amplitude and time", "#647a91", "--"),
+        )
+        for name, label, color, style in styles:
             estimate = models[name][window] / 1000
             pieces = np.split(np.arange(len(t)), np.flatnonzero(np.diff(t) > .015) + 1)
             for i, rows in enumerate(pieces):
@@ -100,7 +126,8 @@ def build():
                    ylabel="평균 BES 변화 (원 신호 단위)" if ko else "Mean BES excursion (native units)",
                    xlim=(-10.2, .3))
             ax.legend(frameon=False, loc="upper left", fontsize=8)
-        destination = OUT / f"shot_{SHOT}_native_{lang}"
+        variant = "_tcn" if tcn else ""
+        destination = OUT / f"shot_{SHOT}_native{variant}_{lang}"
         for ext in (".png", ".pdf"):
             path = destination.with_suffix(ext)
             fig.savefig(path, dpi=200)
@@ -115,8 +142,10 @@ def build():
               "attribution_rows": attribution["rows"]["test"],
               "attribution_rmse_eV": {key: levels[key]["rmse_eV"] for key in keys},
               "attribution_report_sha256": sha(NATIVE / "report.json"), "images": images}
-    RECEIPT.write_text(json.dumps(result, indent=2, allow_nan=False) + "\n", encoding="utf8")
+    receipt.write_text(json.dumps(result, indent=2, allow_nan=False) + "\n", encoding="utf8")
 
 
 if __name__ == "__main__":
-    build()
+    cli = argparse.ArgumentParser()
+    cli.add_argument("--tcn", action="store_true")
+    build(cli.parse_args().tcn)
