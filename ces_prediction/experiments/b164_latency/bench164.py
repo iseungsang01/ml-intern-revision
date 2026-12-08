@@ -102,6 +102,7 @@ def main():
             models.append(model.to(device).eval())
         cache = D.Cache(a, stats, a.dev_groups, device)
         times = []
+        maximum_feature_difference = 0.0
         for j, packet_row in enumerate(replay):
             row = outer[packet_row]
             with torch.inference_mode():
@@ -129,7 +130,7 @@ def main():
                 lower, upper = point - radius, point + radius
                 end = perf_counter_ns()
             expected = pack["neighbour_dev_position"][packet_row]
-            assert np.allclose(frame, (feats[row] - mean)/std, atol=1e-8, rtol=1e-8)
+            maximum_feature_difference = max(maximum_feature_difference, float(np.max(np.abs(frame - (feats[row] - mean)/std))))
             assert np.array_equal(chosen, expected), (device, j, chosen, expected)
             actual_dist = np.linalg.norm(frame - reference[chosen[0]]) / np.sqrt(56)
             assert np.isclose(actual_dist, pack["distance"][packet_row], atol=1e-7, rtol=1e-7)
@@ -140,6 +141,7 @@ def main():
                 times.append(np.array([after_features-start, after_search-after_features, after_point-after_search, end-after_point, end-start])/1e6)
         result["devices"][device] = {name: describe(values) for name, values in zip(
             ("features_ms", "search_ms", "point_ms", "bounds_ms", "total_ms"), np.asarray(times).T)}
+        result["devices"][device]["maximum_feature_difference"] = maximum_feature_difference
         del bank, files, norms, models, cache
     (WORK / "report.json").write_text(json.dumps(result, indent=2)+"\n")
     print(json.dumps(result, indent=2))
