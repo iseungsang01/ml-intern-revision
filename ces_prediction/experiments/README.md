@@ -30,7 +30,6 @@
 | TCN intervals | `b152_uncertainty/` | B152 |
 | B152 run controls | A1, A2 and A3 registrations | B152 |
 | Sensor and feedback | `b153_sensor_feedback/` | B153 |
-| V1-V4 ensemble | `b154_cross_design/` | B154 |
 | Chronological evaluation | `PREREGISTRATION_B155.md` | B155 |
 | TCN history control | `b156_current_tcn/` | B156 |
 | B155 recovery | `b155_neural_readout/` | B155 |
