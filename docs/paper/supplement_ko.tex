@@ -26,10 +26,13 @@
 
 \section*{S1. 최적화와 결합}
 
+선택된 공통 종료점은 32 epoch다.
+
+
 원래 프로토콜은 신경망 6개, 내부 군집 fold 3개, 최종 seed 3개로 총 36회 학습한다. 동일 구조 현재 센서 TCN은 종료점 탐색 없이 최종 학습 3회를 추가한다. 모두 무작위 초기화한다. 내부 학습은 최대 후보까지 수행하고 32, 64, 128 중 내부 오차를 합산해 공통 종료점을 선택한다. 최종 학습은 개발 전체에서 새로 시작해 같은 최적화 궤적을 그 종료점까지 따른다.
 
 
-손실은 정규화 온도 제곱오차다. AdamW 초기 학습률 0.0003, cosine 하한 1e-05, weight decay 0.0001, gradient clipping 1.0을 사용한다. 자격 확인한 공통 batch는 128이며 매 epoch 모든 유한 TRAIN 질의를 한 번씩 같은 순열로 사용한다. 센서·표적 통계는 해당 TRAIN에서만 적합한다.
+손실은 정규화 온도 제곱오차다. 모든 유한 TRAIN 질의를 epoch마다 한 번씩 같은 순열로 사용하고, 센서·표적 통계는 해당 TRAIN에서만 적합한다. 공통 수치 설정은 표 S2에 제시한다.
 
 
 매개변수 맞춤은 라벨 없이 고정 TCN의 매개변수 수와의 차이로 순환·Mixer·순간값 폭을 정한다. 센서 제거 TCN은 용량·초기화·업데이트를 유지한다. 시간·특징 혼합은 질의의 가용 과거 윈도 안에서만 이루어진다.
@@ -41,6 +44,70 @@
 \par\medskip\noindent\begin{minipage}{\linewidth}
 \begin{center}\includegraphics[width=\linewidth,height=.72\textheight,keepaspectratio]{docs/paper/figures/primary_aggregation_ko.pdf}\end{center}
 {\small \textbf{그림 S1.} 같은 개발 집합·표적 통계로 새로 학습한 seed들이 각 시간 모델을 구성한다. 절대 온도 출력을 평균하고 별도 고정 결합은 TCN 평균과 Mixer 평균을 절반씩 결합한다. 이전 V1--V4 모델은 구성원이 아니다.}\end{minipage}\par
+
+
+
+\par\medskip\noindent\begin{minipage}{\linewidth}
+\textbf{표 S1.} 모델 구성과 매개변수 수.
+
+
+{\small\setlength{\tabcolsep}{2pt}\begin{tabular}{@{}>{\raggedright\arraybackslash}p{32.00mm}>{\raggedright\arraybackslash}p{63.58mm}>{\raggedright\arraybackslash}p{63.58mm}@{}}
+\toprule
+\textbf{추정기} & \textbf{구조} & \textbf{매개변수} \\
+\midrule
+TCN & 6개 잔차 블록; 폭 128 & 307,841 \\
+LSTM & 단일 순환층; 폭 264 & 314,289 \\
+Mixer & 시간·특징 MLP; 폭 120 & 309,517 \\
+Snapshot MLP & 순간값 MLP; 폭 384 & 302,209 \\
+TCN, BES only & Same TCN; BES input & 307,841 \\
+TCN, ECEI only & Same TCN; ECEI input & 307,841 \\
+\bottomrule\end{tabular}}\end{minipage}\par
+
+
+\textbf{표 S2.} 공통 학습·구조 설정. 수치는 고정 프로토콜에서 생성한다.
+
+
+{\small\setlength{\tabcolsep}{2pt}\begin{longtable}{@{}>{\raggedright\arraybackslash}p{83.50mm}>{\raggedright\arraybackslash}p{77.08mm}@{}}
+\toprule
+\textbf{설정} & \textbf{값} \\
+\midrule\endfirsthead
+\toprule
+\textbf{설정} & \textbf{값} \\
+\midrule\endhead
+\bottomrule\endfoot
+최적화기 & AdamW \\
+초기 학습률 & 0.0003 \\
+Cosine 학습률 하한 & 1e-05 \\
+가중치 감쇠 & 0.0001 \\
+기울기 clipping & 1.0 \\
+배치 크기 & 128 \\
+Dropout & 0.1 \\
+학습 epoch 후보 & 32, 64, 128 \\
+무작위 seed & 15501, 15502, 15503 \\
+매개변수 수 허용 차이 & 10\% \\
+문맥 행 수 & 127 \\
+TCN 폭 & 128 \\
+TCN 커널 크기 & 3 \\
+TCN 팽창률 & 1, 2, 4, 8, 16, 32 \\
+\end{longtable}}
+
+\subsection*{S1.1. 순환·혼합 연산}
+
+LSTM과 Mixer는 본문의 동일한 인과 윈도에 다음 연산을 적용한다. \(u_j\)는 정규화 입력 행, \(h_j,c_j\)는 은닉·셀 상태이며 \(i_j,f_j,o_j\)는 게이트다. \(H\)는 투영된 입력 윈도다.
+
+
+\[
+\begin{aligned}
+i_j&=\sigma(A_i u_j+B_i h_{j-1}+b_i),&f_j&=\sigma(A_f u_j+B_f h_{j-1}+b_f),\\
+o_j&=\sigma(A_o u_j+B_o h_{j-1}+b_o),&g_j&=\tanh(A_g u_j+B_g h_{j-1}+b_g),\\
+c_j&=f_j\odot c_{j-1}+i_j\odot g_j,&h_j&=o_j\odot\tanh(c_j).
+\end{aligned}
+\]
+
+\[
+H'=H+\mathcal T(\operatorname{LN}(H)),\qquad
+H''=H'+\mathcal C(\operatorname{LN}(H')).
+\]
 
 \section*{S2. 주 평가의 견고성 결과}
 
@@ -62,6 +129,35 @@ TCN + Mixer / Mixer & \textcolor{effectneg}{-3.10 [-6.63, -0.24]} & [-3.46, -1.3
 사전 대조는 이력 TCN/현재 센서 TCN, TCN/순간값 MLP·단일 진단·다른 시간 모델, 고정 결합/구성원이다. 행 가중 오차와 함께 군집 균등 오차·군집 하나씩 제외한 범위·경과 시간 구간을 보고한다. 이 외부 결과로 이미 정한 모델·결합 규칙을 바꾸지 않는다.
 
 
+\subsection*{S2.1. 평균과 대응 군집 재표집}
+
+재표집 반복 수는 20,000회다.
+
+
+군집 \(g\)의 채점 행 수를 \(n_g\), 평균 제곱오차를 \(L_g(M)\)라 하면 두 평균은 다음과 같다.
+
+
+\[
+L_{\mathrm{row}}(M)=\frac{\sum_g n_g L_g(M)}{\sum_g n_g},\qquad
+L_{\mathrm{group}}(M)=\frac{1}{G}\sum_g L_g(M).
+\]
+
+행 가중 지표는 평균적인 채점 시각의 오차이며, 길거나 라벨이 많은 군집의 영향이 크다. 군집 균등 지표는 관측된 운전 군집에 같은 가중을 부여한다. 둘을 함께 보고하면 많은 행을 제공한 일부 군집에 효과가 집중되는지 알 수 있다. 결과 방향을 확인한 뒤 유리한 평균으로 교체하지 않는다.
+
+
+대응 재표집은 두 추정기에 같은 군집 중복도를 적용한다. 군집 \(g\)가 \(b_g\)번 뽑혔을 때 행 가중 재표집 오차는 다음과 같다.
+
+
+\[
+L^*(M)=\frac{\sum_g b_g n_g L_g(M)}{\sum_g b_g n_g}.
+\]
+
+이 대응 오차의 비율로 변화율을 다시 계산한다. 개별 행 재표집은 군집 내부 의존을 깨뜨려 자료가 제공하는 독립 정보량을 부풀릴 수 있다. 대응 방식은 비교 지지집합도 고정하므로 한 모델이 더 쉬운 부분집합에서만 채점되어 오차가 달라지는 문제를 방지한다.
+
+
+군집 하나씩 제외한 범위는 다른 민감도 질문이다. 관측 군집을 차례로 빼고 대조를 다시 구한다. 모든 제외에서 부호가 같으면 관측된 어느 한 군집만으로 방향이 정해진 것은 아니라는 근거다. 이것은 추가 신뢰구간이나 미관측 캠페인 이동에 대한 보장은 아니다. 군집 균등 오차·seed별 결과와 함께 합산 점수의 대표성을 평가하도록 돕는다.
+
+
 \section*{S3. 과거 개발 비교}
 
 아래 결과는 새 공통 시간순 절차 이전의 것이다. V1은 무작위 방전, V2는 방전 군집, V3는 rolling-origin, V4는 후기 블록 분할이다. 각 실험은 자체 TRAIN·내부 VAL을 사용한다. 같은 실험의 학습·평가 방전은 다르지만 실험 사이에는 소속이 겹칠 수 있다. 내부 VAL을 반복 확인한 탐색 기록이며 새 공통 집합 점수가 아니다.
@@ -71,7 +167,7 @@ TCN + Mixer / Mixer & \textcolor{effectneg}{-3.10 [-6.63, -0.24]} & [-3.46, -1.3
 
 
 \par\medskip\noindent\begin{minipage}{\linewidth}
-\textbf{표 S1.} 과거 채점 지지집합. 새 주 프로토콜은 CES 이력 요건 없이 유한 정제 F를 사용하므로 행이 다르다.
+\textbf{표 S3.} 과거 채점 지지집합. 새 주 프로토콜은 CES 이력 요건 없이 유한 정제 F를 사용하므로 행이 다르다.
 
 
 {\small\setlength{\tabcolsep}{2pt}\begin{tabular}{@{}>{\raggedright\arraybackslash}p{12.00mm}>{\raggedright\arraybackslash}p{48.58mm}>{\raggedright\arraybackslash}p{48.58mm}>{\raggedright\arraybackslash}p{48.58mm}@{}}
@@ -89,7 +185,7 @@ V4 & 28,096 & 61 & 5 \\
 
 
 \par\medskip\noindent\begin{minipage}{\linewidth}
-\textbf{표 S2.} 과거 동일 용량 분기·시간 경로 대조. 원래 기준 체크포인트를 유지한 MSE 변화율, 점추정 [95\% 대응 구간].
+\textbf{표 S4.} 과거 동일 용량 분기·시간 경로 대조. 원래 기준 체크포인트를 유지한 MSE 변화율, 점추정 [95\% 대응 구간].
 
 
 {\small\setlength{\tabcolsep}{2pt}\begin{tabular}{@{}>{\raggedright\arraybackslash}p{12.00mm}>{\raggedright\arraybackslash}p{48.58mm}>{\raggedright\arraybackslash}p{48.58mm}>{\raggedright\arraybackslash}p{48.58mm}@{}}
@@ -104,7 +200,7 @@ V4 & \textcolor{effectzero}{-0.56\% [-0.99, +0.47]} & \textcolor{effectzero}{+8.
 
 
 \par\medskip\noindent\begin{minipage}{\linewidth}
-\textbf{표 S3.} 과거 고정·학습 결합. 표 S8의 모델이 아닌 해당 추가 학습 전문가에 대한 MSE 변화율, 점추정 [95\% 대응 구간].
+\textbf{표 S5.} 과거 고정·학습 결합. 표 S10의 모델이 아닌 해당 추가 학습 전문가에 대한 MSE 변화율, 점추정 [95\% 대응 구간].
 
 
 {\small\setlength{\tabcolsep}{2pt}\begin{tabular}{@{}>{\raggedright\arraybackslash}p{12.00mm}>{\raggedright\arraybackslash}p{48.58mm}>{\raggedright\arraybackslash}p{48.58mm}>{\raggedright\arraybackslash}p{48.58mm}@{}}
@@ -119,7 +215,7 @@ V4 & \textcolor{effectneg}{-3.88\% [-9.20, -0.27]} & \textcolor{effectzero}{-13.
 
 
 \par\medskip\noindent\begin{minipage}{\linewidth}
-\textbf{표 S4.} 과거 TCN 대비 추가 추정기. Scalar fusion은 RTCAKENN의 아이디어를 센서 벡터에 적용한 모델, EpICL은 고정 사전 학습 표형 설정이다[4]. 동일 예산의 주 비교나 원 RTCAKENN 시스템의 재현이 아니다.
+\textbf{표 S6.} 과거 TCN 대비 추가 추정기. Scalar fusion은 RTCAKENN의 아이디어를 센서 벡터에 적용한 모델, EpICL은 고정 사전 학습 표형 설정이다[4]. 동일 예산의 주 비교나 원 RTCAKENN 시스템의 재현이 아니다.
 
 
 {\small\setlength{\tabcolsep}{2pt}\begin{tabular}{@{}>{\raggedright\arraybackslash}p{12.00mm}>{\raggedright\arraybackslash}p{48.58mm}>{\raggedright\arraybackslash}p{48.58mm}>{\raggedright\arraybackslash}p{48.58mm}@{}}
@@ -139,7 +235,7 @@ V4 & \textcolor{effectzero}{+24.48\% [-9.40, +48.31]} & \textcolor{effectzero}{+
 
 
 \par\medskip\noindent\begin{minipage}{\linewidth}
-\textbf{표 S5.} 과거 Mirnov 추가 NLL 차이와 명목 구간 포함률, 점추정 [95\% 구간].
+\textbf{표 S7.} 과거 Mirnov 추가 NLL 차이와 명목 구간 포함률, 점추정 [95\% 구간].
 
 
 {\small\setlength{\tabcolsep}{2pt}\begin{tabular}{@{}>{\raggedright\arraybackslash}p{12.00mm}>{\raggedright\arraybackslash}p{48.58mm}>{\raggedright\arraybackslash}p{48.58mm}>{\raggedright\arraybackslash}p{48.58mm}@{}}
@@ -154,7 +250,7 @@ V4 & \textcolor{effectneg}{-0.192 [-0.227, -0.126]} & 77.79 [71.22, 83.96] & 80.
 
 
 \par\medskip\noindent\begin{minipage}{\linewidth}
-\textbf{표 S6.} 과거 구간 폭과 앙상블 포함률. 이 앙상블은 하나의 고정 backbone을 공유하며 새 주 평가의 독립 seed 앙상블과 다르다.
+\textbf{표 S8.} 과거 구간 폭과 앙상블 포함률. 이 앙상블은 하나의 고정 backbone을 공유하며 새 주 평가의 독립 seed 앙상블과 다르다.
 
 
 {\small\setlength{\tabcolsep}{2pt}\begin{tabular}{@{}>{\raggedright\arraybackslash}p{12.00mm}>{\raggedright\arraybackslash}p{36.08mm}>{\raggedright\arraybackslash}p{36.08mm}>{\raggedright\arraybackslash}p{36.08mm}>{\raggedright\arraybackslash}p{36.08mm}@{}}
@@ -171,7 +267,7 @@ V4 & 672.05 [649.22, 699.03] & 721.20 [696.17, 749.05] & \textcolor{effectpos}{4
 \section*{S5. 과거 연속 구간 예시}
 
 \par\medskip\noindent\begin{minipage}{\linewidth}
-\textbf{표 S7.} 과거 TCN의 경과 시간별 RMSE(eV), 점추정 [95\% 구간]과 채점 행 수. 구간별 방전 지지집합이 다를 수 있다.
+\textbf{표 S9.} 과거 TCN의 경과 시간별 RMSE(eV), 점추정 [95\% 구간]과 채점 행 수. 구간별 방전 지지집합이 다를 수 있다.
 
 
 {\small\setlength{\tabcolsep}{2pt}\begin{tabular}{@{}>{\raggedright\arraybackslash}p{34.00mm}>{\raggedright\arraybackslash}p{30.58mm}>{\raggedright\arraybackslash}p{30.58mm}>{\raggedright\arraybackslash}p{30.58mm}>{\raggedright\arraybackslash}p{30.58mm}@{}}
@@ -298,7 +394,7 @@ chronological 3 & 6914 / 9 & \textcolor{effectzero}{+9.41\% [-4.50, +29.62]} \\
 
 
 \par\medskip\noindent\begin{minipage}{\linewidth}
-\textbf{표 S8.} 과거 무CES 신경망 RMSE(eV), 점추정 [95\% 구간]. LSTM은 이전의 짧은 적응 모델이다. 네 개발 설계를 함께 보고한다.
+\textbf{표 S10.} 과거 무CES 신경망 RMSE(eV), 점추정 [95\% 구간]. LSTM은 이전의 짧은 적응 모델이다. 네 개발 설계를 함께 보고한다.
 
 
 {\small\setlength{\tabcolsep}{2pt}\begin{tabular}{@{}>{\raggedright\arraybackslash}p{12.00mm}>{\raggedright\arraybackslash}p{73.58mm}>{\raggedright\arraybackslash}p{73.58mm}@{}}
@@ -321,7 +417,7 @@ V4 & 316.2 [293.7, 353.6] & 331.4 [304.2, 383.0] \\
 \subsection*{S8.2. 과거 정보 기여 대조의 해석}
 
 \par\medskip\noindent\begin{minipage}{\linewidth}
-\textbf{표 S9.} 동일 ridge 계열에서 순간값 대비 센서 이력, 단일 진단 대비 두 진단 결합의 과거 대조. MSE 변화율과 95\% 대응 구간이다.
+\textbf{표 S11.} 동일 ridge 계열에서 순간값 대비 센서 이력, 단일 진단 대비 두 진단 결합의 과거 대조. MSE 변화율과 95\% 대응 구간이다.
 
 
 {\small\setlength{\tabcolsep}{2pt}\begin{tabular}{@{}>{\raggedright\arraybackslash}p{12.00mm}>{\raggedright\arraybackslash}p{48.58mm}>{\raggedright\arraybackslash}p{48.58mm}>{\raggedright\arraybackslash}p{48.58mm}@{}}

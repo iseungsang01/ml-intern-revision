@@ -1,7 +1,5 @@
 # Temporal and multimodal information for CES-free ion-temperature virtual sensing in KSTAR
 
-**{{PRIMARY_STATUS}}**
-
 ## Abstract
 
 We study causal estimation of the CES-reported ion temperature at a KSTAR pedestal-top measurement channel when no CES value from the current discharge is supplied, including initialization. BES and ECEI provide the sensor input. A common chronological evaluation separates earlier development discharges from later evaluation discharges while preserving adjacent-shot run groups. Development-only group cross-validation fixes a shared training endpoint before all neural estimators are refitted on the full development cohort. Temporal convolutions, a single-layer LSTM, a time/channel Mixer and a snapshot MLP are trained from random initialization with matched parameter counts and identical query/update budgets. Matched TCN sensor removals test BES/ECEI complementarity, and a fixed TCN–Mixer mean tests model combination. All final estimators are compared on identical later-discharge rows. The protocol separates temporal information, modality contributions and training-route effects in a CES-free virtual diagnostic.
@@ -22,21 +20,11 @@ RTCAKENN demonstrates diagnostic-tolerant kinetic-profile reconstruction [1], wh
 
 The evaluation is organized around one common chronological cohort. A shared data boundary, fresh initialization and matched neural budgets make the model and input comparisons interpretable. Earlier exploratory comparisons motivated this protocol and are retained in the appendix. The main results concern the common chronological cohort and its matched information controls.
 
-### 1.1. Diagnostic reconstruction, forecasting and virtual sensing
+### 1.1. Scope and comparison questions
 
-Several estimation problems can produce a temperature trace while requiring quite different information. Spatial profile reconstruction conditions on measurements at other radii. Forecasting predicts a future plasma state from an available present state and actuator history. Missing-frame reconstruction uses a diagnostic's earlier measurements to estimate its current unavailable value. A CES-free virtual diagnostic instead estimates the present report from different diagnostics without a temperature observation from the discharge being evaluated. The distinction determines both what can initialize the model and which baselines are meaningful.
+This is present-time virtual sensing from other diagnostics. It differs from missing-frame reconstruction using current-discharge CES history, future-state forecasting and recursive use of predicted temperature. CES from earlier discharges supplies training supervision only.
 
-In the present setting, a highly accurate estimator that requires a processed CES anchor cannot simply be substituted for a sensor-only estimator. Its conditioning information is different. Conversely, the absence of a current-discharge CES input does not imply absence of supervised training: reports from development discharges define the temperature scale and the mapping to sensor patterns. The transferable quantity is a learned conditional relationship, not an uncalibrated voltage-to-temperature conversion established independently for every discharge.
-
-This also separates the role of a temporal encoder from that of autonomous temperature rollout. A temporal encoder retains or reprocesses sensor history. In an output-feedback system, a previous estimated temperature becomes an input to a later estimate. Both use information available in the past, but their finite representations and error pathways differ. The current study fixes the sensor-history route so that architectural and modality comparisons are not mixed with an additional feedback choice.
-
-### 1.2. From model comparison to information attribution
-
-A comparison between existing temporal models can establish a practical error contrast under a specified input regime. By itself it does not identify why that contrast occurs. The temporal model can differ in parameter count, initialization, optimization exposure, input history, feature construction and aggregation. We therefore organize the study as a set of connected information questions rather than a search for a partition-specific minimum score.
-
-The snapshot control tests the value of information preceding the current detector sample. The sensor-removal controls retain the temporal architecture while changing its measured inputs. The temporal-family controls retain the available window while changing how it is encoded. Finally, fixed averaging tests whether concurrent estimators have complementary residuals. These comparisons have distinct reference models, which remain explicit throughout the analysis.
-
-A common chronological evaluation is important because useful interpolation within a campaign need not imply transfer to later operating conditions. Reusing several historical partitions can expose this sensitivity, but it does not create a single deployable rule. The present design uses earlier observations to define the fitting procedure and holds its application fixed across later discharges. The historical evidence is used to explain the need for that design, while the locked evaluation supplies its separate performance assessment.
+The controls address temporal history, sensor modality, temporal representation and model combination. Removing past sensor values within the same TCN isolates history availability. BES/ECEI removals compare modalities; LSTM and Mixer encode the same available history differently. Fixed averaging tests the additional effect of combining models. All primary contrasts share one later-discharge evaluation cohort.
 
 ## 2. Measurements and estimation task
 
@@ -48,23 +36,7 @@ The input comprises {{BES_CHANNELS}} BES channels ({{BES_CHANNEL_GROUPS}}) and {
 
 The source contains {{SOURCE_FILES}} discharge files and {{SOURCE_ROWS}} rows. Removing the designated boundary bookkeeping rows leaves {{GRID_ROWS}} sensor-grid rows. Sensor values are individual snapshots on the nominal {{CADENCE_MS}} ms grid, not exposure-window averages or native-bandwidth waveforms. Instrument-held target repeats and reports above {{TARGET_CUT_EV}} eV are excluded from supervision and scoring. Missing target values remain unlabelled. The primary cohort contains {{PRIMARY_ALL_ROWS}} finite cleaned reports, including early reports that require no preceding CES history.
 
-The distinction between an emission spectrum and its reported temperature is central to the target definition. A linewidth-based estimate depends on the line shape after instrumental and background contributions have been treated. Under a simplified thermal Doppler interpretation, the temperature contribution scales with the squared relative spectral width,
-
-\[
-T_{\mathrm{line}}\propto m_i c^2\left(\frac{\sigma_\lambda}{\lambda_0}\right)^2.
-\]
-
-This relation explains why spectral fitting and calibration affect the reported quantity. It is not used as a training equation or as an independently measured error model in this study. In particular, a single reported temperature is not assumed to be a linear temporal average of a perfectly known instantaneous thermodynamic temperature.
-
-More generally, write the report as a diagnostic reduction operator,
-
-\[
-F_k=\mathcal R\!\left(\{S(\lambda,s):s\in\mathcal I_k\};\eta_k\right),
-\]
-
-where the spectrum \(S\) is accumulated over an exposure interval \(\mathcal I_k\), and \(\eta_k\) represents instrumental and fitting conditions. The learned model approximates the conditional behaviour of this report given the archived auxiliary signals. This observation-level formulation keeps the target aligned with the data actually available for training and evaluation.
-
-The auxiliary snapshots and the CES exposure therefore have different temporal meanings. A sensor sample at a timestamp is not automatically a summary of all fluctuations within the corresponding exposure. Temporal windows let an estimator use neighbouring available snapshots, but do not reconstruct unrecorded high-frequency content by definition. Retaining the archive's actual sampling convention makes this distinction visible rather than assuming a bandwidth gain from the neural architecture alone.
+CES estimates linewidth from the line shape after treating instrumental broadening and background emission [5,9]. Under a simplified thermal Doppler interpretation, the temperature contribution scales with squared relative linewidth. The learning target is the archived CES temperature report produced by this processing.
 
 ### 2.2. Causal windows without temperature feedback
 
@@ -112,13 +84,13 @@ Run groups are defined from sorted delivered shot numbers: consecutive differenc
 
 Development covers discharges {{PRIMARY_DEV_RANGE}}, with {{PRIMARY_DEV_GROUPS}} run groups, {{PRIMARY_DEV_SHOTS}} discharges contributing finite F and {{PRIMARY_DEV_ROWS}} supervised rows. The common later cohort covers {{PRIMARY_TEST_RANGE}}, with {{PRIMARY_TEST_GROUPS}} groups, {{PRIMARY_TEST_SHOTS}} contributing discharges and {{PRIMARY_TEST_ROWS}} scored rows. Sensor-statistics fitting also retains unlabelled rows in assigned TRAIN groups.
 
-Within development, {{PRIMARY_INNER_FOLDS}} group folds provide internal validation. Whole-group assignment balances label counts without using their values or any model errors. Each inner fit estimates its normalization from that inner TRAIN alone. Candidate endpoints are {{PRIMARY_EPOCHS}} epochs. One shared endpoint is selected from pooled inner-validation squared error across all neural arms and folds:
+Within development, {{PRIMARY_INNER_FOLDS}} group folds provide internal validation. Whole-group assignment balances label counts without using their values or any model errors. Each inner fit estimates its normalization from that inner TRAIN alone. Candidate durations are specified in Appendix S1. One shared endpoint is selected from pooled inner-validation squared error across all neural arms and folds:
 
 \[
 E^*=\arg\min_{E\in\mathcal E}\sum_{j\in\mathcal J}\sum_{m\in\mathcal M}\sum_{k\in\mathcal V_j}(\widehat T^{(j,m,E)}_{i,k}-F_k)^2.
 \]
 
-Ties use the earlier endpoint. Every final neural model is then initialized afresh and fitted on the full development cohort for the same \(E^*\), using the same learning-rate trajectory through that endpoint. Outer evaluation errors do not determine endpoints, seeds, mixture weights or input settings.
+Ties use the earlier endpoint. Every final neural model is then initialized afresh and fitted on the full development cohort for the same \(E^*\), using the same learning-rate trajectory through that endpoint. Within the primary protocol, outer errors do not determine endpoints, seeds, mixture weights or input settings.
 
 ![Common chronological validation](figures/primary_validation_en.pdf)
 
@@ -128,15 +100,11 @@ Ties use the earlier endpoint. Every final neural model is then initialized afre
 
 {{PRIMARY_SPLIT_TABLE}}
 
-### 3.2. Fresh neural models and information controls
+### 3.2. Neural estimators and information controls
 
-All neural estimators use random initialization, normalized squared-error loss, the same supervised queries in the same order, and equal update counts within each stage. Their parameter counts are matched within {{PRIMARY_PARAMETER_TOLERANCE}}% without using temperature values to choose model widths. Table 2 reports the resulting architectures. The primary comparison concerns these fixed configurations and input representations.
+All neural estimators use random initialization and the same supervised queries, order and update budget. Parameter counts are matched to compare input information and temporal representation under similar capacity. Numerical settings and model configurations are collected in Appendix S1.
 
-**Table 2.** Neural estimators and parameter counts. TCN sensor-removal arms preserve the architecture and initialization while setting the omitted modality to zero.
-
-{{PRIMARY_MODEL_TABLE}}
-
-The TCN projects inputs to width {{PRIMARY_TCN_WIDTH}} and applies {{PRIMARY_TCN_BLOCKS}} single-convolution residual blocks with kernel size {{PRIMARY_TCN_KERNEL}} and dilations {{PRIMARY_TCN_DILATIONS}}. Its bounded context spans {{PRIMARY_CONTEXT}} rows. A block is
+The TCN combines current and past sensor samples through dilated causal convolutions. Its residual block is
 
 \[
 \begin{aligned}
@@ -149,32 +117,11 @@ The readout applies feature LayerNorm and a nonlinear scalar head. LayerNorm act
 
 ![Implemented TCN block and context](figures/tcn_architecture_primary_en.pdf)
 
-**Figure 3.** Dilated causal context and the implemented pre-normalized, single-convolution residual block. The illustrated subset expands to the full dilation sequence above. All temporal families share the same available input-window length.
+**Figure 3.** Dilated causal context and the implemented pre-normalized, single-convolution residual block. Detailed configurations are provided in Appendix S1. All temporal families share the same available input-window length.
 
-### 3.3. Recurrent, mixing and snapshot representations
+### 3.3. Alternative temporal and snapshot representations
 
-The recurrent comparator uses a single LSTM layer [3]. At each available position it updates a cell state and a hidden state through input, forget and output gates. A compact notation for this update is
-
-\[
-\begin{aligned}
-i_j&=\sigma(A_i u_j+B_i h_{j-1}+b_i),&f_j&=\sigma(A_f u_j+B_f h_{j-1}+b_f),\\
-o_j&=\sigma(A_o u_j+B_o h_{j-1}+b_o),&g_j&=\tanh(A_g u_j+B_g h_{j-1}+b_g),\\
-c_j&=f_j\odot c_{j-1}+i_j\odot g_j,&h_j&=o_j\odot\tanh(c_j).
-\end{aligned}
-\]
-
-Here \(u_j\) is a row of the same query window supplied to the other temporal families. The scalar readout uses the hidden output at the current valid position. Positions padded after that point cannot affect the recurrent output read there. The window is reprocessed for each query in the implemented comparison; it is not an unbounded full-discharge recurrent state. This fixes available context across temporal families while allowing the recurrent gates to learn how that context should be compressed.
-
-The Mixer processes a projected window \(H\) by alternating temporal and feature residual maps [6]. Writing the two maps as \(\mathcal T\) and \(\mathcal C\), its block has the form
-
-\[
-H'=H+\mathcal T\!\left(\operatorname{LN}_t(H)\right),\qquad
-H''=H'+\mathcal C\!\left(\operatorname{LN}_c(H')\right).
-\]
-
-The temporal map operates across positions and the feature map across channels. Unlike a causal convolution, the temporal MLP need not be triangular inside the supplied tensor. Causality follows from constructing that entire tensor using only samples available at the query and marked padding. No observed sample from a later query is present. This is an important difference between a causal input construction and an operator that must remain causal at every intermediate sequence position.
-
-The snapshot MLP is evaluated on the current row alone. Its parameter count is matched to the temporal models, so a temporal/snapshot error contrast is not explained simply by comparing a large network with a small linear readout. Equal capacity does not make their function classes identical: the snapshot model is deliberately denied the preceding detector samples. The contrast measures the usefulness of that input context within the fixed fitting procedure.
+The single-layer LSTM compresses the same sensor window into a recurrent hidden state [3]. The Mixer alternates temporal and feature MLPs within that window [6]. Both receive only inputs available by the current query. The snapshot MLP receives the current sensor row alone. Appendix S1 gives the recurrent and mixing equations.
 
 ### 3.4. Shared optimization and refitting
 
@@ -187,17 +134,17 @@ The fitting objective for an inner TRAIN cohort \(\mathcal T_j\) is
 
 Normalization keeps the optimization scale consistent across estimators within a fold. All eligible TRAIN queries appear once per epoch, including queries near the beginning of a discharge. Their windows use the available prefix rather than requiring a complete preceding history. Matching the query permutation and batch size makes an epoch represent the same supervised exposure for every neural arm in that stage.
 
-AdamW uses initial learning rate {{PRIMARY_LR}}, cosine decay toward {{PRIMARY_LR_FLOOR}}, weight decay {{PRIMARY_WEIGHT_DECAY}}, gradient clipping at {{PRIMARY_CLIP}} and common batch size {{PRIMARY_BATCH}}. Appendix S1 specifies the remaining optimization and aggregation details. The endpoint criterion is evaluated in restored temperature units, so fold-specific target normalization does not silently redefine which physical prediction error is being selected. Pooled squared error gives a common training-duration decision; the selected endpoint is not chosen separately for a preferred family or a favourable outer partition.
+Appendix S1 gives the complete optimization and aggregation settings. The endpoint criterion is evaluated in restored temperature units, so fold-specific target normalization does not silently redefine which physical prediction error is being selected. Pooled squared error gives a common training-duration decision; the selected endpoint is not chosen separately for a preferred family or a favourable outer partition.
 
 Refitting on all development groups serves a different purpose from reporting an inner validation score. The inner folds estimate the effect of the candidate duration on unseen development groups. Once that duration is fixed, withholding those inner validation groups from the final fit would unnecessarily reduce its available development data. The final refits therefore relearn normalization and weights from the full development cohort. The later chronological cohort remains outside both operations.
 
 ### 3.5. BES/ECEI control models and fixed combinations
 
-The direct temporal-information control uses the same TCN architecture with past BES/ECEI values removed before its input stem. Current sensor values, the complete elapsed-time clock, validity indicators, input-window length, parameter count and initialization are preserved. Its three final seeds use the same development cohort, query order, optimizer and common endpoint as the sensor-history TCN. This additional control is fitted after the original protocol completes and does not participate in selecting its common endpoint. Its results remain pending until separate qualification and paired evaluation pass.
+The direct temporal-information control uses the same TCN architecture with past BES/ECEI values removed before its input stem. Current sensor values, the complete elapsed-time clock, validity indicators, input-window length, parameter count and initialization are preserved. Its final seeds use the same development cohort, query order, optimizer and common endpoint as the sensor-history TCN. This additional control was fitted after the primary protocol and did not participate in endpoint selection.
 
 This contrast asks whether past sensor values contribute information conditional on the same timing and availability metadata. The snapshot MLP provides a separate current-input neural reference; its comparison changes architecture as well as temporal availability. A TRAIN-mean predictor supplies a constant reference. LSTM and Mixer retain the shared sensor history and test alternative temporal representations.
 
-Each final neural family uses the same {{PRIMARY_SEEDS}} seeds. Its absolute-temperature outputs are averaged with equal weights. A separate fixed combination averages the TCN-family and Mixer-family means:
+Each final neural family uses the same prescribed random seeds. Its absolute-temperature outputs are averaged with equal weights. A separate fixed combination averages the TCN-family and Mixer-family means:
 
 \[
 \widehat T^{(m)}_{i,k}=\frac{1}{S}\sum_{s=1}^{S}\widehat T^{(m,s)}_{i,k},\qquad
@@ -216,28 +163,11 @@ On common eligible rows \(\mathcal Q\),
 \Delta_{A:B}=100\left[\frac{\operatorname{MSE}(A)}{\operatorname{MSE}(B)}-1\right]\%.
 \]
 
-Negative contrast indicates lower candidate MSE. The primary row-weighted metric is accompanied by group-equal MSE, MAE and bias. Paired resampling retains complete run groups and uses {{PRIMARY_BOOTSTRAPS}} draws for nominal {{CI_LEVEL}}% percentile intervals. Leave-one-group-out contrast ranges show whether one group changes the effect direction. Seed-level and elapsed-time readouts accompany the pooled comparison; elapsed-time bins do not select a switching rule.
+Negative contrast indicates lower candidate MSE. The primary row-weighted metric is accompanied by group-equal MSE, MAE and bias. Paired resampling retains complete run groups to obtain nominal {{CI_LEVEL}}% percentile intervals. Leave-one-group-out contrast ranges show whether one group changes the effect direction. Seed-level and elapsed-time readouts accompany the pooled comparison; elapsed-time bins do not select a switching rule.
 
 **Interval colours:** negative throughout; positive throughout; includes zero.
 
-For group \(g\), define its size \(n_g\) and mean squared error \(L_g(M)\). The two averaging conventions are
-
-\[
-L_{\mathrm{row}}(M)=\frac{\sum_g n_g L_g(M)}{\sum_g n_g},\qquad
-L_{\mathrm{group}}(M)=\frac{1}{G}\sum_g L_g(M).
-\]
-
-The row-weighted metric describes an average scored timestamp and gives longer or more densely labelled groups greater influence. The group-equal metric instead gives each observed run group equal weight. Reporting both shows whether an apparent effect is concentrated in groups contributing many rows. Neither aggregation is silently substituted for the other after inspecting its direction.
-
-For paired resampling, the same bootstrap group multiplicities are applied to both estimators. If group \(g\) is sampled \(b_g\) times, the row-weighted bootstrap error is
-
-\[
-L^*(M)=\frac{\sum_g b_g n_g L_g(M)}{\sum_g b_g n_g}.
-\]
-
-A contrast is recomputed as a ratio of these paired errors. Resampling individual rows would break the retained within-group dependence and suggest more independent information than the discharge archive supplies. The paired construction also keeps the comparison's support fixed, so a changed error cannot be attributed to one estimator being scored only on a more favourable subset.
-
-The leave-one-group-out range answers a complementary sensitivity question. It removes each observed group once and recomputes the contrast. A stable sign across those removals is evidence that no single observed group alone determines the direction. It is not an additional confidence interval or a guarantee against an unobserved campaign shift. Together with group-equal error and seed-level results, it helps readers assess how representative a pooled score is of the archive being evaluated.
+Row-weighted error represents an average scored timestamp; group-equal error represents an average run group. The same resampled groups are applied to every paired model. Leave-one-group-out contrasts check sensitivity to individual groups. Appendix S2 provides the calculations and resampling settings.
 
 ## 4. Common chronological assessment
 
@@ -253,7 +183,7 @@ These concurrent estimators share the evaluation support and fitting protocol. E
 
 ### 4.3. Fixed fusion and past-CES GP references
 
-The additional fixed TCN/LSTM half-average uses the already fitted family means and learns no combination weight. The GP reference uses a local Matérn kernel conditioned on up to sixteen eligible past CES reports, with likelihood selection among a fixed length/noise grid. It receives past processed CES at the stated delay; the neural estimators receive none. This comparison asks what performance is retained without the direct temperature input, separately from the matched neural-information controls.
+The additional fixed TCN/LSTM half-average uses the already fitted family means and learns no combination weight. This extension and the GP-reference analysis were specified after the pooled primary results had been inspected and are exploratory. The GP reference uses a local Matérn kernel conditioned on up to sixteen eligible past CES reports, with likelihood selection among a fixed length/noise grid. It receives past processed CES at the stated delay; the neural estimators receive none. This comparison asks what performance is retained without the direct temperature input, separately from the matched neural-information controls.
 
 {{REFERENCE_RESULTS}}
 
@@ -261,50 +191,27 @@ The additional fixed TCN/LSTM half-average uses the already fitted family means 
 
 {{INTERPRETATION_RESULTS}}
 
+**Table 8.** Paired differences in information-removal penalties, with the full BES/ECEI TCN as the common denominator. A positive contrast means the left removal is more costly. These differences are model-conditional and are not additive physical contributions.
+
+{{COMPONENT_ORDER_TABLE}}
+
+BES removal carries a larger penalty than ECEI removal within this fitting procedure, while the history-versus-BES penalty ordering remains unresolved. The paired differences answer an ordering question directly; they do not require treating the individual removal intervals as independent. NBI-conditioned controls are needed to determine how much of the BES association is retained beyond measured beam state.
+
 ## 5. Discussion
 
-### 5.1. What the controls identify
+### 5.1. Information supplied by the sensors
 
-The matched TCN contrast asks whether past BES/ECEI values provide predictive information beyond the current sensors and shared timing metadata. The separate TCN/snapshot-MLP comparison also changes the architecture and is interpreted as a system comparison. The two modality removals ask whether BES and ECEI contribute complementary information within the same TCN. TCN/LSTM/Mixer comparisons examine alternative temporal representations on a shared finite input window. The fixed mixture tests whether combining concurrent estimators improves on its own constituents, without learning weights from outer errors.
+Density-sensitive beam emission and electron emission can carry information about heating response, confinement and edge transitions that co-vary with the CES report [8,10,11]. TRAIN-wide normalization retains cross-discharge signal-level differences that can contribute to absolute-temperature estimation. The common later cohort tests transfer of those associations.
 
-### 5.2. Physical interpretation and diagnostic use
+The difference between BES-removal and ECEI-removal penalties describes their relative value under this input and fitting procedure. NBI-only versus NBI-plus-BES controls must distinguish beam-state association from sensor information beyond the measured beam state. Matched Mirnov additions ask whether magnetic fluctuations contribute further information.
 
-A plausible interpretation is statistical observability of shared plasma evolution. Density-sensitive beam emission and electron emission can reflect confinement, heating response and edge transitions that co-vary with the CES temperature report [8,10,11]. TRAIN-wide normalization preserves cross-discharge level associations rather than removing them through per-discharge rescaling. Such information can support absolute-level prediction without turning detector voltage into a unique ion thermometer.
+### 5.2. Temporal context and model combination
 
-The chronological boundary tests transfer to later campaign conditions. Maintaining one fitted rule across those discharges is the intended use of the virtual diagnostic. An individual time trace or a partition-specific minimum error does not define that rule; model families, seeds and combination settings are fixed before the common evaluation.
+History can distinguish paths into a similar current sensor state. The same-TCN history-removal control separates that contribution from a change of architecture. Available context is short near initialization and later moves as a bounded window. Elapsed-time differences are therefore interpreted alongside context availability and operating conditions. This predictor does not feed back its temperature output.
 
-### 5.3. Residual complementarity and the cost of fusion
+Fixed averaging can reduce components of error that differ between estimators, which is why each mixture is compared with both constituents. The TCN/LSTM reduction relative to TCN and its unresolved contrast with LSTM define the supported scope of that combination.
 
-A simple identity clarifies what fixed averaging can exploit. If two predictors have residuals \(e_A\) and \(e_B\) on the same rows, their half-average residual obeys
-
-\[
-\mathbb E\!\left[\left(\frac{e_A+e_B}{2}\right)^2\right]
-=\frac{1}{4}\left(\mathbb E[e_A^2]+\mathbb E[e_B^2]+2\mathbb E[e_Ae_B]\right).
-\]
-
-A mixture can reduce error when the cross-residual term is sufficiently small relative to the constituent squared errors. Merely using different architecture names is not enough: two estimators can have strongly aligned level errors, and averaging them can preserve that shared error. Conversely, complementary residuals do not imply that a learned gate is needed. A fixed rule can use their complementarity without fitting another function that must transfer to later discharges.
-
-This identity also explains why mixture-to-constituent comparisons must be direct and paired. An improvement against one constituent can coexist with a larger error than the other constituent. The primary evaluation therefore compares the fixed mixture with both family means. Choosing weights after seeing the outer error curve would answer a different, selected-performance question and is not part of the implemented rule.
-
-For a virtual diagnostic, computational feasibility belongs beside that accuracy comparison. A family ensemble and a cross-family mixture require more model evaluations than a single fitted member. Their deployment decision should use the complete predictor's measured acquisition-to-output cost, not a latency borrowed from a historical single-model benchmark. The present separation of fitting, fixed aggregation and evaluation keeps this cost visible even before a complete live implementation is qualified.
-
-### 5.4. Interpreting level error, shape error and operating time
-
-A temperature trace can follow local changes while remaining displaced in absolute level. It can also match a discharge's average level while missing individual excursions. Aggregate squared error combines these behaviours. MAE, signed bias, per-group errors and elapsed-time cohorts help distinguish their practical implications without redefining the training target. A trace illustration is useful for showing these mechanisms, but cannot replace the complete paired cohort when judging a model.
-
-Time since the initial retained sample is particularly important in the no-CES setting. Near the beginning, the available context is short and padding indicates that only a prefix exists. Later, the context reaches its bounded size and slides with the incoming sensors. An elapsed-time error difference can therefore reflect context availability, different discharge populations surviving to that time, or changing operating conditions. It is not automatically evidence that recursive temperature errors have accumulated: the present predictor does not feed its previous temperature output back into its input.
-
-The input clock and the window length also describe different aspects of temporal information. A fixed number of retained samples can span a longer physical interval when the archive contains gaps. Supplying elapsed time exposes that change to the model, but does not make the history equivalent to a uniformly sampled sequence. This is one reason to define the operating interface from the actual archived rows rather than filling gaps with unobserved temperatures or pretending that every history covers the same duration.
-
-### 5.5. From retrospective evidence to a usable diagnostic
-
-The intended product of the common-cohort assessment is a fixed estimator with a stated input contract, target and operating population. It is not a rule that selects a different historically favourable model for each discharge. Its transformations must be available before the query, its normalization must remain independent of the evaluation discharge's future, and its temperature output must have a defined relation to the supervised CES report.
-
-A later validation campaign would test whether those associations transfer beyond the archive used to develop them. A live implementation would additionally test signal delivery, synchronization, unavailable-channel behaviour and the complete latency of the chosen model or mixture. These are connected steps, but they measure different properties. Keeping their boundaries explicit allows a useful retrospective diagnostic result to stand on its own while identifying the measurements required for a subsequent deployment claim.
-
-The framework also provides a concrete interpretation of an unresolved effect. If adding sensor history has no resolved benefit under the matched fit, the relevant follow-up is a change in context representation or evidence from another campaign, rather than an assertion that temporal information is absent from plasma dynamics. If a modality contrast changes sign later in the campaign, the relevant measurements concern signal availability, geometry and operating distribution. The comparison is thus informative even when it does not select a single architecture for every condition.
-
-### 5.6. Limitations and scope
+### 5.3. Limitations and subsequent validation
 
 The archive has already informed earlier model development. A new fit/evaluation boundary improves isolation within this protocol but does not make this campaign an untouched external study. Model-selection optimism from historical evaluation reuse remains relevant [13]; another campaign excluded from all method decisions is needed for that claim. Run-group percentile intervals are conditional on the fitted predictors and available groups. They omit refitting/selection uncertainty and have no finite-group coverage guarantee [14]. Increasing resampling draws cannot supply additional independent groups.
 

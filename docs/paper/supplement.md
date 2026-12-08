@@ -2,9 +2,11 @@
 
 ## S1. Optimization and aggregation
 
+The selected common endpoint is 32 epochs.
+
 The original protocol uses 6 neural arms, 3 inner group folds and 3 final seeds per arm, giving 36 neural fits. The additional matched current-sensor TCN adds 3 final fits, with no additional endpoint search. All start from random weights. Inner fits run to the maximum candidate endpoint; one common endpoint from 32, 64, 128 is selected using pooled inner error. Every final fit restarts on the full development cohort and follows the same optimizer trajectory up to that endpoint.
 
-The loss is normalized-temperature squared error. AdamW uses initial learning rate 0.0003, cosine decay toward 1e-05, weight decay 0.0001 and gradient clipping at 1.0. The qualified common batch size is 128. Every finite TRAIN query is used once per epoch, with the same permutation for matching model/seed comparisons. Sensor and target statistics are refitted only on the applicable TRAIN cohort.
+The loss is normalized-temperature squared error. Every finite TRAIN query is used once per epoch with the same permutation for matching model/seed comparisons. Sensor and target statistics are fitted only on the applicable TRAIN cohort. Table S2 collects the numerical settings.
 
 Parameter matching is label-free: recurrent/Mixer/snapshot widths are chosen by their distance from the fixed TCN parameter count. Sensor-removal TCNs preserve parameter count, random initialization and update exposure. Time and feature mixing use the query's bounded available window; no future observed signal enters a window.
 
@@ -13,6 +15,55 @@ Neural seed averages and the fixed TCN–Mixer combination are formed in eV. The
 ![Same-cohort seed aggregation](figures/primary_aggregation_en.pdf)
 
 **Figure S1.** Each temporal family contains freshly fitted seeds with the same development cohort and target statistics. Their absolute-temperature outputs are averaged. The optional fixed mixture averages the TCN-family and Mixer-family predictions. The earlier V1–V4 models are not ensemble members.
+
+
+
+**Table S1.** Model configurations and parameter counts.
+
+| Estimator | Structure | Parameters |
+|---|---|---|
+| TCN | 6 residual blocks; width 128 | 307,841 |
+| LSTM | Single recurrent layer; width 264 | 314,289 |
+| Mixer | Time/feature MLP; width 120 | 309,517 |
+| Snapshot MLP | Current-row MLP; width 384 | 302,209 |
+| TCN, BES only | Same TCN; BES input | 307,841 |
+| TCN, ECEI only | Same TCN; ECEI input | 307,841 |
+
+**Table S2.** Shared fitting and architectural settings, generated from the fixed protocol.
+
+| Setting | Value |
+|---|---|
+| Optimizer | AdamW |
+| Initial learning rate | 0.0003 |
+| Cosine learning-rate floor | 1e-05 |
+| Weight decay | 0.0001 |
+| Gradient clipping | 1.0 |
+| Batch size | 128 |
+| Dropout | 0.1 |
+| Candidate epochs | 32, 64, 128 |
+| Random seeds | 15501, 15502, 15503 |
+| Parameter-count tolerance | 10% |
+| Context rows | 127 |
+| TCN width | 128 |
+| TCN kernel size | 3 |
+| TCN dilations | 1, 2, 4, 8, 16, 32 |
+
+### S1.1. Recurrent and mixing computations
+
+The LSTM and Mixer apply the following computations to the same causal query window defined in the main text. Here \(u_j\) denotes a normalized input row, \(h_j,c_j\) are hidden and cell states, and \(i_j,f_j,o_j\) are gates. \(H\) is the projected input window.
+
+\[
+\begin{aligned}
+i_j&=\sigma(A_i u_j+B_i h_{j-1}+b_i),&f_j&=\sigma(A_f u_j+B_f h_{j-1}+b_f),\\
+o_j&=\sigma(A_o u_j+B_o h_{j-1}+b_o),&g_j&=\tanh(A_g u_j+B_g h_{j-1}+b_g),\\
+c_j&=f_j\odot c_{j-1}+i_j\odot g_j,&h_j&=o_j\odot\tanh(c_j).
+\end{aligned}
+\]
+
+\[
+H'=H+\mathcal T\!\left(\operatorname{LN}_t(H)\right),\qquad
+H''=H'+\mathcal C\!\left(\operatorname{LN}_c(H')\right).
+\]
 
 ## S2. Primary robustness readouts
 
@@ -28,13 +79,36 @@ Neural seed averages and the fixed TCN–Mixer combination are formed in eV. The
 
 The primary paired comparisons are history TCN against current-sensor TCN, TCN against the snapshot MLP and single-modality controls, TCN against the other temporal families, and the fixed mixture against its constituents. Group-equal error, leave-one-group-out ranges and elapsed-time bins accompany row-weighted error. None of those outer readouts changes the already fixed model or combination rule.
 
+### S2.1. Averaging and paired group resampling
+
+The resampling count is 20,000 draws.
+
+For group \(g\), define its size \(n_g\) and mean squared error \(L_g(M)\). The two averaging conventions are
+
+\[
+L_{\mathrm{row}}(M)=\frac{\sum_g n_g L_g(M)}{\sum_g n_g},\qquad
+L_{\mathrm{group}}(M)=\frac{1}{G}\sum_g L_g(M).
+\]
+
+The row-weighted metric describes an average scored timestamp and gives longer or more densely labelled groups greater influence. The group-equal metric instead gives each observed run group equal weight. Reporting both shows whether an apparent effect is concentrated in groups contributing many rows. Neither aggregation is silently substituted for the other after inspecting its direction.
+
+For paired resampling, the same bootstrap group multiplicities are applied to both estimators. If group \(g\) is sampled \(b_g\) times, the row-weighted bootstrap error is
+
+\[
+L^*(M)=\frac{\sum_g b_g n_g L_g(M)}{\sum_g b_g n_g}.
+\]
+
+A contrast is recomputed as a ratio of these paired errors. Resampling individual rows would break the retained within-group dependence and suggest more independent information than the discharge archive supplies. The paired construction also keeps the comparison's support fixed, so a changed error cannot be attributed to one estimator being scored only on a more favourable subset.
+
+The leave-one-group-out range answers a complementary sensitivity question. It removes each observed group once and recomputes the contrast. A stable sign across those removals is evidence that no single observed group alone determines the direction. It is not an additional confidence interval or a guarantee against an unobserved campaign shift. Together with group-equal error and seed-level results, it helps readers assess how representative a pooled score is of the archive being evaluated.
+
 ## S3. Historical development comparisons
 
 The following evidence predates the common chronological protocol. V1 is random discharge partitioning, V2 is discharge-cluster partitioning, V3 is rolling origin and V4 is a later chronological block. Each experiment has its own TRAIN and internal VAL. Within-experiment fitting/evaluation discharges are disjoint; memberships can overlap across experiments. Their internal VAL was repeatedly inspected during development. These are exploratory records, not the new common-cohort scores.
 
 **Interval colours:** negative throughout; positive throughout; includes zero.
 
-**Table S1.** Historical scored support. These rows differ from the primary protocol, which admits all finite cleaned F without a CES-history requirement.
+**Table S3.** Historical scored support. These rows differ from the primary protocol, which admits all finite cleaned F without a CES-history requirement.
 
 | Design | Scored rows | Discharges | Resampling clusters |
 |---|---|---|---|
@@ -45,7 +119,7 @@ The following evidence predates the common chronological protocol. V1 is random 
 
 The principal historical error and ridge-information comparisons appear in Appendix S8 tables. The following tables retain the additional controls without repeating those results.
 
-**Table S2.** Historical matched branch and temporal-route comparisons. MSE change (%) with 95% paired intervals. These retain their original reference checkpoints.
+**Table S4.** Historical matched branch and temporal-route comparisons. MSE change (%) with 95% paired intervals. These retain their original reference checkpoints.
 
 | Design | Slow / zero-input branch | TCN-long / TCN | Mixer / TCN |
 |---|---|---|---|
@@ -54,7 +128,7 @@ The principal historical error and ridge-information comparisons appear in Appen
 | V3 | -1.77% [-4.29, -0.28]; yes | +0.31% [-4.54, +13.17]; no | +3.23% [-16.92, +99.06]; no |
 | V4 | -0.56% [-0.99, +0.47]; no | +8.05% [-0.18, +12.27]; no | +20.20% [-7.98, +42.42]; no |
 
-**Table S3.** Historical fixed and learned combinations. MSE change (%) with 95% paired intervals. These combinations use their concurrent continued experts, rather than the checkpoints in Table S8.
+**Table S5.** Historical fixed and learned combinations. MSE change (%) with 95% paired intervals. These combinations use their concurrent continued experts, rather than the checkpoints in Table S10.
 
 | Design | Half TCN-Mixer / TCN | Half / Mixer | Gate / uniform |
 |---|---|---|---|
@@ -63,7 +137,7 @@ The principal historical error and ridge-information comparisons appear in Appen
 | V3 | -6.59% [-16.34, +27.04]; no | -9.23% [-32.17, -3.20]; yes | +20.49% [+13.07, +71.54]; yes |
 | V4 | -3.88% [-9.20, -0.27]; yes | -13.60% [-21.85, +1.25]; no | +14.65% [-12.34, +33.41]; no |
 
-**Table S4.** Historical additional estimators relative to the historical TCN. Scalar fusion is the sensor-vector adaptation inspired by RTCAKENN; EpICL uses its fixed pretrained tabular configuration [4]. These are not equal-budget primary comparisons or reproductions of the original RTCAKENN system.
+**Table S6.** Historical additional estimators relative to the historical TCN. Scalar fusion is the sensor-vector adaptation inspired by RTCAKENN; EpICL uses its fixed pretrained tabular configuration [4]. These are not equal-budget primary comparisons or reproductions of the original RTCAKENN system.
 
 | Design | Scalar fusion / TCN | EpICL / TCN | Mixer / TCN |
 |---|---|---|---|
@@ -76,7 +150,7 @@ The principal historical error and ridge-information comparisons appear in Appen
 
 Earlier variance controls held one temporal mean fixed and fitted Gaussian variance from BES/ECEI, with and without Mirnov. Their nominal predictive intervals undercovered, and error-variance changes depended on the partition. No primary-protocol uncertainty calibration is inferred from those fits.
 
-**Table S5.** Historical Mirnov-minus-BES/ECEI NLL and nominal interval coverage, point [95% interval].
+**Table S7.** Historical Mirnov-minus-BES/ECEI NLL and nominal interval coverage, point [95% interval].
 
 | Design | Mirnov minus BE NLL | BE coverage (%) | BE+Mirnov coverage (%) |
 |---|---|---|---|
@@ -85,7 +159,7 @@ Earlier variance controls held one temporal mean fixed and fitted Gaussian varia
 | V3 | 1.274 [0.060, 4.224]; yes | 72.51 [63.07, 90.77] | 71.94 [61.12, 90.93] |
 | V4 | -0.192 [-0.227, -0.126]; yes | 77.79 [71.22, 83.96] | 80.05 [73.93, 85.51] |
 
-**Table S6.** Historical interval widths and ensemble coverage. The ensemble here shares one frozen backbone and is distinct from the primary fresh-seed ensembles.
+**Table S8.** Historical interval widths and ensemble coverage. The ensemble here shares one frozen backbone and is distinct from the primary fresh-seed ensembles.
 
 | Design | BE width (eV) | BE+Mirnov width (eV) | Width difference (eV) | Ensemble coverage (%) |
 |---|---|---|---|---|
@@ -96,7 +170,7 @@ Earlier variance controls held one temporal mean fixed and fitted Gaussian varia
 
 ## S5. Historical sequential illustrations
 
-**Table S7.** Historical elapsed-time TCN RMSE (eV), point [95% interval], with scored row counts. Bins can contain different discharge supports.
+**Table S9.** Historical elapsed-time TCN RMSE (eV), point [95% interval], with scored row counts. Bins can contain different discharge supports.
 
 | Design | 0–100 ms | 100–500 ms | 500–1000 ms | 1000–3000 ms | >= 3000 ms |
 |---|---|---|---|---|---|
@@ -187,7 +261,7 @@ All cells use the complete sensor-history TCN as the denominator. Positive chang
 
 The completed V1–V4 experiments provide the empirical starting point for the present protocol. V1 holds out random discharges, V2 holds out run-related discharge groups, V3 evaluates a rolling chronological unit and V4 evaluates a later block. The models within one design share scored rows, but the designs have different fitting histories and supports. These results therefore describe the earlier development setting rather than the common later-cohort assessment of the fresh models.
 
-**Table S8.** Historical zero-CES neural RMSE in eV, point [95% interval]. The LSTM column is the earlier short-adaptation comparator. All four development designs are reported together.
+**Table S10.** Historical zero-CES neural RMSE in eV, point [95% interval]. The LSTM column is the earlier short-adaptation comparator. All four development designs are reported together.
 
 | Design | TCN | LSTM-short |
 |---|---|---|
@@ -202,7 +276,7 @@ The historical comparison contains practical evidence that fast-sensor histories
 
 ### S8.2. Historical information controls and their interpretation
 
-**Table S9.** Historical same-family ridge contrasts for adding sensor history to a snapshot and combining the diagnostics relative to either modality. Entries are MSE change (%) with 95% paired intervals.
+**Table S11.** Historical same-family ridge contrasts for adding sensor history to a snapshot and combining the diagnostics relative to either modality. Entries are MSE change (%) with 95% paired intervals.
 
 | Design | History / snapshot | Both / BES | Both / ECEI |
 |---|---|---|---|

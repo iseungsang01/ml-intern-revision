@@ -172,11 +172,31 @@ def main():
         for key,label in labels.items():
             m=primary['metrics'][key];lo,hi=m['RMSE_ci95']
             lines.append(f"| {label} | {m['RMSE_eV']:.1f} [{lo:.1f}, {hi:.1f}] | {m['MAE_eV']:.1f} | {m['bias_eV']:+.1f} |")
+        conditions,condition_meta=audited('b157_claims','b157_checks')
+        fusion,fusion_meta=audited('b158_reference','b158_checks')
+        assert conditions['base_report_sha256']==fusion['base_report_sha256']==ps['audited_sha256']
+        assert fusion['support_sha256']==primary['support_sha256']
+        summary['sources'].extend([condition_meta,fusion_meta])
+        if current is not None:
+            m=current['metrics']['TCN_current'];lo,hi=m['RMSE_ci95']
+            lines.append(f"| 현재 센서 TCN | {m['RMSE_eV']:.1f} [{lo:.1f}, {hi:.1f}] | {m['MAE_eV']:.1f} | {m['bias_eV']:+.1f} |")
+        m=fusion['fusion_TCN_LSTM']['TCN'];lo,hi=m['candidate_RMSE_ci95']
+        assert m['rows']==primary['rows'] and m['groups']==primary['clusters']
+        lines.append(f"| 고정 TCN＋LSTM | {m['candidate_RMSE_eV']:.1f} [{lo:.1f}, {hi:.1f}] | {m['candidate_MAE_eV']:.1f} | {m['candidate_bias_eV']:+.1f} |")
         lines+=['','## 대응 대조','',
             '변화율 = 100 × (후보 MSE / 기준 MSE − 1). 음수는 후보 오차가 작다는 뜻이다. 모든 구간은 고정 모델·관측 군집에 조건부다.','',
             '| 후보 / 기준 | MSE 변화율 [95% 구간], 0 배제 |','|---|---|']
         for key,v in primary['contrasts'].items():
             if 'HGB' not in key:lines.append('| '+' / '.join(labels.get(k,k) for k in key.split('_vs_'))+' | '+show(v)+' |')
+        if current is not None:
+            lines.append('| BES/ECEI 이력 TCN / 현재 센서 TCN | '+show(current['contrasts']['TCN_vs_TCN_current'])+' |')
+        for key,value in fusion['fusion_TCN_LSTM'].items():
+            lines.append('| 고정 TCN＋LSTM / '+labels.get(key,key)+' | '+show(value)+' |')
+        lines+=['','## 과거 CES를 받는 GP 참조','',
+            'GP만 명시한 지연 이전의 과거 CES를 받는다. 무CES 신경망과 입력 조건이 다르며, 각 지연의 적용 가능 행에서 대응 비교한다.','',
+            '| GP 지연 ms | 대응 행 | TCN RMSE eV | GP RMSE eV | TCN / GP MSE 변화율 [95% 구간], 0 배제 |','|---|---|---|---|---|']
+        for delay,value in fusion['causal_GP_references'].items():
+            lines.append(f"| {delay} | {value['rows']:,} | {value['candidate_RMSE_eV']:.1f} | {value['reference_RMSE_eV']:.1f} | {show(value)} |")
         lines+=['','## 주장별 해석과 남은 작업','',
             '- [주장별 근거](CLAIMS.md): 절대 정확도·과거 센서·진단별 정보·시간 표현·고정 결합을 나누어 해석한다.',
             '- 동일 구조 현재 센서 TCN 대조는 '+('검증 완료.' if current is not None else '추가 학습·검증 중이다.'),

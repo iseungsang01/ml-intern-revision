@@ -60,6 +60,18 @@
       "audit": "docs/paper/evidence/b156_checks.json",
       "audited_sha256": "6ef04fca2fce159d6cfad2203245e0b13516cbdccac44be91c96b09b870b43d4",
       "checkout_CRLF_normalization_only": false
+    },
+    {
+      "report": "docs/paper/evidence/b157_claims.json",
+      "audit": "docs/paper/evidence/b157_checks.json",
+      "audited_sha256": "2fddbcb35eec71b752b023049d7d6acf36936c5d0cfb625e4a203e224419e815",
+      "checkout_CRLF_normalization_only": false
+    },
+    {
+      "report": "docs/paper/evidence/b158_reference.json",
+      "audit": "docs/paper/evidence/b158_checks.json",
+      "audited_sha256": "ec6c897ecaeec051788ee2b6313634c00b532be8eadf7c2cf69a0735044a728a",
+      "checkout_CRLF_normalization_only": false
     }
   ],
   "new_fit_prediction_scoring_or_bootstrap": false,

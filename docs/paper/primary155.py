@@ -57,6 +57,16 @@ def tokens(table):
     out={
         'PRIMARY_SPLIT_TABLE':table(['Stage','Cohort','Run groups','Shots with F','F rows'],rows),
         'PRIMARY_MODEL_TABLE':table(['Estimator','Structure','Parameters'],model_rows),
+        'PRIMARY_OPTIMIZATION_TABLE':table(['Setting','Value'],[
+            ['Optimizer','AdamW'],['Initial learning rate',str(c['learning_rate'])],
+            ['Cosine learning-rate floor',str(c['learning_rate_floor'])],
+            ['Weight decay',str(c['weight_decay'])],['Gradient clipping',str(c['gradient_clip'])],
+            ['Batch size',str(m['batch_size'])],['Dropout',str(c['dropout'])],
+            ['Candidate epochs',', '.join(map(str,c['candidate_epochs']))],
+            ['Random seeds',', '.join(map(str,c['seeds']))],
+            ['Parameter-count tolerance',f"{100*c['parameter_relative_tolerance']:g}%"],
+            ['Context rows',str(c['context_rows'])],['TCN width',str(d['width'])],
+            ['TCN kernel size',str(d['kernel'])],['TCN dilations',', '.join(map(str,d['dilations']))]]),
         'PRIMARY_DEV_SHOTS':str(dev['files']),'PRIMARY_TEST_SHOTS':str(test['files']),
         'PRIMARY_DEV_GROUPS':str(dev['clusters']),'PRIMARY_TEST_GROUPS':str(test['clusters']),
         'PRIMARY_DEV_ROWS':f"{dev['rows']:,}",'PRIMARY_TEST_ROWS':f"{test['rows']:,}",
@@ -68,6 +78,7 @@ def tokens(table):
         'PRIMARY_FITS':str(len(c['neural_arms'])*(c['inner_folds']+len(c['seeds']))),
         'PRIMARY_CONTEXT':str(c['context_rows']),'PRIMARY_INPUT':str(d['input']),
         'PRIMARY_EPOCHS':', '.join(map(str,c['candidate_epochs'])),
+        'PRIMARY_SELECTED_EPOCH':'pending',
         'PRIMARY_BATCH':str(m['batch_size']),'PRIMARY_LR':str(c['learning_rate']),
         'PRIMARY_LR_FLOOR':str(c['learning_rate_floor']),
         'PRIMARY_WEIGHT_DECAY':str(c['weight_decay']),'PRIMARY_CLIP':str(c['gradient_clip']),
@@ -95,6 +106,7 @@ def tokens(table):
     assert report.is_file() and check.is_file(),'Incomplete primary evidence import'
     import build_results as B
     r,_=B.audited('b155_validation','b155_checks')
+    out['PRIMARY_SELECTED_EPOCH']=str(r['selection']['common_epoch'])
     assert r['protocol']['development']==dev and r['protocol']['chronological_test']==test
     assert r['protocol']['grid_sha256']==m['grid_sha256']
     assert r['rows']==test['rows'] and r['clusters']==test['clusters']
@@ -113,8 +125,8 @@ def tokens(table):
     metrics=table(['Estimator','RMSE (eV)','MAE (eV)','Bias (eV)'],metric_rows)
     out.update(PRIMARY_STATUS='Completed primary chronological evaluation; conditional intervals.',
         PRIMARY_STATUS_KO='공통 시간순 주 평가 완료: 조건부 구간을 보고함.',
-        PRIMARY_RESULTS='**Table 3.** Common chronological TEST accuracy. Neural entries average all prespecified seeds.\n\n'+metrics+'\n\n**Table 4.** Paired primary contrasts.\n\n'+contrasts,
-        PRIMARY_RESULTS_KO='**표 3.** 공통 시간순 TEST 정확도. 신경망은 지정한 모든 seed를 평균한다.\n\n'+metrics+'\n\n**표 4.** 대응 주 대조.\n\n'+contrasts,
+        PRIMARY_RESULTS='**Table 2.** Common chronological TEST accuracy. Neural entries average all prespecified seeds.\n\n'+metrics+'\n\n**Table 3.** Paired primary contrasts.\n\n'+contrasts,
+        PRIMARY_RESULTS_KO='**표 2.** 공통 시간순 TEST 정확도. 신경망은 지정한 모든 seed를 평균한다.\n\n'+metrics+'\n\n**표 3.** 대응 주 대조.\n\n'+contrasts,
         PRIMARY_DETAILS=table(['Contrast','Cluster-equal change (%)','Leave-one-group-out range (%)'],
             [[pair_name(p),f"{v['cluster_equal_MSE_change_percent']:+.2f} [{v['cluster_equal_ci95'][0]:+.2f}, {v['cluster_equal_ci95'][1]:+.2f}]; "+('yes' if v['cluster_equal_excludes_zero'] else 'no'),
               f"[{v['leave_one_cluster_out_range_percent'][0]:+.2f}, {v['leave_one_cluster_out_range_percent'][1]:+.2f}]"] for p,v in r['contrasts'].items() if 'HGB' not in p]))

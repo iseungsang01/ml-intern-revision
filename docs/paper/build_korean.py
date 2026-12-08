@@ -34,6 +34,18 @@ PREAMBLE_KO = r'''\documentclass[11pt,a4paper]{article}
 '''
 
 LABELS = {
+    'History removal - BES removal':'과거 센서 제거 - BES 제거',
+    'History removal - ECEI removal':'과거 센서 제거 - ECEI 제거',
+    'BES removal - ECEI removal':'BES 제거 - ECEI 제거',
+    'Paired removal contrast':'대응 제거 대조',
+    'Penalty difference (percentage points)':'제거 손실 차이 (%p)',
+    'Setting':'설정','Value':'값','Optimizer':'최적화기',
+    'Initial learning rate':'초기 학습률','Cosine learning-rate floor':'Cosine 학습률 하한',
+    'Weight decay':'가중치 감쇠','Gradient clipping':'기울기 clipping',
+    'Batch size':'배치 크기','Dropout':'Dropout',
+    'Candidate epochs':'학습 epoch 후보','Random seeds':'무작위 seed',
+    'Parameter-count tolerance':'매개변수 수 허용 차이','Context rows':'문맥 행 수',
+    'TCN width':'TCN 폭','TCN kernel size':'TCN 커널 크기','TCN dilations':'TCN 팽창률',
     'Sensor-history TCN': '센서 이력 TCN', 'Current-sensor TCN': '현재 센서 TCN',
     'Control 1: BES/ECEI snapshot': '대조군 1: BES/ECEI 순간값',
     'Control 2: BES/ECEI history summary': '대조군 2: BES/ECEI 이력 요약',
