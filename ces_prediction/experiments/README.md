@@ -25,8 +25,8 @@
 | Targeted corrections | `b148_targeted/` | B148 |
 | TCN/LSTM | `b149_neural/` | B149 |
 | Mixer | `b150_mixer/` | B150 |
-| ZERO/past-ALL_CES fusion | `b151_fusion/` | b151_fusion |
-| Conditional TCN uncertainty | `b152_uncertainty/` | b152_uncertainty |
+| CES fusion | `b151_fusion/` | B151 |
+| TCN intervals | `b152_uncertainty/` | B152 |
 | B152 run controls | A1, A2 and A3 registrations | B152 |
 | Sensor/feedback/delay controls | `b153_sensor_feedback/` | b153_sensor_feedback |
 | Frozen V1-V4 TCN ensemble | `b154_cross_design/` | b154_cross_design |
