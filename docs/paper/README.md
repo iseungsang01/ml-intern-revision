@@ -30,3 +30,5 @@
 급상승 파형 사례는 검증된 B184 결과에 사례가 있을 때만 [build_rise_case_figure.py](build_rise_case_figure.py)로 생성한다.
 
 첫 CES 한 점의 경과 시간별 효과는 검증된 B186 결과에서 [build_one_ces_figure.py](build_one_ces_figure.py)로 생성한다.
+
+시간순 평가의 #32027 파형은 B185의 저장 예측을 대조해 [build_rolling_case_figure.py](build_rolling_case_figure.py)로 생성한다.

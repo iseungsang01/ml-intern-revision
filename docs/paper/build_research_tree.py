@@ -3,6 +3,7 @@ from pathlib import Path
 import hashlib,html,json
 from build_native_bes_figure import RUN as NATIVE_BES, verified_report
 from build_bes_p99_figure import P99
+from build_rolling_case_figure import FIGURE as ROLLING_FIGURE, RUN as ROLLING_RUN, sha as rolling_sha
 
 HERE=Path(__file__).resolve().parent
 ROOT=HERE.parents[1]
@@ -125,6 +126,28 @@ def main():
             f'<div class="node-body"><p>고속 BES가 있는 재사용 방전의 {report["rows"]["test"]:,}개 프레임에서 '
             f'온도 절대오차 p99는 학습 평균 기준 {ref:,.1f} eV, 스냅샷 TCN {snap:,.1f} eV, '
             f'피크 크기·시각 TCN {peak:,.1f} eV였다.</p></div></details>')
+    rolling_title = ''
+    if ROLLING_RUN.is_dir():
+        comparison = verified_report(ROLLING_RUN)
+        chart = ROLLING_FIGURE.with_suffix('.png')
+        assert rolling_sha(chart) == comparison['figure_sha256']
+        native_source_count += 1
+        rolling_title = f'#{comparison["shot"]} 파형 사례'
+        names = (('TRAIN_mean', '학습 평균 기준'), ('BES', 'BES Attention'),
+                 ('BES_MC', 'BES+Mirnov Attention'))
+        rows = []
+        for key, title in names:
+            model = comparison['models'][key]
+            rows.append((title, f'{model["rmse_eV"]:.1f}', *(
+                f'{model["changes"][lag]["captures"]}/{model["changes"][lag]["rises"]}' for lag in ('10', '30'))))
+        native = leaf(rolling_title + ' · 같은 Attention에서 Mirnov가 더하는 정보', 'partial',
+            f'<p>해당 방전보다 앞선 방전으로 학습했다. 같은 {comparison["rows"]}개 CES 프레임에서 '
+            '학습 평균, 1 ms BES 요약, 1 ms BES+Mirnov 요약을 비교했다.</p>'+
+            figure('../../' + chart.relative_to(ROOT).as_posix(),
+                   '위에는 CES 보고값과 세 온도 추정값, 아래에는 프레임별 절대오차를 표시했다.')+
+            table(('입력', '온도 RMSE (eV)', '10 ms 급상승 포착', '30 ms 급상승 포착'), rows)+
+            scope('이 방전에서는 같은 Attention에 Mirnov를 더한 뒤 온도 수준의 오차가 줄었다.',
+                  '온도 오차가 크게 줄어든 방전의 사례다. 두 모델 모두 가장 큰 CES 급등을 낮게 추정했다.'))+native
     b=leaf('과거 BES/ECEI 이력은 100 ms 온도 변화 추적에 기여한다','partial',
         history_change(followups)+
         scope('현재값·시계·가용성 정보를 같게 두고 과거 BES/ECEI 센서값의 기여를 확인했다.',
@@ -167,7 +190,7 @@ def main():
     sections+=section('beam','02','BES가 더하는 정보','기록된 빔 가열 정보에 BES를 더하면 온도 추정이 얼마나 달라지는가?',beam)
     sections+=section('information','03','센서 이력과 채널 대조','어떤 입력이 온도 추정과 변화 추적에 기여하는가?',b)
     if native:
-        sections+=section('native','04','고속 BES 피크 시각','같은 TCN에서 10 ms 샘플 사이의 정보를 추가하면 무엇이 달라지는가?',native)
+        sections+=section('native','04','고속 진단과 방전 파형','10 ms 샘플 사이의 BES·Mirnov 정보가 온도 추정을 얼마나 바꾸는가?',native)
     template='''<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Ti 연구 주장과 검증 트리</title><style>
 :root{--ink:#18283c;--muted:#607185;--line:#dce4ec;--blue:#155eac;--bg:#f3f6fa;--green:#126746}*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.75 "Malgun Gothic","Apple SD Gothic Neo",sans-serif}a{color:var(--blue)}.layout{max-width:1440px;margin:auto;display:grid;grid-template-columns:240px minmax(0,1fr);gap:42px;padding:48px 40px}aside{position:sticky;top:32px;align-self:start}.eyebrow{font-size:11px;letter-spacing:.16em;font-weight:800;color:var(--blue)}aside h2{font-size:19px;line-height:1.5;margin:10px 0 22px}nav a{display:block;text-decoration:none;color:var(--muted);font-size:14px;padding:9px 12px;border-left:2px solid var(--line)}nav a:hover{background:#e8eff8;color:var(--blue);border-color:var(--blue)}.aside-note{font-size:12px;color:var(--muted);margin-top:24px}.hero{background:var(--ink);color:white;border-radius:18px;padding:34px 38px}.hero .eyebrow{color:#a9cfff}h1{font-size:30px;line-height:1.45;letter-spacing:-.04em;margin:12px 0}.hero p{color:#d4dfeb;margin:12px 0 0}.meta{font-size:12px;margin-top:18px!important;color:#a8bad0!important}.toolbar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:22px 0}button{border:1px solid #c8d5e2;border-radius:7px;padding:8px 13px;background:white;color:var(--ink);font:inherit;font-size:12px;cursor:pointer}button:hover{border-color:var(--blue);color:var(--blue)}.legend{margin-left:auto;font-size:12px;color:var(--muted)}.legend span{margin-left:12px}.zero-out{color:var(--green)}.zero-in{color:#866626}.summary-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:22px 0 30px}.summary-card{border:1px solid var(--line);border-radius:11px;padding:17px 19px;background:white}.summary-card b{font-size:14px;display:block}.summary-card p{margin:7px 0 0;font-size:12px;color:var(--muted)}section{scroll-margin-top:24px;margin:38px 0}.section-head{display:flex;align-items:flex-start;gap:16px;margin-bottom:18px}.section-number{font-size:13px;font-weight:800;color:var(--blue);padding:7px 10px;background:#e4edf9;border-radius:7px}.section-head h2{font-size:23px;letter-spacing:-.03em;margin:0}.section-head p{font-size:13px;color:var(--muted);margin:3px 0}.tree{border-left:2px solid #cbd8e5;margin-left:20px;padding-left:23px}.node{position:relative;background:white;border:1px solid var(--line);border-radius:10px;margin:13px 0}.node:before{content:"";position:absolute;left:-25px;top:27px;width:24px;border-top:2px solid #cbd8e5}summary{display:flex;align-items:center;gap:12px;padding:17px 20px;cursor:pointer;list-style:none}summary::-webkit-details-marker{display:none}.node-title{font-size:15px;font-weight:700;flex:1}.node-title:before{content:"+";font-size:15px;display:inline-block;width:20px;color:#8395a8}details[open]>summary .node-title:before{content:"−"}.badge{font-size:11px;border-radius:5px;padding:2px 8px;white-space:nowrap;font-weight:700;background:#eef1f5;color:#657488}.badge.done{background:#e3f2ea;color:#21654b}.badge.partial{background:#fff2d7;color:#87651a}.node-body{padding:0 22px 19px 40px;font-size:13px}.node-body p{margin:6px 0 12px}.node-body ol{padding-left:20px}.children{border-left:2px solid #e0e7ef;margin:18px 0 0 3px;padding-left:20px}.children .node{background:#fafbfd}.children .node:before{left:-22px;width:21px}.children summary{padding:13px 15px}.children .node-title{font-size:13px}.children .node-body{padding:0 17px 14px 35px}.result{display:flex;flex-wrap:wrap;gap:5px 20px;justify-content:space-between;background:#f0f5f9;border-radius:6px;padding:10px 13px;margin:9px 0}.result>span:first-child{font-size:12px;color:#53677d}.numeric{font-weight:800;font-variant-numeric:tabular-nums}.interpret{color:var(--muted);font-size:12px}.runtime{background:#edf3fe;border-left:3px solid #4d79bc;padding:9px 12px;font-size:12px}.footer{border-top:1px solid var(--line);padding:22px 0;color:var(--muted);font-size:12px}.footer a{margin-right:14px}.hidden{display:none!important}@media(max-width:950px){.layout{grid-template-columns:1fr;padding:22px;gap:18px}aside{position:static}aside h2,.aside-note{display:none}nav{display:flex;flex-wrap:wrap;margin-top:12px}nav a{border-left:0;padding:6px 10px}.hero{padding:25px}h1{font-size:25px}}@media(max-width:620px){.summary-grid{grid-template-columns:1fr}.layout{padding:12px}.tree{margin-left:7px;padding-left:12px}.node:before{left:-14px;width:13px}summary{padding:13px 12px;gap:4px}.node-title{font-size:13px}.node-body{padding:0 13px 15px 24px}.children{padding-left:12px}.children .node:before{left:-14px;width:13px}.legend{width:100%;margin-left:0}.section-head h2{font-size:20px}}@media print{body{background:white;font-size:11px}.layout{display:block;padding:0}aside,.toolbar{display:none}.hero{background:white;color:var(--ink);border:1px solid var(--line)}.hero p,.hero .meta{color:var(--muted)!important}.summary-grid{margin-bottom:16px}section{margin:24px 0}.node{break-inside:avoid}.footer{font-size:10px}details.hidden{display:block!important}}
 </style></head><body>
@@ -203,13 +226,13 @@ window.addEventListener('beforeprint',()=>nodes.forEach(n=>n.open=true));
         f'<p>{interval(auxiliary["NBI_BES_vs_NBI"])} MSE 변화</p></div>'
         '<div class="summary-card"><b>TCN에 더해지는 정보</b>'
         '<p><a href="#information">시간 이력과 채널 대조</a>에서 어떤 입력이 오차를 줄였는지 확인했다.</p>'
-        + ('<p><a href="#native">고속 피크 시각 대조</a></p>' if native else '')
+        + (f'<p><a href="#native">{rolling_title or "고속 피크 시각 대조"}</a></p>' if native else '')
         + '</div></div>')
     cohort = f'후기 평가 · {primary["rows"]:,}개 프레임 · {primary["clusters"]}개 운전 군집'
     target = f'CES 채널 {setup["CES_channel"]} (R = {setup["radius_m"]} m)'
     result = (template.replace('{{COHORT}}', cohort).replace('{{LEADS}}', lead_cards)
               .replace('{{TARGET}}', target).replace('{{SECTIONS}}', sections)
-              .replace('{{NATIVE_NAV}}', '<a href="#native">04 고속 피크 시각</a>' if native else ''))
+              .replace('{{NATIVE_NAV}}', '<a href="#native">04 고속 진단과 방전 파형</a>' if native else ''))
     result=result.replace('</style>', '''
     .toc-title{font-weight:700;margin:0 0 8px 12px}.table-scroll{overflow-x:auto;margin:10px 0}
     table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
