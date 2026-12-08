@@ -31,7 +31,7 @@
 | B152 run controls | A1, A2 and A3 registrations | B152 |
 | Sensor and feedback | `b153_sensor_feedback/` | B153 |
 | Frozen V1-V4 TCN ensemble | `b154_cross_design/` | b154_cross_design |
-| Chronological evaluation | `b155_validation/`, `PREREGISTRATION_B155.md` | B155 |
+| Chronological evaluation | `PREREGISTRATION_B155.md` | B155 |
 | TCN history control | `b156_current_tcn/` | B156 |
 | B155 recovery | `b155_neural_readout/` | B155 |
 | Claim readout | `b157_claims/` | B157 |

@@ -28,3 +28,5 @@
 고정 배수 허용범위 그림은 검증된 B177 결과에서 [build_bes_tolerance_figure.py](build_bes_tolerance_figure.py)로 생성한다.
 
 급상승 파형 사례는 검증된 B184 결과에 사례가 있을 때만 [build_rise_case_figure.py](build_rise_case_figure.py)로 생성한다.
+
+첫 CES 한 점의 경과 시간별 효과는 검증된 B186 결과에서 [build_one_ces_figure.py](build_one_ces_figure.py)로 생성한다.
