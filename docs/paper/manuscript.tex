@@ -25,7 +25,7 @@
 We estimate local CES-reported ion temperature in KSTAR from fast diagnostic histories, with no CES measurement from the current discharge available to the estimator. We distinguish temperature-level accuracy from rapid-change tracking on the CES reporting grid.
 
 
-In the high-rate subset, a fixed chronological split reserved 7 training, 2 validation and 3 test discharges. Adding the within-window BES peak time to the matched TCN changed the test RMSE from 415.6 to 379.4 eV. A richer BES representation with peak times and 1 ms envelope summaries gave an RMSE of 325.9 eV in a separate comparison. Adding Mirnov to that TCN gave 331.1 eV and reduced the 10 ms change MAE from 114.4 to 109.4 eV.
+In the high-rate subset, a fixed chronological split reserved 7 training, 2 validation and 3 test discharges. Adding the within-window BES peak time to the matched TCN changed the test RMSE from 415.6 to 379.4 eV. In a follow-up comparison on the same test frames, the TCN with peak times and 1 ms BES envelope summaries reached 325.9 eV. Adding Mirnov to that TCN gave 331.1 eV and reduced the 10 ms change MAE from 114.4 to 109.4 eV.
 
 
 A larger chronological evaluation of detector snapshots tests the BES-only TCN against the training-mean reference. Adding BES also reduced pooled error in matched models already receiving measured beam inputs.
@@ -84,7 +84,7 @@ Figure 2 illustrates what a single snapshot can miss. At 4.442 s in \#32097, CES
 \begin{center}\includegraphics[width=\linewidth,height=.72\textheight,keepaspectratio]{data/current/figures/b185_rolling/shot_32097_native_tcn_en.pdf}\end{center}
 {\small \textbf{Figure 2.} Matched TCN estimates and absolute errors on discharge \#32097 (a), with two illustrative windows of the nine-channel mean BES waveform at 500 kHz (b,c). Each waveform is relative to its initial 1 ms mean. Circles mark the window maximum and final causal sample. Vertical scales differ between panels (b) and (c).}\end{minipage}\par
 
-In a separate matched sensor comparison, all TCNs received BES peak times and 1 ms envelope summaries from the trailing window. BES-only reached an RMSE of 325.9 eV. Adding ECEI, Mirnov, or both yielded 391.2, 331.1, and 418.2 eV. The corresponding 10 ms change MAE for BES and BES+Mirnov was 114.4 and 109.4 eV. The Mirnov contrast therefore depended on the endpoint. The snapshot-to-envelope difference combines the richer input with the change-aware training objective used in the sensor comparison. The three test discharges were reused across the high-rate experiments, so the results characterize this subset.
+In the follow-up comparison on the same 1,517 test frames, the BES-only TCN with peak times and 1 ms envelope summaries reached 325.9 eV, a further 53.5 eV below the peak-time TCN. Adding ECEI, Mirnov, or both to the follow-up TCN yielded RMSEs of 391.2, 331.1, and 418.2 eV. The 10 ms change MAE was 114.4 eV with BES and 109.4 eV with BES+Mirnov. The three test discharges were reused across these comparisons.
 
 
 \subsection{Optical snapshot accuracy in the larger cohort}

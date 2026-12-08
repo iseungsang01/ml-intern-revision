@@ -270,9 +270,10 @@ document.getElementById('print').onclick=()=>{nodes.forEach(n=>n.open=true);wind
 window.addEventListener('beforeprint',()=>nodes.forEach(n=>n.open=true));
 </script></body></html>'''
     timing_models = timing_result["levels"]["all"]["models"]
-    main_card = (f'<div class="summary-card"><b>고속 BES · 피크 시각 TCN</b>'
+    main_card = (f'<div class="summary-card"><b>고속 BES · 단계별 TCN 온도 RMSE</b>'
                  f'<p>스냅샷 {timing_models["SNAP"]["rmse_eV"]:.1f} → '
-                 f'{timing_models["TIME_ONLY"]["rmse_eV"]:.1f} eV. '
+                 f'피크 시각 {timing_models["TIME_ONLY"]["rmse_eV"]:.1f} → '
+                 f'1 ms 파형 요약 TCN {fixed_levels["TCN_BES"]["rmse_eV"]:.1f} eV. '
                  '<a href="#native">고속 원자료 대조</a></p></div>')
     lead_cards = (
         '<div class="summary-grid">'+main_card+'<div class="summary-card"><b>스냅샷 코호트 · BES TCN</b>'

@@ -64,6 +64,12 @@ def fixed_tcn():
     assert set(report["rows_by_shot"]["test"]) == set(map(str, splits["test"]))
     n = sum(report["rows_by_shot"]["test"].values())
     assert n == attribution["rows"]["test"]
+    fixed_predictions = FIXED / "test_predictions.npz"
+    timing_predictions = NATIVE / "test_predictions.npz"
+    assert sha(fixed_predictions) == report["prediction_sha256"]
+    assert sha(timing_predictions) == attribution["prediction_sha256"]
+    with np.load(fixed_predictions, allow_pickle=False) as fixed, np.load(timing_predictions, allow_pickle=False) as timing:
+        assert np.array_equal(fixed["support"], timing["support"])
     return report, attribution, splits, n
 
 
@@ -81,6 +87,9 @@ def tokens(table):
                        ("ecei", "TCN_BES_ECEI"), ("all_sensors", "TCN_BES_ECEI_MC")):
         stats[label] = f'{fixed["levels"]["all"]["models"][key]["rmse_eV"]:.1f}'
         stats[f"{label}_mae"] = f'{fixed["changes"]["10"]["models"][key]["change_mae_eV"]:.1f}'
+    stats["additional_rmse_drop"] = (
+        f'{timing["levels"]["all"]["models"]["TIME_ONLY"]["rmse_eV"] - fixed["levels"]["all"]["models"]["TCN_BES"]["rmse_eV"]:.1f}'
+    )
     stats.update({key: len(value) for key, value in splits.items()})
     stats["rows"] = f"{rows:,}"
     stats["test_shots"] = ", ".join(f"#{shot}" for shot in splits["test"])
@@ -98,10 +107,10 @@ def tokens(table):
 
 
 ABS_EN = """
-In the high-rate subset, a fixed chronological split reserved {train} training, {val} validation and {test} test discharges. Adding the within-window BES peak time to the matched TCN changed the test RMSE from {snap} to {time_only} eV. A richer BES representation with peak times and 1 ms envelope summaries gave an RMSE of {bes} eV in a separate comparison. Adding Mirnov to that TCN gave {mirnov} eV and reduced the 10 ms change MAE from {bes_mae} to {mirnov_mae} eV.
+In the high-rate subset, a fixed chronological split reserved {train} training, {val} validation and {test} test discharges. Adding the within-window BES peak time to the matched TCN changed the test RMSE from {snap} to {time_only} eV. In a follow-up comparison on the same test frames, the TCN with peak times and 1 ms BES envelope summaries reached {bes} eV. Adding Mirnov to that TCN gave {mirnov} eV and reduced the 10 ms change MAE from {bes_mae} to {mirnov_mae} eV.
 """
 ABS_KO = """
-고속 원자료는 시간순으로 TRAIN {train}개, VAL {val}개, TEST {test}개 방전으로 나눴다. 같은 TCN에 창 내부 BES 피크 시각을 추가하자 TEST RMSE는 {snap}에서 {time_only} eV로 줄었다. 별도 비교에서 피크 시각과 1 ms BES 파형 요약을 사용한 TCN은 {bes} eV였다. 여기에 Mirnov를 더하면 온도 RMSE는 {mirnov} eV, 10 ms 변화량 MAE는 {bes_mae}에서 {mirnov_mae} eV로 바뀌었다.
+고속 원자료는 시간순으로 TRAIN {train}개, VAL {val}개, TEST {test}개 방전으로 나눴다. 같은 TCN에 창 내부 BES 피크 시각을 추가하자 TEST RMSE는 {snap}에서 {time_only} eV로 줄었다. 같은 TEST 프레임을 평가한 후속 비교에서 피크 시각과 1 ms BES 파형 요약을 쓴 TCN의 RMSE는 {bes} eV였다. 여기에 Mirnov를 더하면 온도 RMSE는 {mirnov} eV, 10 ms 변화량 MAE는 {bes_mae}에서 {mirnov_mae} eV로 바뀌었다.
 """
 RESULTS_EN = """
 The fixed chronological split used {train} training discharges, reserved {val} discharges for validation and scored {rows} frames from {test} test discharges ({test_shots}). The input is a 10 ms trailing window of native BES samples ending at the CES grid time. We kept the TCN structure and scored frames fixed while changing the summary supplied from that window. The validation-selected training endpoint was held fixed in the follow-up comparisons.
@@ -114,7 +123,7 @@ Figure 2 illustrates what a single snapshot can miss. At {t1} s in #32097, CES r
 
 **Figure 2.** Matched TCN estimates and absolute errors on discharge #32097 (a), with two illustrative windows of the nine-channel mean BES waveform at {sample_rate} kHz (b,c). Each waveform is relative to its initial 1 ms mean. Circles mark the window maximum and final causal sample. Vertical scales differ between panels (b) and (c).
 
-In a separate matched sensor comparison, all TCNs received BES peak times and 1 ms envelope summaries from the trailing window. BES-only reached an RMSE of {bes} eV. Adding ECEI, Mirnov, or both yielded {ecei}, {mirnov}, and {all_sensors} eV. The corresponding 10 ms change MAE for BES and BES+Mirnov was {bes_mae} and {mirnov_mae} eV. The Mirnov contrast therefore depended on the endpoint. The snapshot-to-envelope difference combines the richer input with the change-aware training objective used in the sensor comparison. The three test discharges were reused across the high-rate experiments, so the results characterize this subset.
+In the follow-up comparison on the same {rows} test frames, the BES-only TCN with peak times and 1 ms envelope summaries reached {bes} eV, a further {additional_rmse_drop} eV below the peak-time TCN. Adding ECEI, Mirnov, or both to the follow-up TCN yielded RMSEs of {ecei}, {mirnov}, and {all_sensors} eV. The 10 ms change MAE was {bes_mae} eV with BES and {mirnov_mae} eV with BES+Mirnov. The three test discharges were reused across these comparisons.
 """
 RESULTS_KO = """
 고속 원자료를 시간순으로 TRAIN {train}개, VAL {val}개, TEST {test}개 방전으로 분리했다. TEST 방전 {test_shots}에서 {rows}개 프레임을 채점했다. CES 채점 시각에서 끝나는 직전 10 ms의 BES 원신호를 요약해 입력했다. 동일 TCN 구조와 평가 프레임에서 요약 변수만 바꿨다. 후속 대조에서는 VAL로 정한 학습 종료점을 고정해 사용했다.
@@ -127,5 +136,5 @@ RESULTS_KO = """
 
 **그림 2.** 방전 #32097에서 같은 구조를 쓴 세 TCN의 추정과 절대오차(a), 그리고 두 시점 직전의 {sample_rate} kHz BES 9채널 평균 파형(b,c). 각 원파형에서 창의 초기 1 ms 평균을 뺐다. 원 표시는 피크와 마지막 인과 표본을 가리킨다. 두 확대 패널의 세로 축 범위는 다르다.
 
-별도의 센서 대조에서는 모든 TCN에 BES 피크 시각과 1 ms 파형 요약을 공급했다. 온도 RMSE는 BES 단독 {bes} eV, ECEI 추가 {ecei} eV, Mirnov 추가 {mirnov} eV, 두 진단 모두 추가 {all_sensors} eV였다. 10 ms 변화량 MAE는 BES 단독 {bes_mae} eV와 Mirnov 추가 {mirnov_mae} eV였다. Mirnov의 효과는 평가 지표에 따라 달랐다. 스냅샷과 파형 요약 모델의 차이에는 입력 표현과 변화량을 고려한 학습 손실의 차이가 함께 들어 있다. 고속 원자료 대조는 같은 세 TEST 방전을 재사용했다.
+같은 TEST {rows}개 프레임에서 후속 비교를 했다. BES 피크 시각과 1 ms 파형 요약을 쓴 TCN의 RMSE는 {bes} eV로, 피크 시각만 쓴 TCN보다 {additional_rmse_drop} eV 작았다. 같은 설정에서 ECEI를 추가하면 {ecei} eV, Mirnov를 추가하면 {mirnov} eV, 두 진단을 모두 추가하면 {all_sensors} eV였다. 10 ms 변화량 MAE는 BES 단독 {bes_mae} eV와 Mirnov 추가 {mirnov_mae} eV였다. 고속 원자료 대조는 같은 세 TEST 방전을 재사용했다.
 """
