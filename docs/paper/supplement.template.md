@@ -95,18 +95,6 @@ Data, split, fitting and weight hashes are retained. Checks establish TRAIN/eval
 
 {{CHANGE_PERSISTENCE_TABLE}}
 
-## S5. Prediction intervals and inference latency
-
-Interval fitting, calibration and subsequent evaluation used chronologically separated groups. The interval variants used elapsed time and TRAIN distance, a scale estimated from TRAIN neighbours, or conformalized quantile regression (CQR) with optical inputs and optional Mirnov signals. Interval score combines width with a penalty for missed observations. Lower is better.
-
-**Table S6.** Observed coverage, mean width and mean interval score on the common evaluation rows at nominal 95% coverage.
-
-{{PREDICTION_INTERVAL_TABLE}}
-
-![Observed prediction-interval coverage versus width](../../data/current/figures/paper_baselines/baseline_intervals_en.pdf)
-
-**Figure S3.** Coverage–width trade-off on the common later evaluation subset. The dashed line marks nominal coverage. All blue points use the same frozen BES-only TCN point estimate.
-
-The TRAIN-neighbour intervals were narrower than the fixed-width TCN intervals and their observed coverage was lower. The persistence interval had the lowest interval score in this evaluation. A width advantage at matched coverage remains to be established.
+## S5. Snapshot inference timing
 
 {{GPU_LATENCY_SUMMARY}}

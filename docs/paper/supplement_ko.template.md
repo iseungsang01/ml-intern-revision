@@ -95,18 +95,6 @@ L^*(M)=\frac{\sum_g b_g n_g L_g(M)}{\sum_g b_g n_g}.
 
 {{CHANGE_PERSISTENCE_TABLE_KO}}
 
-## S5. 예측 구간과 추론 지연
+## S5. 스냅샷 추론 시간
 
-구간 적합과 보정, 이후 평가에는 시간순으로 분리한 운전 군집을 사용했다. 구간 폭은 경과 시간과 TRAIN 거리, TRAIN 이웃으로 추정한 오차 규모, 또는 광학 입력과 선택적 Mirnov 신호를 받는 컨포멀 분위수 회귀(CQR)로 정했다. 구간 점수는 폭에 미포함 관측의 벌점을 더한 값으로 낮을수록 좋다.
-
-**표 S6.** 명목 포함률 95%에서 공통 평가 행의 실제 포함률, 평균 폭과 평균 구간 점수.
-
-{{PREDICTION_INTERVAL_TABLE_KO}}
-
-![예측 구간 폭과 실제 포함률의 관계](../../data/current/figures/paper_baselines/baseline_intervals_ko.pdf)
-
-**그림 S3.** 같은 후기 평가 하위 집합에서 구간 폭과 포함률의 관계. 점선은 명목 포함률이고, 파란 점은 모두 같은 고정 BES 단독 TCN의 점예측을 사용한다.
-
-TRAIN 이웃은 TCN 고정 폭보다 좁고 실제 포함률도 낮았다. 구간 점수는 persistence가 가장 낮았다.
-
-GPU 단일 프레임 재생의 구성과 지연 분포는 본문 4.4절에 제시한다.
+{{GPU_LATENCY_SUMMARY_KO}}

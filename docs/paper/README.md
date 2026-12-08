@@ -5,9 +5,9 @@
 | 문서 | 용도 |
 |---|---|
 | [연구 주장·하위 실험 트리](research_tree.html) | 질문 → 판별 대조 → 확인 결과 → 남은 검증을 펼쳐 보는 HTML. [생성기](build_research_tree.py)는 검증 JSON을 읽으며, 학습 상태는 생성 시점 스냅샷 |
-| [영문 통합본 v15](pdf/v15_full.pdf) · [한국어 통합본 v15](pdf/v15_full_ko.pdf) | 단일 단 합본. 고속 BES의 점예측 분석과 참고문헌 뒤 부록 S1–S5를 포함 |
-| [영문 본문](pdf/v15.pdf) · [한국어 본문](pdf/v15_ko.pdf) | 본문·참고문헌 열람용 |
-| [영문 부록](pdf/v15_supp.pdf) · [한국어 부록](pdf/v15_supp_ko.pdf) | 부록 열람용. 통합본에도 동일 내용 포함 |
+| [영문 통합본 v16](pdf/v16_full.pdf) · [한국어 통합본 v16](pdf/v16_full_ko.pdf) | 단일 단 합본. 고속 BES의 점예측 분석과 참고문헌 뒤 부록 S1–S5를 포함 |
+| [영문 본문](pdf/v16.pdf) · [한국어 본문](pdf/v16_ko.pdf) | 본문·참고문헌 열람용 |
+| [영문 부록](pdf/v16_supp.pdf) · [한국어 부록](pdf/v16_supp_ko.pdf) | 부록 열람용. 통합본에도 동일 내용 포함 |
 | [방법 계약](METHODS.md) | 공통 시간순 집합, 내부 선택, 처음부터 학습하는 비교 |
 | [현재 결과](RESULTS.md) | 검증된 주 평가 상태와 과거 V1–V4 결과를 구분 |
 | [주장별 근거](CLAIMS.md) | 각 주장의 정확한 질문·하위 대조·확인된 효과·남은 작동 범위 |
@@ -32,3 +32,7 @@
 첫 CES 한 점의 경과 시간별 효과는 검증된 B186 결과에서 [build_one_ces_figure.py](build_one_ces_figure.py)로 생성한다.
 
 시간순 평가의 #32027 파형은 B185의 저장 예측을 대조해 [build_rolling_case_figure.py](build_rolling_case_figure.py)로 생성한다.
+
+고속 원자료의 학습·평가 수와 시계열 결과 문장은 [rolling_paper_results.py](rolling_paper_results.py)가 검증된 B185 집계와 파형 자료에서 생성한다.
+
+[#32097 고속 BES 그림](build_native_peak_case.py)은 저장 예측과 두 채점 시각 직전의 BES 원파형을 대조한다.

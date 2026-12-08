@@ -218,8 +218,8 @@ def main():
     tokens.update(support_tokens(table))
     from extended_results import tokens as extended_tokens
     tokens.update(extended_tokens(table))
-    import build_bes_p99_figure as bes_p99
-    tokens.update(bes_p99.tokens())
+    import rolling_paper_results as rolling
+    tokens.update(rolling.tokens(table))
     tokens.update({key: str(number) for key, number in (
         ('METHOD_FIGURE_OVERVIEW', 6), ('METHOD_FIGURE_SPLIT', 7), ('METHOD_FIGURE_BLOCK', 8),
     )})
@@ -251,8 +251,8 @@ def main():
                        if not p.name.startswith(('baseline_metrics_', 'baseline_geometry_'))),
                *sorted((HERE/'figures').glob('*.pdf')), HERE/'figures/provenance.json',
                *sorted((HERE / 'evidence').glob('*.json'))]
-    if tokens['BES_P99_EN']:
-        sources.extend(bes_p99.sources())
+    if tokens['ROLL_RESULTS_EN']:
+        sources.extend([HERE / 'rolling_paper_results.py', HERE / 'build_rolling_case_figure.py', *rolling.sources()])
     provenance = {
         'scope': 'Common chronological CES-free primary protocol; V1-V4 retained as historical development evidence',
         'primary_status': tokens['PRIMARY_STATUS'],

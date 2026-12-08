@@ -1,0 +1,122 @@
+"""Render a descriptive #32097 case using saved predictions and clock-guarded BES samples."""
+
+import json
+
+import matplotlib
+import numpy as np
+
+from build_native_bes_figure import verified_report
+from build_rolling_case_figure import ROOT, load, read_case, sha
+
+matplotlib.use("Agg")
+import matplotlib.pyplot as plt
+
+SHOT = 32097
+RUN = ROOT / f"data/current/b185_case_{SHOT}"
+NATIVE = ROOT / "data/current/b171_bes_attribution"
+OUT = ROOT / "data/current/figures/b185_rolling"
+RECEIPT = OUT / "shot_32097_native.json"
+EXAMPLES = (4.332, 4.522)
+
+
+def build():
+    support, models, _, predictions = read_case(SHOT, RUN)
+    time_s, truth = support[:, 2:4].T
+    cache = ROOT / f"data/raw/fast_diagnostics/.cache/s{SHOT}_BES.npz"
+    digest = sha(cache)
+    assert digest == load(RUN / "cache_receipt.json")["source_cache_sha256"][str(SHOT)]["BES"]
+    with np.load(cache, allow_pickle=False) as archive:
+        meta = json.loads(archive["meta"].item())
+        raw = archive["x"]
+    rate = meta["fs_hz"]
+    origin = meta["t0"]
+    margin = meta["max_clock_dev_s"] + meta["print_quantum_s"] / 2 + 2e-7
+    assert raw.shape == (meta["n"], 9) and meta["shot"] == SHOT and meta["diag"] == "BES"
+    assert 0 < margin < 20e-6
+    signal = raw.mean(axis=1, dtype=np.float64)
+    events = []
+    for center in EXAMPLES:
+        index = int(np.argmin(abs(time_s - center)))
+        query = time_s[index]
+        assert abs(query - center) < .0005 and abs(query - time_s[index - 1] - .01) < .0005
+        lo, hi = np.floor((np.array([query - .01 + margin, query - margin]) - origin) * rate).astype(int) + 1
+        assert 0 <= lo < hi <= len(signal)
+        relative_s = origin + np.arange(lo, hi) / rate - query
+        assert relative_s[0] - margin > -.01 and relative_s[-1] + margin <= 1e-12
+        window = signal[lo:hi]
+        relative = window - window[:int(rate / 1000)].mean()
+        peak = int(relative.argmax())
+        assert relative[peak] > 0
+        events.append((relative_s * 1000, relative, peak, {
+            "query_s": float(query), "peak_age_ms": float(-1000 * relative_s[peak]),
+            "end_over_peak": float(relative[-1] / relative[peak]),
+            "peak_amplitude": float(relative[peak]),
+            "ces_change_eV": float(truth[index] - truth[index - 1]),
+            "attention_change_eV": float(models["BES_MC"][index] - models["BES_MC"][index - 1]),
+        }))
+
+    OUT.mkdir(parents=True, exist_ok=True)
+    images = {}
+    for lang in ("en", "ko"):
+        ko = lang == "ko"
+        plt.rcParams.update({"font.family": "Malgun Gothic" if ko else "DejaVu Sans", "font.size": 9,
+                             "pdf.fonttype": 42, "axes.unicode_minus": not ko,
+                             "axes.spines.top": False, "axes.spines.right": False})
+        fig = plt.figure(figsize=(8.5, 6.3), layout="constrained")
+        grid = fig.add_gridspec(3, 2, height_ratios=(1.5, 1, 1.6))
+        temperature = fig.add_subplot(grid[0, :])
+        errors = fig.add_subplot(grid[1, :], sharex=temperature)
+        window = (time_s >= 4.235) & (time_s <= 4.73)
+        t, y = time_s[window], truth[window] / 1000
+        temperature.scatter(t, y, s=15, color="#29333c", label="CES", zorder=4)
+        for name, label, color, style in (
+            ("TRAIN_mean", "학습 평균" if ko else "Training mean", "#816e60", ":"),
+            ("BES", "BES Attention", "#647a91", "--"),
+            ("BES_MC", "BES+Mirnov Attention", "#126e9f", "-"),
+        ):
+            estimate = models[name][window] / 1000
+            pieces = np.split(np.arange(len(t)), np.flatnonzero(np.diff(t) > .015) + 1)
+            for i, rows in enumerate(pieces):
+                temperature.plot(t[rows], estimate[rows], ls=style, color=color, lw=1.4,
+                                 label=label if i == 0 else None)
+                errors.plot(t[rows], abs(estimate[rows] - y[rows]), ls=style, color=color, lw=1.15)
+        temperature.set(title=f"(a)  KSTAR #{SHOT}", ylabel=r"$T_i$ (keV)", xlim=(4.235, 4.73))
+        temperature.legend(frameon=False, ncol=4, loc="upper left", fontsize=8)
+        temperature.tick_params(labelbottom=False)
+        errors.set(xlabel="방전 시간 (s)" if ko else "Discharge time (s)",
+                   ylabel="절대오차 (keV)" if ko else "Absolute error (keV)")
+        for col, (dt, amplitude, peak, event) in enumerate(events):
+            ax = fig.add_subplot(grid[2, col])
+            for upper in (temperature, errors):
+                upper.axvline(event["query_s"], color="#a65d36", lw=.9, alpha=.7)
+            ax.plot(dt, amplitude, lw=.75, color="#284c66")
+            ax.axhline(0, lw=.65, color="#9ba7ae")
+            ax.scatter(dt[peak], amplitude[peak], color="#a65d36", s=24, zorder=5,
+                       label="피크" if ko else "Peak")
+            ax.scatter(dt[-1], amplitude[-1], facecolors="white", edgecolors="#126e9f", s=28,
+                       zorder=5, label="마지막 표본" if ko else "Last sample")
+            ax.set(title=f"({'b' if col == 0 else 'c'})  {event['query_s']:.3f} s",
+                   xlabel="CES 채점 시각 기준 (ms)" if ko else "Time relative to CES grid (ms)",
+                   ylabel="평균 BES 변화 (원 신호 단위)" if ko else "Mean BES excursion (native units)",
+                   xlim=(-10.2, .3))
+            ax.legend(frameon=False, loc="upper left", fontsize=8)
+        destination = OUT / f"shot_{SHOT}_native_{lang}"
+        for ext in (".png", ".pdf"):
+            path = destination.with_suffix(ext)
+            fig.savefig(path, dpi=200)
+            images[path.name] = sha(path)
+        plt.close(fig)
+
+    attribution = verified_report(NATIVE)
+    levels = attribution["levels"]["all"]["models"]
+    keys = ("SNAP", "WINDOW_MEAN", "MAX_ONLY", "TIME_ONLY", "PEAK")
+    result = {"shot": SHOT, "rate_hz": rate, "raw_sha256": digest, "prediction_sha256": predictions,
+              "illustration_only": True, "events": [event for _, _, _, event in events],
+              "attribution_rows": attribution["rows"]["test"],
+              "attribution_rmse_eV": {key: levels[key]["rmse_eV"] for key in keys},
+              "attribution_report_sha256": sha(NATIVE / "report.json"), "images": images}
+    RECEIPT.write_text(json.dumps(result, indent=2, allow_nan=False) + "\n", encoding="utf8")
+
+
+if __name__ == "__main__":
+    build()

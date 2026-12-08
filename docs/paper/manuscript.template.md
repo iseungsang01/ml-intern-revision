@@ -1,14 +1,14 @@
-# CES-free ion-temperature estimation at the KSTAR pedestal top using fast diagnostic histories
+# CES-free ion-temperature estimation at the KSTAR pedestal top with BES and Mirnov histories
 
 ## Abstract
 
-We estimate the CES-reported ion temperature at a KSTAR pedestal-top channel using BES and ECEI, without a current-discharge CES measurement at initialization or during inference. Earlier discharges provide training targets. The neural estimators share a development-selected training endpoint and are evaluated on identical frames from later discharges. Matched controls vary the diagnostic inputs and the available optical history.
+We estimate local CES-reported ion temperature in KSTAR from fast diagnostic histories, with no CES measurement from the current discharge available to the estimator. We distinguish temperature-level accuracy from rapid-change tracking on the CES reporting grid.
 
-{{ABSTRACT_OUTCOME}}
+{{ROLL_ABS_EN}}
 
-In matched TCNs, optical sensor history improved the direction and magnitude of within-discharge changes relative to current sensor values alone. BES also reduced pooled error when measured beam inputs were already supplied. A calibration-set input-distance rule identified a subset with fewer large errors.
+A larger chronological evaluation of detector snapshots provides a complementary BES-only TCN comparison. Adding BES also reduced pooled error in matched models already receiving measured beam inputs. The experiments quantify the diagnostic information available for level estimation and the remaining limits in short-time tracking.
 
-**Keywords:** KSTAR; ion temperature; virtual diagnostic; causal estimation; chronological generalization.
+**Keywords:** KSTAR; ion temperature; BES; Mirnov; virtual diagnostic; chronological evaluation.
 
 ## 1. Introduction
 
@@ -20,7 +20,7 @@ BES responds to density-related beam emission [9], and ECEI observes electron-te
 
 We use constant TRAIN-mean persistence as the sensor-free reference. Temporal convolution [2], recurrent processing [3] and time/channel mixing [5] test how neural estimators use the available window. Within the TCN, matched history and channel removals isolate the information supplied by past samples and by each diagnostic.
 
-The evaluation proceeds from absolute-temperature accuracy against persistence to within-discharge change tracking, then to the contribution of individual diagnostics and beam inputs. It closes by testing where large errors occur and whether input distance identifies a lower-error subset.
+We evaluate two data regimes within the campaign. The native-rate subset tests whether magnetic information improves on BES under identical model and scoring conditions. The larger snapshot cohort evaluates how broadly optical information supports temperature estimation and how it adds to recorded beam variables. Both regimes compare temperatures on the CES reporting grid. Point error and rapid-change accuracy are quantified separately.
 
 ## 2. Experimental setup and evaluation cohort
 
@@ -36,13 +36,17 @@ Run groups join successive delivered shot numbers separated by at most {{PRIMARY
 
 ## 3. Results
 
-### 3.1. Ion-temperature evolution in held-out discharges
+### 3.1. Native-rate BES and Mirnov on the 10 ms CES grid
 
-Figure 2 shows CES-reported temperatures and BES estimates for two discharges with near-continuous scoring. In (a), the estimate follows the elevated temperature and its late decline. The separation from the constant reference is most apparent during the sustained high-temperature phase. Panel (b) shows how the same estimator tracks a shorter discharge interval. Figure 5 gives the full-cohort view of large errors.
+{{ROLL_RESULTS_EN}}
+
+### 3.2. Optical snapshot accuracy in the larger cohort
+
+Figure 4 shows CES-reported temperatures and BES estimates for two discharges with near-continuous scoring. In (a), the estimate follows the elevated temperature and its late decline. The separation from the constant reference is most apparent during the sustained high-temperature phase. Panel (b) shows how the same estimator tracks a shorter discharge interval.
 
 ![CES and model traces on held-out discharges](../../data/current/figures/paper_baselines/baseline_traces_en.pdf)
 
-**Figure 2. Temperature evolution and absolute error in two KSTAR discharges.** For each discharge the upper panel shows CES reports (points), BES-only TCN (blue) and TRAIN-mean persistence (dashed). The lower panel shows absolute errors on the same time axis. For (a) and (b), we chose the run groups nearest the 15th and 50th percentile ranks of the group MSE contrast with an eligible discharge. Eligibility required at least 100 scored frames and no gap longer than 50 ms. The plotted discharge has the most eligible scored frames in its group. These are illustrative traces.
+**Figure 4. Temperature evolution and absolute error in two KSTAR discharges.** For each discharge the upper panel shows CES reports (points), BES-only TCN (blue) and TRAIN-mean persistence (dashed). The lower panel shows absolute errors on the same time axis. For (a) and (b), we chose the run groups nearest the 15th and 50th percentile ranks of the group MSE contrast with an eligible discharge. Eligibility required at least 100 scored frames and no gap longer than 50 ms. The plotted discharge has the most eligible scored frames in its group. These are illustrative traces.
 
 {{PERSISTENCE_SUMMARY}}
 
@@ -50,13 +54,13 @@ Figure 2 shows CES-reported temperatures and BES estimates for two discharges wi
 
 {{PERSISTENCE_RESULTS}}
 
-The primary model comparisons use the same scored frames and neural training budget. Figure 3 shows where the prediction of absolute temperature remains difficult across the cohort.
+The primary model comparisons use the same scored frames and neural training budget. Figure 5 shows where the prediction of absolute temperature remains difficult across the cohort.
 
 ![Prediction versus reported temperature on all scored frames](../../data/current/figures/paper_baselines/baseline_parity_en.pdf)
 
-**Figure 3.** Joint density of prediction and CES-reported temperature across the full evaluation cohort. The axes, binning and logarithmic colour scale are common. The dashed line marks equal values.
+**Figure 5.** Joint density of prediction and CES-reported temperature across the full evaluation cohort. The axes, binning and logarithmic colour scale are common. The dashed line marks equal values.
 
-### 3.2. Tracking changes within a discharge
+### 3.3. Tracking changes within a discharge
 
 {{CURRENT_TCN_RESULTS}}
 
@@ -68,19 +72,13 @@ To test within-discharge tracking, we paired two available CES reports within ea
 
 ![Temperature-change tracking with matched TCNs](../../data/current/figures/paper_baselines/baseline_change_en.pdf)
 
-**Figure 4.** Direction hit rates and change MAE versus lag for matched TCNs. Appendix S4 gives paired intervals and the zero-change persistence comparison.
-
-### 3.3. Fixed model combination
-
-The fixed TCN/LSTM half-average combines the two family means without fitting a combination weight. This extension was specified after the pooled model results had been inspected and is exploratory.
-
-{{REFERENCE_RESULTS}}
+**Figure 6.** Direction hit rates and change MAE versus lag for matched TCNs. Appendix S4 gives paired intervals and the zero-change persistence comparison.
 
 ### 3.4. Contributions of optical history and diagnostic channels
 
 {{INTERPRETATION_RESULTS}}
 
-**Table 7.** Whole-cohort MSE change after removing sensor information and refitting. The reference is the full BES/ECEI TCN. Positive values mean that removing the information increases error.
+**Table 6.** Whole-cohort MSE change after removing sensor information and refitting. The reference is the full BES/ECEI TCN. Positive values mean that removing the information increases error.
 
 {{FULL_ABLATION_TABLE}}
 
@@ -88,75 +86,31 @@ The fixed TCN/LSTM half-average combines the two family means without fitting a 
 
 Appendix S2 directly compares these removal penalties using their common denominator.
 
-### 3.5. Large errors at familiar and distant sensor states
+### 3.5. Information beyond measured beam inputs
 
-![Absolute prediction residual versus TRAIN input distance](../../data/current/figures/paper_baselines/baseline_support_en.pdf)
+This comparison retains the same {{PRIMARY_TEST_ROWS}} rows and {{PRIMARY_TEST_GROUPS}} run groups as Section 3.2. Each TCN is refitted with a wider input stem. All arms receive the clock, padding indicator and shared auxiliary validity flags. Signal values and beam-on indicators vary with the arm. The BES and BES/ECEI controls therefore condition on additional availability information, which changes the comparison reported in Table 7 relative to Table 2.
 
-**Figure 5.** Absolute residual of the frozen BES-only TCN versus distance to the nearest TRAIN input summary. The dashed line marks the TRAIN support boundary used in this analysis.
-
-BES history is summarized by current values, past means, standard deviations, changes, missingness indicators and context length. Distances to different TRAIN shots are computed after TRAIN-only feature standardization. The upper tail of the TRAIN leave-one-shot-out distance distribution defines support-distant inputs. This diagnoses support in the specified summary representation.
-
-{{SUPPORT_RESULTS}}
-
-Large residuals also occur near TRAIN support, so not every error can be labelled OOD. Neighbouring TRAIN target spread and fitted residuals are inspected together to distinguish similar-input target variation from model residuals.
-
-### 3.6. Information beyond measured beam inputs
-
-This comparison retains the same {{PRIMARY_TEST_ROWS}} rows and {{PRIMARY_TEST_GROUPS}} run groups as Section 3.1. Each TCN is refitted with a wider input stem. All arms receive the clock, padding indicator and shared auxiliary validity flags. Signal values and beam-on indicators vary with the arm. The BES and BES/ECEI controls therefore condition on additional availability information, which changes the comparison reported in Table 9 relative to Table 2.
-
-**Table 9.** Paired signal contrasts. Every model in this table includes the shared auxiliary validity flags. NBI denotes neutral beam injection inputs.
+**Table 7.** Paired signal contrasts. Every model in this table includes the shared auxiliary validity flags. NBI denotes neutral beam injection inputs.
 
 {{AUXILIARY_TABLE}}
 
 Adding BES to NBI reduced pooled error. The interval for this contrast in the 100 ms immediately after an observed beam-state change included zero. The Mirnov contrast showed a pooled reduction with BES alone, with a smaller group-equal point estimate, and remained unresolved when both optical inputs were supplied.
 
-### 3.7. Identifying frames at risk of large errors
-
-We kept the Section 3.1 BES-only TCN fixed and set its input-distance cutoff at the median over chronologically earlier calibration discharges. Table 10 compares selected and all rows within the subsequent screening subset. The full-cohort MAE in Table 1 includes the earlier groups as well. Inference uses sensor summaries and the TRAIN reference bank.
-
-{{TRUST_SUMMARY}}
-
-**Table 10.** Paired error differences associated with the input-distance rule.
-
-{{TRUST_TABLE}}
-
-{{BES_P99_EN}}
-
 ## 4. Discussion
 
-### 4.1. Information supplied by the sensors
+### 4.1. Temperature level and rapid changes
 
-Density-sensitive beam emission and electron emission can carry information about heating response, confinement and edge transitions that co-vary with the CES report [7,9,10]. TRAIN-wide normalization retains cross-discharge signal-level differences that can contribute to absolute-temperature estimation. The common later cohort tests transfer of those associations.
+The comparison between matched Attention models on the native-rate subset shows that Mirnov changes the information available to the estimator. It can improve the estimated temperature level while short-time changes and isolated high CES points remain difficult. The plotted discharge shows both behaviours. Magnetic and optical signals can reflect changes in plasma state, but the comparison does not identify a microscopic route from any one channel to C VI temperature.
 
-For a fixed ECEI receiver band, a change in the magnetic-field profile may shift the emitting layer relative to the CES channel. Near the edge, optical depth and density-dependent access to the emitting layer can also change the relation between detected intensity and local electron temperature [10]. KSTAR measurements show that ion-temperature barriers can vary across operating conditions [14]. These mechanisms motivate checking ECEI channel alignment, field and density before assigning the error change to degraded signal transfer. The available data do not establish which mechanism operated in the later cohort.
+### 4.2. Diagnostic information in the larger cohort
 
-The matched NBI comparison supports incremental BES information beyond the recorded beam variables. These variables describe the recorded beam input and availability. Local deposition and changes in plasma conditions can still contribute to the association. The dependence of the Mirnov contrast on the available optical channels motivates a repeat comparison on another campaign.
+The recorded beam-input control shows that BES contributes information after conditioning on those recorded variables. Local deposition, confinement and discharge evolution can affect both BES and the reported temperature [7,9,14]. The matched current-value control shows that sensor history helps track changes relative to instantaneous signals. The ECEI comparison motivates checking channel alignment and optical depth across operating conditions [10].
 
-### 4.2. Temporal context and model combination
+### 4.3. Scope and conclusions
 
-History can distinguish paths into a similar current sensor state. The same-TCN history-removal control separates that contribution from a change of architecture. Available context is short near initialization and later moves as a bounded window. Elapsed-time differences are therefore interpreted alongside context availability and operating conditions. This predictor does not feed back its temperature output.
+The high-rate analysis is based on rolling-origin evaluation within a small subset of one campaign. Each evaluated discharge comes after its training discharges. The wider snapshot result establishes the value of BES in a different input setting. CES is the reference for the reported C VI temperature at one sampled channel, and validity filtering determines which frames contribute to the error estimate.
 
-Fixed averaging can reduce components of error that differ between estimators, which is why each mixture is compared with both constituents. The TCN/LSTM reduction relative to TCN and its unresolved contrast with LSTM define the supported scope of that combination.
-
-### 4.3. Limitations and subsequent validation
-
-This is an exploratory assessment within one campaign [12]; independent-campaign validation is needed. Run-group percentile intervals are conditional on the fitted predictors and available groups. They omit refitting/selection uncertainty and have no finite-group coverage guarantee [13]. Increasing resampling draws cannot supply additional independent groups.
-
-The target contains C VI spectroscopic and fitting variability rather than an independent main-ion temperature reference. Channel identifiers and relative radial alignment do not supply individual calibrated sensor coordinates or a constant flux location relative to a moving pedestal. Accuracy where cleaned reports exist does not establish the error at genuinely unlabelled frames or a microscopic sensor-to-temperature mechanism.
-
-The comparison matches neural capacity and update budgets. The LSTM has bounded query-window context in this experiment. The source provides retained snapshots. Independent campaigns are needed to confirm the error screening and the interval trade-off.
-
-### 4.4. Predictive intervals and inference latency
-
-{{INTERVAL_MAIN_SUMMARY}}
-
-{{GPU_LATENCY_SUMMARY}} Appendix S5 gives the common-cohort interval comparison and the latency measurement scope.
-
-### 4.5. Conclusions
-
-The common chronological comparison separates available sensor information from the temporal representation used to estimate CES-reported ion temperature without current-discharge CES. The BES-only TCN has the smallest RMSE point estimate. History contribution remains unresolved by the pooled row-weighted interval, while group-equal and some conditional contrasts indicate error reduction. Fixed TCN/LSTM averaging reduces error relative to TCN, without establishing an improvement over LSTM or BES-only TCN.
-
-In the same TCN, optical history improved change tracking relative to current sensor inputs. The beam-input comparison identifies incremental information from BES. TRAIN distance identifies a subset with lower observed error. These findings quantify where the estimator is more reliable and which available information contributes to accuracy within the recorded campaign.
+The central result is accurate estimation of the local temperature level without current-discharge CES, with additional information from Mirnov in the matched high-rate Attention comparison. Rapid-rise detection remains limited at the 10 ms output cadence, and independent campaign data are needed to establish transportability.
 
 ## 5. Methods
 
@@ -266,7 +220,7 @@ Appendix S1 gives the complete optimization and aggregation settings. The endpoi
 
 Refitting on all development groups serves a different purpose from reporting an inner validation score. The inner folds estimate the effect of the candidate duration on unseen development groups. Once that duration is fixed, withholding those inner validation groups from the final fit would unnecessarily reduce its available development data. The final refits therefore relearn normalization and weights from the full development cohort. The later chronological cohort remains outside both operations.
 
-### 5.9. BES/ECEI control models and fixed combinations
+### 5.9. Matched sensor controls
 
 The direct temporal-information control uses the same TCN architecture with past BES/ECEI values removed before its input stem. Current sensor values, the complete elapsed-time clock, validity indicators, input-window length, parameter count and initialization are preserved. Its final seeds use the same development cohort, query order, optimizer and common endpoint as the sensor-history TCN. This additional control was fitted after the primary protocol and did not participate in endpoint selection.
 
@@ -278,16 +232,7 @@ Each final neural family averages the absolute-temperature predictions from the 
 \widehat T^{(m)}_{i,k}=\frac{1}{S}\sum_{s=1}^{S}\widehat T^{(m,s)}_{i,k}.
 \]
 
-The primary protocol prespecified the TCN–Mixer average. The TCN–LSTM average in table 6 is an exploratory readout defined after inspection of the primary results:
-
-\[
-\begin{aligned}
-\widehat T^{\mathrm{TCN+Mixer}}_{i,k}&=\tfrac12\bigl(\widehat T^{\mathrm{TCN}}_{i,k}+\widehat T^{\mathrm{Mixer}}_{i,k}\bigr),\\
-\widehat T^{\mathrm{TCN+LSTM}}_{i,k}&=\tfrac12\bigl(\widehat T^{\mathrm{TCN}}_{i,k}+\widehat T^{\mathrm{LSTM}}_{i,k}\bigr).
-\end{aligned}
-\]
-
-Both averages use frozen, same-development-cohort family predictions in eV. The weights are fixed at one half. Appendix S1 shows the prespecified TCN–Mixer aggregation.
+This set of controls uses frozen predictions with identical scored rows. Additional snapshot-cohort model configurations are documented in Appendix S1.
 
 ### 5.10. Metrics, pairing and group sensitivity
 
@@ -309,7 +254,7 @@ Underlying KSTAR measurements and prediction traces are subject to data-access p
 
 ## Appendices
 
-Appendix S1–S5 follow the references in the complete manuscript PDF. They document optimization, grouped inference, reproducibility, within-discharge changes, and predictive intervals and computational latency.
+Appendices S1–S5 follow the references. They document optimization, grouped inference, reproducibility, within-discharge changes and snapshot inference timing.
 
 ## References
 

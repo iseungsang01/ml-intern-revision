@@ -143,25 +143,6 @@ Data, split, fitting and weight hashes are retained. Checks establish TRAIN/eval
 | 100 ms | 190.51 / 177.68 | +12.83 [+4.06, +19.75]; yes |
 | 300 ms | 218.96 / 204.48 | +14.48 [-0.20, +26.03]; no |
 
-## S5. Prediction intervals and inference latency
-
-Interval fitting, calibration and subsequent evaluation used chronologically separated groups. The interval variants used elapsed time and TRAIN distance, a scale estimated from TRAIN neighbours, or conformalized quantile regression (CQR) with optical inputs and optional Mirnov signals. Interval score combines width with a penalty for missed observations. Lower is better.
-
-**Table S6.** Observed coverage, mean width and mean interval score on the common evaluation rows at nominal 95% coverage.
-
-| Interval | Coverage | Mean width (eV) | Interval score (eV) |
-|---|---|---|---|
-| Persistence fixed width | 98.12% | 1,591 | 2,003 |
-| TCN fixed width | 96.72% | 1,634 | 2,283 |
-| Elapsed time and TRAIN distance | 95.95% | 1,527 | 2,269 |
-| TRAIN neighbours | 95.37% | 1,436 | 2,276 |
-| Optical CQR | 94.79% | 1,675 | 2,448 |
-| CQR with Mirnov | 95.08% | 1,827 | 2,472 |
-
-![Observed prediction-interval coverage versus width](../../data/current/figures/paper_baselines/baseline_intervals_en.pdf)
-
-**Figure S3.** Coverage–width trade-off on the common later evaluation subset. The dashed line marks nominal coverage. All blue points use the same frozen BES-only TCN point estimate.
-
-The TRAIN-neighbour intervals were narrower than the fixed-width TCN intervals and their observed coverage was lower. The persistence interval had the lowest interval score in this evaluation. A width advantage at matched coverage remains to be established.
+## S5. Snapshot inference timing
 
 On a local RTX 5060, replay of 128 frames yielded a median of 5.86 ms, a p99 of 9.01 ms and an observed maximum of 10.50 ms for the three TCN members and exact TRAIN-neighbour search. Sensor acquisition and transfer to the control system were outside the measured scope.

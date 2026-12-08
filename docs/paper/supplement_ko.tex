@@ -217,35 +217,8 @@ BES 제거 - ECEI 제거 & \textcolor{effectpos}{\textbf{+34.60 [+10.00, +64.59]
 \bottomrule\end{tabular}}\end{minipage}\par
 
 
-\section*{S5. 예측 구간과 추론 지연}
+\section*{S5. 스냅샷 추론 시간}
 
-구간 적합과 보정, 이후 평가에는 시간순으로 분리한 운전 군집을 사용했다. 구간 폭은 경과 시간과 TRAIN 거리, TRAIN 이웃으로 추정한 오차 규모, 또는 광학 입력과 선택적 Mirnov 신호를 받는 컨포멀 분위수 회귀(CQR)로 정했다. 구간 점수는 폭에 미포함 관측의 벌점을 더한 값으로 낮을수록 좋다.
-
-
-\par\medskip\noindent\begin{minipage}{\linewidth}
-\textbf{표 S6.} 명목 포함률 95\%에서 공통 평가 행의 실제 포함률, 평균 폭과 평균 구간 점수.
-
-
-{\small\setlength{\tabcolsep}{2pt}\begin{tabular}{@{}>{\raggedright\arraybackslash}p{61.52mm}>{\raggedright\arraybackslash}p{26.82mm}>{\raggedright\arraybackslash}p{33.13mm}>{\raggedright\arraybackslash}p{36.28mm}@{}}
-\toprule
-\textbf{구간} & \textbf{실제 포함률} & \textbf{평균 폭 (eV)} & \textbf{구간 점수 (eV)} \\
-\midrule
-Persistence 고정 폭 & 98.12\% & 1,591 & 2,003 \\
-TCN 고정 폭 & 96.72\% & 1,634 & 2,283 \\
-시간·TRAIN 거리 & 95.95\% & 1,527 & 2,269 \\
-TRAIN 이웃 & 95.37\% & 1,436 & 2,276 \\
-광학 CQR & 94.79\% & 1,675 & 2,448 \\
-Mirnov 포함 CQR & 95.08\% & 1,827 & 2,472 \\
-\bottomrule\end{tabular}}\end{minipage}\par
-
-
-\par\medskip\noindent\begin{minipage}{\linewidth}
-\begin{center}\includegraphics[width=\linewidth,height=.72\textheight,keepaspectratio]{data/current/figures/paper_baselines/baseline_intervals_ko.pdf}\end{center}
-{\small \textbf{그림 S3.} 같은 후기 평가 하위 집합에서 구간 폭과 포함률의 관계. 점선은 명목 포함률이고, 파란 점은 모두 같은 고정 BES 단독 TCN의 점예측을 사용한다.}\end{minipage}\par
-
-TRAIN 이웃은 TCN 고정 폭보다 좁고 실제 포함률도 낮았다. 구간 점수는 persistence가 가장 낮았다.
-
-
-GPU 단일 프레임 재생의 구성과 지연 분포는 본문 4.4절에 제시한다.
+로컬 RTX 5060의 128개 프레임 재생에서 TCN 세 모델과 정확한 TRAIN 이웃 검색을 합친 지연의 중앙값은 5.86 ms, p99는 9.01 ms, 관측 최대는 10.50 ms였다. 센서 취득과 제어계 전송은 측정 범위 밖이다.
 
 \end{document}
