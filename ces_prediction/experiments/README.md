@@ -21,6 +21,7 @@ Start at `docs/paper/README.md`, `RESULTS.md`, `NEXT.md`. Open this index only f
 | Fresh common chronological evaluation | `b155_validation/`, `PREREGISTRATION_B155.md` | b155_validation |
 | Matched TCN past-sensor removal | `b156_current_tcn/{models156,run156,verify156}.py`, `PREREGISTRATION_B156.md`, `tests/test_b156_design.py` | b156_current_tcn |
 | B155 sealed neural readout recovery | `b155_neural_readout/{finish,complete,support_complete}.py`, `PREREGISTRATION_B155_A{1_NEURAL_READOUT,2_SCOPE,3_SUPPORT}.md`, `tests/test_b155_neural_readout.py` | same B155 neural report; tree estimators excluded |
+| Claim/component/condition readout | `b157_claims/readout157.py`, `PREREGISTRATION_B157.md`, `tests/test_b157_claims.py` | b157_claims |
 
 Each batch follows `PREREGISTRATION_B{number}.md`. B148-B153 directories contain `common{number}.py`, `run{number}.py`, `verify{number}.py`; B152 also has `data152.py`, `preflight152.py`. Full wiring: `docs/paper/SOURCES.md`.
 

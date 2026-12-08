@@ -4,6 +4,7 @@
 
 | 확인할 내용 | 원천과 독립 감사 | 실행 코드·등록 |
 |---|---|---|
+| 주장별 정보 가치·조건별 작동 범위 | 향후 `evidence/b157_claims.json`·`b157_checks.json`. 전체 TCN 기준의 제거 손실·대응 순위·고정 조건별 변화 | [B157 등록](../../ces_prediction/experiments/PREREGISTRATION_B157.md), `b157_claims/readout157.py`. B155 전체 결과 확인 후 설계한 탐색 분석. 새 학습·모델 선택 없음 |
 | B155 학습 완료 후 신경망 집계 복구 | 기존 신경망 가중치·공통 종료점·실패 기록 보존. Boosting은 분석 범위에서 제외 | [집계 부록](../../ces_prediction/experiments/PREREGISTRATION_B155_A1_NEURAL_READOUT.md), [범위 명확화](../../ces_prediction/experiments/PREREGISTRATION_B155_A2_SCOPE.md), [지원행 직렬화](../../ces_prediction/experiments/PREREGISTRATION_B155_A3_SUPPORT.md), `b155_neural_readout/{finish,complete,support_complete}.py`, `tests/test_b155_neural_readout.py`. 재학습 없이 고정 신경망 예측과 해당 검사만 실행 |
 | 같은 TCN의 과거 센서 제거 대조 | B155 공통 종료점·자료·가중치 고정 후 추가. 결과 미생성. 향후 `evidence/b156_current_tcn.json`·`b156_checks.json` | [B156 등록](../../ces_prediction/experiments/PREREGISTRATION_B156.md), `b156_current_tcn/{models156,run156,verify156}.py`, [설계 검사](../../tests/test_b156_design.py), [원고 수치 생성기](current_tcn_results.py). 동일 구조·초기화·업데이트, 과거 BES/ECEI만 제거하고 시계·가용성은 보존 |
 | 새 주 방법론·공통 시간순 검증 | [primary155_protocol.json](data/primary155_protocol.json), 실행 후 `evidence/b155_validation.json`·`b155_checks.json` | [수치 생성기](primary155.py), [보고 경계 검사](../../tests/test_primary155_reporting.py), `PREREGISTRATION_B155.md`, `b155_validation/{config.json,data155.py,models155.py,run155.py,verify155.py}`. 등록 소스는 변경하지 않음 |
