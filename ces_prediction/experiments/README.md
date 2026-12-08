@@ -5,9 +5,10 @@
 | Native BES inputs | [B170](PREREGISTRATION_B170.md), `b170_native_bes/run170.py` | b170_native_bes |
 | BES ablation | [B171](PREREGISTRATION_B171.md), `b171_bes_attribution/run171.py` | b171_bes_attribution |
 | BES calibration | [B172](PREREGISTRATION_B172.md) | b172_native_bes_intervals |
-| Width sweep | [B173](PREREGISTRATION_B173.md), `b173_native_bes_width.py` | b173_native_bes_width |
+| BES width sweep | [B173](PREREGISTRATION_B173.md) | b173_native_bes_width |
 | Non-negative BES output | [B174](PREREGISTRATION_B174.md), `b174_native_bes_nonnegative.py` | b174_native_bes_nonnegative |
 | BES p99 | [B175](PREREGISTRATION_B175.md) | b175_native_bes_p99 |
+| BES relative intervals | [B176](PREREGISTRATION_B176.md) | b176_native_bes_relative_intervals |
 | Zero-CES TCN/LSTM/boosting | `b135_zero_ces/`, `b136_enhance/` | b136_enhance |
 | RTCAKENN-style adaptation | `b147_rtstyle/` | b147_rtstyle |
 | EpICL | `b144_epicl/`, `elice_epicl_import/` | b144_epicl |
