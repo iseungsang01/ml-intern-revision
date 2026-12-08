@@ -111,6 +111,24 @@ H''=H'+\mathcal C(\operatorname{LN}(H')).
 \section*{S2. 주 평가의 견고성 결과}
 
 \par\medskip\noindent\begin{minipage}{\linewidth}
+\textbf{표 S3.} 스냅샷 평가의 모델 간 대응 MSE 변화율. 행 가중 결과이며 굵은 글씨는 95\% 구간이 0을 배제함을 뜻한다.
+
+
+{\small\setlength{\tabcolsep}{2pt}\begin{tabular}{@{}>{\raggedright\arraybackslash}p{83.50mm}>{\raggedright\arraybackslash}p{77.08mm}@{}}
+\toprule
+\textbf{Candidate / reference} & \textbf{MSE change (\%)} \\
+\midrule
+TCN / 순간값 MLP & \textcolor{effectzero}{-1.76\% [-7.99, +6.00]} \\
+TCN / TCN, BES only & \textcolor{effectzero}{+17.53\% [-2.21, +45.59]} \\
+TCN / TCN, ECEI only & \textcolor{effectzero}{-16.45\% [-36.52, +9.61]} \\
+TCN / LSTM & \textcolor{effectzero}{+3.89\% [-4.48, +13.89]} \\
+TCN / Mixer & \textcolor{effectzero}{+2.28\% [-4.56, +7.18]} \\
+TCN + Mixer / TCN & \textcolor{effectneg}{\textbf{-4.44\% [-6.19, -1.48]}} \\
+TCN + Mixer / Mixer & \textcolor{effectzero}{-2.26\% [-6.15, +0.69]} \\
+\bottomrule\end{tabular}}\end{minipage}\par
+
+
+\par\medskip\noindent\begin{minipage}{\linewidth}
 {\small\setlength{\tabcolsep}{2pt}\begin{tabular}{@{}>{\raggedright\arraybackslash}p{60.00mm}>{\raggedright\arraybackslash}p{49.58mm}>{\raggedright\arraybackslash}p{49.58mm}@{}}
 \toprule
 \textbf{Contrast} & \textbf{Cluster-equal change (\%)} & \textbf{Leave-one-group-out range (\%)} \\
@@ -159,7 +177,7 @@ L^*(M)=\frac{\sum_g b_g n_g L_g(M)}{\sum_g b_g n_g}.
 
 
 \par\medskip\noindent\begin{minipage}{\linewidth}
-\textbf{표 S3.} 같은 완성형 모델을 기준으로 한 정보 제거 손실의 대응 차이. 양수는 왼쪽 정보의 제거 비용이 더 큼을 뜻한다.
+\textbf{표 S4.} 같은 완성형 모델을 기준으로 한 정보 제거 손실의 대응 차이. 양수는 왼쪽 정보의 제거 비용이 더 큼을 뜻한다.
 
 
 {\small\setlength{\tabcolsep}{2pt}\begin{tabular}{@{}>{\raggedright\arraybackslash}p{83.50mm}>{\raggedright\arraybackslash}p{77.08mm}@{}}
@@ -184,7 +202,7 @@ BES 제거 - ECEI 제거 & \textcolor{effectpos}{\textbf{+34.60 [+10.00, +64.59]
 \section*{S4. 온도 변화의 방향과 크기}
 
 \par\medskip\noindent\begin{minipage}{\linewidth}
-\textbf{표 S4.} 이력 TCN과 현재 센서값만 사용하는 대응 TCN의 방향 적중률 및 변화량 MAE. 방향 적중률은 보고 온도가 해당 방향으로 100 eV 이상 변한 쌍을 채점했다.
+\textbf{표 S5.} 이력 TCN과 현재 센서값만 사용하는 대응 TCN의 방향 적중률 및 변화량 MAE. 방향 적중률은 보고 온도가 해당 방향으로 100 eV 이상 변한 쌍을 채점했다.
 
 
 {\small\setlength{\tabcolsep}{2pt}\begin{tabular}{@{}>{\raggedright\arraybackslash}p{37.86mm}>{\raggedright\arraybackslash}p{18.93mm}>{\raggedright\arraybackslash}p{42.59mm}>{\raggedright\arraybackslash}p{58.36mm}@{}}
@@ -204,7 +222,7 @@ BES 제거 - ECEI 제거 & \textcolor{effectpos}{\textbf{+34.60 [+10.00, +64.59]
 
 
 \par\medskip\noindent\begin{minipage}{\linewidth}
-\textbf{표 S5.} BES 단독 TCN과 학습 평균 persistence의 변화량 MAE. 상수 기준은 모든 간격에서 변화량을 0으로 예측한다. 짧은 두 간격에서는 BES 단독 TCN의 변화량 오차가 상수 기준보다 컸다.
+\textbf{표 S6.} BES 단독 TCN과 학습 평균 persistence의 변화량 MAE. 상수 기준은 모든 간격에서 변화량을 0으로 예측한다. 짧은 두 간격에서는 BES 단독 TCN의 변화량 오차가 상수 기준보다 컸다.
 
 
 {\small\setlength{\tabcolsep}{2pt}\begin{tabular}{@{}>{\raggedright\arraybackslash}p{12.00mm}>{\raggedright\arraybackslash}p{73.58mm}>{\raggedright\arraybackslash}p{73.58mm}@{}}

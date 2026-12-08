@@ -38,9 +38,13 @@ Run groups join successive delivered shot numbers separated by at most {{PRIMARY
 
 ### 3.1. High-rate BES inputs to the TCN
 
+**Within-window BES peak timing reduced the TCN's temperature estimation error.**
+
 {{ROLL_RESULTS_EN}}
 
 ### 3.2. Optical snapshot accuracy in the larger cohort
+
+**{{PERSISTENCE_SUMMARY}}**
 
 Figure 4 shows CES-reported temperatures and BES estimates for two discharges with near-continuous scoring. In (a), the estimate follows the elevated temperature and its late decline. The separation from the constant reference is most apparent during the sustained high-temperature phase. Panel (b) shows how the same estimator tracks a shorter discharge interval.
 
@@ -48,11 +52,11 @@ Figure 4 shows CES-reported temperatures and BES estimates for two discharges wi
 
 **Figure 4. Temperature evolution and absolute error in two KSTAR discharges.** For each discharge the upper panel shows CES reports (points), BES-only TCN (blue) and TRAIN-mean persistence (dashed). The lower panel shows absolute errors on the same time axis. For (a) and (b), we chose the run groups nearest the 15th and 50th percentile ranks of the group MSE contrast with an eligible discharge. Eligibility required at least 100 scored frames and no gap longer than 50 ms. The plotted discharge has the most eligible scored frames in its group. These are illustrative traces.
 
-{{PERSISTENCE_SUMMARY}}
-
 {{PRIMARY_RESULTS}}
 
 {{PERSISTENCE_RESULTS}}
+
+Appendix S2 gives the paired comparisons among alternative snapshot-cohort models.
 
 The primary model comparisons use the same scored frames and neural training budget. Figure 5 shows where the prediction of absolute temperature remains difficult across the cohort.
 
@@ -61,6 +65,8 @@ The primary model comparisons use the same scored frames and neural training bud
 **Figure 5.** Joint density of prediction and CES-reported temperature across the full evaluation cohort. The axes, binning and logarithmic colour scale are common. The dashed line marks equal values.
 
 ### 3.3. Tracking changes within a discharge
+
+**Sensor history improved 100 ms temperature-change tracking in the matched TCN comparison.**
 
 {{CURRENT_TCN_RESULTS}}
 
@@ -76,9 +82,11 @@ To test within-discharge tracking, we paired two available CES reports within ea
 
 ### 3.4. Contributions of optical history and diagnostic channels
 
+**The effects of removing sensor inputs varied with elapsed discharge time and sensor activity.**
+
 {{INTERPRETATION_RESULTS}}
 
-**Table 6.** Whole-cohort MSE change after removing sensor information and refitting. The reference is the full BES/ECEI TCN. Positive values mean that removing the information increases error.
+**Table 5.** Whole-cohort MSE change after removing sensor information and refitting. The reference is the full BES/ECEI TCN. Positive values mean that removing the information increases error.
 
 {{FULL_ABLATION_TABLE}}
 
@@ -88,13 +96,15 @@ Appendix S2 directly compares these removal penalties using their common denomin
 
 ### 3.5. Information beyond measured beam inputs
 
-This comparison retains the same {{PRIMARY_TEST_ROWS}} rows and {{PRIMARY_TEST_GROUPS}} run groups as Section 3.2. Each TCN is refitted with a wider input stem. All arms receive the clock, padding indicator and shared auxiliary validity flags. Signal values and beam-on indicators vary with the arm. The BES and BES/ECEI controls therefore condition on additional availability information, which changes the comparison reported in Table 7 relative to Table 2.
+**Adding BES to the measured beam inputs reduced pooled temperature error.**
 
-**Table 7.** Paired signal contrasts. Every model in this table includes the shared auxiliary validity flags. NBI denotes neutral beam injection inputs.
+This comparison retains the same {{PRIMARY_TEST_ROWS}} rows and {{PRIMARY_TEST_GROUPS}} run groups as Section 3.2. Each TCN is refitted with a wider input stem. All arms receive the clock, padding indicator and shared auxiliary validity flags. Signal values and beam-on indicators vary with the arm. The BES and BES/ECEI controls in Table 6 condition on these additional availability flags.
+
+**Table 6.** Paired signal contrasts. Every model in this table includes the shared auxiliary validity flags. NBI denotes neutral beam injection inputs.
 
 {{AUXILIARY_TABLE}}
 
-Adding BES to NBI reduced pooled error. The interval for this contrast in the 100 ms immediately after an observed beam-state change included zero. The Mirnov contrast showed a pooled reduction with BES alone, with a smaller group-equal point estimate, and remained unresolved when both optical inputs were supplied.
+The interval for the BES addition in the 100 ms immediately after an observed beam-state change included zero. The Mirnov contrast showed a pooled reduction with BES alone, with a smaller group-equal point estimate, and remained unresolved when both optical inputs were supplied.
 
 ## 4. Discussion
 
@@ -146,7 +156,7 @@ Target missingness and input missingness are treated separately. A row without a
 
 The high-temperature exclusion and held-value treatment define the observable reference population. A missing report, an instrument-retained repeated report and a valid low-variation measurement are not interchangeable objects. The present analysis uses the already fixed cleaning rather than tuning these decisions against neural errors. Consequently, accuracy is evaluated where that same cleaned reference exists. The number of source rows, the number of supervised rows and the number of discharges contributing a score describe different stages of this population.
 
-This distinction also explains why assigned and scored discharge counts can differ without a change in the split. A discharge can belong to a run group and provide sensor rows while having no finite cleaned F for the metric. Table 11 counts discharges that contribute finite labels. TRAIN sensor statistics nevertheless use the retained sensor rows of the assigned TRAIN groups. The grouping rule is applied to the delivered discharge sequence, not rebuilt after selecting an easy subset of labelled observations.
+This distinction also explains why assigned and scored discharge counts can differ without a change in the split. A discharge can belong to a run group and provide sensor rows while having no finite cleaned F for the metric. Table 7 counts discharges that contribute finite labels. TRAIN sensor statistics nevertheless use the retained sensor rows of the assigned TRAIN groups. The grouping rule is applied to the delivered discharge sequence, not rebuilt after selecting an easy subset of labelled observations.
 
 ### 5.4. Absolute level, normalization and available information
 
@@ -178,7 +188,7 @@ Ties use the earlier endpoint. Every final neural model is then initialized afre
 
 **Figure {{METHOD_FIGURE_SPLIT}}.** One chronological boundary surrounds the complete development procedure. Inner group validation selects a common endpoint. Final refits use all development groups; frozen predictors then share the same later evaluation rows. The outer cohort does not feed normalization or endpoint selection.
 
-**Table 11.** Inner fitting/validation support and final common evaluation. Shot counts refer to discharges contributing finite cleaned F.
+**Table 7.** Inner fitting/validation support and final common evaluation. Shot counts refer to discharges contributing finite cleaned F.
 
 {{PRIMARY_SPLIT_TABLE}}
 

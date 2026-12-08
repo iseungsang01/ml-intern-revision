@@ -61,8 +61,8 @@ def tokens(table):
         allrows=r['cells'][key]['rows'];bad=r['cells']['near_large_error' if key=='support_near' else 'distant_large_error']['rows']
         conditions.append([label,f'{bad:,} / {allrows:,}',f'{100*bad/allrows:.1f}%'])
     condition=table(['Input support','Large-error / scored rows','Large-error rate'],conditions)
-    text='**Table 3.** Paired contrasts against persistence on the common cohort.\n\n'+comparison
-    textko='**표 3.** 공통 집합의 persistence 대비 대응 대조.\n\n'+comparison
+    text='**Table 2.** Paired contrasts against persistence on the common cohort. Bold denotes intervals excluding zero. Green indicates a negative interval, orange a positive interval and grey an interval containing zero.\n\n'+comparison
+    textko='**표 2.** 공통 집합의 persistence 대비 대응 대조. 굵은 글씨는 95% 구간의 0 배제를 뜻한다. 녹색은 전체가 음수, 주황색은 전체가 양수, 회색은 0을 포함하는 구간이다.\n\n'+comparison
     baseline=r['contrasts']['TCN_BES_vs_TRAIN_mean']
     lo,hi=baseline['ci95']
     estimate=f"{baseline['MSE_change_percent']:+.2f}% [{lo:+.2f}, {hi:+.2f}]"

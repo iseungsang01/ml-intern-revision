@@ -67,6 +67,18 @@ H''=H'+\mathcal C\!\left(\operatorname{LN}_c(H')\right).
 
 ## S2. Primary robustness readouts
 
+**Table S3.** Row-weighted paired MSE contrasts among the snapshot-cohort models. Bold denotes intervals excluding zero.
+
+| Candidate / reference | MSE change (%) |
+|---|---|
+| TCN / Snapshot MLP | -1.76% [-7.99, +6.00]; no |
+| TCN / TCN, BES only | +17.53% [-2.21, +45.59]; no |
+| TCN / TCN, ECEI only | -16.45% [-36.52, +9.61]; no |
+| TCN / LSTM | +3.89% [-4.48, +13.89]; no |
+| TCN / Mixer | +2.28% [-4.56, +7.18]; no |
+| TCN + Mixer / TCN | -4.44% [-6.19, -1.48]; yes |
+| TCN + Mixer / Mixer | -2.26% [-6.15, +0.69]; no |
+
 | Contrast | Cluster-equal change (%) | Leave-one-group-out range (%) |
 |---|---|---|
 | TCN / Snapshot MLP | -2.19 [-6.77, +2.98]; no | [-4.69, +1.28] |
@@ -103,7 +115,7 @@ A contrast is recomputed as a ratio of these paired errors. Resampling individua
 The leave-one-group-out range answers a complementary sensitivity question. It removes each observed group once and recomputes the contrast. A stable sign across those removals is evidence that no single observed group alone determines the direction. It is not an additional confidence interval or a guarantee against an unobserved campaign shift. Together with group-equal error and seed-level results, it helps readers assess how representative a pooled score is of the archive being evaluated.
 
 
-**Table S3.** Paired differences in removal penalties with a common full-model denominator. Positive values mean the left removal is more costly.
+**Table S4.** Paired differences in removal penalties with a common full-model denominator. Positive values mean the left removal is more costly.
 
 | Paired removal contrast | Penalty difference (percentage points) |
 |---|---|
@@ -121,7 +133,7 @@ Data, split, fitting and weight hashes are retained. Checks establish TRAIN/eval
 
 ## S4. Direction and magnitude of temperature changes
 
-**Table S4.** Paired direction hit rates and change MAE for the history TCN versus the matched model using the current sensor sample. Directional scoring uses reported changes of at least 100 eV in the corresponding direction.
+**Table S5.** Paired direction hit rates and change MAE for the history TCN versus the matched model using the current sensor sample. Directional scoring uses reported changes of at least 100 eV in the corresponding direction.
 
 | Lag and metric | Pairs | History / current | Difference [95% interval] |
 |---|---|---|---|
@@ -135,7 +147,7 @@ Data, split, fitting and weight hashes are retained. Checks establish TRAIN/eval
 | 300 ms, Down | 9,067 | 58.44% / 51.38% | +7.06 pp [+1.84, +11.91]; yes |
 | 300 ms, Change MAE | 38,368 | 211.05 eV / 246.63 eV | -35.58 eV [-48.63, -20.26]; yes |
 
-**Table S5.** Change MAE for BES-only TCN versus the training-mean persistence reference. A constant reference predicts zero change at every lag. The positive differences at the two shorter lags indicate that the BES-only estimates introduce more change-magnitude error than that reference.
+**Table S6.** Change MAE for BES-only TCN versus the training-mean persistence reference. A constant reference predicts zero change at every lag. The positive differences at the two shorter lags indicate that the BES-only estimates introduce more change-magnitude error than that reference.
 
 | Lag | Change MAE (eV) | Difference (eV) [95% interval] |
 |---|---|---|

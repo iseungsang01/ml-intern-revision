@@ -45,6 +45,10 @@ H''=H'+\mathcal C\!\left(\operatorname{LN}_c(H')\right).
 
 ## S2. Primary robustness readouts
 
+**Table S3.** Row-weighted paired MSE contrasts among the snapshot-cohort models. Bold denotes intervals excluding zero.
+
+{{PRIMARY_ARCHITECTURE_TABLE}}
+
 {{PRIMARY_DETAILS}}
 
 The primary paired comparisons are history TCN against current-sensor TCN, TCN against the snapshot MLP and single-modality controls, TCN against the other temporal families, and the fixed mixture against its constituents. Group-equal error, leave-one-group-out ranges and elapsed-time bins accompany row-weighted error. None of those outer readouts changes the already fixed model or combination rule.
@@ -73,7 +77,7 @@ A contrast is recomputed as a ratio of these paired errors. Resampling individua
 The leave-one-group-out range answers a complementary sensitivity question. It removes each observed group once and recomputes the contrast. A stable sign across those removals is evidence that no single observed group alone determines the direction. It is not an additional confidence interval or a guarantee against an unobserved campaign shift. Together with group-equal error and seed-level results, it helps readers assess how representative a pooled score is of the archive being evaluated.
 
 
-**Table S3.** Paired differences in removal penalties with a common full-model denominator. Positive values mean the left removal is more costly.
+**Table S4.** Paired differences in removal penalties with a common full-model denominator. Positive values mean the left removal is more costly.
 
 {{COMPONENT_ORDER_TABLE}}
 
@@ -87,11 +91,11 @@ Data, split, fitting and weight hashes are retained. Checks establish TRAIN/eval
 
 ## S4. Direction and magnitude of temperature changes
 
-**Table S4.** Paired direction hit rates and change MAE for the history TCN versus the matched model using the current sensor sample. Directional scoring uses reported changes of at least 100 eV in the corresponding direction.
+**Table S5.** Paired direction hit rates and change MAE for the history TCN versus the matched model using the current sensor sample. Directional scoring uses reported changes of at least 100 eV in the corresponding direction.
 
 {{CHANGE_ROBUST_TABLE}}
 
-**Table S5.** Change MAE for BES-only TCN versus the training-mean persistence reference. A constant reference predicts zero change at every lag. The positive differences at the two shorter lags indicate that the BES-only estimates introduce more change-magnitude error than that reference.
+**Table S6.** Change MAE for BES-only TCN versus the training-mean persistence reference. A constant reference predicts zero change at every lag. The positive differences at the two shorter lags indicate that the BES-only estimates introduce more change-magnitude error than that reference.
 
 {{CHANGE_PERSISTENCE_TABLE}}
 
