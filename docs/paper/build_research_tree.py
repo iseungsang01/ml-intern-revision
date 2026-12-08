@@ -3,6 +3,7 @@ from pathlib import Path
 from datetime import datetime
 from zoneinfo import ZoneInfo
 import hashlib,html,json
+from build_native_bes_figure import FIGURE as NATIVE_BES_FIGURE, INTERVALS as BES_INTERVALS, RUN as NATIVE_BES_RUN, verified_report
 
 HERE=Path(__file__).resolve().parent
 ROOT=HERE.parents[1]
@@ -42,6 +43,10 @@ def section(anchor,number,title,question,content):
 
 def result_figure(name, caption):
     path = f'../../data/current/figures/paper_baselines/baseline_{name}_ko.png'
+    return figure(path, caption)
+
+
+def figure(path, caption):
     return (f'<figure class="paper-figure"><a href="{path}">'
             f'<img src="{path}" alt="{html.escape(caption)}" loading="lazy"></a>'
             f'<figcaption>{html.escape(caption)}</figcaption></figure>')
@@ -105,6 +110,51 @@ def main():
         result_figure('parity','같은 평가 행에서 BES 단독 TCN·순간값 MLP·persistence의 예측과 CES 보고값을 비교했다.')+
         scope('BES 단독 TCN의 RMSE 점추정이 가장 작았다. 순간값 MLP·LSTM·Mixer와 같은 후기 자료에서 평가했다.',
               '모든 신경망보다 오차가 작다는 대응 근거는 없다. BES/ECEI 이력 TCN과 순간값 MLP·LSTM·Mixer의 직접 대조 구간은 0을 포함했다.'))
+    native_source_count = 0
+    if NATIVE_BES_RUN.is_dir():
+        report = verified_report()
+        native_source_count += 1
+        models = report['levels']['all']['models']
+        before, after = (models[name]['mse_eV2'] ** .5 for name in ('SNAP', 'TIME_ONLY'))
+        caption = '재사용한 평가 방전 전체의 CES 보고값과 두 TCN 예측. 아래 패널은 BES 피크 지표가 가장 큰 시각을 확대했다.'
+        interval_summary = ''
+        if BES_INTERVALS.is_dir():
+            intervals = verified_report(BES_INTERVALS)
+            assert intervals['b171_report_sha256'] == hashlib.sha256((NATIVE_BES_RUN/'report.json').read_bytes()).hexdigest()
+            native_source_count += 1
+            caption += ' 음영은 피크 시각 TCN의 VAL 보정 예측구간이다.'
+            variants = (
+                ('SNAP', '기존 스냅샷 TCN'), ('TRAIN_mean', '학습 자료 평균'),
+                ('WINDOW_MEAN', '+ 구간 평균'), ('MAX_ONLY', '+ 최대값 크기'),
+                ('TIME_ONLY', '+ 최대값 발생 시각'), ('PEAK', '+ 크기·시각'),
+                ('PEAK_DIR', '+ 크기·시각·채널 방향'),
+                ('PEAK_CHANGE', '+ 크기·시각 및 변화량 손실'),
+            )
+            rows = []
+            for name, label in variants:
+                band = intervals['models'][name]
+                change = report['changes']['10']['models'][name]
+                rows.append((label, f"{models[name]['rmse_eV']:.1f}", f"{change['change_mae_eV']:.1f}",
+                             f"{band['width_eV']:,.1f}", f"{band['test_coverage']:.2%}"))
+            baseline, timing = (intervals['models'][name] for name in ('SNAP', 'TIME_ONLY'))
+            interval_summary = (
+                '<p>모든 후보에 동일한 평가 프레임을 사용했다. '
+                f'예측구간은 VAL에서 각각 {intervals["nominal_coverage"]:.0%}를 목표로 보정했다. '
+                f'피크 시각 TCN의 TEST 포함률은 {timing["test_coverage"]:.2%}였으며 '
+                f'전체 폭은 {timing["width_eV"]:,.0f} eV였다. '
+                f'기존 TCN은 {baseline["test_coverage"]:.2%}, {baseline["width_eV"]:,.0f} eV였다.</p>'
+                + table(('입력·학습 조건', '온도 RMSE (eV)', '10 ms 변화량 MAE (eV)',
+                         '예측구간 전체 폭 (eV)', 'TEST 포함률'), rows)
+            )
+        image = NATIVE_BES_FIGURE.with_suffix('.png')
+        if not image.is_file():
+            raise FileNotFoundError('Run py docs/paper/build_native_bes_figure.py before rendering B171')
+        a+=leaf('1-3. 10 ms 사이의 BES 피크 시각이 온도 추정에 도움이 되는가?', 'partial',
+            figure('../../' + image.relative_to(ROOT).as_posix(), caption)+interval_summary+
+            scope(f"현재 방전 CES 없이 같은 {report['rows']['test']:,}개 프레임에서 비교했다. "
+                  f'피크 시각을 추가한 모델의 온도 RMSE는 {before:.1f} eV에서 {after:.1f} eV로 줄었다. '
+                  '가장 큰 BES 피크 주변의 CES 온도 급등은 두 모델 모두 따라가지 못했다.',
+                  '재사용한 세 방전의 탐색 결과다. 독립 방전에서의 재현성과 피크의 물리적 원인은 확인이 필요하다.'))
     b=leaf('2-1. 과거 센서 이력이 추가 정보를 주는가?','partial',
         '<p><b>대조</b> 같은 BES/ECEI TCN에서 과거 센서값만 제거하고 현재값·시계·가용성 정보는 보존한다.</p>'
         f'<div class="result"><span>이력 TCN / 현재 센서 TCN · 전체 MSE 변화율</span>{interval(history)}</div>'+
@@ -209,7 +259,7 @@ const nodes=[...document.querySelectorAll('details.node')];function showAll(){no
     </style>''')
     assert '{{' not in result and result.count('<details')==result.count('</details>')
     (HERE/'research_tree.html').write_text(result,encoding='utf8')
-    print(json.dumps(dict(output='docs/paper/research_tree.html',nodes=result.count('<details '),rows=primary['rows'],source_reports=4,no_new_fitting_or_scoring=True)))
+    print(json.dumps(dict(output='docs/paper/research_tree.html',nodes=result.count('<details '),rows=primary['rows'],source_reports=4+native_source_count,no_new_fitting_or_scoring=True)))
 
 
 if __name__=='__main__':main()

@@ -1,11 +1,9 @@
 # Current experiment index
 
-Start at `docs/paper/README.md`, `RESULTS.md`, `NEXT.md`. Open this index only for implementation provenance.
-
 | Task | Implementation | Result stem |
 |---|---|---|
-| Native-rate BES maxima, peak timing and trend | [B170 registration](PREREGISTRATION_B170.md), `b170_native_bes/run170.py` | local `data/current/b170_native_bes/` |
-| Native BES summary and change-loss ablation | [B171 registration](PREREGISTRATION_B171.md), `b171_bes_attribution/run171.py` | local `data/current/b171_bes_attribution/` |
+| Native BES inputs | [B170](PREREGISTRATION_B170.md), `b170_native_bes/run170.py` | b170_native_bes |
+| BES ablation | [B171](PREREGISTRATION_B171.md), `b171_bes_attribution/run171.py` | b171_bes_attribution |
 | Native BES intervals | [B172](PREREGISTRATION_B172.md), `b172_native_bes_intervals.py` | b172_native_bes_intervals |
 | Zero-CES TCN/LSTM/boosting | `b135_zero_ces/`, `b136_enhance/` | b136_enhance |
 | RTCAKENN-style adaptation | `b147_rtstyle/` | b147_rtstyle |
