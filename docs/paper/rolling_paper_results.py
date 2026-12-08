@@ -3,7 +3,7 @@
 import numpy as np
 
 from build_native_bes_figure import verified_report
-from build_native_peak_case import FIXED, LEVEL_RECEIPT, NATIVE, OUT as PEAK_FIGURES, RECEIPT as PEAK_RECEIPT, TCN_RECEIPT
+from build_native_peak_case import FIXED, LEVEL_RECEIPT, NATIVE, OUT as PEAK_FIGURES, RECEIPT as PEAK_RECEIPT, TCN_RECEIPT, TRAIN_CACHES
 from build_rolling_case_figure import FIGURE, ROOT, RUN, load, sha
 
 SUMMARY = ROOT / "data/maintenance/b185_status_readout/summary.json"
@@ -75,6 +75,7 @@ def fixed_tcn():
 def sources():
     return [FIXED / "report.json", FIXED / "checks.json", NATIVE / "report.json",
             NATIVE / "checks.json", SPLIT, TCN_RECEIPT, LEVEL_RECEIPT,
+            *(directory / "cache_receipt.json" for directory in TRAIN_CACHES.values()),
             *(PEAK_FIGURES / name for record in (peak_case(TCN_RECEIPT), level_case())
               for name in record["images"] if name.endswith(".pdf"))]
 
@@ -85,6 +86,8 @@ def level_case():
         assert sha(PEAK_FIGURES / name) == digest
     for name, directory in (("timing", NATIVE), ("fixed", FIXED)):
         assert load(directory / "report.json")["prediction_sha256"] == case["predictions"][name]
+    for name, directory in TRAIN_CACHES.items():
+        assert load(directory / "cache_receipt.json")["cache_sha256"] == case["training"][name]["cache_sha256"]
     return case
 
 
@@ -105,6 +108,10 @@ def tokens(table):
     level = level_case()
     stats["example_rows"] = level["rows"]
     stats.update({f"example_{name.lower()}": f"{value:.1f}" for name, value in level["rmse_eV"].items()})
+    stats.update({f"example_mean_{name.lower()}": f"{value:,.1f}" for name, value in level["test_mean_eV"].items()})
+    sample, native = (level["training"][key]["mean_eV"] for key in ("snapshot", "native"))
+    stats.update(train_mean_snap=f"{sample:.1f}", train_mean_native=f"{native:.1f}",
+                 train_mean_delta=f"{native-sample:.1f}")
     example = peak_case(TCN_RECEIPT)
     stats["sample_rate"] = f'{example["rate_hz"] / 1000:.0f}'
     for i, event in enumerate(example["events"], start=1):
@@ -135,6 +142,8 @@ Figure 2 shows the largest snapshot-to-envelope RMSE reduction among the three t
 
 **Figure 2.** CES reports and four temperature estimates on the same {example_rows} frames of discharge #32027. The four panels share their time and temperature scales. The 1 ms BES TCN is a follow-up fit, and its snapshot reference reuses the predictions from the peak-time experiment. The panel titles give discharge-level RMSE.
 
+The mean CES temperature of the training frames was {train_mean_snap} eV for the snapshot TCN and {train_mean_native} eV for the 1 ms BES TCN, a difference of {train_mean_delta} eV. On #32027, the mean prediction moved from {example_mean_snap} to {example_mean_tcn_bes} eV, reducing the underestimation relative to the mean CES report of {example_mean_ces} eV.
+
 Figure 3 illustrates what a single snapshot can miss. At {t1} s in #32097, CES rose by {ces1} eV over 10 ms. The snapshot TCN estimated {snap1} eV of this rise, the peak-time input gave {time1} eV, and the amplitude-and-time input gave {both1} eV. At {t2} s, the BES peak preceded the CES grid point by {lag2} ms and the last causal sample retained only {remain2}% of the peak excursion. CES rose by {ces2} eV, while the snapshot, peak-time and amplitude-and-time models gave rises of {snap2}, {time2} and {both2} eV. The native signal establishes that the snapshot can miss a brief excursion. Event identification as an ELM would require an independent timing reference.
 
 ![Matched TCN estimates and native BES waveforms in discharge 32097](../../data/current/figures/b185_rolling/shot_32097_native_tcn_en.pdf)
@@ -153,6 +162,8 @@ RESULTS_KO = """
 ![방전 32027의 persistence와 BES TCN 단계별 비교](../../data/current/figures/b185_rolling/shot_32027_tcn_progression_ko.pdf)
 
 **그림 2.** 방전 #32027의 동일한 {example_rows}개 프레임에서 CES 보고값과 네 추정값을 비교했다. 네 패널의 시간과 온도 축을 맞췄다. 1 ms BES TCN은 후속 학습 결과이며, 스냅샷 기준선은 피크 시각 실험에서 저장한 예측을 재사용했다. 제목은 방전별 RMSE를 표시한다.
+
+두 모델의 학습 프레임에서 CES 평균 온도는 스냅샷 TCN {train_mean_snap} eV, 1 ms BES TCN {train_mean_native} eV로 {train_mean_delta} eV 차이였다. #32027에서는 평균 예측이 {example_mean_snap}에서 {example_mean_tcn_bes} eV로 올라, CES 평균 {example_mean_ces} eV에 대한 저온 편향이 줄었다.
 
 그림 3은 한 시점의 센서 표본에서 빠질 수 있는 정보를 보여준다. #32097의 {t1}초에서 CES는 10 ms 동안 {ces1} eV 상승했다. 스냅샷 TCN은 {snap1} eV, 피크 시각 추가 TCN은 {time1} eV, 크기·시각 추가 TCN은 {both1} eV 상승을 추정했다. {t2}초에는 채점 {lag2} ms 전에 큰 BES 피크가 있었고 마지막 인과 표본에는 피크 상승분의 {remain2}%만 남았다. CES 상승은 {ces2} eV였지만 세 TCN의 추정 상승은 각각 {snap2}, {time2}, {both2} eV였다. 순간 표본으로 놓칠 수 있는 피크 정보를 추가하면 일부 상승은 더 잘 따라갔지만, 큰 상승의 오차는 남았다. ELM 여부를 판별하려면 독립적인 사건 시각이 필요하다.
 

@@ -90,6 +90,9 @@ BES는 밀도와 관련된 빔 방출에 반응하고[9], ECEI는 전자 온도�
 \begin{center}\includegraphics[width=\linewidth,height=.72\textheight,keepaspectratio]{data/current/figures/b185_rolling/shot_32027_tcn_progression_ko.pdf}\end{center}
 {\small \textbf{그림 2.} 방전 \#32027의 동일한 393개 프레임에서 CES 보고값과 네 추정값을 비교했다. 네 패널의 시간과 온도 축을 맞췄다. 1 ms BES TCN은 후속 학습 결과이며, 스냅샷 기준선은 피크 시각 실험에서 저장한 예측을 재사용했다. 제목은 방전별 RMSE를 표시한다.}\end{minipage}\par
 
+두 모델의 학습 프레임에서 CES 평균 온도는 스냅샷 TCN 690.1 eV, 1 ms BES TCN 719.1 eV로 29.0 eV 차이였다. \#32027에서는 평균 예측이 612.5에서 956.1 eV로 올라, CES 평균 1,061.4 eV에 대한 저온 편향이 줄었다.
+
+
 그림 3은 한 시점의 센서 표본에서 빠질 수 있는 정보를 보여준다. \#32097의 4.442초에서 CES는 10 ms 동안 153 eV 상승했다. 스냅샷 TCN은 61 eV, 피크 시각 추가 TCN은 106 eV, 크기·시각 추가 TCN은 195 eV 상승을 추정했다. 4.522초에는 채점 1.08 ms 전에 큰 BES 피크가 있었고 마지막 인과 표본에는 피크 상승분의 3\%만 남았다. CES 상승은 839 eV였지만 세 TCN의 추정 상승은 각각 52, 207, 105 eV였다. 순간 표본으로 놓칠 수 있는 피크 정보를 추가하면 일부 상승은 더 잘 따라갔지만, 큰 상승의 오차는 남았다. ELM 여부를 판별하려면 독립적인 사건 시각이 필요하다.
 
 

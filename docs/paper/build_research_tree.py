@@ -192,6 +192,8 @@ def main():
     fixed_changes = fixed["changes"]["10"]["models"]
     example = level_case()
     example_rmse = example["rmse_eV"]
+    train = example["training"]
+    means = example["test_mean_eV"]
     example_figure = f'../../data/current/figures/b185_rolling/shot_{example["shot"]}_tcn_progression_ko.png'
     success = leaf(f'#{example["shot"]} · 학습 평균에서 고속 BES TCN까지', 'partial',
         figure(example_figure, f'같은 {example["rows"]}개 CES 프레임을 네 패널의 공통 축에서 비교했다.') +
@@ -199,7 +201,11 @@ def main():
             (label, f'{example_rmse[key]:.1f}') for label, key in (
                 ('학습 평균 persistence', 'TRAIN_mean'), ('스냅샷 TCN', 'SNAP'),
                 ('피크 시각 TCN', 'TIME_ONLY'), ('1 ms BES TCN', 'TCN_BES'))
-        ]) + scope('세 TEST 방전 중 스냅샷에서 1 ms BES TCN으로 바꿨을 때 RMSE가 가장 크게 줄었다.',
+        ]) + (f'<p>학습 프레임의 CES 평균은 스냅샷 {train["snapshot"]["mean_eV"]:.1f} eV, '
+             f'1 ms BES {train["native"]["mean_eV"]:.1f} eV였다. 같은 TEST 방전에서 평균 예측은 '
+             f'{means["SNAP"]:.1f} → {means["TCN_BES"]:.1f} eV로 올라 '
+             f'CES 평균 {means["CES"]:,.1f} eV에 가까워졌다.</p>') +
+        scope('세 TEST 방전 중 스냅샷에서 1 ms BES TCN으로 바꿨을 때 RMSE가 가장 크게 줄었다.',
                    '다른 방전의 개선 폭은 전체 평가에 포함했다.'))
     native = leaf('고정 시간순 분할 · 고속 BES 입력과 센서 추가 TCN', 'partial',
         f'<p>TRAIN {len(split["train"])}개, VAL {len(split["val"])}개, TEST {len(split["test"])}개 방전. '
@@ -272,7 +278,7 @@ def main():
 <div class="toolbar"><button id="expand">모두 펼치기</button><button id="collapse">상위 주장만</button><button id="print">인쇄 / PDF</button><div class="legend"><span class="zero-out">● 95% 구간 0 배제</span><span class="zero-in">● 95% 구간 0 포함</span></div></div>
 {{SECTIONS}}
 <footer class="footer"><p>MSE 변화율은 100 × (후보 MSE / 기준 MSE − 1)이다. 95% 구간은 방전 군집을 반영한 대응 비교 구간이다.</p>
-<p><a href="pdf/v19_full_ko.pdf">한국어 원고</a><a href="pdf/v19_full.pdf">영문 원고</a><a href="https://publishingsupport.iopscience.iop.org/journals/plasma-physics-and-controlled-fusion/">PPCF 저널 범위</a></p></footer>
+<p><a href="pdf/v20_full_ko.pdf">한국어 원고</a><a href="pdf/v20_full.pdf">영문 원고</a><a href="https://publishingsupport.iopscience.iop.org/journals/plasma-physics-and-controlled-fusion/">PPCF 저널 범위</a></p></footer>
 </main></div><script>
 const nodes=[...document.querySelectorAll('details')];
 document.getElementById('expand').onclick=()=>{nodes.forEach(n=>n.open=true)};

@@ -21,6 +21,8 @@ EXAMPLES = (4.332, 4.522)
 TCN_RECEIPT = OUT / "shot_32097_native_tcn.json"
 LEVEL_RECEIPT = OUT / "shot_32027_tcn_progression.json"
 FIXED = ROOT / "data/current/b183_native_sensor_factorial"
+TRAIN_CACHES = {name: ROOT / f"data/maintenance/{batch}_deploy/input"
+                for name, batch in (("snapshot", "b182"), ("native", "b183"))}
 
 
 def build_level_comparison():
@@ -37,6 +39,16 @@ def build_level_comparison():
         curves = {key: archive[key][rows] for key, archive in (
             ("TRAIN_mean", before), ("SNAP", before), ("TIME_ONLY", before), ("TCN_BES", after))}
     rmse = {key: float(np.sqrt(np.mean((values - truth)**2))) for key, values in curves.items()}
+    training = {}
+    for key, directory in TRAIN_CACHES.items():
+        path = directory / "cache.npz"
+        digest = sha(path)
+        assert digest == load(directory / "cache_receipt.json")["cache_sha256"]
+        with np.load(path, allow_pickle=False) as archive:
+            train = archive["train_support"][:, 3]
+        training[key] = {"rows": len(train), "mean_eV": float(train.mean()), "cache_sha256": digest}
+    assert np.allclose(curves["TRAIN_mean"], training["snapshot"]["mean_eV"], atol=1e-8, rtol=0)
+    test_mean = {key: float(np.mean(values)) for key, values in {"CES": truth, **curves}.items()}
     for record, keys in ((timing, ("TRAIN_mean", "SNAP", "TIME_ONLY")), (fixed, ("TCN_BES",))):
         models = record["levels"][f"shot_{shot}"]["models"]
         assert all(np.isclose(rmse[key], models[key]["rmse_eV"], atol=1e-8) for key in keys)
@@ -78,6 +90,7 @@ def build_level_comparison():
         plt.close(fig)
     LEVEL_RECEIPT.write_text(json.dumps({"shot": shot, "rows": int(rows.sum()), "rmse_eV": rmse,
                                         "predictions": {"timing": sha(timing_path), "fixed": sha(fixed_path)},
+                                        "training": training, "test_mean_eV": test_mean,
                                         "images": images}, indent=2, allow_nan=False) + "\n", encoding="utf8")
 
 
