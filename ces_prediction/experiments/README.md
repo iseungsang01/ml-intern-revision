@@ -6,6 +6,7 @@
 | BES ablation | [B171](PREREGISTRATION_B171.md), `b171_bes_attribution/run171.py` | b171_bes_attribution |
 | Native BES intervals | [B172](PREREGISTRATION_B172.md), `b172_native_bes_intervals.py` | b172_native_bes_intervals |
 | Width sweep | [B173](PREREGISTRATION_B173.md), `b173_native_bes_width.py` | b173_native_bes_width |
+| Non-negative BES output | [B174](PREREGISTRATION_B174.md), `b174_native_bes_nonnegative.py` | b174_native_bes_nonnegative |
 | Zero-CES TCN/LSTM/boosting | `b135_zero_ces/`, `b136_enhance/` | b136_enhance |
 | RTCAKENN-style adaptation | `b147_rtstyle/` | b147_rtstyle |
 | EpICL | `b144_epicl/`, `elice_epicl_import/` | b144_epicl |
@@ -30,5 +31,4 @@
 | TRAIN support and stepwise error | `b160_support/` | b160_support |
 | Calibrated prediction intervals | `b161_intervals/` | b161_intervals |
 
-Source and report index: `docs/paper/SOURCES.md`. Current work: `docs/paper/NEXT.md`.
-Earlier index: `archive/research_history/2026-12-07/ces_prediction/experiments/README.md`.
+Source index: `docs/paper/SOURCES.md`.

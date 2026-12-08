@@ -1,0 +1,7 @@
+# B174 — non-negative native BES estimates and prediction intervals
+
+Use frozen B171/B172 predictions, paired scoring rows and shot roles for all eight arms. V1–V4 are NOT RUN. Report exploratory point estimates on three reused TEST shots. No network refitting or TEST-based selection.
+
+Clip each temperature estimate to 0 eV in physical units at the output. Compute each prediction interval around that estimate with both endpoints projected onto the non-negative axis. Compare the symmetric VAL 95% rank baseline with a calibrated asymmetric pair of signed residual offsets. Enumerate contiguous windows of rank ceil((n+1)×0.95) VAL residuals and choose the window minimizing mean VAL interval width after projection. For exact ties retain the first sorted window. The rank calibration is a VAL objective, with no new-shot coverage guarantee. Record both fitted offsets, observed VAL and TEST coverage, TEST mean widths, coverage by TEST shot, lower-endpoint projection counts, and point/change errors on the non-negative estimates. Include the historical unprojected B172 reference.
+
+Use verified B171/B172 sources and output a prediction archive and a report under ignored `data/current/b174_native_bes_nonnegative/`. Execute `py ces_prediction/experiments/b174_native_bes_nonnegative.py` and then `--verify`. No changes to frozen source or weights. Existing Claude 401/no_retry provenance applies.
