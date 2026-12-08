@@ -14,6 +14,7 @@ HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
 EVIDENCE = HERE / "evidence"
 OUT = ROOT / "data/current/figures/paper_baselines"
+GEOMETRY = ROOT / "data/archive/runs/deck_inputs/channel_positions_abcd.json"
 BLUE, GRAY, ORANGE = "#1763a6", "#728194", "#b85023"
 
 
@@ -42,22 +43,30 @@ def save(fig, name, lang):
 
 
 def geometry_figure(setup, tr, lang):
-    radius = setup["radius_m"]
-    z = setup["target_midplane_Z_m"]
-    band = max(setup["sensor_radial_alignment_cm"]) / 100
-    fig, ax = plt.subplots(figsize=(6.6, 1.6), layout="constrained")
-    ax.axvspan(radius - band, radius + band, color="#e9f1f6", zorder=0)
-    ax.axvline(radius, color="#9aa7b5", linewidth=.8, linestyle="--")
-    ax.scatter(radius, 1.05, marker="D", s=27, color=BLUE, zorder=3)
-    ax.annotate(f"CES {setup['CES_channel']} · $Z={z:.1f}$ m", (radius, 1.05),
-                xytext=(0, 9), textcoords="offset points", ha="center", fontsize=9)
-    ax.hlines(.43, radius - band, radius + band, color=GRAY, linewidth=1.2)
-    ax.vlines([radius-band, radius+band], .34, .52, color=GRAY, linewidth=.9)
-    ax.text(radius, .19, tr("Reported radial proximity of BES and ECEI", "취득 기록에 따른 BES·ECEI의 반경 근접 범위"),
-            ha="center", va="center")
-    ax.set(xlim=(radius-1.6*band, radius+1.6*band), ylim=(0, 1.45),
-           xticks=[radius-band, radius, radius+band], yticks=[], xlabel="$R$ (m)")
-    ax.spines["left"].set_visible(False)
+    positions = read(GEOMETRY)
+    channels = [["BES_" + f"{row:02}{column:02}" for row in (1, 2, 3) for column in (5, 6, 7)],
+                [f"ECEI_GT{row:02}03" for row in (11, 12, 13, 14)]]
+    assert [len(group) for group in channels] == [setup[name]["channels"] for name in ("BES", "ECEI")]
+    ces = setup["radius_m"], setup["target_midplane_Z_m"]
+    fig, axes = plt.subplots(1, 2, figsize=(7.2, 3.1), sharex=True, sharey=True, layout="constrained")
+    for ax, panel, group, color in zip(axes, ("(a) BES", "(b) ECEI"), channels, (BLUE, ORANGE), strict=True):
+        ax.set(title=panel, xlabel="$R$ (m)", xlim=(2.171, 2.217), ylim=(-.034, .034),
+               xticks=[2.18, 2.19, 2.20, 2.21], yticks=[-.03, -.02, -.01, 0, .01, .02, .03])
+        ax.grid(color="#e1e7ed", linewidth=.6)
+        ax.set_axisbelow(True)
+        ax.scatter(*ces, marker="D", s=36, facecolors="white", edgecolors="#292f35", zorder=4)
+        if panel == "(a) BES":
+            ax.annotate(f"CES {setup['CES_channel']}", ces, xytext=(2.214, .029), ha="right",
+                        va="center", fontsize=9, arrowprops={"arrowstyle": "-", "color": "#535b61", "lw": .7})
+        else:
+            ax.annotate(f"CES {setup['CES_channel']}", ces, xytext=(7, 0), va="center",
+                        textcoords="offset points", fontsize=9)
+        for channel in group:
+            r, z = positions[channel]
+            ax.scatter(r, z, s=28, color=color, zorder=3)
+            ax.annotate(channel.split("_")[1], (r, z), xytext=(0, 6), ha="center",
+                        textcoords="offset points", fontsize=9, color=color)
+    axes[0].set_ylabel("$Z$ (m)")
     save(fig, "baseline_geometry", lang)
 
 

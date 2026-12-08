@@ -55,7 +55,7 @@ def tokens(table):
     def pair_name(pair):return ' / '.join(names.get(key,key) for key in pair.split('_vs_'))
     model_rows=[[names.get(arm,arm),structures[arm],f"{m['parameters'][arm]:,}"] for arm in c['neural_arms']]
     out={
-        'PRIMARY_SPLIT_TABLE':table(['Stage','Cohort','Run groups','Shots with F','F rows'],rows),
+        'PRIMARY_SPLIT_TABLE':table(['Stage','Cohort','Run groups','Labelled shots','Labelled rows'],rows),
         'PRIMARY_MODEL_TABLE':table(['Estimator','Structure','Parameters'],model_rows),
         'PRIMARY_OPTIMIZATION_TABLE':table(['Setting','Value'],[
             ['Optimizer','AdamW'],['Initial learning rate',str(c['learning_rate'])],

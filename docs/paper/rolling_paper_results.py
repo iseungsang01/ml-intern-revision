@@ -1,5 +1,6 @@
 """Manuscript and research-tree use of verified rolling-origin prediction readouts."""
 
+import csv
 import numpy as np
 
 from build_native_bes_figure import verified_report
@@ -51,6 +52,29 @@ def peak_case(receipt=PEAK_RECEIPT):
 
 
 SPLIT = ROOT / "data/current/b170_native_bes/input_receipt.json"
+BEAM = ROOT / "data/raw/nbi"
+
+
+def native_beam_ranges(splits, expected_rows):
+    path = CACHE / "cache.npz"
+    assert sha(path) == load(CACHE / "cache_receipt.json")["cache_sha256"]
+    ranges = {}
+    with np.load(path, allow_pickle=False) as data:
+        for phase, shots in splits.items():
+            values = []
+            for shot in shots:
+                payload = data[str(shot)]
+                time = payload[np.isfinite(payload[:, 2]), 1]
+                with (BEAM / f"s{shot}_NBI.csv").open(newline="", encoding="utf8") as stream:
+                    beam = np.asarray([(float(row["time"]), float(row["PNB_tot"])) for row in csv.DictReader(stream)
+                                       if row["PNB_tot"]])
+                assert np.all(np.diff(beam[:, 0]) > 0)
+                index = np.searchsorted(beam[:, 0], time - .0005)
+                assert np.all(index < len(beam)) and np.all(np.abs(beam[index, 0] - time) < .0005)
+                values.extend(beam[index, 1])
+            assert len(values) == expected_rows[phase]
+            ranges[phase] = f"{min(values):.2f}–{max(values):.2f}"
+    return ranges
 
 
 def fixed_tcn():
@@ -74,7 +98,8 @@ def fixed_tcn():
 
 def sources():
     return [FIXED / "report.json", FIXED / "checks.json", NATIVE / "report.json",
-            NATIVE / "checks.json", SPLIT, TCN_RECEIPT, LEVEL_RECEIPT,
+            NATIVE / "checks.json", SPLIT, TCN_RECEIPT, LEVEL_RECEIPT, CACHE / "cache_receipt.json",
+            *(BEAM / f"s{shot}_NBI.csv" for shots in load(SPLIT)["splits"].values() for shot in shots),
             *(directory / "cache_receipt.json" for directory in TRAIN_CACHES.values()),
             *(PEAK_FIGURES / name for record in (peak_case(TCN_RECEIPT), level_case())
               for name in record["images"] if name.endswith(".pdf"))]
@@ -105,6 +130,8 @@ def tokens(table):
     stats.update({key: len(value) for key, value in splits.items()})
     stats["rows"] = f"{rows:,}"
     stats["test_shots"] = ", ".join(f"#{shot}" for shot in splits["test"])
+    stats.update({f"beam_{phase}": value for phase, value in native_beam_ranges(splits, timing["rows"]).items()})
+    stats["all_shots"] = sum(map(len, splits.values()))
     level = level_case()
     stats["example_rows"] = level["rows"]
     stats.update({f"example_{name.lower()}": f"{value:.1f}" for name, value in level["rmse_eV"].items()})
@@ -122,7 +149,16 @@ def tokens(table):
             stats[f"{label}{i}"] = f'{event["prediction_change_eV"][key]:.0f}'
     return {key: value.format(**stats).strip() for key, value in (
         ("ROLL_ABS_EN", ABS_EN), ("ROLL_ABS_KO", ABS_KO),
-        ("ROLL_RESULTS_EN", RESULTS_EN), ("ROLL_RESULTS_KO", RESULTS_KO))}
+        ("ROLL_RESULTS_EN", RESULTS_EN), ("ROLL_RESULTS_KO", RESULTS_KO),
+        ("NATIVE_SETUP_EN", SETUP_EN), ("NATIVE_SETUP_KO", SETUP_KO))}
+
+
+SETUP_EN = """
+The native-rate subset comprises the {all_shots} discharges delivered with complete native BES files for the registered comparison. BES was sampled at 500 kHz or 1 MHz. The chronological split reserved {train} TRAIN, {val} VAL and {test} TEST discharges ({test_shots}). Across the retained labelled times, the recorded total injected NBI power ranged from {beam_train} MW in TRAIN, {beam_val} MW in VAL and {beam_test} MW in TEST. These are recorded injection powers. The aligned archive has no verified per-frame plasma current, toroidal field or confinement-mode labels. Selection by waveform availability and reuse of the three TEST discharges limit the population represented by the high-rate results.
+"""
+SETUP_KO = """
+고속 원자료 하위 집합에는 등록된 비교에 사용할 BES 파일이 제공된 {all_shots}개 방전이 포함된다. BES 원자료 표본화율은 500 kHz 또는 1 MHz였다. 시간순으로 TRAIN {train}개, VAL {val}개, TEST {test}개 방전({test_shots})을 배정했다. 유효 CES 보고가 있는 시각에서 기록된 전체 NBI 주입 전력의 범위는 TRAIN {beam_train} MW, VAL {beam_val} MW, TEST {beam_test} MW였다. 정렬된 자료에는 검증된 프레임별 플라즈마 전류, 토로이달 자기장, 가둠 모드 라벨이 없다. 원파형의 가용성과 세 TEST 방전의 재사용은 고속 결과가 대표하는 모집단을 제한한다.
+"""
 
 
 ABS_EN = """

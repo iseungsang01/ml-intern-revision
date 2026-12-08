@@ -12,13 +12,13 @@ A larger chronological evaluation of detector snapshots tests the BES-only TCN a
 
 ## 1. Introduction
 
-Ion-temperature evolution characterizes edge transport in KSTAR [6,7,14]. Charge-exchange spectroscopy (CES) provides this measurement from calibrated spectra [4,8]. Beam interruptions and unsuccessful fits leave gaps in the processed record. We ask whether fast optical diagnostics can estimate the reported temperature at one pedestal-top channel throughout a later discharge.
+Ion-temperature evolution characterizes edge transport in KSTAR [1,2,3]. Charge-exchange spectroscopy (CES) provides this measurement from calibrated spectra [4,5]. We ask whether fast diagnostics can estimate temperature at one pedestal-top channel without current-discharge CES input. This is relevant when usable CES fits are sparse or delayed and auxiliary signals remain available.
 
-The pedestal ion-temperature trajectory can help compare changes in edge confinement, including H-mode evolution and conditions with or without edge-localized modes [14]. A causal estimate at the sampled edge channel could provide a temperature indicator between usable CES reports during beam interruptions. The retained CES reports are the reference for evaluating this possibility.
+The pedestal ion-temperature trajectory can help compare changes in edge confinement, including H-mode evolution and conditions with or without edge-localized modes [3]. BES is itself beam dependent [6]. When its illuminating beam is interrupted, the causal window may retain earlier measurements. The retained CES reports do not establish accuracy during sustained beam-off periods.
 
-BES responds to density-related beam emission [9], and ECEI observes electron-temperature-related emission [10]. Their histories may carry information about plasma evolution shared with the ion temperature. Related work reconstructs kinetic profiles from multiple diagnostics [1] or infers parameters from measured CES spectra [4]. We train on earlier CES reports and infer temperature from local optical signals alone, without temperature feedback.
+BES responds to density-related beam emission [6], and ECEI observes electron-temperature-related emission [7]. Their histories may carry information about plasma evolution shared with the ion temperature. Related work reconstructs kinetic profiles from multiple diagnostics [8] or infers parameters from measured CES spectra [4]. We train on earlier CES reports and infer temperature from local optical signals alone, without temperature feedback.
 
-We use constant TRAIN-mean persistence as the sensor-free reference. Temporal convolution [2], recurrent processing [3] and time/channel mixing [5] test how neural estimators use the available window. Within the TCN, matched history and channel removals isolate the information supplied by past samples and by each diagnostic.
+We use constant TRAIN-mean persistence as the sensor-free reference. Temporal convolution [9], recurrent processing [10] and time/channel mixing [11] test how neural estimators use the available window. Within the TCN, matched history and channel removals isolate the information supplied by past samples and by each diagnostic.
 
 We evaluate two data regimes within the campaign. The native-rate subset compares the information supplied by BES window summaries and by additional diagnostics within one TCN architecture. The larger snapshot cohort evaluates how broadly optical information supports temperature estimation and how it adds to recorded beam variables. Both regimes compare temperatures on the CES reporting grid.
 
@@ -26,16 +26,19 @@ We evaluate two data regimes within the campaign. The native-rate subset compare
 
 The target is the reported C VI temperature from CES channel 18 at \(R=2.198\) m and \(Z=0.0\) m. The acquisition record identifies it as a pedestal-top channel. The inputs are 9 BES channels (105–107, 205–207, 305–307) and 4 ECEI channels (GT1103–GT1403), described as radially close to this channel (figure 1).
 
-![KSTAR diagnostic channel map in the R–Z plane](../../data/current/figures/paper_baselines/author_diagnostic_layout.png)
+![Nominal KSTAR diagnostic channel map in the R–Z plane](../../data/current/figures/paper_baselines/baseline_geometry_en.pdf)
 
-**Figure 1. KSTAR diagnostic channel layout.** The supplied map shows labelled channel positions in the \(R\)–\(Z\) plane. The input channels and CES target used for this analysis are specified in the text. The map provides geometric context. Discharge-specific channel calibration and flux-surface alignment remain unverified.
+**Figure 1. Nominal KSTAR diagnostic layout.** The nine BES channels (a) and four ECEI channels (b) use common \(R,Z\) axes. The diamond marks the CES channel. The labelled positions were digitized from the supplied diagnostic drawing. Discharge-specific calibration and flux-surface alignment remain unverified.
 
 The archive covers the 2022 campaign, discharges 30801--32751. Optical inputs are detector snapshots on the nominal 10 ms grid. Only valid CES reports contribute a target for training or evaluation. Sensor frames with missing CES can still enter later causal input windows.
 
 Run groups join successive delivered shot numbers separated by at most 3. Entire groups are assigned chronologically to development or evaluation. Development contains 177,976 labelled frames in 60 groups and supplies normalization and training-endpoint selection. All primary contrasts use the same 47,817 scored frames from 27 later groups. The snapshot MLP reads one current sensor row. The matched current-sensor TCN retains the time window and its timing and validity information while masking earlier sensor values. Section 5 gives the detailed protocol.
 
-## 3. Results
+The native-rate subset comprises the 12 discharges delivered with complete native BES files for the registered comparison. BES was sampled at 500 kHz or 1 MHz. The chronological split reserved 7 TRAIN, 2 VAL and 3 TEST discharges (#32027, #32092, #32097). Across the retained labelled times, the recorded total injected NBI power ranged from 1.53–5.20 MW in TRAIN, 3.18–3.95 MW in VAL and 1.79–4.88 MW in TEST. These are recorded injection powers. The aligned archive has no verified per-frame plasma current, toroidal field or confinement-mode labels. Selection by waveform availability and reuse of the three TEST discharges limit the population represented by the high-rate results.
 
+At each query the estimator uses a causal sensor window and frozen TRAIN statistics. The high-rate snapshot TCN uses one instantaneous BES sample per grid step in a history of up to 31 retained rows. Its comparisons add waveform summaries at each step. The wider-cohort TCN receives at most 127 retained rows. Its current-sensor control masks all earlier sensor values. Auxiliary availability flags indicate which additional diagnostic inputs were present. The wider-cohort intervals use paired resampling of whole run groups.
+
+## 3. Results
 ### 3.1. High-rate BES inputs to the TCN
 
 **Within-window BES peak timing reduced the TCN's temperature estimation error.**
@@ -125,6 +128,8 @@ At 100 ms, the history TCN had upward and downward hit rates of 65.3% and 60.3%,
 
 At 20 and 100 ms, the BES-only TCN's directional hit rates ranged from 59.5% to 62.8%. Its change MAE exceeded that of zero-change persistence by +9.3 [+5.1, +12.7] and +12.8 [+4.1, +19.8] eV, respectively. Both 95% intervals excluded zero. The interval at 300 ms included zero.
 
+Figure 6 compares direction and change error across the evaluated lags.
+
 ![Temperature-change tracking with matched TCNs](../../data/current/figures/paper_baselines/baseline_change_en.pdf)
 
 **Figure 6.** Direction hit rates and change MAE versus lag for matched TCNs. Appendix S4 gives paired intervals and the zero-change persistence comparison.
@@ -172,9 +177,15 @@ The interval for the BES addition in the 100 ms immediately after an observed be
 
 The peak-time comparison indicates that the location of a transient within the BES window can inform temperature-level estimation. Mirnov slightly reduced the 10 ms change error in the matched high-rate TCN while increasing its pooled level RMSE. A larger set of unseen discharges with synchronized diagnostics would test whether this dependence on the endpoint persists.
 
+Beam emission responds to local electron density and to the neutral beam population, including attenuation along the beam path [6]. Changes in edge confinement can alter the density structure and fluctuations sampled by BES while also changing ion heat transport and the pedestal temperature [3]. BES timing and waveform shape may help distinguish states with different temperature levels. In #32027, the follow-up fit recovered much of the sustained level underestimated by the snapshot TCN. The measured NBI control constrains a simple beam-power explanation, while the particular waveform property responsible for the difference in this discharge remains open.
+
+ECEI has resolved the growth and crash of edge-localized filaments in KSTAR [12]. Figure 3(c) shows a BES excursion that largely decayed before the final causal sample. The CES target is fitted to a spectrum accumulated during an exposure. The beam-dropout audit is consistent with an exposure of about 10 ms and timestamps near its start. Exact trigger timing is unavailable for the illustrated frame, so the BES lead is relative to the nominal timestamp. The coincident rise in the CES report does not identify a common event.
+
 ### 4.2. Diagnostic information in the larger cohort
 
-The recorded beam-input control shows that BES contributes information after conditioning on those recorded variables. Local deposition, confinement and discharge evolution can affect both BES and the reported temperature [7,9,14]. The matched current-value control shows that sensor history helps track changes relative to instantaneous signals. The ECEI comparison motivates checking channel alignment and optical depth across operating conditions [10].
+The recorded beam-input control shows that BES contributes information after conditioning on those recorded variables. ECEI samples electron cyclotron emission from a frequency-dependent region [7]. Changes in toroidal field can move that region across a steep pedestal gradient. Where optical depth is low, a channel may sample emission over a broader region and its radiation temperature may differ from the local electron temperature. Pedestal measurements on DIII-D illustrate this effect [13].
+
+Either mechanism could make a fixed ECEI channel less comparable across discharges. The high-rate comparison establishes the observed increase in error on these frames. Its physical cause requires per-discharge resonance mapping, optical-depth estimates and checks for density cutoff. These quantities were unavailable in the aligned archive.
 
 ### 4.3. Scope and conclusions
 
@@ -188,9 +199,9 @@ The TCN estimates local temperature without current-discharge CES. High-rate BES
 
 We denote the CES report at query \(k\) by \(F_k\), the observed value used to assess the estimate of \(T_i\). Optical channels enter as recorded detector signals.
 
-The source contains 641 discharge files and 247,207 rows. Removing the designated boundary bookkeeping rows leaves 245,925 sensor-grid rows. Sensor values are individual snapshots on the nominal 10 ms grid, not exposure-window averages or native-bandwidth waveforms. Instrument-held target repeats and reports above 3000 eV are excluded from supervision and scoring. Missing target values remain unlabelled. The primary cohort contains 225,793 finite cleaned reports, including early reports that require no preceding CES history.
+The source contains 641 discharge files and 247,207 rows. Removing the designated boundary bookkeeping rows leaves 245,925 sensor-grid rows. The wider cohort records auxiliary sensor snapshots on the nominal 10 ms grid. The high-rate subset additionally provides waveforms before each grid time. Instrument-held target repeats and reports above 3000 eV are excluded from supervision and scoring. Missing targets remain unlabelled. The primary cohort contains 225,793 valid CES reports, including early reports that require no preceding CES history.
 
-CES estimates linewidth from the line shape after treating instrumental broadening and background emission [4,8]. Under a simplified thermal Doppler interpretation, the temperature contribution scales with squared relative linewidth. The learning target is the archived CES temperature report produced by this processing.
+CES estimates linewidth from the line shape after treating instrumental broadening and background emission [4,5]. Under a simplified thermal Doppler interpretation, the temperature contribution scales with squared relative linewidth. The learning target is the archived CES temperature report produced by this processing.
 
 ### 5.2. Causal windows without temperature feedback
 
@@ -204,9 +215,11 @@ At query \(k\), the shared temporal input is a window of at most 127 retained se
 
 where \(\ell_k\) is the number of available rows and \(\mu_T,\sigma_T\) are frozen TRAIN target statistics. The snapshot MLP reads only the current row. The other estimators receive the same bounded past window. No measured or predicted temperature is an input.
 
+Figure 7 shows the input and supervision paths.
+
 ![Causal sensor-to-temperature model](figures/method_overview_primary_en.pdf)
 
-**Figure 6.** Representative TCN path: sensor normalization, window construction and temperature prediction. The clock and padding indicator complete the model input. The CES branch supplies TRAIN supervision only. Tensor grids indicate axes rather than fabricated signal amplitudes.
+**Figure 7.** Representative TCN path: sensor normalization, window construction and temperature prediction. The clock and padding indicator complete the model input. The CES branch supplies TRAIN supervision only. Tensor grids indicate axes rather than fabricated signal amplitudes.
 
 Histories begin at the initial retained snapshot of each discharge. Label-missing rows remain available as sensor context. Internal time gaps do not trigger a new initialization; actual time differences enter the clock and no missing sensor samples are invented. The window is bounded in retained rows, rather than physical duration.
 
@@ -216,7 +229,7 @@ Target missingness and input missingness are treated separately. A row without a
 
 The high-temperature exclusion and held-value treatment define the observable reference population. A missing report, an instrument-retained repeated report and a valid low-variation measurement are not interchangeable objects. The present analysis uses the already fixed cleaning rather than tuning these decisions against neural errors. Consequently, accuracy is evaluated where that same cleaned reference exists. The number of source rows, the number of supervised rows and the number of discharges contributing a score describe different stages of this population.
 
-This distinction also explains why assigned and scored discharge counts can differ without a change in the split. A discharge can belong to a run group and provide sensor rows while having no finite cleaned F for the metric. Table 7 counts discharges that contribute finite labels. TRAIN sensor statistics nevertheless use the retained sensor rows of the assigned TRAIN groups. The grouping rule is applied to the delivered discharge sequence, not rebuilt after selecting an easy subset of labelled observations.
+This distinction also explains why assigned and scored discharge counts can differ without a change in the split. A discharge can belong to a run group and provide sensor rows while having no valid CES reports \(F_k\) for the metric. Table 7 counts discharges that contribute finite labels. TRAIN sensor statistics nevertheless use the retained sensor rows of the assigned TRAIN groups. The grouping rule is applied to the delivered discharge sequence, not rebuilt after selecting an easy subset of labelled observations.
 
 ### 5.4. Absolute level, normalization and available information
 
@@ -232,9 +245,9 @@ Absolute-level prediction remains a learned property of the development distribu
 
 ### 5.5. Chronological evaluation and development-only selection
 
-Run groups are defined from sorted delivered shot numbers: consecutive differences no greater than 3 join the same group. Complete groups remain on one side of every fitting/evaluation boundary. The final 30% of chronological groups form a single outer evaluation cohort; all development discharges precede all outer evaluation discharges. Structured partitions answer a different generalization question from random row splitting [11].
+Run groups are defined from sorted delivered shot numbers: consecutive differences no greater than 3 join the same group. Complete groups remain on one side of every fitting/evaluation boundary. The final 30% of chronological groups form a single outer evaluation cohort; all development discharges precede all outer evaluation discharges. Structured partitions answer a different generalization question from random row splitting [14].
 
-Development covers discharges 30801–32076, with 60 run groups, 443 discharges contributing finite F and 177,976 supervised rows. The common later cohort covers 32080–32751, with 27 groups, 194 contributing discharges and 47,817 scored rows. Sensor-statistics fitting also retains unlabelled rows in assigned TRAIN groups.
+Development covers discharges 30801–32076, with 60 run groups, 443 discharges contributing valid CES reports \(F_k\) and 177,976 supervised rows. The common later cohort covers 32080–32751, with 27 groups, 194 contributing discharges and 47,817 scored rows. Sensor-statistics fitting also retains unlabelled rows in assigned TRAIN groups.
 
 Within development, 3 group folds provide internal validation. Whole-group assignment balances label counts without using their values or any model errors. Each inner fit estimates its normalization from that inner TRAIN alone. Candidate durations are specified in Appendix S1. One shared endpoint is selected from pooled inner-validation squared error across all neural arms and folds:
 
@@ -244,13 +257,15 @@ E^*=\arg\min_{E\in\mathcal E}\sum_{j\in\mathcal J}\sum_{m\in\mathcal M}\sum_{k\i
 
 Ties use the earlier endpoint. Every final neural model is then initialized afresh and fitted on the full development cohort for the same \(E^*\), using the same learning-rate trajectory through that endpoint. Within the primary protocol, outer errors do not determine endpoints, seeds, mixture weights or input settings.
 
+Figure 8 shows the separation between endpoint selection and final scoring [15].
+
 ![Common chronological validation](figures/primary_validation_en.pdf)
 
-**Figure 7.** One chronological boundary surrounds the complete development procedure. Inner group validation selects a common endpoint. Final refits use all development groups; frozen predictors then share the same later evaluation rows. The outer cohort does not feed normalization or endpoint selection.
+**Figure 8.** One chronological boundary surrounds the complete development procedure. Inner group validation selects a common endpoint. Final refits use all development groups; frozen predictors then share the same later evaluation rows. The outer cohort does not feed normalization or endpoint selection.
 
-**Table 7.** Inner fitting/validation support and final common evaluation. Shot counts refer to discharges contributing finite cleaned F.
+**Table 7.** Inner fitting/validation support and final common evaluation. Shot counts refer to discharges contributing valid CES reports \(F_k\).
 
-| Stage | Cohort | Run groups | Shots with F | F rows |
+| Stage | Cohort | Run groups | Labelled shots | Labelled rows |
 |---|---|---|---|---|
 | Inner 1 | TRAIN | 40 | 298 | 118,648 |
 | Inner 1 | VAL | 20 | 145 | 59,328 |
@@ -276,13 +291,15 @@ h_{\ell,k}&=h_{\ell-1,k}+\operatorname{Dropout}\!\left[\operatorname{GELU}\!\lef
 
 The readout applies feature LayerNorm and a nonlinear scalar head. LayerNorm acts within each time position. The LSTM has one recurrent layer and a nonlinear head, evaluated at the current position. The Mixer alternates temporal and feature MLPs inside the query's available window; its temporal mixing never receives an observed future sample. The snapshot MLP supplies a capacity-matched current-input comparison.
 
+Figure 9 shows the receptive field and residual block.
+
 ![Implemented TCN block and context](figures/tcn_architecture_primary_en.pdf)
 
-**Figure 8.** Dilated causal context and the implemented pre-normalized, single-convolution residual block. Detailed configurations are provided in Appendix S1. All temporal families share the same available input-window length.
+**Figure 9.** Dilated causal context and the implemented pre-normalized, single-convolution residual block. Detailed configurations are provided in Appendix S1. All temporal families share the same available input-window length.
 
 ### 5.7. Alternative temporal and snapshot representations
 
-The single-layer LSTM compresses the same sensor window into a recurrent hidden state [3]. The Mixer alternates temporal and feature MLPs within that window [5]. Both receive only inputs available by the current query. The snapshot MLP receives the current sensor row alone. Appendix S1 gives the recurrent and mixing equations.
+The single-layer LSTM compresses the same sensor window into a recurrent hidden state [10]. The Mixer alternates temporal and feature MLPs within that window [11]. Both receive only inputs available by the current query. The snapshot MLP receives the current sensor row alone. Appendix S1 gives the recurrent and mixing equations.
 
 ### 5.8. Shared optimization and refitting
 
@@ -325,7 +342,7 @@ On common eligible rows \(\mathcal Q\),
 
 Negative contrast indicates lower candidate MSE. The primary row-weighted metric is accompanied by group-equal MSE, MAE and bias. Paired resampling retains complete run groups to obtain nominal 95% percentile intervals. Leave-one-group-out contrast ranges show whether one group changes the effect direction. Seed-level and elapsed-time readouts accompany the pooled comparison; elapsed-time bins do not select a switching rule.
 
-Row-weighted error represents an average scored timestamp; group-equal error represents an average run group. The same resampled groups are applied to every paired model. Leave-one-group-out contrasts check sensitivity to individual groups. Appendix S2 provides the calculations and resampling settings.
+Row-weighted error represents an average scored timestamp; group-equal error represents an average run group. Both predictions in each pair use the same resampled groups to retain within-group dependence [16]. Leave-one-group-out contrasts check sensitivity to individual groups. Appendix S2 provides the calculations and resampling settings.
 
 ## Data availability
 
@@ -333,36 +350,38 @@ Underlying KSTAR measurements and prediction traces are subject to data-access p
 
 ## Appendices
 
-Appendices S1–S5 follow the references. They document optimization, grouped inference, reproducibility, within-discharge changes and snapshot inference timing.
+Supplementary material S1–S5 accompanies this article. It documents optimization, grouped inference, reproducibility, within-discharge changes and snapshot inference timing.
 
 ## References
 
+[1] Lee G S et al 2001 Design and construction of the KSTAR tokamak *Nuclear Fusion* **41** 1515–1523. [doi:10.1088/0029-5515/41/10/318](https://doi.org/10.1088/0029-5515/41/10/318).
 
-[1] Shousha R, Seo J, Erickson K, Xing Z, Kim S K, Abbate J and Kolemen E 2024 Machine learning-based real-time kinetic profile reconstruction in DIII-D *Nuclear Fusion* **64** 026006. [doi:10.1088/1741-4326/ad142f](https://doi.org/10.1088/1741-4326/ad142f).
+[2] Lee S G et al 2022 Overview and recent progress of KSTAR diagnostics *Journal of Instrumentation* **17** C01065. [doi:10.1088/1748-0221/17/01/C01065](https://doi.org/10.1088/1748-0221/17/01/C01065).
 
-[2] Bai S, Kolter J Z and Koltun V 2018 An empirical evaluation of generic convolutional and recurrent networks for sequence modeling. [arXiv:1803.01271](https://arxiv.org/abs/1803.01271).
-
-[3] Hochreiter S and Schmidhuber J 1997 Long short-term memory *Neural Computation* **9** 1735–1780. [doi:10.1162/neco.1997.9.8.1735](https://doi.org/10.1162/neco.1997.9.8.1735).
-
+[3] Ko W-H et al 2015 Ion temperature and toroidal velocity edge transport barriers in KSTAR *Nuclear Fusion* **55** 083013. [doi:10.1088/0029-5515/55/8/083013](https://doi.org/10.1088/0029-5515/55/8/083013).
 
 [4] Lee J K, Ko W H, Lee H H, Kim B, Lee Y H, Shin G W, Kim J and Lee J M 2026 Neural network-based analysis of charge exchange spectra in KSTAR *Fusion Engineering and Design* **222** 115518. [doi:10.1016/j.fusengdes.2025.115518](https://doi.org/10.1016/j.fusengdes.2025.115518).
 
-[5] Chen S-A, Li C-L, Yoder N, Arik S O and Pfister T 2023 TSMixer: An all-MLP architecture for time series forecasting. *Transactions on Machine Learning Research*. [OpenReview](https://openreview.net/forum?id=wbpxTuXgm0).
+[5] Ko W-H, Lee H, Seo D and Kwon M 2010 Charge exchange spectroscopy system calibration for ion temperature measurement in KSTAR *Review of Scientific Instruments* **81** 10D740. [doi:10.1063/1.3496991](https://doi.org/10.1063/1.3496991).
 
-[6] Lee G S et al 2001 Design and construction of the KSTAR tokamak *Nuclear Fusion* **41** 1515–1523. [doi:10.1088/0029-5515/41/10/318](https://doi.org/10.1088/0029-5515/41/10/318).
+[6] Nam Y U, Zoletnik S, Lampert M, Kovácsik Á and Wi H M 2014 Edge electron density profiles and fluctuations measured by two-dimensional beam emission spectroscopy in the KSTAR *Review of Scientific Instruments* **85** 11E434. [doi:10.1063/1.4894839](https://doi.org/10.1063/1.4894839).
 
-[7] Lee S G et al 2022 Overview and recent progress of KSTAR diagnostics *Journal of Instrumentation* **17** C01065. [doi:10.1088/1748-0221/17/01/C01065](https://doi.org/10.1088/1748-0221/17/01/C01065).
+[7] Yun G S et al 2014 Quasi 3D ECE imaging system for study of MHD instabilities in KSTAR *Review of Scientific Instruments* **85** 11D820. [doi:10.1063/1.4890401](https://doi.org/10.1063/1.4890401).
 
-[8] Ko W-H, Lee H, Seo D and Kwon M 2010 Charge exchange spectroscopy system calibration for ion temperature measurement in KSTAR *Review of Scientific Instruments* **81** 10D740. [doi:10.1063/1.3496991](https://doi.org/10.1063/1.3496991).
+[8] Shousha R, Seo J, Erickson K, Xing Z, Kim S K, Abbate J and Kolemen E 2024 Machine learning-based real-time kinetic profile reconstruction in DIII-D *Nuclear Fusion* **64** 026006. [doi:10.1088/1741-4326/ad142f](https://doi.org/10.1088/1741-4326/ad142f).
 
-[9] Nam Y U, Zoletnik S, Lampert M, Kovácsik Á and Wi H M 2014 Edge electron density profiles and fluctuations measured by two-dimensional beam emission spectroscopy in the KSTAR *Review of Scientific Instruments* **85** 11E434. [doi:10.1063/1.4894839](https://doi.org/10.1063/1.4894839).
+[9] Bai S, Kolter J Z and Koltun V 2018 An empirical evaluation of generic convolutional and recurrent networks for sequence modeling. [arXiv:1803.01271](https://arxiv.org/abs/1803.01271).
 
-[10] Yun G S et al 2014 Quasi 3D ECE imaging system for study of MHD instabilities in KSTAR *Review of Scientific Instruments* **85** 11D820. [doi:10.1063/1.4890401](https://doi.org/10.1063/1.4890401).
+[10] Hochreiter S and Schmidhuber J 1997 Long short-term memory *Neural Computation* **9** 1735–1780. [doi:10.1162/neco.1997.9.8.1735](https://doi.org/10.1162/neco.1997.9.8.1735).
 
-[11] Roberts D R et al 2017 Cross-validation strategies for data with temporal, spatial, hierarchical, or phylogenetic structure *Ecography* **40** 913–929. [doi:10.1111/ecog.02881](https://doi.org/10.1111/ecog.02881).
+[11] Chen S-A, Li C-L, Yoder N, Arik S O and Pfister T 2023 TSMixer: An all-MLP architecture for time series forecasting. *Transactions on Machine Learning Research*. [OpenReview](https://openreview.net/forum?id=wbpxTuXgm0).
 
-[12] Varma S and Simon R 2006 Bias in error estimation when using cross-validation for model selection *BMC Bioinformatics* **7** 91. [doi:10.1186/1471-2105-7-91](https://doi.org/10.1186/1471-2105-7-91).
+[12] Yun G S et al 2011 Two-dimensional visualization of growth and burst of the edge-localized filaments in KSTAR H-mode plasmas *Physical Review Letters* **107** 045004. [doi:10.1103/PhysRevLett.107.045004](https://doi.org/10.1103/PhysRevLett.107.045004).
 
-[13] Cameron A C and Miller D L 2015 A practitioner's guide to cluster-robust inference *Journal of Human Resources* **50** 317–372. [doi:10.3368/jhr.50.2.317](https://doi.org/10.3368/jhr.50.2.317).
+[13] Yu G et al 2022 Diagnosing the pedestal magnetic field and magnetohydrodynamics radial structure with pedestal–scrape of layer electron cyclotron emission radiation inversion in H-mode plasma *Review of Scientific Instruments* **93** 103528. [doi:10.1063/5.0099348](https://doi.org/10.1063/5.0099348).
 
-[14] Ko W-H et al 2015 Ion temperature and toroidal velocity edge transport barriers in KSTAR *Nuclear Fusion* **55** 083013. [doi:10.1088/0029-5515/55/8/083013](https://doi.org/10.1088/0029-5515/55/8/083013).
+[14] Roberts D R et al 2017 Cross-validation strategies for data with temporal, spatial, hierarchical, or phylogenetic structure *Ecography* **40** 913–929. [doi:10.1111/ecog.02881](https://doi.org/10.1111/ecog.02881).
+
+[15] Varma S and Simon R 2006 Bias in error estimation when using cross-validation for model selection *BMC Bioinformatics* **7** 91. [doi:10.1186/1471-2105-7-91](https://doi.org/10.1186/1471-2105-7-91).
+
+[16] Cameron A C and Miller D L 2015 A practitioner's guide to cluster-robust inference *Journal of Human Resources* **50** 317–372. [doi:10.3368/jhr.50.2.317](https://doi.org/10.3368/jhr.50.2.317).

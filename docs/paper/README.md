@@ -5,9 +5,9 @@
 | 문서 | 용도 |
 |---|---|
 | [연구 주장·하위 실험 트리](research_tree.html) | 질문 → 판별 대조 → 확인 결과 → 남은 검증을 펼쳐 보는 HTML. [생성기](build_research_tree.py)는 검증 JSON을 읽으며, 학습 상태는 생성 시점 스냅샷 |
-| [영문 통합본 v20](pdf/v20_full.pdf) · [한국어 통합본 v20](pdf/v20_full_ko.pdf) | 단일 단 합본. 고속 BES의 점예측 분석과 참고문헌 뒤 부록 S1–S5를 포함 |
-| [영문 본문](pdf/v20.pdf) · [한국어 본문](pdf/v20_ko.pdf) | 본문·참고문헌 열람용 |
-| [영문 부록](pdf/v20_supp.pdf) · [한국어 부록](pdf/v20_supp_ko.pdf) | 부록 열람용. 통합본에도 동일 내용 포함 |
+| [영문 통합본 v21](pdf/v21_full.pdf) · [한국어 통합본 v21](pdf/v21_full_ko.pdf) | 단일 단 합본. 고속 BES의 점예측 분석과 참고문헌 뒤 부록 S1–S5를 포함 |
+| [영문 본문](pdf/v21.pdf) · [한국어 본문](pdf/v21_ko.pdf) | 본문·참고문헌 열람용 |
+| [영문 부록](pdf/v21_supp.pdf) · [한국어 부록](pdf/v21_supp_ko.pdf) | 부록 열람용. 통합본에도 동일 내용 포함 |
 | [방법 계약](METHODS.md) | 공통 시간순 집합, 내부 선택, 처음부터 학습하는 비교 |
 | [현재 결과](RESULTS.md) | 검증된 주 평가 상태와 과거 V1–V4 결과를 구분 |
 | [주장별 근거](CLAIMS.md) | 각 주장의 정확한 질문·하위 대조·확인된 효과·남은 작동 범위 |
@@ -17,7 +17,7 @@
 
 본문 문장 원본은 `manuscript.template.md`, 번역은 `manuscript_ko.template.md`다. 부록은 `supplement.template.md`·`supplement_ko.template.md`를 사용한다. `primary155.py`가 고정 프로토콜 JSON과 검증된 결과에서 수치 토큰을 생성한다. 주 평가 보고·검증 파일 중 하나만 있거나 해시가 맞지 않으면 생성은 실패한다.
 
-방법 도식은 `py docs/paper/build_primary_figures.py`, 결과 그림은 [build_baseline_figures.py](build_baseline_figures.py)로 생성한다. 결과 그림과 방전 파형은 로컬 `data/current/figures/paper_baselines/`에 보관한다. 그림 1은 같은 폴더의 저자 제공 원본 `author_diagnostic_layout.png`를 사용한다. 영문은 `py docs/paper/build_latex.py`, 한국어는 `py docs/paper/build_korean.py`로 생성한다. PDF는 `pdf/`에 버전별로 보존한다.
+방법 도식은 `py docs/paper/build_primary_figures.py`, 결과 그림은 [build_baseline_figures.py](build_baseline_figures.py)로 생성한다. 결과 그림과 방전 파형은 로컬 `data/current/figures/paper_baselines/`에 보관한다. Figure 1 is regenerated as a vector diagram from the digitized diagnostic layout. 영문은 `py docs/paper/build_latex.py`, 한국어는 `py docs/paper/build_korean.py`로 생성한다. PDF는 `pdf/`에 버전별로 보존한다.
 
 시간순 평가에서는 해당 평가 방전보다 앞선 개발 자료로 학습한다. 같은 조건에서 초기화만 바꿔 얻은 예측은 프레임마다 평균한다.
 

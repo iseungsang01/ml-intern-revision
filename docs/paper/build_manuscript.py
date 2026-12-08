@@ -221,13 +221,14 @@ def main():
     import rolling_paper_results as rolling
     tokens.update(rolling.tokens(table))
     tokens.update({key: str(number) for key, number in (
-        ('METHOD_FIGURE_OVERVIEW', 6), ('METHOD_FIGURE_SPLIT', 7), ('METHOD_FIGURE_BLOCK', 8),
+        ('METHOD_FIGURE_OVERVIEW', 7), ('METHOD_FIGURE_SPLIT', 8), ('METHOD_FIGURE_BLOCK', 9),
     )})
     template_path = HERE / 'manuscript.template.md'
     template = template_path.read_text(encoding='utf-8')
     required = set(re.findall(r'\{\{([A-Z0-9_]+)\}\}', template))
     assert required <= set(tokens), required - tokens.keys()
     text = re.sub(r'\{\{([A-Z0-9_]+)\}\}', lambda m: tokens[m[1]], template)
+    text = renumber_references(template, text, "References")
     assert '{{' not in text
     assert not re.search(r'\b(wins|beats|outperforms|first|novel)\b', text, re.IGNORECASE)
     for name in ('tcn_zero_overview.png', 'tcn_zero_detail.png'):
@@ -239,14 +240,15 @@ def main():
                         supplement_template.read_text(encoding='utf-8'))
     assert '{{' not in supplement
     (HERE / 'supplement.md').write_text(supplement, encoding='utf-8')
-    sources = [HERE / 'summary.json', HERE / 'data/file_rules.json', HERE / 'data/acquisition_setup.json',
+    sources = [HERE / 'summary.json', HERE / 'data/file_rules.json', HERE / 'data/file_rules.md', HERE / 'data/acquisition_setup.json',
                HERE/'data/validation_support.json', arch_path, lstm_path, correction_code,
                HERE / 'references/nnces_source.json', HERE/'references/revision_sources_20261207.json',
                template_path, supplement_template, HERE / 'manuscript_updates.py',
                Path(__file__), HERE/'build_latex.py', HERE/'build_method_figures.py', HERE/'build_trace_figures.py',
                HERE/'build_primary_figures.py', HERE/'primary155.py', HERE/'current_tcn_results.py', HERE/'subexperiment_results.py', HERE/'support160_results.py', HERE/'data/primary155_protocol.json',
                HERE/'figures/primary_provenance.json', HERE/'extended_results.py', HERE/'build_baseline_figures.py',
-               figure_path.parent/'paper_baselines/author_diagnostic_layout.png',
+               ROOT/'data/archive/runs/deck_inputs/channel_positions_abcd.json',
+               *(figure_path.parent/'paper_baselines'/f'baseline_geometry_{lang}.pdf' for lang in ('en', 'ko')),
                *sorted(p for p in (figure_path.parent/'paper_baselines').glob('baseline_*.pdf')
                        if not p.name.startswith(('baseline_metrics_', 'baseline_geometry_'))),
                *sorted((HERE/'figures').glob('*.pdf')), HERE/'figures/provenance.json',
@@ -268,6 +270,21 @@ def main():
     }
     (HERE / 'manuscript_provenance.json').write_text(json.dumps(provenance, indent=2, ensure_ascii=False) + '\n', encoding='utf-8')
     print('Generated manuscript.md and provenance; existing audited results only')
+
+
+def renumber_references(english, text, heading):
+    pattern = re.compile(r'\[(\d+(?:,\s*\d+)*)\](?!\()')
+    english_body, english_refs = english.split('\n## References\n', 1)
+    numbers = dict.fromkeys(n.strip() for m in pattern.finditer(english_body) for n in m[1].split(','))
+    mapping = {n: i for i, n in enumerate(numbers, 1)}
+    entries = dict(re.findall(r'^\[(\d+)\]\s+(.+)$', english_refs, re.M))
+    assert entries.keys() == mapping.keys(), (entries.keys(), mapping.keys())
+    body, _ = text.split(f'\n## {heading}\n', 1)
+    seen = {n.strip() for m in pattern.finditer(body) for n in m[1].split(',')}
+    assert seen == mapping.keys(), (seen - mapping.keys(), mapping.keys() - seen)
+    body = pattern.sub(lambda m: '[' + ','.join(map(str, sorted(mapping[n.strip()] for n in m[1].split(',')))) + ']', body)
+    ordered = '\n\n'.join(f'[{new}] {entries[old]}' for old, new in mapping.items())
+    return f'{body}\n## {heading}\n\n{ordered}\n'
 
 
 if __name__ == '__main__':
