@@ -15,6 +15,7 @@
 | BES rapid changes | [B180](PREREGISTRATION_B180.md) · [recovery](PREREGISTRATION_B180_A1_WINDOWS_RECOVERY.md) | b180_native_bes_uprise |
 | BES GRU | [B181](PREREGISTRATION_B181.md) | b181_native_bes_gru |
 | BES input × model | [B182](PREREGISTRATION_B182.md) | b182_native_bes_models |
+| BES/ECEI/Mirnov | [B183](PREREGISTRATION_B183.md) | b183_native_sensor_factorial |
 | Zero-CES TCN/LSTM/boosting | `b135_zero_ces/`, `b136_enhance/` | b136_enhance |
 | RTCAKENN-style adaptation | `b147_rtstyle/` | B147 |
 | EpICL | `b144_epicl/`, `elice_epicl_import/` | B144 |
@@ -24,12 +25,10 @@
 | TSMixer-style estimator | `b150_mixer/` | b150_mixer |
 | ZERO/past-ALL_CES fusion | `b151_fusion/` | b151_fusion |
 | Conditional TCN uncertainty | `b152_uncertainty/` | b152_uncertainty |
-| B152 local dispatch | `PREREGISTRATION_B152_A1_LOCAL.md` | B152 |
-| Distributed execution | `PREREGISTRATION_B151_B153_A2_DISTRIBUTED.md` | B151-B153 |
-| Ensemble precision | `PREREGISTRATION_B152_A3_PRECISION.md` | B152 |
+| B152 run controls | A1, A2 and A3 registrations | B152 |
 | Sensor/feedback/delay controls | `b153_sensor_feedback/` | b153_sensor_feedback |
 | Frozen V1-V4 TCN ensemble | `b154_cross_design/` | b154_cross_design |
-| Common chronological evaluation | `b155_validation/`, `PREREGISTRATION_B155.md` | B155 |
+| Chronological evaluation | `b155_validation/`, `PREREGISTRATION_B155.md` | B155 |
 | TCN history control | `b156_current_tcn/` | B156 |
 | B155 neural recovery | `b155_neural_readout/`; addenda A1-A3 | B155 |
 | Claim readout | `b157_claims/` | B157 |
