@@ -12,6 +12,7 @@
 | Relative tolerance | [B177](PREREGISTRATION_B177.md) | b177_native_bes_tolerance |
 | Elice control readout | [B178](PREREGISTRATION_B178.md) | b178_readout |
 | Dynamic BES window | [B179](PREREGISTRATION_B179.md) | b179_dynamic_bes_case |
+| BES rapid changes | [B180](PREREGISTRATION_B180.md) | b180_native_bes_uprise |
 | Zero-CES TCN/LSTM/boosting | `b135_zero_ces/`, `b136_enhance/` | b136_enhance |
 | RTCAKENN-style adaptation | `b147_rtstyle/` | B147 |
 | EpICL | `b144_epicl/`, `elice_epicl_import/` | B144 |
@@ -21,17 +22,17 @@
 | TSMixer-style estimator | `b150_mixer/` | b150_mixer |
 | ZERO/past-ALL_CES fusion | `b151_fusion/` | b151_fusion |
 | Conditional TCN uncertainty | `b152_uncertainty/` | b152_uncertainty |
-| B152 short local V1 dispatch | `b152_dispatch/dispatch152.py`, `PREREGISTRATION_B152_A1_LOCAL.md` | same B152 audit |
+| B152 local dispatch | `PREREGISTRATION_B152_A1_LOCAL.md` | B152 |
 | Distributed execution | `PREREGISTRATION_B151_B153_A2_DISTRIBUTED.md` | B151-B153 |
-| Ensemble numeric precision | `b152_precision/readout.py`, `PREREGISTRATION_B152_A3_PRECISION.md` | B152 |
+| Ensemble precision | `PREREGISTRATION_B152_A3_PRECISION.md` | B152 |
 | Sensor/feedback/delay controls | `b153_sensor_feedback/` | b153_sensor_feedback |
 | Frozen V1-V4 TCN ensemble | `b154_cross_design/` | b154_cross_design |
 | Common chronological evaluation | `b155_validation/`, `PREREGISTRATION_B155.md` | B155 |
 | Matched TCN past-sensor removal | `b156_current_tcn/` | b156_current_tcn |
-| B155 neural readout recovery | `b155_neural_readout/`; registered addenda A1-A3 | same B155 neural report |
+| B155 neural recovery | `b155_neural_readout/`; addenda A1-A3 | B155 |
 | Claim/component/condition readout | `b157_claims/` | b157_claims |
 | Fixed TCN/LSTM mean and causal GP examples | `b158_reference/` | b158_reference |
-| Matched NBI/Mirnov information | `b159_information/` | b159_information |
+| NBI/Mirnov information | `b159_information/` | B159 |
 | B159 local share | `b159_dispatch/` | B159 |
 | TRAIN support and stepwise error | `b160_support/` | b160_support |
 | Calibrated prediction intervals | `b161_intervals/` | b161_intervals |
