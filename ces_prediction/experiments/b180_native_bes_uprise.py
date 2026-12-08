@@ -3,7 +3,9 @@
 import argparse
 import json
 from pathlib import Path
+import shutil
 import sys
+import time
 
 import numpy as np
 import torch
@@ -16,6 +18,17 @@ base = old.base
 OUT = base.DATA / "current/b180_native_bes_uprise"
 ARMS = ("ENVELOPE", "ENVELOPE_CHANGE")
 FIXED = ("SNAP", "TRAIN_mean", "TIME_ONLY", "PEAK_CHANGE")
+
+
+def save_status(path, payload):
+    for attempt in range(8):
+        try:
+            base.save(path, payload)
+            return
+        except PermissionError:
+            if attempt == 7:
+                raise
+            time.sleep(.05 * (attempt + 1))
 
 
 def subwindows(packets, receipt):
@@ -72,7 +85,7 @@ def fit_rapid(seed, train, val, valid, threshold, mu, sd):
             torch.nn.utils.clip_grad_norm_(model.parameters(), 1.0, error_if_nonfinite=True)
             optimizer.step()
         schedule.step()
-        base.save(OUT / "status.json", {"phase": "train", "arm": "ENVELOPE_CHANGE", "seed": seed, "epoch": epoch})
+        save_status(OUT / "status.json", {"phase": "train", "arm": "ENVELOPE_CHANGE", "seed": seed, "epoch": epoch})
         if epoch in base.EPOCHS:
             torch.save(model.state_dict(), OUT / f"ENVELOPE_CHANGE_{seed}_{epoch}.pt")
             xv, nv, yv = val
@@ -124,7 +137,7 @@ def fixed_predictions():
         return arrays["support"], {name: arrays[name] for name in FIXED}
 
 
-def main():
+def main(recover_from=None):
     OUT.mkdir(parents=True, exist_ok=False)
     torch.set_num_threads(4)
     support, estimates = fixed_predictions()
@@ -132,6 +145,8 @@ def main():
     packets = base.prepare()
     receipt = old.read(OUT / "input_receipt.json")
     assert receipt == old.read(old.ORIGINAL / "input_receipt.json")
+    if recover_from is not None:
+        assert receipt == old.read(recover_from / "input_receipt.json")
     blocks, mu, sd, cutoff, center, scale = subwindows(packets, receipt)
     selected = old.read(old.ORIGINAL / "selection.json")
     assert (mu, sd, cutoff) == tuple(selected[key] for key in ("target_mean", "target_sd", "burst_cutoff"))
@@ -141,15 +156,23 @@ def main():
     valid = old.previous_pairs(blocks["train"][2])
     threshold = float(np.quantile(abs(np.diff(train[2]))[valid.numpy()[1:]], .9))
     hashes = {}
+    reused = {}
     for arm in ARMS:
         seeded = []
         for seed in base.SEEDS:
-            if arm == "ENVELOPE":
+            member = f"{arm}_{seed}_24.pt"
+            path = OUT / member
+            previous = recover_from / member if recover_from is not None else None
+            if previous is not None and previous.is_file():
+                digest = base.sha(previous)
+                shutil.copyfile(previous, path)
+                assert base.sha(path) == digest
+                reused[member] = digest
+                print("REUSED", member, flush=True)
+            elif arm == "ENVELOPE":
                 base.fit(arm, seed, train, val, mu, sd)
             else:
                 fit_rapid(seed, train, val, valid, threshold, mu, sd)
-            member = f"{arm}_{seed}_24.pt"
-            path = OUT / member
             hashes[member] = base.sha(path)
             model = base.TCN()
             model.load_state_dict(torch.load(path, weights_only=True))
@@ -160,10 +183,10 @@ def main():
     np.savez_compressed(prediction, support=support, **estimates)
     base.save(OUT / "report.json", {"batch": "B180", "prediction_sha256": base.sha(prediction),
               "input_receipt_sha256": base.sha(OUT / "input_receipt.json"),
-              "weights_sha256": hashes, "threshold_eV": threshold, "cutoff": cutoff,
+              "weights_sha256": hashes, "reused_weights_sha256": reused, "threshold_eV": threshold, "cutoff": cutoff,
               "exploratory_reused_test": True, "legacy_designs": {f"V{i}": "NOT RUN" for i in range(1, 5)},
               **score(support, {name: estimates[name] for name in (*FIXED, *ARMS)}, cutoff, threshold)})
-    base.save(OUT / "status.json", {"phase": "complete"})
+    save_status(OUT / "status.json", {"phase": "complete"})
     print("B180 COMPLETE")
 
 
@@ -190,4 +213,6 @@ def verify():
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
     parser.add_argument("--verify", action="store_true")
-    verify() if parser.parse_args().verify else main()
+    parser.add_argument("--recover-from", type=Path)
+    args = parser.parse_args()
+    verify() if args.verify else main(args.recover_from)

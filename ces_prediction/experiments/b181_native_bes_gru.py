@@ -53,7 +53,7 @@ def fit(seed, train, valid, threshold, mu, sd):
             nn.utils.clip_grad_norm_(model.parameters(), 1.0, error_if_nonfinite=True)
             optimizer.step()
         schedule.step()
-        base.save(OUT / "status.json", {"phase": "train", "arm": "GRU_CHANGE", "seed": seed, "epoch": epoch})
+        rapid.save_status(OUT / "status.json", {"phase": "train", "arm": "GRU_CHANGE", "seed": seed, "epoch": epoch})
     return model
 
 
@@ -99,7 +99,7 @@ def main():
         "parameters": {"GRU": sum(p.numel() for p in model.parameters()),
                        "TCN": sum(p.numel() for p in base.TCN().parameters())},
         **rapid.score(support, preds, cutoff, threshold)})
-    base.save(OUT / "status.json", {"phase": "complete"})
+    rapid.save_status(OUT / "status.json", {"phase": "complete"})
     print("B181 COMPLETE")
 
 

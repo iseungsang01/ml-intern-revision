@@ -12,7 +12,7 @@
 | Relative tolerance | [B177](PREREGISTRATION_B177.md) | b177_native_bes_tolerance |
 | Elice control readout | [B178](PREREGISTRATION_B178.md) | b178_readout |
 | Dynamic BES window | [B179](PREREGISTRATION_B179.md) | b179_dynamic_bes_case |
-| BES rapid changes | [B180](PREREGISTRATION_B180.md) | b180_native_bes_uprise |
+| BES rapid changes | [B180](PREREGISTRATION_B180.md) · [recovery](PREREGISTRATION_B180_A1_WINDOWS_RECOVERY.md) | b180_native_bes_uprise |
 | BES GRU | [B181](PREREGISTRATION_B181.md) | b181_native_bes_gru |
 | Zero-CES TCN/LSTM/boosting | `b135_zero_ces/`, `b136_enhance/` | b136_enhance |
 | RTCAKENN-style adaptation | `b147_rtstyle/` | B147 |
@@ -29,9 +29,9 @@
 | Sensor/feedback/delay controls | `b153_sensor_feedback/` | b153_sensor_feedback |
 | Frozen V1-V4 TCN ensemble | `b154_cross_design/` | b154_cross_design |
 | Common chronological evaluation | `b155_validation/`, `PREREGISTRATION_B155.md` | B155 |
-| Matched TCN past-sensor removal | `b156_current_tcn/` | b156_current_tcn |
+| TCN history control | `b156_current_tcn/` | B156 |
 | B155 neural recovery | `b155_neural_readout/`; addenda A1-A3 | B155 |
-| Claim/component/condition readout | `b157_claims/` | b157_claims |
+| Claim readout | `b157_claims/` | B157 |
 | TCN/LSTM and GP | `b158_reference/` | B158 |
 | NBI/Mirnov information | `b159_information/` | B159 |
 | B159 local share | `b159_dispatch/` | B159 |
