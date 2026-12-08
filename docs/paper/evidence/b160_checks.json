@@ -1,0 +1,10 @@
+{
+  "all_pass": true,
+  "report_sha256": "faf5186c175bfbb366252f50d18857656103be391c13a1b90d976931a3975ea9",
+  "private_report_sha256": "043b573a27f95dc26e968ac163c2eb274c0ecf5e24cbd034cdf019be09d21e26",
+  "original_pack_sha256": "574c337abf9b7a460b040346a022d75d8ca887803d3c8b61483e01ddcc71e2f8",
+  "independent_row_group_arithmetic": true,
+  "independent_percentiles_max_abs_difference": 5.506706202140776e-13,
+  "support_cells_and_neighbours_verified": true,
+  "raw_case_observations_not_published": true
+}

@@ -1,0 +1,180 @@
+{
+  "batch": "B160",
+  "scope": "Exploratory fixed-model support audit; no new point fit",
+  "manifest": {
+    "commit": "8a110eda8081512ce47ae27cc212810b2c8615ee",
+    "sha256": {
+      "ces_prediction/experiments/PREREGISTRATION_B160.md": "b7e4c668d0e1a9b4fc450c3cbd8ed5bccd388ede8f714afc4f5de9488c1dfa3c",
+      "ces_prediction/experiments/PREREGISTRATION_B161.md": "156e43945a036944a493937fe07c7f16ca33a34a8d41b978fc0d9a5da4fc2920",
+      "ces_prediction/experiments/b160_support/common160.py": "f2ef14f21fba197b789335736dc192119ac40a44995cb24779f8d42848f0e9a2",
+      "ces_prediction/experiments/b160_support/run160.py": "bf121622e4cb398803ee48b769a6ec36113c23c4c38818ce9bbbf92ba5d77114",
+      "ces_prediction/experiments/b161_intervals/run161.py": "be443f74886472c200d69b3c2fc37482a7071d8565b8d778deb0805d10f740b5"
+    }
+  },
+  "base_report_sha256": "047d482373a59a864c4406351d05fc1f4a78450f5c5d832496668903c772d640",
+  "pack_sha256": "574c337abf9b7a460b040346a022d75d8ca887803d3c8b61483e01ddcc71e2f8",
+  "target_mean": 655.3660496324597,
+  "target_sd": 366.59627698723256,
+  "support_threshold": 0.21010685092779566,
+  "support_rule": "TRAIN cross-shot nearest RMS distance above TRAIN p95",
+  "partitions": {
+    "scale_fit": [
+      61,
+      62,
+      63,
+      64
+    ],
+    "calibration": [
+      65,
+      66,
+      67,
+      68,
+      69
+    ],
+    "evaluation": [
+      70,
+      71,
+      72,
+      73,
+      74,
+      75,
+      76,
+      77,
+      78,
+      79,
+      80,
+      82,
+      83,
+      84,
+      85,
+      86,
+      87,
+      88
+    ]
+  },
+  "cells": {
+    "all": {
+      "rows": 47817,
+      "groups": 27,
+      "RMSE_eV": 396.01103762891574
+    },
+    "support_near": {
+      "rows": 41376,
+      "groups": 27,
+      "RMSE_eV": 381.45873400756085
+    },
+    "support_distant": {
+      "rows": 6441,
+      "groups": 24,
+      "RMSE_eV": 479.06575374381583
+    },
+    "near_small_error": {
+      "rows": 32007,
+      "groups": 27,
+      "RMSE_eV": 165.527810254665
+    },
+    "distant_small_error": {
+      "rows": 4742,
+      "groups": 22,
+      "RMSE_eV": 170.11190650875338
+    },
+    "near_large_error": {
+      "rows": 9369,
+      "groups": 27,
+      "RMSE_eV": 740.9524047215269
+    },
+    "distant_large_error": {
+      "rows": 1699,
+      "groups": 21,
+      "RMSE_eV": 888.4223462814184
+    }
+  },
+  "contrasts": {
+    "Snapshot_vs_TRAIN_mean": {
+      "rows": 47817,
+      "groups": 27,
+      "MSE_change_percent": -6.301950146170032,
+      "ci95": [
+        -25.59888805494191,
+        14.616646375667287
+      ],
+      "excludes_zero": false
+    },
+    "TCN_vs_Snapshot": {
+      "rows": 47817,
+      "groups": 27,
+      "MSE_change_percent": -1.7585262262150625,
+      "ci95": [
+        -8.071803702079192,
+        6.195493136225598
+      ],
+      "excludes_zero": false
+    },
+    "fixed_TCN_Mixer_vs_TCN": {
+      "rows": 47817,
+      "groups": 27,
+      "MSE_change_percent": -4.436580543218927,
+      "ci95": [
+        -6.176966965603478,
+        -1.4769621624164342
+      ],
+      "excludes_zero": true
+    },
+    "TCN_BES_vs_TRAIN_mean": {
+      "rows": 47817,
+      "groups": 27,
+      "MSE_change_percent": -21.677857976256643,
+      "ci95": [
+        -32.678040510072925,
+        -10.345670400246236
+      ],
+      "excludes_zero": true
+    },
+    "TCN_vs_TRAIN_mean": {
+      "rows": 47817,
+      "groups": 27,
+      "MSE_change_percent": -7.949654926301697,
+      "ci95": [
+        -26.77800320925289,
+        14.643546003767003
+      ],
+      "excludes_zero": false
+    },
+    "LSTM_vs_TRAIN_mean": {
+      "rows": 47817,
+      "groups": 27,
+      "MSE_change_percent": -11.399932667205226,
+      "ci95": [
+        -34.61945500575138,
+        15.505934874244911
+      ],
+      "excludes_zero": false
+    },
+    "Mixer_vs_TRAIN_mean": {
+      "rows": 47817,
+      "groups": 27,
+      "MSE_change_percent": -10.003750223760521,
+      "ci95": [
+        -27.238019750089215,
+        9.120843924831815
+      ],
+      "excludes_zero": false
+    }
+  },
+  "target_outside_TRAIN_range_rows": 0,
+  "dense_rows": 56249,
+  "scored_rows": 47817,
+  "device": "NVIDIA A100 80GB PCIe MIG 1g.10gb",
+  "legacy_designs": {
+    "V1": "NOT RUN",
+    "V2": "NOT RUN",
+    "V3": "NOT RUN",
+    "V4": "NOT RUN"
+  },
+  "case_count": 6,
+  "private_report_sha256": "043b573a27f95dc26e968ac163c2eb274c0ecf5e24cbd034cdf019be09d21e26",
+  "publication_redactions": [
+    "individual case observations",
+    "feature normalization arrays"
+  ]
+}
