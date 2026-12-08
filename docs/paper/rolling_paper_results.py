@@ -181,11 +181,11 @@ ABS_KO = """
 """
 
 RESULTS_EN = """
-Figure 5 illustrates the largest snapshot-to-envelope RMSE decrease. The follow-up fit reduced the underestimation of the mean CES temperature on this discharge.
+Figure 4 illustrates the largest snapshot-to-envelope RMSE decrease. The follow-up fit reduced the underestimation of the mean CES temperature on this discharge.
 
 ![Persistence and BES TCN estimates on discharge 32027](../../data/current/figures/b185_rolling/shot_32027_tcn_progression_en.pdf)
 
-**Figure 5.** CES reports and four temperature estimates on the same {example_rows} frames of discharge #32027. The panels share their scales. The titles give discharge-level RMSE.
+**Figure 4.** CES reports and four temperature estimates on the same {example_rows} frames of discharge #32027. The panels share their scales. The titles give discharge-level RMSE.
 
 Table 3 summarizes the native-rate test comparisons. Adding peak timing gave the largest RMSE decrease among the matched single-feature additions. The follow-up BES model had lower RMSE on {improved_shots} of the {test} held-out discharges. Adding Mirnov to this model reduced change MAE and increased level RMSE.
 
@@ -195,11 +195,11 @@ Table 3 summarizes the native-rate test comparisons. Adding peak timing gave the
 """
 
 RESULTS_KO = """
-그림 5는 스냅샷에서 고속 파형을 쓰는 모델로 바꿨을 때 RMSE가 가장 크게 줄어든 방전이다. 후속 모델에서 이 방전의 평균 온도를 낮게 추정하는 편향도 줄었다.
+그림 4는 스냅샷에서 고속 파형을 쓰는 모델로 바꿨을 때 RMSE가 가장 크게 줄어든 방전이다. 후속 모델에서 이 방전의 평균 온도를 낮게 추정하는 편향도 줄었다.
 
 ![방전 32027의 persistence와 BES TCN 단계별 비교](../../data/current/figures/b185_rolling/shot_32027_tcn_progression_ko.pdf)
 
-**그림 5.** 방전 #32027의 동일한 {example_rows}개 프레임에서 CES 보고값과 네 추정값을 비교했다. 네 패널에 같은 축을 사용했다. 제목은 방전별 RMSE를 표시한다.
+**그림 4.** 방전 #32027의 동일한 {example_rows}개 프레임에서 CES 보고값과 네 추정값을 비교했다. 네 패널에 같은 축을 사용했다. 제목은 방전별 RMSE를 표시한다.
 
 표 3는 고속 입력 대조의 결과다. 같은 TCN에 변수를 하나씩 추가했을 때 피크 시각에서 RMSE가 가장 많이 줄었다. 1 ms BES 후속 모델의 RMSE는 평가 방전 {test}개 중 {improved_shots}개에서 감소했다. Mirnov를 추가하면 변화량 MAE는 감소하고 온도 수준 RMSE는 증가했다.
 

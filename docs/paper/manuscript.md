@@ -66,19 +66,15 @@ Figure 2 shows the path from the sensors to the temperature estimate.
 
 **Figure 2.** Representative TCN path: sensor normalization, window construction and temperature prediction. The clock and padding indicator complete the model input. The CES branch supplies TRAIN supervision only. Tensor grids indicate axes rather than fabricated signal amplitudes.
 
-Dilated causal convolutions combine sensor values at several time offsets (figure 3). The waveform comparisons add BES peak timing or short-window waveform summaries computed before each query.
-
-![Implemented TCN block and context](figures/tcn_architecture_primary_en.pdf)
-
-**Figure 3.** Dilated causal context and the implemented pre-normalized, single-convolution residual block. Detailed configurations are provided in Appendix S1. All temporal families share the same available input-window length.
+The TCN combines recent and more distant sensor readings using convolutions with different time spacings. The waveform comparisons add BES peak timing or short-window waveform summaries computed before each query.
 
 ### 3.2. Data splitting and training
 
-We grouped nearby discharges and assigned complete groups chronologically to development and evaluation [10]. Internal grouped validation within development selected a common stopping point by temperature squared error. Models were then refitted on the full development set. Training minimizes mean squared error in normalized temperature. Appendix S1 gives the optimization settings. The final evaluation uses later discharges (figure 4) [11].
+We grouped nearby discharges and assigned complete groups chronologically to development and evaluation [10]. Internal grouped validation within development selected a common stopping point by temperature squared error. Models were then refitted on the full development set. Training minimizes mean squared error in normalized temperature. Appendix S1 gives the optimization settings. The final evaluation uses later discharges (figure 3) [11].
 
 ![Common chronological validation](figures/primary_validation_en.pdf)
 
-**Figure 4.** One chronological boundary surrounds the complete development procedure. Inner group validation selects a common endpoint. Final refits use all development groups; frozen predictors then share the same later evaluation rows. The outer cohort does not feed normalization or endpoint selection.
+**Figure 3.** One chronological boundary surrounds the complete development procedure. Inner group validation selects a common endpoint. Final refits use all development groups; frozen predictors then share the same later evaluation rows. The outer cohort does not feed normalization or endpoint selection.
 
 **Table 2.** Development and evaluation splits for the snapshot cohort. Shot counts include discharges with valid CES reports.
 
@@ -110,11 +106,11 @@ We compute temperature RMSE against CES reports on common evaluation frames. The
 
 **Within-window BES peak timing reduced the TCN's temperature estimation error.**
 
-Figure 5 illustrates the largest snapshot-to-envelope RMSE decrease. The follow-up fit reduced the underestimation of the mean CES temperature on this discharge.
+Figure 4 illustrates the largest snapshot-to-envelope RMSE decrease. The follow-up fit reduced the underestimation of the mean CES temperature on this discharge.
 
 ![Persistence and BES TCN estimates on discharge 32027](../../data/current/figures/b185_rolling/shot_32027_tcn_progression_en.pdf)
 
-**Figure 5.** CES reports and four temperature estimates on the same 393 frames of discharge #32027. The panels share their scales. The titles give discharge-level RMSE.
+**Figure 4.** CES reports and four temperature estimates on the same 393 frames of discharge #32027. The panels share their scales. The titles give discharge-level RMSE.
 
 Table 3 summarizes the native-rate test comparisons. Adding peak timing gave the largest RMSE decrease among the matched single-feature additions. The follow-up BES model had lower RMSE on 2 of the 3 held-out discharges. Adding Mirnov to this model reduced change MAE and increased level RMSE.
 
@@ -136,11 +132,11 @@ Table 3 summarizes the native-rate test comparisons. Adding peak timing gave the
 
 **The BES-only TCN estimates temperature more accurately than TRAIN-mean persistence.**
 
-Figure 6 shows how the BES-only TCN follows the temperature level and its late decline in one held-out discharge.
+Figure 5 shows how the BES-only TCN follows the temperature level and its late decline in one held-out discharge.
 
 ![CES and model traces on a held-out discharge](../../data/current/figures/paper_baselines/baseline_traces_en.pdf)
 
-**Figure 6.** CES reports and temperature estimates (top), and absolute errors (bottom) in an illustrative held-out discharge.
+**Figure 5.** CES reports and temperature estimates (top), and absolute errors (bottom) in an illustrative held-out discharge.
 
 **Table 4.** BES-only TCN and persistence on the common chronological TEST cohort. Mean bias is prediction minus CES report, averaged over TEST.
 
@@ -155,11 +151,11 @@ Figure 6 shows how the BES-only TCN follows the temperature level and its late d
 |---|---|
 | BES-only TCN | -21.68% [-32.68, -10.35]; yes |
 
-The primary model comparisons use the same scored frames and neural training budget. Figure 7 shows that at the high end of the CES temperature range, predictions tend to fall below the equality line.
+The primary model comparisons use the same scored frames and neural training budget. Figure 6 shows that at the high end of the CES temperature range, predictions tend to fall below the equality line.
 
 ![Prediction versus reported temperature on all scored frames](../../data/current/figures/paper_baselines/baseline_parity_en.pdf)
 
-**Figure 7.** Joint density of prediction and CES-reported temperature across the full evaluation cohort. The axes, binning and logarithmic colour scale are common. The dashed line marks equal values.
+**Figure 6.** Joint density of prediction and CES-reported temperature across the full evaluation cohort. The axes, binning and logarithmic colour scale are common. The dashed line marks equal values.
 
 ### 4.3. Contributions of optical history and diagnostic channels
 
@@ -206,7 +202,7 @@ Either mechanism could make a fixed ECEI channel less comparable across discharg
 
 Plasma current, toroidal field and confinement-mode labels were outside the supplied synchronized data, so the fitted models could not condition on them. Time-aligned field and equilibrium inputs could locate an ECEI channel with respect to the pedestal and test whether the channel becomes more informative after alignment.
 
-Two explanations for the high-temperature underestimation in figure 7 are consistent with these results. Squared-error fitting can pull predictions toward more common temperatures when similar inputs have different targets. The optical signals can also be insufficient to distinguish different absolute ion temperatures at similar electron-diagnostic states. The present comparisons do not separate these explanations. A high-temperature holdout and a matched model with synchronized equilibrium inputs would test them.
+Two explanations for the high-temperature underestimation in figure 6 are consistent with these results. Squared-error fitting can pull predictions toward more common temperatures when similar inputs have different targets. The optical signals can also be insufficient to distinguish different absolute ion temperatures at similar electron-diagnostic states. The present comparisons do not separate these explanations. A high-temperature holdout and a matched model with synchronized equilibrium inputs would test them.
 
 ### 5.3. Scope and conclusions
 

@@ -246,7 +246,7 @@ def main():
          "동일한 CES 기준 적용, 채점에는 완전한 인과 윈도 사용"),
     ))
     tokens.update({key: str(number) for key, number in (
-        ('METHOD_FIGURE_OVERVIEW', 2), ('METHOD_FIGURE_SPLIT', 4), ('METHOD_FIGURE_BLOCK', 3),
+        ('METHOD_FIGURE_OVERVIEW', 2), ('METHOD_FIGURE_SPLIT', 3),
     )})
     template_path = HERE / 'manuscript.template.md'
     template = template_path.read_text(encoding='utf-8')

@@ -60,11 +60,7 @@ Figure {{METHOD_FIGURE_OVERVIEW}} shows the path from the sensors to the tempera
 
 **Figure {{METHOD_FIGURE_OVERVIEW}}.** Representative TCN path: sensor normalization, window construction and temperature prediction. The clock and padding indicator complete the model input. The CES branch supplies TRAIN supervision only. Tensor grids indicate axes rather than fabricated signal amplitudes.
 
-Dilated causal convolutions combine sensor values at several time offsets (figure {{METHOD_FIGURE_BLOCK}}). The waveform comparisons add BES peak timing or short-window waveform summaries computed before each query.
-
-![Implemented TCN block and context](figures/tcn_architecture_primary_en.pdf)
-
-**Figure {{METHOD_FIGURE_BLOCK}}.** Dilated causal context and the implemented pre-normalized, single-convolution residual block. Detailed configurations are provided in Appendix S1. All temporal families share the same available input-window length.
+The TCN combines recent and more distant sensor readings using convolutions with different time spacings. The waveform comparisons add BES peak timing or short-window waveform summaries computed before each query.
 
 ### 3.2. Data splitting and training
 
@@ -99,21 +95,21 @@ We compute temperature RMSE against CES reports on common evaluation frames. The
 
 **{{PERSISTENCE_SUMMARY}}**
 
-Figure 6 shows how the BES-only TCN follows the temperature level and its late decline in one held-out discharge.
+Figure 5 shows how the BES-only TCN follows the temperature level and its late decline in one held-out discharge.
 
 ![CES and model traces on a held-out discharge](../../data/current/figures/paper_baselines/baseline_traces_en.pdf)
 
-**Figure 6.** CES reports and temperature estimates (top), and absolute errors (bottom) in an illustrative held-out discharge.
+**Figure 5.** CES reports and temperature estimates (top), and absolute errors (bottom) in an illustrative held-out discharge.
 
 {{PRIMARY_RESULTS}}
 
 {{PERSISTENCE_RESULTS}}
 
-The primary model comparisons use the same scored frames and neural training budget. Figure 7 shows that at the high end of the CES temperature range, predictions tend to fall below the equality line.
+The primary model comparisons use the same scored frames and neural training budget. Figure 6 shows that at the high end of the CES temperature range, predictions tend to fall below the equality line.
 
 ![Prediction versus reported temperature on all scored frames](../../data/current/figures/paper_baselines/baseline_parity_en.pdf)
 
-**Figure 7.** Joint density of prediction and CES-reported temperature across the full evaluation cohort. The axes, binning and logarithmic colour scale are common. The dashed line marks equal values.
+**Figure 6.** Joint density of prediction and CES-reported temperature across the full evaluation cohort. The axes, binning and logarithmic colour scale are common. The dashed line marks equal values.
 
 ### 4.3. Contributions of optical history and diagnostic channels
 
@@ -153,7 +149,7 @@ Either mechanism could make a fixed ECEI channel less comparable across discharg
 
 Plasma current, toroidal field and confinement-mode labels were outside the supplied synchronized data, so the fitted models could not condition on them. Time-aligned field and equilibrium inputs could locate an ECEI channel with respect to the pedestal and test whether the channel becomes more informative after alignment.
 
-Two explanations for the high-temperature underestimation in figure 7 are consistent with these results. Squared-error fitting can pull predictions toward more common temperatures when similar inputs have different targets. The optical signals can also be insufficient to distinguish different absolute ion temperatures at similar electron-diagnostic states. The present comparisons do not separate these explanations. A high-temperature holdout and a matched model with synchronized equilibrium inputs would test them.
+Two explanations for the high-temperature underestimation in figure 6 are consistent with these results. Squared-error fitting can pull predictions toward more common temperatures when similar inputs have different targets. The optical signals can also be insufficient to distinguish different absolute ion temperatures at similar electron-diagnostic states. The present comparisons do not separate these explanations. A high-temperature holdout and a matched model with synchronized equilibrium inputs would test them.
 
 ### 5.3. Scope and conclusions
 
