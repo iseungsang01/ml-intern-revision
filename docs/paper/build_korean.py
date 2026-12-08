@@ -29,7 +29,7 @@ PREAMBLE_KO = r'''\documentclass[11pt,a4paper]{article}
 \setlength{\emergencystretch}{3em}
 \linespread{1.12}
 \renewcommand{\arraystretch}{1.26}
-\newcommand{\papertitle}[1]{{\LARGE\bfseries\color{sectionblue}#1\par}\vspace{8pt}}
+\newcommand{\papertitle}[1]{\noindent\rule{\linewidth}{0.6pt}\par\vspace{3pt}{\LARGE\bfseries #1\par}\vspace{8pt}}
 \begin{document}
 '''
 

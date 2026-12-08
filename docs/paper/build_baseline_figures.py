@@ -54,6 +54,7 @@ def trace_data(primary):
         assert np.array_equal(grid["fidx"][row], shots)
         assert np.array_equal(grid["ti"][row], truth)
         time = grid["time"][row]
+        shot_numbers = grid["shot"]
     with np.load(base / "TEST_predictions.npz") as pred:
         predictions = {k: pred[k] for k in ("TCN_BES", "Snapshot", "TRAIN_mean")}
     assert len(truth) == primary["rows"]
@@ -67,41 +68,55 @@ def trace_data(primary):
         g = order[round(q * (len(order) - 1))]
         in_group = group == g
         choices, counts = np.unique(shots[in_group], return_counts=True)
-        selected = in_group & (shots == choices[np.argmax(counts)])
-        examples.append((time[selected], truth[selected],
+        selected_file = choices[np.argmax(counts)]
+        selected = in_group & (shots == selected_file)
+        examples.append((shot_numbers[selected_file], time[selected], truth[selected],
                          {k: v[selected] for k, v in predictions.items()}))
     return examples, np.array([diffs[g] for g in sorted(diffs)]), truth, predictions
 
 
 def trace_figure(examples, tr, lang):
-    fig, axes = plt.subplots(3, 1, figsize=(6.4, 4.9), sharey=True)
-    fig.subplots_adjust(left=.105, right=.988, top=.884, bottom=.115, hspace=.36)
-    for ax, (time, truth, pred), panel in zip(axes, examples, "abc"):
+    fig = plt.figure(figsize=(6.6, 6.0))
+    grid = fig.add_gridspec(3, 1, left=.142, right=.992, top=.912, bottom=.092, hspace=.41)
+    errors = tuple({key: np.abs(pred[key] - truth) / 1000 for key in ("TCN_BES", "TRAIN_mean")}
+                   for _, _, truth, pred in examples)
+    error_max = np.ceil(2 * max(v.max() for pair in errors for v in pair.values())) / 2
+    for i, ((shot, time, truth, pred), error) in enumerate(zip(examples, errors)):
+        row = grid[i].subgridspec(2, 1, height_ratios=(1.5, 1), hspace=.06)
+        ax = fig.add_subplot(row[0])
+        lower = fig.add_subplot(row[1], sharex=ax)
         assert np.all(np.diff(time) > 0)
-        time = time - time[0]
-        reference = ax.scatter(time, truth / 1000, color="#1d2227", s=6, linewidths=0,
+        reference = ax.scatter(time, truth / 1000, color="#1d2227", s=4.5, linewidths=0,
                                alpha=.78, label=tr("CES report", "CES 보고값"), zorder=3)
-        persistence = ax.axhline(pred["TRAIN_mean"][0] / 1000, color="#565656", linewidth=.85,
+        persistence = ax.axhline(pred["TRAIN_mean"][0] / 1000, color="#717171", linewidth=.75,
                                  linestyle=(0, (4, 2)), label=tr("TRAIN-mean persistence", "TRAIN 평균 persistence"))
         breaks = np.flatnonzero(np.diff(time) > .016) + 1
         for j, segment in enumerate(np.split(np.arange(len(time)), breaks)):
-            line, = ax.plot(time[segment], pred["TCN_BES"][segment] / 1000, color=BLUE, linewidth=1.15,
-                            marker="." if len(segment) == 1 else None)
+            x = time[segment]
+            single = "." if len(segment) == 1 else None
+            line, = ax.plot(x, pred["TCN_BES"][segment] / 1000, color=BLUE, linewidth=.95, marker=single)
+            lower.plot(x, error["TRAIN_mean"][segment], color="#717171", lw=.70, ls=(0, (4, 2)), marker=single)
+            lower.plot(x, error["TCN_BES"][segment], color=BLUE, lw=.85, marker=single)
             if j == 0:
                 estimate = line
                 estimate.set_label(tr("BES-only TCN", "BES 단독 TCN"))
-        ax.text(.01, 1.025, f"({panel})", transform=ax.transAxes, fontsize=10, fontweight="bold")
-        ax.set_xlim(0, time[-1] * 1.015)
-        ax.xaxis.set_major_locator(MaxNLocator(nbins=7))
-        ax.xaxis.set_minor_locator(AutoMinorLocator(2))
-        ax.tick_params(direction="in", width=.65, length=4, labelsize=8.5)
-        ax.tick_params(which="minor", direction="in", width=.45, length=2)
-        for spine in ax.spines.values():
-            spine.set_linewidth(.65)
-    fig.supylabel(r"$T_i$ (keV)", x=.014, fontsize=10)
-    axes[-1].set_xlabel(tr("Time since first scored frame (s)", "첫 채점 프레임 이후 시간 (s)"))
-    fig.legend(handles=(reference, estimate, persistence), loc="upper center", bbox_to_anchor=(.55, .99),
-               ncol=3, frameon=False, handlelength=2.8)
+        ax.set_title(f"({'abc'[i]})  KSTAR #{shot}", loc="left", pad=4, fontsize=9, fontweight="bold")
+        ax.set(ylabel=r"$T_i$ (keV)", ylim=(-.05, 3.12), yticks=[0, 1, 2, 3])
+        lower.set(ylabel=tr("Abs. error\n(keV)", "절대오차\n(keV)"), ylim=(-.03, error_max))
+        lower.yaxis.set_major_locator(MaxNLocator(nbins=3, integer=True))
+        margin = .015 * (time[-1] - time[0])
+        lower.set_xlim(time[0] - margin, time[-1] + margin)
+        lower.xaxis.set_major_locator(MaxNLocator(nbins=7))
+        lower.xaxis.set_minor_locator(AutoMinorLocator(2))
+        ax.tick_params(labelbottom=False)
+        for axis in (ax, lower):
+            axis.tick_params(direction="in", width=.65, length=3, labelsize=8)
+            axis.tick_params(which="minor", direction="in", width=.45, length=2)
+            for spine in axis.spines.values():
+                spine.set_linewidth(.65)
+    fig.supxlabel(tr("Discharge time (s)", "방전 시간 (s)"), x=.56, y=.02, fontsize=9)
+    fig.legend(handles=(reference, estimate, persistence), loc="upper center", bbox_to_anchor=(.55, 1.0),
+               ncol=3, frameon=False, handlelength=2.7)
     save(fig, "baseline_traces", lang)
 
 

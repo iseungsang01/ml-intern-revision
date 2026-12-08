@@ -102,7 +102,7 @@ PREAMBLE = r'''\documentclass[11pt,a4paper]{article}
 \setlength{\parskip}{5pt}
 \setlength{\emergencystretch}{3em}
 \renewcommand{\arraystretch}{1.22}
-\newcommand{\papertitle}[1]{{\LARGE\bfseries\color{sectionblue}#1\par}\vspace{8pt}}
+\newcommand{\papertitle}[1]{\noindent\rule{\linewidth}{0.6pt}\par\vspace{3pt}{\LARGE\bfseries #1\par}\vspace{8pt}}
 \begin{document}
 '''
 
@@ -125,6 +125,8 @@ def render(source, destination):
             out.append(r'\papertitle{' + inline(s[2:]) + '}')
         elif s.startswith('## '):
             heading = re.sub(r'^\d+\.\s*', '', s[3:])
+            if heading in ('Results', '결과'):
+                out.append(r'\clearpage')
             if heading == 'Abstract':
                 out.append(r'\section*{Abstract}')
             elif heading in ('References', 'Data availability') or heading.startswith('S'):

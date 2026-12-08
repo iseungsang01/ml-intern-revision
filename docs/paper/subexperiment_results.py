@@ -91,7 +91,7 @@ def tokens(table):
     def reference_block(ko):
         labels={'TCN':'TCN','LSTM':'LSTM','fixed_TCN_Mixer':'TCN + Mixer','TCN_BES':'BES-only TCN'}
         rows=[[labels[key],effect(value)] for key,value in fusion.items()]
-        caption='**표 7.** 고정 TCN＋LSTM 평균의 대응 대조.' if ko else '**Table 7.** Paired contrasts for the fixed TCN/LSTM half-average.'
+        caption='**표 6.** 고정 TCN＋LSTM 평균의 대응 대조.' if ko else '**Table 6.** Paired contrasts for the fixed TCN/LSTM half-average.'
         return caption+'\n\n'+table(['Reference','Mixture / reference MSE change (%)'],rows)
     conditional=[]
     for key in ('past_sensors','BES','ECEI'):
