@@ -44,7 +44,7 @@ CES estimates linewidth from the line shape after treating instrumental broadeni
 
 Let \(x_k\) contain the sensor channels and \(\log(1+\delta t_k)\), where \(\delta t_k\) is the elapsed time since the preceding retained sample. Sensor NaNs are filled with means fitted on the relevant TRAIN cohort; fixed TRAIN means and standard deviations normalize the channels. Target normalization also uses TRAIN only. Per-discharge rescaling is not used.
 
-At query \(k\), the shared temporal input is a window of at most 127 retained sensor rows from the same discharge. Available rows form a prefix, followed by zero padding; a validity feature identifies that padding. Thus \(W_k\) has 15 features per position. No nonpadding entry is later than the query. The predictor is
+At query \(k\), the shared temporal input is a window of at most 127 retained sensor rows from the same discharge. Each position has 9 BES values, 4 ECEI values, one elapsed-time value and one padding indicator, for 15 features. Single-modality controls mask the other diagnostic channels and retain this width. Available rows form a prefix followed by zero padding. No nonpadding entry is later than the query. The predictor is
 
 \[
 \widehat T_{i,k}=\mu_T+\sigma_T f_\theta(W_k,\ell_k),
@@ -213,13 +213,25 @@ Row-weighted error represents an average scored timestamp; group-equal error rep
 
 | Estimator / persistence | MSE change (%) |
 |---|---|
-| Current-sensor MLP | -6.30% [-25.60, +14.62]; no |
+| Snapshot MLP | -6.30% [-25.60, +14.62]; no |
 | BES/ECEI TCN | -7.95% [-26.78, +14.64]; no |
 | BES-only TCN | -21.68% [-32.68, -10.35]; yes |
 | LSTM | -11.40% [-34.62, +15.51]; no |
 | Mixer | -10.00% [-27.24, +9.12]; no |
 
-All estimators share the evaluation support and fitting protocol.
+All estimators share the same scored frames. The neural fits share the development boundary and update budget. Figures 4–6 show pooled accuracy, within-discharge tracking and the joint distribution of predictions and CES reports.
+
+![Same-frame accuracy and paired baseline contrasts](../../data/current/figures/paper_baselines/baseline_metrics_en.pdf)
+
+**Figure 4.** Absolute RMSE with 95% run-group intervals and selected paired MSE contrasts. The paired intervals quantify differences on the same scored frames. The horizontal axis in panel (b) gives candidate minus reference on the relative MSE scale.
+
+![CES and model traces on held-out discharges](../../data/current/figures/paper_baselines/baseline_traces_en.pdf)
+
+**Figure 5.** CES reports and frozen predictions on three evaluation discharges. Run groups are selected near the 15th, 50th and 85th percentiles of the group-level BES-only TCN versus persistence MSE contrast. Each panel displays the discharge with the most scored frames in that group. Lines break at gaps in scored frames. The panels illustrate a range of outcomes and are descriptive.
+
+![Prediction versus reported temperature on all scored frames](../../data/current/figures/paper_baselines/baseline_parity_en.pdf)
+
+**Figure 6.** Joint density of prediction and CES-reported temperature across the full evaluation cohort. The axes, binning and logarithmic colour scale are common. The dashed line marks equal values.
 
 ### 4.2. Matched temporal-information control
 
@@ -240,6 +252,10 @@ All estimators share the evaluation support and fitting protocol.
 To test within-discharge tracking, we paired two available CES reports within each discharge at fixed lags of 20, 100 and 300 ms, allowing a 5 ms tolerance. We evaluated absolute change error on all pairs and directional hit rates for measured changes of at least 100 eV in either direction.
 
 At 100 ms, the history TCN had upward and downward hit rates of 65.3% and 60.3%, compared with 58.6% and 54.6% for the current-sensor TCN. Change MAE was 184 versus 214 eV. The 95% intervals for all three paired differences excluded zero. Appendix S4 reports the three lags and the persistence comparison.
+
+![Temperature-change tracking with matched TCNs](../../data/current/figures/paper_baselines/baseline_change_en.pdf)
+
+**Figure 7.** Direction hit rates and change MAE versus lag for matched TCNs. Appendix S4 gives paired intervals and the zero-change persistence comparison.
 
 ### 4.3. Fixed model combination
 
@@ -270,6 +286,10 @@ Appendix S2 directly compares these removal penalties using their common denomin
 
 ### 4.5. TRAIN input support and large errors
 
+![Absolute prediction residual versus TRAIN input distance](../../data/current/figures/paper_baselines/baseline_support_en.pdf)
+
+**Figure 8.** Absolute residual of the frozen BES-only TCN versus distance to the nearest TRAIN input summary. The dashed line marks the TRAIN support boundary used in this analysis.
+
 BES history is summarized by current values, past means, standard deviations, changes, missingness indicators and context length. Distances to different TRAIN shots are computed after TRAIN-only feature standardization. The upper tail of the TRAIN leave-one-shot-out distance distribution defines support-distant inputs. This diagnoses support in the specified summary representation.
 
 **Table 9.** Large residuals within and outside the defined TRAIN support. A large residual exceeds the TRAIN target SD (366.6 eV). These are descriptive error counts, not invalid measurements.
@@ -283,7 +303,7 @@ Large residuals also occur near TRAIN support, so not every error can be labelle
 
 ### 4.6. Information beyond measured beam inputs
 
-A separate matched sensor comparison supplied common availability and timing indicators to each TCN and varied the measured signal values. The same later cohort was used for all contrasts in this comparison.
+This comparison retains the same 47,817 rows and 27 run groups as Section 4.1. Each TCN is refitted with a wider input stem. All arms receive the clock, padding indicator and shared auxiliary validity flags. Signal values and beam-on indicators vary with the arm. The BES and BES/ECEI controls therefore condition on additional availability information, which changes the comparison reported in Table 10 relative to Table 3.
 
 **Table 10.** Paired signal contrasts under shared availability information. NBI denotes neutral beam injection inputs.
 
@@ -300,9 +320,9 @@ Adding BES to NBI reduced pooled error. The interval for this contrast in the 10
 
 ### 4.7. Identifying frames at risk of large errors
 
-We fixed an input-distance cutoff at the median of a chronologically earlier calibration group set and evaluated it on subsequent groups. The cutoff uses only sensor summaries and the TRAIN reference bank at inference.
+We kept the Section 4.1 BES-only TCN fixed and set its input-distance cutoff at the median over chronologically earlier calibration discharges. Table 11 compares selected and all rows within the subsequent screening subset. The full-cohort MAE in Table 2 includes the earlier groups as well. Inference uses sensor summaries and the TRAIN reference bank.
 
-A TRAIN-distance cutoff set on calibration discharges retained 45.8% of later evaluation rows. MAE was 209 eV over all rows and 167 eV over retained rows. The fraction with absolute error above 400 eV was 12.0% and 7.2%, respectively. Both paired cluster intervals excluded zero. The screening rule leaves the point estimator unchanged.
+The later screening subset contained 19,983 rows in 18 run groups. The TRAIN-distance cutoff retained 45.8% of those rows. MAE was 209 eV over all rows and 167 eV over retained rows. The fraction with absolute error above 400 eV was 12.0% and 7.2%, respectively. Both paired cluster intervals excluded zero. The screening rule leaves the point estimator unchanged.
 
 **Table 11.** Paired error differences associated with the input-distance rule.
 
@@ -316,6 +336,8 @@ A TRAIN-distance cutoff set on calibration discharges retained 45.8% of later ev
 ### 5.1. Information supplied by the sensors
 
 Density-sensitive beam emission and electron emission can carry information about heating response, confinement and edge transitions that co-vary with the CES report [7,9,10]. TRAIN-wide normalization retains cross-discharge signal-level differences that can contribute to absolute-temperature estimation. The common later cohort tests transfer of those associations.
+
+For a fixed ECEI receiver band, a change in the magnetic-field profile may shift the emitting layer relative to the CES channel. Near the edge, optical depth and density-dependent access to the emitting layer can also change the relation between detected intensity and local electron temperature [10]. KSTAR measurements show that ion-temperature barriers can vary across operating conditions [14]. These mechanisms motivate checking ECEI channel alignment, field and density before assigning the error change to degraded signal transfer. The available data do not establish which mechanism operated in the later cohort.
 
 The matched NBI comparison supports incremental BES information beyond the recorded beam variables. These variables describe the recorded beam input and availability. Local deposition and changes in plasma conditions can still contribute to the association. The dependence of the Mirnov contrast on the available optical channels motivates a repeat comparison on another campaign.
 
@@ -355,7 +377,7 @@ Underlying KSTAR measurements and prediction traces are subject to data-access p
 
 [4] Lee J K, Ko W H, Lee H H, Kim B, Lee Y H, Shin G W, Kim J and Lee J M 2026 Neural network-based analysis of charge exchange spectra in KSTAR *Fusion Engineering and Design* **222** 115518. [doi:10.1016/j.fusengdes.2025.115518](https://doi.org/10.1016/j.fusengdes.2025.115518).
 
-[5] Chen S-A, Li C-L, Yoder N, Arik S O and Pfister T 2023 TSMixer: An all-MLP architecture for time series forecasting. [arXiv:2303.06053](https://arxiv.org/abs/2303.06053).
+[5] Chen S-A, Li C-L, Yoder N, Arik S O and Pfister T 2023 TSMixer: An all-MLP architecture for time series forecasting. *Transactions on Machine Learning Research*. [OpenReview](https://openreview.net/forum?id=wbpxTuXgm0).
 
 [6] Lee G S et al 2001 Design and construction of the KSTAR tokamak *Nuclear Fusion* **41** 1515–1523. [doi:10.1088/0029-5515/41/10/318](https://doi.org/10.1088/0029-5515/41/10/318).
 
@@ -372,3 +394,5 @@ Underlying KSTAR measurements and prediction traces are subject to data-access p
 [12] Varma S and Simon R 2006 Bias in error estimation when using cross-validation for model selection *BMC Bioinformatics* **7** 91. [doi:10.1186/1471-2105-7-91](https://doi.org/10.1186/1471-2105-7-91).
 
 [13] Cameron A C and Miller D L 2015 A practitioner's guide to cluster-robust inference *Journal of Human Resources* **50** 317–372. [doi:10.3368/jhr.50.2.317](https://doi.org/10.3368/jhr.50.2.317).
+
+[14] Ko W-H et al 2015 Ion temperature and toroidal velocity edge transport barriers in KSTAR *Nuclear Fusion* **55** 083013. [doi:10.1088/0029-5515/55/8/083013](https://doi.org/10.1088/0029-5515/55/8/083013).

@@ -25,7 +25,7 @@
 | TCN | 6개 잔차 블록; 폭 128 | 307,841 |
 | LSTM | 단일 순환층; 폭 264 | 314,289 |
 | Mixer | 시간·특징 MLP; 폭 120 | 309,517 |
-| Snapshot MLP | 순간값 MLP; 폭 384 | 302,209 |
+| 순간값 MLP | 순간값 MLP; 폭 384 | 302,209 |
 | TCN, BES only | Same TCN; BES input | 307,841 |
 | TCN, ECEI only | Same TCN; ECEI input | 307,841 |
 
@@ -69,7 +69,7 @@ H''=H'+\mathcal C(\operatorname{LN}(H')).
 
 | Contrast | Cluster-equal change (%) | Leave-one-group-out range (%) |
 |---|---|---|
-| TCN / Snapshot MLP | -2.19 [-6.77, +2.98]; 0 포함 | [-4.69, +1.28] |
+| TCN / 순간값 MLP | -2.19 [-6.77, +2.98]; 0 포함 | [-4.69, +1.28] |
 | TCN / TCN, BES only | +3.16 [-8.57, +16.04]; 0 포함 | [+6.10, +21.06] |
 | TCN / TCN, ECEI only | -17.79 [-29.95, -2.92]; 0 배제 | [-23.54, -6.54] |
 | TCN / LSTM | +4.93 [-1.71, +12.34]; 0 포함 | [+1.56, +8.72] |
@@ -110,6 +110,10 @@ L^*(M)=\frac{\sum_g b_g n_g L_g(M)}{\sum_g b_g n_g}.
 | 과거 센서 제거 - BES 제거 | -9.88 [-43.32, +12.30]; 0 포함 |
 | 과거 센서 제거 - ECEI 제거 | +24.72 [+9.65, +36.71]; 0 배제 |
 | BES 제거 - ECEI 제거 | +34.60 [+10.00, +64.59]; 0 배제 |
+
+![시간순 군집별 persistence 대비 오차](../../data/current/figures/paper_baselines/baseline_groups_ko.pdf)
+
+**그림 S2.** 평가 운전 군집별 TRAIN 평균 persistence 대비 BES 단독 TCN의 MSE 변화율. 0 아래는 오차 감소를 뜻한다. 군집별 결과는 기술 통계다.
 
 ## S3. 재현성
 
@@ -153,6 +157,10 @@ L^*(M)=\frac{\sum_g b_g n_g L_g(M)}{\sum_g b_g n_g}.
 | TRAIN 이웃 | 95.37% | 1,436 | 2,276 |
 | 광학 CQR | 94.79% | 1,675 | 2,448 |
 | Mirnov 포함 CQR | 95.08% | 1,827 | 2,472 |
+
+![예측 구간 폭과 실제 포함률의 관계](../../data/current/figures/paper_baselines/baseline_intervals_ko.pdf)
+
+**그림 S3.** 같은 후기 평가 하위 집합에서 구간 폭과 포함률의 관계. 점선은 명목 포함률이고, 파란 점은 모두 같은 고정 BES 단독 TCN의 점예측을 사용한다.
 
 TRAIN 이웃 구간은 TCN 고정 폭보다 좁았고 실제 포함률도 낮았다. 이번 평가에서는 persistence 구간 점수가 가장 낮았다. 같은 포함률에서도 폭이 줄어드는지는 추가 확인이 필요하다.
 

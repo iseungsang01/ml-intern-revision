@@ -77,6 +77,10 @@ L^*(M)=\frac{\sum_g b_g n_g L_g(M)}{\sum_g b_g n_g}.
 
 {{COMPONENT_ORDER_TABLE}}
 
+![시간순 군집별 persistence 대비 오차](../../data/current/figures/paper_baselines/baseline_groups_ko.pdf)
+
+**그림 S2.** 평가 운전 군집별 TRAIN 평균 persistence 대비 BES 단독 TCN의 MSE 변화율. 0 아래는 오차 감소를 뜻한다. 군집별 결과는 기술 통계다.
+
 ## S3. 재현성
 
 자료·분할·학습 설정과 모델 가중치의 해시를 보존한다. TRAIN/평가 격리, 학습 행·업데이트 수와 대응 채점 행을 확인하고 실제 입력의 CPU 재생으로 저장 예측을 검증한다. 논문의 수치는 검증 보고에서 자동 생성한다.
@@ -98,6 +102,10 @@ L^*(M)=\frac{\sum_g b_g n_g L_g(M)}{\sum_g b_g n_g}.
 **표 S6.** 명목 포함률 95%에서 공통 평가 행의 실제 포함률, 평균 폭과 평균 구간 점수.
 
 {{PREDICTION_INTERVAL_TABLE_KO}}
+
+![예측 구간 폭과 실제 포함률의 관계](../../data/current/figures/paper_baselines/baseline_intervals_ko.pdf)
+
+**그림 S3.** 같은 후기 평가 하위 집합에서 구간 폭과 포함률의 관계. 점선은 명목 포함률이고, 파란 점은 모두 같은 고정 BES 단독 TCN의 점예측을 사용한다.
 
 TRAIN 이웃 구간은 TCN 고정 폭보다 좁았고 실제 포함률도 낮았다. 이번 평가에서는 persistence 구간 점수가 가장 낮았다. 같은 포함률에서도 폭이 줄어드는지는 추가 확인이 필요하다.
 

@@ -19,7 +19,6 @@
 \begin{document}
 
 \papertitle{Appendix: common-cohort CES-free ion-temperature estimation}
-{\small Research manuscript prepared for Plasma Physics and Controlled Fusion.}\par
 
 \section*{S1. Optimization and aggregation}
 
@@ -170,6 +169,10 @@ BES removal - ECEI removal & \textcolor{effectpos}{+34.60 [+10.00, +64.59]} \\
 \bottomrule\end{tabular}}\end{minipage}\par
 
 
+\par\medskip\noindent\begin{minipage}{\linewidth}
+\begin{center}\includegraphics[width=\linewidth,height=.72\textheight,keepaspectratio]{data/current/figures/paper_baselines/baseline_groups_en.pdf}\end{center}
+{\small \textbf{Figure S2.} BES-only TCN relative to TRAIN-mean persistence for every evaluation run group. Values below zero indicate lower MSE. Group-level values are descriptive.}\end{minipage}\par
+
 \section*{S3. Reproducibility}
 
 Data, split, fitting and weight hashes are retained. Checks establish TRAIN/evaluation isolation, fitting query/update counts and paired scoring support. Actual-input CPU replay verifies saved predictions. Manuscript values are generated from passing result reports.
@@ -211,7 +214,6 @@ Data, split, fitting and weight hashes are retained. Checks establish TRAIN/eval
 \bottomrule\end{tabular}}\end{minipage}\par
 
 
-\clearpage
 \section*{S5. Prediction intervals and inference latency}
 
 Interval fitting, calibration and subsequent evaluation used chronologically separated groups. The interval variants used elapsed time and TRAIN distance, a scale estimated from TRAIN neighbours, or conformalized quantile regression (CQR) with optical inputs and optional Mirnov signals. Interval score combines width with a penalty for missed observations. Lower is better.
@@ -233,6 +235,10 @@ Optical CQR & 94.79\% & 1,675 & 2,448 \\
 CQR with Mirnov & 95.08\% & 1,827 & 2,472 \\
 \bottomrule\end{tabular}}\end{minipage}\par
 
+
+\par\medskip\noindent\begin{minipage}{\linewidth}
+\begin{center}\includegraphics[width=\linewidth,height=.72\textheight,keepaspectratio]{data/current/figures/paper_baselines/baseline_intervals_en.pdf}\end{center}
+{\small \textbf{Figure S3.} Coverage--width trade-off on the common later evaluation subset. The dashed line marks nominal coverage. All blue points use the same frozen BES-only TCN point estimate.}\end{minipage}\par
 
 The TRAIN-neighbour intervals were narrower than the fixed-width TCN intervals and their observed coverage was lower. The persistence interval had the lowest interval score in this evaluation. A width advantage at matched coverage remains to be established.
 

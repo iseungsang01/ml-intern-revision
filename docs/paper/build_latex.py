@@ -123,11 +123,8 @@ def render(source, destination):
             out.append('\n'.join(block))
         elif s.startswith('# '):
             out.append(r'\papertitle{' + inline(s[2:]) + '}')
-            out.append(r'{\small Research manuscript prepared for Plasma Physics and Controlled Fusion.}\par')
         elif s.startswith('## '):
             heading = re.sub(r'^\d+\.\s*', '', s[3:])
-            if heading in ('References','참고문헌') or heading.startswith('S5.'):
-                out.append(r'\clearpage')
             if heading == 'Abstract':
                 out.append(r'\section*{Abstract}')
             elif heading in ('References', 'Data availability') or heading.startswith('S'):

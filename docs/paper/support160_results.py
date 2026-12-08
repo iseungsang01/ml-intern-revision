@@ -50,7 +50,7 @@ def tokens(table):
     paths=[HERE/'evidence/b160_support.json',HERE/'evidence/b160_checks.json']
     if not any(p.exists() for p in paths):return dict(PERSISTENCE_RESULTS='',PERSISTENCE_RESULTS_KO='',SUPPORT_RESULTS='',SUPPORT_RESULTS_KO='')
     assert all(p.exists() for p in paths);r,_=B.audited('b160_support','b160_checks')
-    names={'Snapshot':'Current-sensor MLP','TCN':'BES/ECEI TCN','TCN_BES':'BES-only TCN','LSTM':'LSTM','Mixer':'Mixer'}
+    names={'Snapshot':'Snapshot MLP','TCN':'BES/ECEI TCN','TCN_BES':'BES-only TCN','LSTM':'LSTM','Mixer':'Mixer'}
     rows=[]
     for name in ('Snapshot','TCN','TCN_BES','LSTM','Mixer'):
         value=r['contrasts'][name+'_vs_TRAIN_mean'];lo,hi=value['ci95'];flag='yes' if value['excludes_zero'] else 'no'

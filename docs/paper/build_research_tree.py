@@ -34,6 +34,13 @@ def section(anchor,number,title,question,content):
     return f'<section id="{anchor}"><div class="section-head"><span class="section-number">{number}</span><div><h2>{title}</h2><p>{question}</p></div></div><div class="tree">{content}</div></section>'
 
 
+def result_figure(name, caption):
+    path = f'../../data/current/figures/paper_baselines/baseline_{name}_ko.png'
+    return (f'<figure class="paper-figure"><a href="{path}">'
+            f'<img src="{path}" alt="{html.escape(caption)}" loading="lazy"></a>'
+            f'<figcaption>{html.escape(caption)}</figcaption></figure>')
+
+
 def local_result(folder):
     report = folder/'report.json'
     if not report.exists() or not (folder/'checks.json').exists():
@@ -164,17 +171,18 @@ def main():
         '<p>B169 · 같은 BES-only TCN을 같은 예산으로 이어 학습한다. 기본 MSE, 변화량을 더한 손실, 큰 오차 항을 더한 손실을 비교한다. 평가 행은 모두 유지하고 시간대·방전 시기별 오차 기여를 확인한다.</p><p class="interpret">Elice · B166 뒤에 실행.</p>')
     d=leaf('4-1. 기존 학습 분산은 고정 폭보다 유효했는가?','failed',
         '<p><b>B161 완료</b> 같은 TCN 평균 예측에서 학습 분산 구간은 고정 폭보다 넓고 포함률도 낮았다. 초기 개선 목표를 달성하지 못했다.</p><p>평균 예측 정확도와 구간 추정 성능은 별도의 결과다. 이 실패 결과를 보존한다.</p>')
-    uq_table = ''
-    if uq:
-        labels = dict(constant='고정 폭', conditional='경과 시간 × TRAIN 유사도', neighbour_scale='TRAIN 이웃 기반',
-                      sensor_cqr='광학 센서 CQR', magnetic_cqr='Mirnov 추가 CQR')
-        uq_table = table(('구간 방식','실제 포함률','평균 폭'), [
-            (labels[key],f'{100*m["coverage"]["point"]:.2f}%', f'{m["mean_width_eV"]["point"]:,.0f} eV')
-            for key,m in uq['metrics']['TCN_BES'].items()])
-    d+=leaf('조건에 따라 폭을 조절한 결과','partial' if uq else 'queued',
-        ('<p>동일한 BES-only TCN 점예측에서 다섯 가지 구간을 비교했다.</p>'+uq_table+
-         '<p>이웃 기반 구간은 더 좁았지만 실제 포함률도 낮았다. 평가셋에서 실제 포함률을 맞춘 사후 진단에서는 고정 폭의 폭이 더 작았다. 두 추정기의 구간 비교는 대기열에서 해제했다.</p>')
-        if uq else '<p>고정 BES-only TCN의 구간 평가 결과 대기.</p>')
+    intervals=read(HERE/'evidence/extended_chronological.json')['intervals']
+    labels = dict(constant='TCN 고정 폭', conditional='경과 시간 + TRAIN 거리', neighbour_scale='TRAIN 이웃',
+                  sensor_cqr='광학 센서 CQR', magnetic_cqr='Mirnov 추가 CQR', persistence='Persistence 고정 폭')
+    uq_table = table(('구간 방식','실제 포함률','평균 폭','구간 점수'), [
+        (labels[key], f'{100*m["coverage"]["point"]:.2f}%', f'{m["mean_width_eV"]["point"]:,.0f} eV',
+         f'{m["interval_score"]["point"]:,.0f} eV')
+        for key,m in {**intervals['methods'],'persistence':intervals['persistence']}.items()])
+    d+=leaf('조건에 따라 폭을 조절한 결과','done',
+        '<p>동일한 BES 단독 TCN 점예측에서 다섯 가지 구간을 비교하고, 같은 행의 persistence 구간을 함께 표시했다.</p>'
+        +uq_table+
+        '<p>TRAIN 이웃의 평균 폭이 가장 좁았다. 시간·거리 구간의 포함률과 구간 점수 점추정은 이웃 구간보다 좋았다. '
+        '같은 포함률에서 고정 폭보다 좁다는 근거는 아직 없다.</p>')
     latency_path=ROOT/'data/maintenance/b164_latency/report.json'
     if latency_path.exists():
         devices=read(latency_path)['devices']
@@ -185,12 +193,21 @@ def main():
             '<p>GPU p99는 10 ms 이내였고 관측 최대는 10 ms를 넘었다. TCN 세 모델의 예측과 정확한 TRAIN 이웃 검색을 포함한다. 센서 취득과 제어계 전송은 측정 범위 밖이다.</p>')
     e=leaf('MAST에서도 같은 정보 기여가 반복되는가?','partial',
         '<p>B167 · 같은 방전의 BES와 CXRS Ti 시간 중첩을 확인했다. BES 측정 위치를 검증할 수 있는 메타데이터가 확보되면 교차 장치 대조를 진행할 수 있다.</p>')
-    sections=section('accuracy','01','추정 정확도','고속 센서로 실측 Ti를 얼마나 추정할 수 있는가?',a)
+    evidence_figures = (
+        result_figure('metrics','같은 평가 프레임의 모델별 RMSE와 대응 MSE 차이') +
+        result_figure('traces','개선이 큰 군집부터 제한적인 군집까지 비교한 실제 방전 파형 3개') +
+        result_figure('parity','전체 평가 프레임의 예측 온도와 CES 보고 온도') +
+        result_figure('groups','시간순 운전 군집별 persistence 대비 MSE 변화율')
+    )
+    sections=section('accuracy','01','추정 정확도','고속 센서로 실측 Ti를 얼마나 추정할 수 있는가?',evidence_figures+a)
     sections+=section('information','02','정보의 기여','어떤 정보가, 어느 조건에서 오차를 줄이는가?',b)
     if changes:
         sections+=change_section(changes)
-    sections+=section('failure','04','큰 오차의 원인','낯선 입력인가, 익숙하지만 모호한 입력인가?',c)
-    sections+=section('uncertainty','05','조건별 예측 신뢰도','포함률을 유지하면서 구간을 어디서 좁힐 수 있는가?',d)
+        sections+=result_figure('change','현재값 TCN과 이력 TCN의 방향 적중률 및 변화량 절대오차')
+    sections+=section('failure','04','큰 오차의 원인','낯선 입력인가, 익숙하지만 모호한 입력인가?',
+                      result_figure('support','최근접 TRAIN 거리와 실제 평가 오차')+c)
+    sections+=section('uncertainty','05','조건별 예측 신뢰도','포함률을 유지하면서 구간을 어디서 좁힐 수 있는가?',
+                      result_figure('intervals','같은 후기 평가 행에서의 예측 구간 폭과 포함률')+d)
     sections+=section('external','06','다른 장치에서의 재현','KSTAR에서 관찰한 관계가 반복되는가?',e)
     template='''<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Ti 연구 주장과 검증 트리</title><style>
 :root{--ink:#18283c;--muted:#607185;--line:#dce4ec;--blue:#155eac;--bg:#f3f6fa;--green:#126746}*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.75 "Malgun Gothic","Apple SD Gothic Neo",sans-serif}a{color:var(--blue)}.layout{max-width:1440px;margin:auto;display:grid;grid-template-columns:240px minmax(0,1fr);gap:42px;padding:48px 40px}aside{position:sticky;top:32px;align-self:start}.eyebrow{font-size:11px;letter-spacing:.16em;font-weight:800;color:var(--blue)}aside h2{font-size:19px;line-height:1.5;margin:10px 0 22px}nav a{display:block;text-decoration:none;color:var(--muted);font-size:14px;padding:9px 12px;border-left:2px solid var(--line)}nav a:hover{background:#e8eff8;color:var(--blue);border-color:var(--blue)}.aside-note{font-size:12px;color:var(--muted);margin-top:24px}.hero{background:var(--ink);color:white;border-radius:18px;padding:34px 38px}.hero .eyebrow{color:#a9cfff}h1{font-size:30px;line-height:1.45;letter-spacing:-.04em;margin:12px 0}.hero p{color:#d4dfeb;margin:12px 0 0}.meta{font-size:12px;margin-top:18px!important;color:#a8bad0!important}.toolbar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:22px 0}button{border:1px solid #c8d5e2;border-radius:7px;padding:8px 13px;background:white;color:var(--ink);font:inherit;font-size:12px;cursor:pointer}button:hover{border-color:var(--blue);color:var(--blue)}.legend{margin-left:auto;font-size:12px;color:var(--muted)}.legend span{margin-left:12px}.zero-out{color:var(--green)}.zero-in{color:#866626}.summary-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:22px 0 30px}.summary-card{border:1px solid var(--line);border-radius:11px;padding:17px 19px;background:white}.summary-card b{font-size:14px;display:block}.summary-card p{margin:7px 0 0;font-size:12px;color:var(--muted)}section{scroll-margin-top:24px;margin:38px 0}.section-head{display:flex;align-items:flex-start;gap:16px;margin-bottom:18px}.section-number{font-size:13px;font-weight:800;color:var(--blue);padding:7px 10px;background:#e4edf9;border-radius:7px}.section-head h2{font-size:23px;letter-spacing:-.03em;margin:0}.section-head p{font-size:13px;color:var(--muted);margin:3px 0}.tree{border-left:2px solid #cbd8e5;margin-left:20px;padding-left:23px}.node{position:relative;background:white;border:1px solid var(--line);border-radius:10px;margin:13px 0}.node:before{content:"";position:absolute;left:-25px;top:27px;width:24px;border-top:2px solid #cbd8e5}summary{display:flex;align-items:center;gap:12px;padding:17px 20px;cursor:pointer;list-style:none}summary::-webkit-details-marker{display:none}.node-title{font-size:15px;font-weight:700;flex:1}.node-title:before{content:"+";font-size:15px;display:inline-block;width:20px;color:#8395a8}details[open]>summary .node-title:before{content:"−"}.badge{font-size:11px;border-radius:5px;padding:2px 8px;white-space:nowrap;font-weight:700;background:#eef1f5;color:#657488}.badge.done{background:#e3f2ea;color:#21654b}.badge.partial{background:#fff2d7;color:#87651a}.badge.running{background:#e4edfc;color:#275caa}.badge.queued{background:#eee9fb;color:#66509b}.badge.failed{background:#fae9e7;color:#9c5047}.node-body{padding:0 22px 19px 40px;font-size:13px}.node-body p{margin:6px 0 12px}.node-body ol{padding-left:20px}.children{border-left:2px solid #e0e7ef;margin:18px 0 0 3px;padding-left:20px}.children .node{background:#fafbfd}.children .node:before{left:-22px;width:21px}.children summary{padding:13px 15px}.children .node-title{font-size:13px}.children .node-body{padding:0 17px 14px 35px}.result{display:flex;flex-wrap:wrap;gap:5px 20px;justify-content:space-between;background:#f0f5f9;border-radius:6px;padding:10px 13px;margin:9px 0}.result>span:first-child{font-size:12px;color:#53677d}.numeric{font-weight:800;font-variant-numeric:tabular-nums}.interpret{color:var(--muted);font-size:12px}.runtime{background:#edf3fe;border-left:3px solid #4d79bc;padding:9px 12px;font-size:12px}.footer{border-top:1px solid var(--line);padding:22px 0;color:var(--muted);font-size:12px}.footer a{margin-right:14px}.hidden{display:none!important}@media(max-width:950px){.layout{grid-template-columns:1fr;padding:22px;gap:18px}aside{position:static}aside h2,.aside-note{display:none}nav{display:flex;flex-wrap:wrap;margin-top:12px}nav a{border-left:0;padding:6px 10px}.hero{padding:25px}h1{font-size:25px}}@media(max-width:620px){.summary-grid{grid-template-columns:1fr}.layout{padding:12px}.tree{margin-left:7px;padding-left:12px}.node:before{left:-14px;width:13px}summary{padding:13px 12px;gap:4px}.node-title{font-size:13px}.node-body{padding:0 13px 15px 24px}.children{padding-left:12px}.children .node:before{left:-14px;width:13px}.legend{width:100%;margin-left:0}.section-head h2{font-size:20px}}@media print{body{background:white;font-size:11px}.layout{display:block;padding:0}aside,.toolbar{display:none}.hero{background:white;color:var(--ink);border:1px solid var(--line)}.hero p,.hero .meta{color:var(--muted)!important}.summary-grid{margin-bottom:16px}section{margin:24px 0}.node{break-inside:avoid}.footer{font-size:10px}details.hidden{display:block!important}}
@@ -208,6 +225,8 @@ const nodes=[...document.querySelectorAll('details.node')];function showAll(){no
     table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
     th,td{padding:7px 9px;border-bottom:1px solid var(--line);text-align:left;white-space:nowrap}
     th{background:#edf3f9}td{background:white}
+    .paper-figure{margin:14px 0 20px;padding:12px;background:white;border:1px solid var(--line);border-radius:10px}
+    .paper-figure img{display:block;width:100%;height:auto}.paper-figure figcaption{margin:8px 4px 0;color:var(--muted)}
     </style>''')
     assert '{{' not in result and result.count('<details ')==result.count('</details>')
     (HERE/'research_tree.html').write_text(result,encoding='utf8')

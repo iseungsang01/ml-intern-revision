@@ -60,13 +60,15 @@ def tokens(table):
         mae=trust['mae_eV']
         tail=trust['large_error_rate']
         f=100*trust['fraction']
+        rows=data['reliability']['rows']
+        groups=trust['groups']
         if korean:
-            output['TRUST_SUMMARY'+suffix]=(f"보정 방전에서 정한 TRAIN 거리 기준으로 후기 평가 행의 {f:.1f}%를 선택했다. "
+            output['TRUST_SUMMARY'+suffix]=(f"후기 평가 하위 집합은 {rows:,}행과 {groups}개 운전 군집이다. TRAIN 거리 기준으로 이 중 {f:.1f}%를 선택했다. "
                 f"전체와 선택 행의 MAE는 각각 {mae['all']:.0f} 및 {mae['accepted']:.0f} eV였고, "
                 f"400 eV 초과 오차율은 {100*tail['all']:.1f}% 및 {100*tail['accepted']:.1f}%였다. "
                 "두 차이의 95% 대응 군집 구간은 0을 배제했다. 선택 행 오차가 작아도 전체 프레임 예측은 그대로다.")
         else:
-            output['TRUST_SUMMARY'+suffix]=(f"A TRAIN-distance cutoff set on calibration discharges retained {f:.1f}% of later evaluation rows. "
+            output['TRUST_SUMMARY'+suffix]=(f"The later screening subset contained {rows:,} rows in {groups} run groups. The TRAIN-distance cutoff retained {f:.1f}% of those rows. "
                 f"MAE was {mae['all']:.0f} eV over all rows and {mae['accepted']:.0f} eV over retained rows. "
                 f"The fraction with absolute error above 400 eV was {100*tail['all']:.1f}% and {100*tail['accepted']:.1f}%, respectively. "
                 "Both paired cluster intervals excluded zero. The screening rule leaves the point estimator unchanged.")

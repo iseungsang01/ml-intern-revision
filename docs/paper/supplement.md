@@ -111,6 +111,10 @@ The leave-one-group-out range answers a complementary sensitivity question. It r
 | History removal - ECEI removal | +24.72 [+9.65, +36.71]; yes |
 | BES removal - ECEI removal | +34.60 [+10.00, +64.59]; yes |
 
+![Chronological group-level contrast against persistence](../../data/current/figures/paper_baselines/baseline_groups_en.pdf)
+
+**Figure S2.** BES-only TCN relative to TRAIN-mean persistence for every evaluation run group. Values below zero indicate lower MSE. Group-level values are descriptive.
+
 ## S3. Reproducibility
 
 Data, split, fitting and weight hashes are retained. Checks establish TRAIN/evaluation isolation, fitting query/update counts and paired scoring support. Actual-input CPU replay verifies saved predictions. Manuscript values are generated from passing result reports.
@@ -153,6 +157,10 @@ Interval fitting, calibration and subsequent evaluation used chronologically sep
 | TRAIN neighbours | 95.37% | 1,436 | 2,276 |
 | Optical CQR | 94.79% | 1,675 | 2,448 |
 | CQR with Mirnov | 95.08% | 1,827 | 2,472 |
+
+![Observed prediction-interval coverage versus width](../../data/current/figures/paper_baselines/baseline_intervals_en.pdf)
+
+**Figure S3.** Coverage–width trade-off on the common later evaluation subset. The dashed line marks nominal coverage. All blue points use the same frozen BES-only TCN point estimate.
 
 The TRAIN-neighbour intervals were narrower than the fixed-width TCN intervals and their observed coverage was lower. The persistence interval had the lowest interval score in this evaluation. A width advantage at matched coverage remains to be established.
 

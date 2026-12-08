@@ -34,7 +34,7 @@ PREAMBLE_KO = r'''\documentclass[11pt,a4paper]{article}
 '''
 
 LABELS = {
-    'Estimator / persistence':'추정기 / persistence','Current-sensor MLP':'현재 센서 MLP',
+    'Estimator / persistence':'추정기 / persistence','Snapshot MLP':'순간값 MLP',
     'Input support':'입력 지지집합','Large-error / scored rows':'큰 오차 / 채점 행','Large-error rate':'큰 오차 비율',
     'TRAIN-support near':'TRAIN에 가까운 입력','TRAIN-support distant':'TRAIN에서 먼 입력',
     'Removed information':'제거한 정보','Removal MSE change (%)':'제거 후 MSE 변화율 (%)','Past sensor samples':'과거 센서 값',
@@ -151,8 +151,6 @@ def main():
         md.write_text(text, encoding='utf8')
         build_latex.render(md, tex)
         rendered = tex.read_text(encoding='utf8').replace(build_latex.PREAMBLE, PREAMBLE_KO, 1)
-        rendered = rendered.replace('Research manuscript prepared for Plasma Physics and Controlled Fusion.',
-                                    'PPCF용 영문 원고의 한국어 열람본. 결과·평가 범위는 영문판과 동일함.')
         for heading in ('초록', '자료 이용', '참고문헌'):
             rendered = rendered.replace(r'\section{'+heading+'}', r'\section*{'+heading+'}')
         rendered = rendered.replace(r'\pdfpageattr{/Rotate 90}', r'\special{pdf:put @thispage << /Rotate 90 >>}')
