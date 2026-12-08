@@ -4,6 +4,7 @@
 
 | 확인할 내용 | 원천과 독립 감사 | 실행 코드·등록 |
 |---|---|---|
+| TCN＋LSTM 고정 평균·GP 예시 | 향후 `evidence/b158_reference.json`·`b158_checks.json`. 원시 추적 그림은 ignored 로컬 자료 | [B158 등록](../../ces_prediction/experiments/PREREGISTRATION_B158.md), `b158_reference/{run158,plot158}.py`, `tests/test_b158_reference.py`. GP는 명시한 지연의 과거 CES를 받는 다른 입력 조건. 전체 비교와 결과 기반 예시 선택을 구분 |
 | 주장별 서술과 현재 성적표 | [CLAIMS.md](CLAIMS.md), [RESULTS.md](RESULTS.md) | [claim_report.py](claim_report.py)·`build_results.py`가 검증 JSON에서 생성. 과거 결과는 [생성된 개발 보관본](../../archive/legacy_docs/paper/development_results_generated.md)에 네 설계를 함께 보존 |
 | 주장별 정보 가치·조건별 작동 범위 | 향후 `evidence/b157_claims.json`·`b157_checks.json`. 전체 TCN 기준의 제거 손실·대응 순위·고정 조건별 변화 | [B157 등록](../../ces_prediction/experiments/PREREGISTRATION_B157.md), `b157_claims/readout157.py`. B155 전체 결과 확인 후 설계한 탐색 분석. 새 학습·모델 선택 없음 |
 | B155 학습 완료 후 신경망 집계 복구 | 기존 신경망 가중치·공통 종료점·실패 기록 보존. Boosting은 분석 범위에서 제외 | [집계 부록](../../ces_prediction/experiments/PREREGISTRATION_B155_A1_NEURAL_READOUT.md), [범위 명확화](../../ces_prediction/experiments/PREREGISTRATION_B155_A2_SCOPE.md), [지원행 직렬화](../../ces_prediction/experiments/PREREGISTRATION_B155_A3_SUPPORT.md), `b155_neural_readout/{finish,complete,support_complete}.py`, `tests/test_b155_neural_readout.py`. 재학습 없이 고정 신경망 예측과 해당 검사만 실행 |

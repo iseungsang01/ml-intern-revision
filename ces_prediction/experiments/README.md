@@ -22,6 +22,7 @@ Start at `docs/paper/README.md`, `RESULTS.md`, `NEXT.md`. Open this index only f
 | Matched TCN past-sensor removal | `b156_current_tcn/{models156,run156,verify156}.py`, `PREREGISTRATION_B156.md`, `tests/test_b156_design.py` | b156_current_tcn |
 | B155 sealed neural readout recovery | `b155_neural_readout/{finish,complete,support_complete}.py`, `PREREGISTRATION_B155_A{1_NEURAL_READOUT,2_SCOPE,3_SUPPORT}.md`, `tests/test_b155_neural_readout.py` | same B155 neural report; tree estimators excluded |
 | Claim/component/condition readout | `b157_claims/readout157.py`, `PREREGISTRATION_B157.md`, `tests/test_b157_claims.py` | b157_claims |
+| Fixed TCN/LSTM mean and causal GP examples | `b158_reference/{run158,plot158}.py`, `PREREGISTRATION_B158.md`, `tests/test_b158_reference.py` | b158_reference |
 
 Registrations: `PREREGISTRATION_B*.md`. Full source/test wiring: `docs/paper/SOURCES.md`.
 
