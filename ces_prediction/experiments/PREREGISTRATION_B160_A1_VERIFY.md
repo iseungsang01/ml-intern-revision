@@ -1,0 +1,7 @@
+# B160 A1: additional independent publication verification
+
+B160 has produced a private feature pack and producer checks. Its producer READY checked source/point-prediction identity and selected distances; explicit independent grouped/row arithmetic is added here as a publication gate. Preserve the original source, READY record and private outputs. This is an additional check after producer READY and before paper import, not a new estimator, refit, interval adjustment or changed scoring rule. It does not create independent confirmation from the inspected data.
+
+Use the exact B160 pack, its private report/checks and the hash-bound original B155 TEST predictions. Recompute point contrasts from direct rows and independent per-group masks. Recreate the fixed multinomial draws and independently recompute percentile endpoints; check scalar weighted-group arithmetic. Check support-cell counts, same-shot exclusion in nearest neighbours, distinct neighbour shot IDs and selected case records. A mismatch fails and prevents paper import without changing tolerances or outputs.
+
+The public evidence copy removes individual case target/prediction lists and feature-normalization arrays. Retain case count and aggregate quantities only. Its audit binds both the original private report hash and the sanitized report hash. Raw arrays, per-case observations and plots remain ignored. Implemented in docs/paper/support160_results.py, indexed from the current source map. Commit/push before executing this added verification.

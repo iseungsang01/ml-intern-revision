@@ -4,6 +4,7 @@
 
 | 확인할 내용 | 원천과 독립 감사 | 실행 코드·등록 |
 |---|---|---|
+| B160 수치 독립 검사·공개용 요약 | `PREREGISTRATION_B160_A1_VERIFY.md`, `docs/paper/support160_results.py` | 원래 producer 결과 보존 후 행/군집 수치·구간·이웃을 별도 확인. 개별 관측값을 제거한 `evidence/b160_support.json`·`b160_checks.json`만 논문에 반영 |
 | TRAIN 유사 사례·단계별 개선 | `b160_support/{run160,common160}.py`, `PREREGISTRATION_B160.md` | 고정 무CES 모델, TRAIN 교차 방전 최근접 거리, 오차 사례·단계별 대응 대조, 새 불확도 집합. 원시 feature pack·사례 그림은 ignored 자료 |
 | 예측 구간 폭·포함률 | `b161_intervals/run161.py`, `PREREGISTRATION_B161.md` | 평균 예측은 고정하고 센서/Mirnov 잔차 분산·앙상블·고정 구간 비교. 보정·채점 방전 분리, OOD 후보별 포함률·폭. 기존 RMSE 신뢰구간과 별개 |
 | B159 로컬 분담 | 최종 NBI 세 입력의 지정 seed, 장치·전송 영수증은 ignored 실행 폴더 | `PREREGISTRATION_B159_A1_LOCAL.md`, `b159_dispatch/worker159.py`. 같은 학습 규칙·원천·TRAIN 상수를 유지하고 2시간 내 완료·부분 체크포인트를 비덮어쓰기 방식으로 Elice에 반환 |
