@@ -17,13 +17,14 @@
 | BES input × model | [B182](PREREGISTRATION_B182.md) | b182_native_bes_models |
 | BES/ECEI/Mirnov | [B183](PREREGISTRATION_B183.md) | b183_native_sensor_factorial |
 | Rise illustration | [B184](PREREGISTRATION_B184.md) | b184_rise_case |
+| Five-hour study | [B185](PREREGISTRATION_B185.md) | b185_elice_rolling |
 | Zero-CES TCN/LSTM/boosting | `b135_zero_ces/`, `b136_enhance/` | b136_enhance |
 | RTCAKENN-style adaptation | `b147_rtstyle/` | B147 |
 | EpICL | `b144_epicl/`, `elice_epicl_import/` | B144 |
 | Scenario figures | `b146_figures/` | B146 |
 | Targeted corrections | `b148_targeted/` | B148 |
-| Long TCN/LSTM routes | `b149_neural/` | B149 |
-| TSMixer-style estimator | `b150_mixer/` | b150_mixer |
+| TCN/LSTM | `b149_neural/` | B149 |
+| Mixer | `b150_mixer/` | B150 |
 | ZERO/past-ALL_CES fusion | `b151_fusion/` | b151_fusion |
 | Conditional TCN uncertainty | `b152_uncertainty/` | b152_uncertainty |
 | B152 run controls | A1, A2 and A3 registrations | B152 |
