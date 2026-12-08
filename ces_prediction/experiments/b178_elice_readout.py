@@ -50,12 +50,15 @@ def compute(root):
     base, current = (audited(path, "checks.json") for path in (b155, b156))
     order, loss = (audited(path, "status.json") for path in (b166, b169))
     assert all(read(path / "qualification.json")["all_pass"] for path in (b166, b169))
+    for folder, report in ((b166.parent, order), (b169.parent, loss)):
+        for relative_path, expected in report["manifest"]["sha256"].items():
+            assert sha(folder / relative_path) == expected, relative_path
     assert current["support_sha256"] == base["support_sha256"]
     support = checked_archive(b155, "TEST_support.npz", base["support_sha256"])
     truth, group = support["truth"], support["group"]
     references = checked_archive(b155, "TEST_predictions.npz", base["prediction_sha256"])
     current_pred = checked_archive(b156, "predictions.npz", current["prediction_sha256"])
-    order_pred = checked_archive(b166, "predictions.npz", order["prediction_sha256"])
+    order_pred = checked_archive(b166, "predictions.npz", order["predictions_sha256"])
     loss_pred = checked_archive(b169, "predictions.npz", loss["prediction_sha256"])
     for key in ("TCN", "TCN_BES"):
         np.testing.assert_array_equal(references[key], order_pred[key])
