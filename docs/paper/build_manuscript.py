@@ -225,6 +225,7 @@ def main():
     channel = tokens["CES_CHANNEL"]
     year = tokens["CAMPAIGN_YEAR"]
     t = tokens
+    t["TARGET_CUT_KEV"] = f'{float(t["TARGET_CUT_EV"])/1000:.1f}'
     tokens["DATASET_TABLE_EN"] = table(("Item", "KSTAR snapshot cohort", "KSTAR native-rate subset"), (
         ("Discharges and size", f'{year} campaign; {labelled_shots} labelled discharges, {t["PRIMARY_ALL_ROWS"]} labelled frames',
          f'{t["NATIVE_N_SHOTS"]} discharges from the same archive; {t["NATIVE_LABELLED_ROWS"]} labelled frames'),
@@ -232,7 +233,7 @@ def main():
         ("Primary inputs", f'{t["BES_CHANNELS"]} BES and {t["ECEI_CHANNELS"]} ECEI channels; {t["CADENCE_MS"]} ms snapshots',
          "Native BES at 500 kHz or 1 MHz, summarized before each CES-grid time"),
         ("Auxiliary controls", "Mirnov and recorded NBI waveforms", "ECEI and Mirnov window summaries"),
-        ("Exclusions", f'Unlabelled, instrument-held or above {float(t["TARGET_CUT_EV"])/1000:.1f} keV CES reports',
+        ("Exclusions", f'Unlabelled, instrument-held or above {t["TARGET_CUT_KEV"]} keV CES reports',
          "Same CES criteria; complete causal windows for scored comparisons"),
     ))
     tokens["DATASET_TABLE_KO"] = table(("항목", "KSTAR 스냅샷 코호트", "KSTAR 고속 원자료 하위 집합"), (
@@ -242,7 +243,7 @@ def main():
         ("주 입력", f'BES {t["BES_CHANNELS"]}개·ECEI {t["ECEI_CHANNELS"]}개 채널의 {t["CADENCE_MS"]} ms 스냅샷',
          "500 kHz 또는 1 MHz의 BES 파형에서 CES 격자 시각 이전을 요약"),
         ("보조 대조", "Mirnov 및 기록된 NBI 파형", "ECEI·Mirnov 창 요약"),
-        ("제외 기준", f'결측·계측기 유지값·{float(t["TARGET_CUT_EV"])/1000:.1f} keV 초과 CES 보고값',
+        ("제외 기준", f'결측·계측기 유지값·{t["TARGET_CUT_KEV"]} keV 초과 CES 보고값',
          "동일한 CES 기준 적용, 채점에는 완전한 인과 윈도 사용"),
     ))
     tokens.update({key: str(number) for key, number in (

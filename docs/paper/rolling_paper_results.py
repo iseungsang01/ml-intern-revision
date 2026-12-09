@@ -174,10 +174,14 @@ METHOD_KO = """
 """
 
 ABS_EN = """
-Adding the within-window BES peak time to the matched TCN changed the test RMSE from {snap} to {time_only} eV. In a follow-up comparison on the same test frames, the TCN with peak times and 1 ms BES envelope summaries reached {bes} eV. Adding Mirnov to that TCN gave {mirnov} eV and reduced the 10 ms change MAE from {bes_mae} to {mirnov_mae} eV.
+In a smaller waveform subset, BES peak timing added to the same TCN reduced temperature RMSE from {snap} to {time_only} eV, while peak amplitude alone gave {max_only} eV. A follow-up TCN using peak timing and 1 ms BES waveform summaries reached {bes} eV on the same evaluation frames.
+
+Adding Mirnov to that model reduced the 10 ms change MAE from {bes_mae} to {mirnov_mae} eV while raising temperature RMSE to {mirnov} eV.
 """
 ABS_KO = """
-같은 TCN에 창 내부 BES 피크 시각을 추가하자 TEST RMSE는 {snap}에서 {time_only} eV로 줄었다. 같은 TEST 프레임을 평가한 후속 비교에서 피크 시각과 1 ms BES 파형 요약을 쓴 TCN의 RMSE는 {bes} eV였다. 여기에 Mirnov를 더하면 온도 RMSE는 {mirnov} eV, 10 ms 변화량 MAE는 {bes_mae}에서 {mirnov_mae} eV로 바뀌었다.
+고속 원파형 하위 집합에서는 같은 TCN에 BES 피크 시각을 추가하자 온도 RMSE가 {snap}에서 {time_only} eV로 줄었다. 피크 크기만 추가한 경우는 {max_only} eV였다. 피크 시각과 1 ms BES 파형 요약을 쓴 후속 TCN은 같은 평가 프레임에서 {bes} eV를 기록했다.
+
+이 모델에 Mirnov를 더하자 10 ms 변화량 MAE는 {bes_mae}에서 {mirnov_mae} eV로 줄었고 온도 RMSE는 {mirnov} eV로 늘었다.
 """
 
 RESULTS_EN = """
@@ -201,7 +205,7 @@ RESULTS_KO = """
 
 **그림 4.** 방전 #32027의 동일한 {example_rows}개 프레임에서 CES 보고값과 네 추정값을 비교했다. 네 패널에 같은 축을 사용했다. 제목은 방전별 RMSE를 표시한다.
 
-표 3는 고속 입력 대조의 결과다. 같은 TCN에 변수를 하나씩 추가했을 때 피크 시각에서 RMSE가 가장 많이 줄었다. 1 ms BES 후속 모델의 RMSE는 평가 방전 {test}개 중 {improved_shots}개에서 감소했다. Mirnov를 추가하면 변화량 MAE는 감소하고 온도 수준 RMSE는 증가했다.
+표 3은 고속 입력 대조의 결과다. 같은 TCN에 변수를 하나씩 추가했을 때 피크 시각에서 RMSE가 가장 많이 줄었다. 1 ms BES 후속 모델의 RMSE는 평가 방전 {test}개 중 {improved_shots}개에서 감소했다. Mirnov를 추가하면 변화량 MAE는 감소하고 온도 수준 RMSE는 증가했다.
 
 **표 3.** 고속 원자료 TEST의 입력 대조. 앞 다섯 행은 같은 TCN에서 BES 요약을 바꾼 결과다. 이후 행은 후속 모델에서 진단 신호를 추가한 대조다.
 

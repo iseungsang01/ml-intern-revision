@@ -2,11 +2,13 @@
 
 ## Abstract
 
-We estimate local CES-reported ion temperature in KSTAR from fast diagnostic histories, with no CES measurement from the current discharge available to the estimator. We distinguish temperature-level accuracy from rapid-change tracking on the CES reporting grid.
+When charge-exchange spectroscopy (CES) does not provide a usable report, other diagnostics may still record how the plasma evolved. We use a temporal convolutional network (TCN) to estimate local ion temperature at the KSTAR pedestal top from the sensor history available at each frame, without CES inputs from the current discharge.
+
+{{ABSTRACT_PERSISTENCE}} {{ABSTRACT_NBI}} Both paired 95% run-group intervals excluded zero.
 
 {{ROLL_ABS_EN}}
 
-A larger chronological evaluation of detector snapshots tests the BES-only TCN against the training-mean reference. Adding BES also reduced pooled error in matched models already receiving measured beam inputs.
+{{ABSTRACT_ABLATION}} These results identify diagnostic inputs that improve estimates of CES-reported ion temperature and show that temperature-level accuracy and short-term change tracking can respond differently to the same input.
 
 **Keywords:** KSTAR; ion temperature; BES; Mirnov; virtual diagnostic; chronological evaluation.
 
@@ -38,15 +40,13 @@ The target is the reported C VI temperature from CES channel {{CES_CHANNEL}} at 
 
 ### 2.1. Sensor archive and label processing
 
-We denote the CES report at query \(k\) by \(F_k\), the observed value used to assess the estimate of \(T_i\). Optical channels enter as recorded detector signals.
-
-The source contains {{SOURCE_FILES}} discharge files and {{SOURCE_ROWS}} rows. Removing the designated boundary bookkeeping rows leaves {{GRID_ROWS}} sensor-grid rows. The wider cohort records auxiliary sensor snapshots on the nominal {{CADENCE_MS}} ms grid. The high-rate subset additionally provides waveforms before each grid time. Instrument-held target repeats and reports above {{TARGET_CUT_EV}} eV are excluded from supervision and scoring. Missing targets remain unlabelled. The primary cohort contains {{PRIMARY_ALL_ROWS}} valid CES reports, including early reports that require no preceding CES history.
+We used the same CES label criteria for both datasets. Missing reports, instrument-held repeats and reports above {{TARGET_CUT_KEV}} keV were excluded from training and scoring. Models within each comparison were scored on the same frames.
 
 CES estimates linewidth from the line shape after treating instrumental broadening and background emission [4,8]. Under a simplified thermal Doppler interpretation, the temperature contribution scales with squared relative linewidth. The learning target is the archived CES temperature report produced by this processing.
 
 The beam-dropout audit is consistent with an exposure of about 10 ms and timestamps near the start of exposure. Exact frame triggers are unavailable, so the BES windows are anchored to the nominal CES-grid timestamps.
 
-Sensor readings from frames without a CES report can still enter later input windows. Scored discharge counts include discharges with valid CES reports.
+Sensor readings from frames without a valid CES report can still enter later input windows.
 
 ## 3. Estimation and evaluation methods
 

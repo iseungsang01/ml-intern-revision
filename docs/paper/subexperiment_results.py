@@ -130,9 +130,23 @@ def tokens(table):
         lo,hi=value['ci95'];assert value['excludes_zero']==bool(lo>0 or hi<0)
         flag='yes' if value['excludes_zero'] else 'no'
         ordering.append([names[key],f"{value['penalty_difference_percent']:+.2f} [{lo:+.2f}, {hi:+.2f}]; {flag}"])
+    pooled = c['cells']['all']['component_removal_penalties']
+    assert all(not pooled[k]['excludes_zero'] for k in ('past_sensors', 'BES', 'ECEI'))
+    assert pooled['past_sensors']['MSE_change_percent'] > 0 and pooled['BES']['MSE_change_percent'] > 0
+    ecei_reduction = -pooled['ECEI']['MSE_change_percent']
+    assert ecei_reduction > 0
+    ablation_abstract = (
+        'In the snapshot sensor-removal tests, withholding earlier sensor values or BES increased the pooled MSE point estimate. '
+        f'Removing ECEI lowered it by {ecei_reduction:.2f}%. The paired intervals for these three removals included zero.'
+    )
+    ablation_abstract_ko = (
+        '스냅샷 입력 제거 실험에서 과거 센서값 또는 BES를 빼면 전체 MSE의 점추정치가 증가했다. '
+        f'ECEI를 빼면 {ecei_reduction:.2f}% 감소했다. 세 대응 구간은 모두 0을 포함했다.'
+    )
     return dict(REFERENCE_RESULTS=reference_block(False),REFERENCE_RESULTS_KO=reference_block(True),
         CONDITIONAL_RESULTS_TABLE=conditional,INTERPRETATION_RESULTS=interpretation,INTERPRETATION_RESULTS_KO=interpretation_ko,
         ABSTRACT_OUTCOME=abstract,ABSTRACT_OUTCOME_KO=abstract_ko,
+        ABSTRACT_ABLATION=ablation_abstract,ABSTRACT_ABLATION_KO=ablation_abstract_ko,
         CONDITIONAL_SUMMARY=strata,CONDITIONAL_SUMMARY_KO=strata_ko,
         COMPONENT_ORDER_TABLE=table(['Paired removal contrast','Penalty difference (percentage points)'],ordering),
         FULL_ABLATION_TABLE=table(['Removed information','Removal MSE change (%)'],[[label,effect(c['cells']['all']['component_removal_penalties'][key])] for key,label in [('past_sensors','Past sensor samples'),('BES','BES'),('ECEI','ECEI')]]))

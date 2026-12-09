@@ -48,7 +48,7 @@ def import_verified(folder):
 def tokens(table):
     import build_results as B
     paths=[HERE/'evidence/b160_support.json',HERE/'evidence/b160_checks.json']
-    if not any(p.exists() for p in paths):return dict(PERSISTENCE_RESULTS='',PERSISTENCE_RESULTS_KO='',SUPPORT_RESULTS='',SUPPORT_RESULTS_KO='',PERSISTENCE_SUMMARY='',PERSISTENCE_SUMMARY_KO='')
+    if not any(p.exists() for p in paths):return dict(PERSISTENCE_RESULTS='',PERSISTENCE_RESULTS_KO='',SUPPORT_RESULTS='',SUPPORT_RESULTS_KO='',PERSISTENCE_SUMMARY='',PERSISTENCE_SUMMARY_KO='',ABSTRACT_PERSISTENCE='',ABSTRACT_PERSISTENCE_KO='')
     assert all(p.exists() for p in paths);r,_=B.audited('b160_support','b160_checks')
     names={'Snapshot':'Snapshot MLP','TCN':'BES/ECEI TCN','TCN_BES':'BES-only TCN','LSTM':'LSTM','Mixer':'Mixer'}
     rows=[]
@@ -66,12 +66,21 @@ def tokens(table):
     baseline=r['contrasts']['TCN_BES_vs_TRAIN_mean']
     hi=baseline['ci95'][1]
     assert baseline['excludes_zero'] and hi<0
+    reduction = -baseline['MSE_change_percent']
+    abstract = (
+        f'On the larger chronological snapshot cohort, the BES-only TCN reduced temperature MSE by {reduction:.2f}% '
+        'relative to predicting the mean training temperature at every frame.'
+    )
+    abstract_ko = (
+        f'시간순으로 분리한 스냅샷 평가에서 BES 단독 TCN의 온도 MSE는 학습 평균을 계속 출력하는 기준보다 {reduction:.2f}% 작았다.'
+    )
     summary="The BES-only TCN estimates temperature more accurately than TRAIN-mean persistence."
     summary_ko="BES 단독 TCN이 학습 평균 persistence보다 온도를 더 정확하게 추정했다."
     support=f"**Table 8.** Large residuals within and outside the defined TRAIN support. A large residual exceeds the TRAIN target SD ({r['target_sd']:.1f} eV). These are descriptive error counts, not invalid measurements.\n\n"+condition
     supportko=f"**표 8.** TRAIN 지지집합 안팎의 큰 예측 오차. 큰 오차 기준은 TRAIN 표적 표준편차({r['target_sd']:.1f} eV) 초과다. 비유효 측정 기록 수가 아닌 기술적 예측 오차 집계다.\n\n"+condition
     return dict(PERSISTENCE_RESULTS=text,PERSISTENCE_RESULTS_KO=textko,SUPPORT_RESULTS=support,SUPPORT_RESULTS_KO=supportko,
-                PERSISTENCE_SUMMARY=summary,PERSISTENCE_SUMMARY_KO=summary_ko)
+                PERSISTENCE_SUMMARY=summary,PERSISTENCE_SUMMARY_KO=summary_ko,
+                ABSTRACT_PERSISTENCE=abstract,ABSTRACT_PERSISTENCE_KO=abstract_ko)
 
 
 if __name__=='__main__':

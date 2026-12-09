@@ -73,7 +73,16 @@ def tokens(table):
             ['후보 / 기준','MSE 변화율 [95% 구간]'] if korean else ['Candidate / reference','MSE change [95% interval]'],
             [[label,contrast(auxiliary['contrasts'][key],'MSE_change_percent',unit='%')] for key,label in pairs])
         beam_metrics = auxiliary["metrics"]
-        beam_effect = contrast(auxiliary["contrasts"]["NBI_BES_vs_NBI"], "MSE_change_percent", unit="%")
+        beam_comparison = auxiliary["contrasts"]["NBI_BES_vs_NBI"]
+        beam_effect = contrast(beam_comparison, "MSE_change_percent", unit="%")
+        assert beam_comparison["excludes_zero"] and beam_comparison["ci95"][1] < 0
+        reduction = -beam_comparison["MSE_change_percent"]
+        output['ABSTRACT_NBI'+suffix] = (
+            f'같은 TCN에서 기록된 중성입자 빔 주입(NBI) 정보에 BES를 더하자 NBI 단독 대비 MSE가 {reduction:.2f}% 줄었다.'
+            if korean else
+            f'Adding BES to the same TCN supplied with recorded neutral beam injection (NBI) inputs '
+            f'reduced MSE by {reduction:.2f}% relative to NBI alone.'
+        )
         output['NBI_MAIN_TABLE'+suffix] = table(
             ['TCN 입력','온도 RMSE (eV)','NBI 단독 대비 MSE 변화율 [95% 구간]'] if korean
             else ['TCN input','Temperature RMSE (eV)','MSE change versus NBI alone [95% interval]'],

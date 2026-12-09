@@ -2,11 +2,15 @@
 
 ## Abstract
 
-We estimate local CES-reported ion temperature in KSTAR from fast diagnostic histories, with no CES measurement from the current discharge available to the estimator. We distinguish temperature-level accuracy from rapid-change tracking on the CES reporting grid.
+When charge-exchange spectroscopy (CES) does not provide a usable report, other diagnostics may still record how the plasma evolved. We use a temporal convolutional network (TCN) to estimate local ion temperature at the KSTAR pedestal top from the sensor history available at each frame, without CES inputs from the current discharge.
 
-Adding the within-window BES peak time to the matched TCN changed the test RMSE from 415.6 to 379.4 eV. In a follow-up comparison on the same test frames, the TCN with peak times and 1 ms BES envelope summaries reached 325.9 eV. Adding Mirnov to that TCN gave 331.1 eV and reduced the 10 ms change MAE from 114.4 to 109.4 eV.
+On the larger chronological snapshot cohort, the BES-only TCN reduced temperature MSE by 21.68% relative to predicting the mean training temperature at every frame. Adding BES to the same TCN supplied with recorded neutral beam injection (NBI) inputs reduced MSE by 39.25% relative to NBI alone. Both paired 95% run-group intervals excluded zero.
 
-A larger chronological evaluation of detector snapshots tests the BES-only TCN against the training-mean reference. Adding BES also reduced pooled error in matched models already receiving measured beam inputs.
+In a smaller waveform subset, BES peak timing added to the same TCN reduced temperature RMSE from 415.6 to 379.4 eV, while peak amplitude alone gave 414.9 eV. A follow-up TCN using peak timing and 1 ms BES waveform summaries reached 325.9 eV on the same evaluation frames.
+
+Adding Mirnov to that model reduced the 10 ms change MAE from 114.4 to 109.4 eV while raising temperature RMSE to 331.1 eV.
+
+In the snapshot sensor-removal tests, withholding earlier sensor values or BES increased the pooled MSE point estimate. Removing ECEI lowered it by 14.91%. The paired intervals for these three removals included zero. These results identify diagnostic inputs that improve estimates of CES-reported ion temperature and show that temperature-level accuracy and short-term change tracking can respond differently to the same input.
 
 **Keywords:** KSTAR; ion temperature; BES; Mirnov; virtual diagnostic; chronological evaluation.
 
@@ -44,15 +48,13 @@ The target is the reported C VI temperature from CES channel 18 at \(R=2.198\) m
 
 ### 2.1. Sensor archive and label processing
 
-We denote the CES report at query \(k\) by \(F_k\), the observed value used to assess the estimate of \(T_i\). Optical channels enter as recorded detector signals.
-
-The source contains 641 discharge files and 247,207 rows. Removing the designated boundary bookkeeping rows leaves 245,925 sensor-grid rows. The wider cohort records auxiliary sensor snapshots on the nominal 10 ms grid. The high-rate subset additionally provides waveforms before each grid time. Instrument-held target repeats and reports above 3000 eV are excluded from supervision and scoring. Missing targets remain unlabelled. The primary cohort contains 225,793 valid CES reports, including early reports that require no preceding CES history.
+We used the same CES label criteria for both datasets. Missing reports, instrument-held repeats and reports above 3.0 keV were excluded from training and scoring. Models within each comparison were scored on the same frames.
 
 CES estimates linewidth from the line shape after treating instrumental broadening and background emission [4,5]. Under a simplified thermal Doppler interpretation, the temperature contribution scales with squared relative linewidth. The learning target is the archived CES temperature report produced by this processing.
 
 The beam-dropout audit is consistent with an exposure of about 10 ms and timestamps near the start of exposure. Exact frame triggers are unavailable, so the BES windows are anchored to the nominal CES-grid timestamps.
 
-Sensor readings from frames without a CES report can still enter later input windows. Scored discharge counts include discharges with valid CES reports.
+Sensor readings from frames without a valid CES report can still enter later input windows.
 
 ## 3. Estimation and evaluation methods
 
