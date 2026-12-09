@@ -36,3 +36,5 @@
 고속 원자료의 학습·평가 수와 시계열 결과 문장은 [rolling_paper_results.py](rolling_paper_results.py)가 검증된 B185 집계와 파형 자료에서 생성한다.
 
 [#32097 고속 BES 그림](build_native_peak_case.py)은 저장 예측과 두 채점 시각 직전의 BES 원파형을 대조한다.
+
+[B189 사전등록](../../ces_prediction/experiments/PREREGISTRATION_B189.md)은 보존 오프라인 GP 복원값을 학습 표적으로 쓴 인코더–디코더와 기존 BES TCN을 동일 CES 실측 행에서 비교한다. [실행](../../ces_prediction/experiments/b189_reconstructed_supervision.py) · [독립 재계산](../../ces_prediction/experiments/verify_b189_reconstructed_supervision.py)
