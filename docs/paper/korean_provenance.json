@@ -1,7 +1,7 @@
 {
   "scope": "Korean reading edition of current English paper; no new scientific claims or runs",
   "numeric_source": "manuscript_provenance.json generated_tokens; all decimal table metrics checked identical",
-  "english_provenance_sha256": "fde3784642b5eb88a9b13179a52295a88892bc2c4c88f95ff1af667c9e539ff0",
+  "english_provenance_sha256": "507471a91e4276654296fb13e15893d0a541eea2a49422a02b23851d20484b50",
   "new_fit_prediction_scoring_or_bootstrap": false,
   "independent_grading_of_translation": "NOT RUN; existing review concerns the recorded English PDFs only",
   "sha256": {

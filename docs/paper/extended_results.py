@@ -8,7 +8,8 @@ HERE = Path(__file__).resolve().parent
 
 def latency_record(batch):
     evidence = HERE / 'evidence'
-    raw = (evidence / f'{batch}_latency.json').read_bytes()
+    # Git may convert the server's LF JSON to CRLF on Windows checkout.
+    raw = (evidence / f'{batch}_latency.json').read_bytes().replace(b'\r\n', b'\n')
     checks = json.loads((evidence / f'{batch}_latency_checks.json').read_bytes())
     assert checks['all_pass'] and hashlib.sha256(raw).hexdigest() == checks['report_sha256']
     return json.loads(raw)
