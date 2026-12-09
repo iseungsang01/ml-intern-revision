@@ -40,3 +40,5 @@
 [B189 사전등록](../../ces_prediction/experiments/PREREGISTRATION_B189.md)은 보존 오프라인 GP 복원값을 학습 표적으로 쓴 인코더–디코더와 기존 BES TCN을 동일 CES 실측 행에서 비교한다. [실행](../../ces_prediction/experiments/b189_reconstructed_supervision.py) · [독립 재계산](../../ces_prediction/experiments/verify_b189_reconstructed_supervision.py)
 
 [B190 사전등록](../../ces_prediction/experiments/PREREGISTRATION_B190.md)은 1 ms BES TCN의 Elice 단일 프레임 재생 지연을 측정한다. [측정 코드](../../ces_prediction/experiments/b190_native_bes_latency.py)
+
+[B191 사전등록](../../ces_prediction/experiments/PREREGISTRATION_B191.md)은 같은 재생 흐름에서 기존 스냅샷 TCN을 측정한다. [측정 코드](../../ces_prediction/experiments/b191_snapshot_latency.py)

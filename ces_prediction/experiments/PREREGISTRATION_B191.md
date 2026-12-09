@@ -1,0 +1,5 @@
+# B191 — matched Elice latency of the snapshot TCN
+
+Repeat the B190 timing protocol with the frozen B180 SNAP reference and its three original B170 seed checkpoints. Use the same BES snapshots, sensor frames, scored rows, 31-position history, zero-CES interface, precision, GPU device, 128 warm-up calls and three ordered single-frame passes. Use TRAIN normalization from the verified B190 packet and zero the inactive waveform channels. The host stage builds the snapshot features and model history. The GPU stage includes transfers, three forwards and returning their mean. Require maximum prediction disagreement with the saved SNAP estimates of at most 0.25 eV. This is a hardware timing comparison across separate runs and requires no fitting. V1–V4 NOT RUN.
+
+Run `py ces_prediction/experiments/b191_snapshot_latency.py prepare <packet>` into the verified local B190 packet, then transfer only its new SNAP manifest, checkpoints and predictions to the isolated Elice B190 packet. Run `python b191_snapshot_latency.py measure <packet>` on Elice. Store timing samples separately from B190.
