@@ -1,0 +1,7 @@
+# B190 — Elice latency of the 1 ms BES TCN
+
+Replay the frozen B180 ENVELOPE estimator on Elice with the three verified seed checkpoints. Use the archived BES snapshots and native waveforms from the retained sensor rows of the three B180 TEST discharges. Recompute the TRAIN normalization with the unchanged B180 feature builder. Verify the replay against frozen B180 predictions with maximum absolute disagreement at most 0.25 eV.
+
+Run three ordered, single-frame passes after 128 GPU warm-up calls. Maintain the causal history across every retained sensor row and restart it at each discharge. Record latency on the original scored rows. Time CPU feature construction and history assembly, then host-to-device copies, the three GPU forwards and the temperature mean returned to host. Report p50, p95, p99 and observed maximum for the two stages and their sum, with counts exceeding 10 ms. The clock starts with the waveform samples and snapshot already in host memory. Disk read, acquisition, warm-up, transport from diagnostics and PCS transfer are outside the timed scope. This is a replay of the archived model without fitting. V1–V4 NOT RUN.
+
+Prepare the packet with `py ces_prediction/experiments/b190_native_bes_latency.py prepare <packet>`. Copy the packet, this script and the unchanged B170 model module under an isolated directory on Elice. Run `python b190_native_bes_latency.py measure <packet>` there. Retain raw timing samples locally and commit only the verified aggregate report and any generated manuscript updates.
