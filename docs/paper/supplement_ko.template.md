@@ -54,6 +54,10 @@ L^*(M)=\frac{\sum_g b_g n_g L_g(M)}{\sum_g b_g n_g}.
 
 **그림 S1.** 평가 운전 군집별 TRAIN 평균 persistence 대비 BES 단독 TCN의 MSE 변화율. 0 아래는 오차 감소를 뜻한다. 군집별 결과는 기술 통계다.
 
-## S3. 스냅샷 추론 시간
+## S3. 추론 시간
+
+{{NATIVE_LATENCY_PROTOCOL_KO}}
+
+{{NATIVE_LATENCY_TABLE_KO}}
 
 {{GPU_LATENCY_SUMMARY_KO}}

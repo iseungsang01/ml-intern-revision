@@ -5,7 +5,7 @@
 | 문서 | 용도 |
 |---|---|
 | [연구 주장·하위 실험 트리](research_tree.html) | 질문 → 판별 대조 → 확인 결과 → 남은 검증을 펼쳐 보는 HTML. [생성기](build_research_tree.py)는 검증 JSON을 읽으며, 학습 상태는 생성 시점 스냅샷 |
-| [영문 통합본 v25](pdf/v25_full.pdf) · [한국어 통합본 v25](pdf/v25_full_ko.pdf) | 단일 단 합본. 고속 BES의 점예측 분석과 참고문헌 뒤 부록 S1–S3를 포함 |
+| [영문 통합본 v26](pdf/v26_full.pdf) · [한국어 통합본 v26](pdf/v26_full_ko.pdf) | 단일 단 합본. 고속 BES 추정과 Elice 프레임별 지연을 포함 |
 | [영문 본문](pdf/v25.pdf) · [한국어 본문](pdf/v25_ko.pdf) | 본문·참고문헌 열람용 |
 | [영문 부록](pdf/v25_supp.pdf) · [한국어 부록](pdf/v25_supp_ko.pdf) | 부록 열람용. 통합본에도 동일 내용 포함 |
 | [방법 계약](METHODS.md) | 공통 시간순 집합, 내부 선택, 처음부터 학습하는 비교 |
@@ -42,3 +42,5 @@
 [B190 사전등록](../../ces_prediction/experiments/PREREGISTRATION_B190.md)은 1 ms BES TCN의 Elice 단일 프레임 재생 지연을 측정한다. [측정 코드](../../ces_prediction/experiments/b190_native_bes_latency.py)
 
 [B191 사전등록](../../ces_prediction/experiments/PREREGISTRATION_B191.md)은 같은 재생 흐름에서 기존 스냅샷 TCN을 측정한다. [측정 코드](../../ces_prediction/experiments/b191_snapshot_latency.py)
+
+Elice 지연 결과와 원시 표본 재계산 확인은 [1 ms BES TCN](evidence/b190_latency.json) · [검사](evidence/b190_latency_checks.json), [스냅샷 TCN](evidence/b191_latency.json) · [검사](evidence/b191_latency_checks.json)에 보존한다.

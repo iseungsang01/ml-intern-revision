@@ -130,6 +130,8 @@ Table 3 summarizes the native-rate test comparisons. Adding peak timing gave the
 | + Mirnov | 331.1 | 109.4 |
 | + ECEI and Mirnov | 418.2 | 104.3 |
 
+On an Elice A100 80GB PCIe MIG 1g.10gb, the 1 ms BES TCN had a median per-frame latency of 2.73 ms and a p99 of 3.20 ms from waveform summarization to the returned mean of the checkpoint predictions (appendix S3).
+
 ### 4.2. Optical snapshot accuracy in the larger cohort
 
 **The BES-only TCN estimates temperature more accurately than TRAIN-mean persistence.**

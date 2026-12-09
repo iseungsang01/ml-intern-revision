@@ -1,8 +1,55 @@
 """Render verified chronological follow-ups without fitting or scoring."""
+import hashlib
 import json
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
+
+
+def latency_record(batch):
+    evidence = HERE / 'evidence'
+    raw = (evidence / f'{batch}_latency.json').read_bytes()
+    checks = json.loads((evidence / f'{batch}_latency_checks.json').read_bytes())
+    assert checks['all_pass'] and hashlib.sha256(raw).hexdigest() == checks['report_sha256']
+    return json.loads(raw)
+
+
+def native_latency_tokens(table):
+    record = latency_record('b190')
+    snapshot = latency_record('b191')
+    for field in ('gpu', 'checkpoint_count', 'passes', 'rows_per_pass', 'packet_sha256'):
+        assert record[field] == snapshot[field]
+    combined = record['stages']['combined']
+    output = {}
+    for korean in (False, True):
+        suffix = '_KO' if korean else ''
+        gpu = record['gpu'].removeprefix('NVIDIA ')
+        output['NATIVE_LATENCY_SUMMARY'+suffix] = (
+            f"Elice의 {gpu}에서 1 ms BES TCN의 프레임당 처리 시간은 중앙값 {combined['p50_ms']:.2f} ms, "
+            f"p99 {combined['p99_ms']:.2f} ms였다. 파형 요약부터 세 체크포인트의 온도 예측 평균을 반환할 때까지 측정했다(부록 S3)."
+            if korean else
+            f"On an Elice {gpu}, the 1 ms BES TCN had a median per-frame latency of {combined['p50_ms']:.2f} ms "
+            f"and a p99 of {combined['p99_ms']:.2f} ms from waveform summarization to the returned mean of the checkpoint predictions (appendix S3)."
+        )
+        stages = [('host_features', 'Host features and history', '호스트 특징 및 이력 구성'),
+                  ('gpu_prediction', 'GPU inference and return', 'GPU 추론 및 결과 반환'),
+                  ('combined', 'Combined', '합산')]
+        output['NATIVE_LATENCY_TABLE'+suffix] = table(
+            ['모델', '단계', '중앙값 / p95 / p99 (ms)', '최대 (ms)', '10 ms 초과'] if korean else
+            ['Model', 'Stage', 'Median / p95 / p99 (ms)', 'Max (ms)', 'Above 10 ms'],
+            [[name, ko if korean else en,
+              ' / '.join(f"{run['stages'][key][stat]:.2f}" for stat in ('p50_ms', 'p95_ms', 'p99_ms')),
+              f"{run['stages'][key]['max_ms']:.2f}", f"{run['stages'][key]['over_10_ms']:,}"]
+             for name, run in (('스냅샷 TCN' if korean else 'Snapshot TCN', snapshot), ('1 ms BES TCN', record))
+             for key, en, ko in stages])
+        output['NATIVE_LATENCY_PROTOCOL'+suffix] = (
+            f"실제 BES 파형을 한 프레임씩 재생했다. 채점 프레임 {record['rows_per_pass']:,}개를 {record['passes']}회 재생했고, "
+            "BES 파형과 스냅샷이 호스트 메모리에 들어온 시점부터 지연을 측정했다. 센서 취득과 제어계 전송은 측정 범위 밖이다."
+            if korean else
+            f"We replayed recorded BES waveforms one frame at a time for {record['passes']} passes of {record['rows_per_pass']:,} scored frames. "
+            "Timing started with the waveform and snapshot in host memory. Sensor acquisition and control-system transfer were outside the measured scope."
+        )
+    return output
 
 
 def contrast(metric, field, scale=1, unit=''):
@@ -18,7 +65,7 @@ def tokens(table):
     change = data['change']
     uq = data['intervals']
     trust = data['reliability']['results']['nearest_distance_0.50']
-    output = {}
+    output = native_latency_tokens(table)
     for korean in (False, True):
         suffix = '_KO' if korean else ''
         current = change['100']

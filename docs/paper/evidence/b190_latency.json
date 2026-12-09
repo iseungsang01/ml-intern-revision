@@ -1,0 +1,50 @@
+{
+  "batch": "B190",
+  "gpu": "NVIDIA A100 80GB PCIe MIG 1g.10gb",
+  "torch": "2.11.0+cu128",
+  "cuda": "12.8",
+  "platform": "Linux",
+  "passes": 3,
+  "warmup_calls": 128,
+  "checkpoint_count": 3,
+  "rows_per_pass": 1517,
+  "measurements": 4551,
+  "max_prediction_difference_eV": 0.00023916126497169898,
+  "packet_sha256": "97e18119a4e9c19e8a6d28b98429c5662d93a181a2a69775bbdc679812663d3d",
+  "timing_samples_sha256": "e6d48eaeb706bfc91893b40f8c0c256d73dd68ca815fbb43437cf99f7d419dd6",
+  "b180_report_sha256": "5e16d6593aab396b585fc068ab14b454bdb8602a02b15f31fa50a9188eb4a31f",
+  "weights_sha256": {
+    "ENVELOPE_17001_24.pt": "4deb21f25b536aabc07b241a3021ce7770e13f62f75af200d53d749672935514",
+    "ENVELOPE_17002_24.pt": "06c4dc53bd90486edc4a05ec4398c0db5cfa4b6d8326dc50345bedb9167d46ea",
+    "ENVELOPE_17003_24.pt": "a0cd06219386aea453ec612f0c466a00f45e97653ab4cda1023330f9f81e2c24"
+  },
+  "stages": {
+    "host_features": {
+      "p50_ms": 0.338632,
+      "p95_ms": 0.38443099999999997,
+      "p99_ms": 0.4128775,
+      "max_ms": 60.911035,
+      "over_10_ms": 1
+    },
+    "gpu_prediction": {
+      "p50_ms": 2.391958,
+      "p95_ms": 2.6426410000000002,
+      "p99_ms": 2.808286,
+      "max_ms": 5.396843,
+      "over_10_ms": 0
+    },
+    "combined": {
+      "p50_ms": 2.730522,
+      "p95_ms": 3.0099885,
+      "p99_ms": 3.2022315,
+      "max_ms": 63.809437,
+      "over_10_ms": 1
+    }
+  },
+  "legacy_designs": {
+    "V1": "NOT RUN",
+    "V2": "NOT RUN",
+    "V3": "NOT RUN",
+    "V4": "NOT RUN"
+  }
+}

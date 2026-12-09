@@ -77,6 +77,17 @@ The leave-one-group-out range answers a complementary sensitivity question. It r
 
 **Figure S1.** BES-only TCN relative to TRAIN-mean persistence for every evaluation run group. Values below zero indicate lower MSE. Group-level values are descriptive.
 
-## S3. Snapshot inference timing
+## S3. Inference timing
+
+We replayed recorded BES waveforms one frame at a time for 3 passes of 1,517 scored frames. Timing started with the waveform and snapshot in host memory. Sensor acquisition and control-system transfer were outside the measured scope.
+
+| Model | Stage | Median / p95 / p99 (ms) | Max (ms) | Above 10 ms |
+|---|---|---|---|---|
+| Snapshot TCN | Host features and history | 0.05 / 0.07 / 0.08 | 18.43 | 1 |
+| Snapshot TCN | GPU inference and return | 2.35 / 2.64 / 3.06 | 7.93 | 0 |
+| Snapshot TCN | Combined | 2.41 / 2.71 / 3.13 | 20.99 | 1 |
+| 1 ms BES TCN | Host features and history | 0.34 / 0.38 / 0.41 | 60.91 | 1 |
+| 1 ms BES TCN | GPU inference and return | 2.39 / 2.64 / 2.81 | 5.40 | 0 |
+| 1 ms BES TCN | Combined | 2.73 / 3.01 / 3.20 | 63.81 | 1 |
 
 On a local RTX 5060, replay of 128 frames yielded a median of 5.86 ms, a p99 of 9.01 ms and an observed maximum of 10.50 ms for the three TCN members and exact TRAIN-neighbour search. Sensor acquisition and transfer to the control system were outside the measured scope.

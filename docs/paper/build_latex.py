@@ -185,6 +185,8 @@ def render(source, destination):
                 widths = [55, 33, total-88]
             elif rows[0][0] in ('Stage','단계') and n==5:
                 widths = [25,48,25,25,total-123]
+            elif rows[0][0] in ('Model', '모델') and n == 5 and 'p99' in rows[0][2]:
+                widths = [29, 43, 44, 17, total-133]
             elif rows[0][0] in ('Estimator', '추정기') and n == 3:
                 widths = [32, (total-32)/2, (total-32)/2]
             elif rows[0][0] in ('Estimator','추정기') and n == 4:

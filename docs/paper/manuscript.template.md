@@ -91,6 +91,8 @@ We compute temperature RMSE against CES reports on common evaluation frames. The
 
 {{ROLL_RESULTS_EN}}
 
+{{NATIVE_LATENCY_SUMMARY}}
+
 ### 4.2. Optical snapshot accuracy in the larger cohort
 
 **{{PERSISTENCE_SUMMARY}}**

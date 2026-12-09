@@ -130,7 +130,24 @@ BES 제거 - ECEI 제거 & \textcolor{effectpos}{\textbf{+34.60 [+10.00, +64.59]
 \begin{center}\includegraphics[width=\linewidth,height=.72\textheight,keepaspectratio]{data/current/figures/paper_baselines/baseline_groups_ko.pdf}\end{center}
 {\small \textbf{그림 S1.} 평가 운전 군집별 TRAIN 평균 persistence 대비 BES 단독 TCN의 MSE 변화율. 0 아래는 오차 감소를 뜻한다. 군집별 결과는 기술 통계다.}\end{minipage}\par
 
-\section*{S3. 스냅샷 추론 시간}
+\section*{S3. 추론 시간}
+
+실제 BES 파형을 한 프레임씩 재생했다. 채점 프레임 1,517개를 3회 재생했고, BES 파형과 스냅샷이 호스트 메모리에 들어온 시점부터 지연을 측정했다. 센서 취득과 제어계 전송은 측정 범위 밖이다.
+
+
+\par\medskip\noindent\begin{minipage}{\linewidth}
+{\small\setlength{\tabcolsep}{2pt}\begin{tabular}{@{}>{\raggedright\arraybackslash}p{29.00mm}>{\raggedright\arraybackslash}p{43.00mm}>{\raggedright\arraybackslash}p{44.00mm}>{\raggedright\arraybackslash}p{17.00mm}>{\raggedright\arraybackslash}p{23.32mm}@{}}
+\toprule
+\textbf{모델} & \textbf{단계} & \textbf{중앙값 / p95 / p99 (ms)} & \textbf{최대 (ms)} & \textbf{10 ms 초과} \\
+\midrule
+스냅샷 TCN & 호스트 특징 및 이력 구성 & 0.05 / 0.07 / 0.08 & 18.43 & 1 \\
+스냅샷 TCN & GPU 추론 및 결과 반환 & 2.35 / 2.64 / 3.06 & 7.93 & 0 \\
+스냅샷 TCN & 합산 & 2.41 / 2.71 / 3.13 & 20.99 & 1 \\
+1 ms BES TCN & 호스트 특징 및 이력 구성 & 0.34 / 0.38 / 0.41 & 60.91 & 1 \\
+1 ms BES TCN & GPU 추론 및 결과 반환 & 2.39 / 2.64 / 2.81 & 5.40 & 0 \\
+1 ms BES TCN & 합산 & 2.73 / 3.01 / 3.20 & 63.81 & 1 \\
+\bottomrule\end{tabular}}\end{minipage}\par
+
 
 로컬 RTX 5060의 128개 프레임 재생에서 TCN 세 모델과 정확한 TRAIN 이웃 검색을 합친 지연의 중앙값은 5.86 ms, p99는 9.01 ms, 관측 최대는 10.50 ms였다. 센서 취득과 제어계 전송은 측정 범위 밖이다.
 

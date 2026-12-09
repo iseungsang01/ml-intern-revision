@@ -54,6 +54,10 @@ The leave-one-group-out range answers a complementary sensitivity question. It r
 
 **Figure S1.** BES-only TCN relative to TRAIN-mean persistence for every evaluation run group. Values below zero indicate lower MSE. Group-level values are descriptive.
 
-## S3. Snapshot inference timing
+## S3. Inference timing
+
+{{NATIVE_LATENCY_PROTOCOL}}
+
+{{NATIVE_LATENCY_TABLE}}
 
 {{GPU_LATENCY_SUMMARY}}

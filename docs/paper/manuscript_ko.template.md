@@ -94,6 +94,8 @@ TCN은 서로 다른 시간 간격으로 센서 이력을 읽어 가까운 과�
 
 {{ROLL_RESULTS_KO}}
 
+{{NATIVE_LATENCY_SUMMARY_KO}}
+
 ### 4.2. 스냅샷 코호트에서의 BES 온도 추정
 
 **{{PERSISTENCE_SUMMARY_KO}}**
