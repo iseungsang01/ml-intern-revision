@@ -1,0 +1,5 @@
+# B194 A1. Match native CES feedback to the B192 interpolation score frame
+
+No new predictions, fitting, GPU use, or model selection. Join the verified B194 stored forecasts to the exact B192 inclusion rule: original B180 finite TEST support, matching B73 grid ID and shot, B83 formed brackets, and CES target agreement within 0.001 eV. Require the original 1,511 common frames and their archived per-shot counts, validate source hashes and reproduce stored B192 B180 component scores using the B73 CES reference. Preserve all three discharges and use the B73 CES reference for B194. Report pooled and per-shot RMSE, NRMSE and median absolute percentage error for the B194 feedback and hold-last estimates alongside the archived linear comparison. The linear and feedback input conditions differ. This readout is descriptive on reused TEST, with no rerun of V1–V4 and no manuscript changes.
+
+Run `py ces_prediction/experiments/b194_a1_matched_readout.py`. Save the local JSON under `data/maintenance/b194_native_ces_feedback/matched_b192.json`.
