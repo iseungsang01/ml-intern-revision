@@ -1,0 +1,3 @@
+# B193 A1. Reproduce the frozen BES branch on its original CPU backend
+
+The first attempt stopped before training when a CUDA rebuild of B180 differed from archived predictions by up to 0.205242605 eV, above the registered 0.05 eV gate. Preserve the first input receipt and failure. In A1, compute the frozen BES branch on CPU with four Torch threads and original B180 minibatch size, check the same gate against the archived ensemble, and continue using the exact archived TEST base. The new 128-point history TCN fit and replay still run on local CUDA. All targets, update schedules, comparisons and metrics remain as registered. Run with `--recover-cpu-base` and write to the new `data/maintenance/b193_bes_history/recovery_a1/` directory.
