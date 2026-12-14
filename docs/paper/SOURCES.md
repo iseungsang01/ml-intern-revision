@@ -8,6 +8,7 @@
 | 고속 BES와 주기적 CES 갱신을 결합한 128점 이력 | `data/maintenance/b193_bes_history/recovery_a1/report.json` (로컬 탐색) | [B193 등록](../../ces_prediction/experiments/PREREGISTRATION_B193.md), [A1](../../ces_prediction/experiments/PREREGISTRATION_B193_A1.md), [GPU 재생](../../ces_prediction/experiments/b193_bes_history.py) |
 | 원래 10 ms CES 가용성을 사용하는 128점 이력 | `data/maintenance/b194_native_ces_feedback/report.json` (로컬 탐색) | [B194 등록](../../ces_prediction/experiments/PREREGISTRATION_B194.md), [GPU 재생](../../ces_prediction/experiments/b194_native_ces_feedback.py) |
 | 10 ms 갱신 모델과 선형 보간의 공통 프레임 | `data/maintenance/b194_native_ces_feedback/matched_b192.json` (로컬 집계) | [B194 A1](../../ces_prediction/experiments/PREREGISTRATION_B194_A1.md), [저장 예측 집계](../../ces_prediction/experiments/b194_a1_matched_readout.py) |
+| 학위논문 온도 오차 중앙값 집계 | `data/maintenance/b195_thesis_percentage/report.json` (로컬 집계) | [B195 등록](../../ces_prediction/experiments/PREREGISTRATION_B195.md), [수치 생성기](thesis_percentage_results.py) |
 | 최신 시간순 후속 근거 | [검증 집계와 원천 해시](evidence/extended_chronological.json) | [원고 수치 생성기](extended_results.py). NBI·Mirnov 대조, 온도 변화, 프레임별 오차 위험, 예측 구간 및 GPU 지연 |
 | 전체 프레임 Ti 오차·변화량·큰 오차 개선 | `PREREGISTRATION_B169_LOSS.md`, `b169_loss/run169.py` | 기존 TCN 구조의 학습 손실만 바꿔 같은 평가 행과 동일 학습 예산으로 비교 |
 | 추론 시점의 Ti 신뢰도 판별 | `PREREGISTRATION_B168_TRUST.md`, `b168_trust/read168.py` | 보정 방전으로 정한 신뢰도 기준을 같은 독립 평가 구간에 적용해 사용률·오차·큰 오차율을 평가 |
