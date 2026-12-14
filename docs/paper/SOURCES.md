@@ -5,6 +5,7 @@
 | 확인할 내용 | 원천과 독립 감사 | 실행 코드·등록 |
 |---|---|---|
 | 고속 BES와 사후 CES 보간의 공통 프레임 비교 | `data/maintenance/b192_matched_interpolation/report.json` (로컬 집계) | [B192 등록](../../ces_prediction/experiments/PREREGISTRATION_B192.md), [저장 예측 집계](../../ces_prediction/experiments/b192_matched_interpolation.py) |
+| 고속 BES와 주기적 CES 갱신을 결합한 128점 이력 | `data/maintenance/b193_bes_history/report.json` (로컬 탐색) | [B193 등록](../../ces_prediction/experiments/PREREGISTRATION_B193.md), [GPU 재생](../../ces_prediction/experiments/b193_bes_history.py) |
 | 최신 시간순 후속 근거 | [검증 집계와 원천 해시](evidence/extended_chronological.json) | [원고 수치 생성기](extended_results.py). NBI·Mirnov 대조, 온도 변화, 프레임별 오차 위험, 예측 구간 및 GPU 지연 |
 | 전체 프레임 Ti 오차·변화량·큰 오차 개선 | `PREREGISTRATION_B169_LOSS.md`, `b169_loss/run169.py` | 기존 TCN 구조의 학습 손실만 바꿔 같은 평가 행과 동일 학습 예산으로 비교 |
 | 추론 시점의 Ti 신뢰도 판별 | `PREREGISTRATION_B168_TRUST.md`, `b168_trust/read168.py` | 보정 방전으로 정한 신뢰도 기준을 같은 독립 평가 구간에 적용해 사용률·오차·큰 오차율을 평가 |
