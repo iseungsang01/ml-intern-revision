@@ -69,3 +69,5 @@
 로컬 원자료·체크포인트·이전 data 경로는 [DATA.md](DATA.md)와 ignored `data/layout_manifest.json`에서 확인한다. Elice에서 수신한 결과·모델·예측 파일은 `data/current/elice_results_20261207/`에 별도 보관하며, 파일별 전송 검증은 그 안의 `verification.json`과 `manifest.json`을 따른다. 현재 논문 요약의 결과 수치는 수신 전후 동일하다.
 
 B197 exploratory Ti audit: `ces_prediction/experiments/PREREGISTRATION_B197.md`, `ces_prediction/experiments/b197.py`, `docs/paper/evidence/b197.json`.
+
+B198 MAST campaign ridge: `ces_prediction/experiments/PREREGISTRATION_B198.md`, `ces_prediction/experiments/b198.py`, `docs/paper/evidence/b198.json`.
