@@ -81,3 +81,5 @@ B201 FAIR MAST BES inventory and download: ces_prediction/experiments/PREREGISTR
 B202 MAST KSTAR architecture controls: ces_prediction/experiments/PREREGISTRATION_B202.md, ces_prediction/experiments/b202.py.
 
 B203 BES windows and storage-limited streaming: ces_prediction/experiments/PREREGISTRATION_B203.md, ces_prediction/experiments/b203.py.
+
+B204 MAST ACT recovery: ces_prediction/experiments/PREREGISTRATION_B204.md, ces_prediction/experiments/b204.py.
