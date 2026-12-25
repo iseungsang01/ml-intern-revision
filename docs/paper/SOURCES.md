@@ -75,3 +75,5 @@ B198 MAST campaign ridge: `ces_prediction/experiments/PREREGISTRATION_B198.md`, 
 B199 MAST GPU: `ces_prediction/experiments/PREREGISTRATION_B199.md`, `ces_prediction/experiments/b199.py`, `docs/paper/evidence/b199.json`.
 
 B200 MAST GPU signals and campaign transfer: `ces_prediction/experiments/PREREGISTRATION_B200.md`, `ces_prediction/experiments/b200.py`, Elice `mast198/gpu200/report.json`.
+
+B201 FAIR MAST BES inventory and download: ces_prediction/experiments/PREREGISTRATION_B201.md, ces_prediction/experiments/b201.py.
