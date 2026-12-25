@@ -73,3 +73,5 @@ B197 exploratory Ti audit: `ces_prediction/experiments/PREREGISTRATION_B197.md`,
 B198 MAST campaign ridge: `ces_prediction/experiments/PREREGISTRATION_B198.md`, `ces_prediction/experiments/b198.py`, `docs/paper/evidence/b198.json`.
 
 B199 MAST GPU: `ces_prediction/experiments/PREREGISTRATION_B199.md`, `ces_prediction/experiments/b199.py`, `docs/paper/evidence/b199.json`.
+
+B200 MAST GPU signals and campaign transfer: `ces_prediction/experiments/PREREGISTRATION_B200.md`, `ces_prediction/experiments/b200.py`, Elice `mast198/gpu200/report.json`.
