@@ -83,3 +83,5 @@ B202 MAST KSTAR architecture controls: ces_prediction/experiments/PREREGISTRATIO
 B203 BES windows and storage-limited streaming: ces_prediction/experiments/PREREGISTRATION_B203.md, ces_prediction/experiments/b203.py.
 
 B204 MAST ACT recovery: ces_prediction/experiments/PREREGISTRATION_B204.md, ces_prediction/experiments/b204.py.
+
+B205 B200 diagnostic: ces_prediction/experiments/PREREGISTRATION_B205.md, ces_prediction/experiments/b205.py.
