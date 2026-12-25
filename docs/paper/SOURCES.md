@@ -77,3 +77,5 @@ B199 MAST GPU: `ces_prediction/experiments/PREREGISTRATION_B199.md`, `ces_predic
 B200 MAST GPU signals and campaign transfer: `ces_prediction/experiments/PREREGISTRATION_B200.md`, `ces_prediction/experiments/b200.py`, Elice `mast198/gpu200/report.json`.
 
 B201 FAIR MAST BES inventory and download: ces_prediction/experiments/PREREGISTRATION_B201.md, ces_prediction/experiments/b201.py.
+
+B202 MAST KSTAR architecture controls: ces_prediction/experiments/PREREGISTRATION_B202.md, ces_prediction/experiments/b202.py.
