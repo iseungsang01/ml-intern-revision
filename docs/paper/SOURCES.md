@@ -79,3 +79,5 @@ B200 MAST GPU signals and campaign transfer: `ces_prediction/experiments/PREREGI
 B201 FAIR MAST BES inventory and download: ces_prediction/experiments/PREREGISTRATION_B201.md, ces_prediction/experiments/b201.py.
 
 B202 MAST KSTAR architecture controls: ces_prediction/experiments/PREREGISTRATION_B202.md, ces_prediction/experiments/b202.py.
+
+B203 BES windows and storage-limited streaming: ces_prediction/experiments/PREREGISTRATION_B203.md, ces_prediction/experiments/b203.py.
