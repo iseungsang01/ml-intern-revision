@@ -85,3 +85,5 @@ B203 BES windows and storage-limited streaming: ces_prediction/experiments/PRERE
 B204 MAST ACT recovery: ces_prediction/experiments/PREREGISTRATION_B204.md, ces_prediction/experiments/b204.py.
 
 B205 B200 diagnostic: ces_prediction/experiments/PREREGISTRATION_B205.md, ces_prediction/experiments/b205.py.
+
+B206 KSTAR cleaning sensitivity on MAST: ces_prediction/experiments/PREREGISTRATION_B206.md, ces_prediction/experiments/b206.py.
