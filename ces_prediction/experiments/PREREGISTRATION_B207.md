@@ -1,0 +1,2 @@
+# B207 Elice audit only, no fitting
+Reconcile B203 and B204 aligned files with ACT hashes, native labels and B201 channel IDs, check all timestamps and finite values, same order and 1.30+-0.02m. Freeze ordered shot and file hash digest, campaign totals, split feasibility, separately count rows after 3000 eV and stuck B155 treatment on quality-valid timeline. No new selection by errors. Audit UKAEA mapping and geometry separately. Preserve exceptions. Claude 401 unavailable.
