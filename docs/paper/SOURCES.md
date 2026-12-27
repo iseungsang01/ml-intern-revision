@@ -95,3 +95,5 @@ B208 MAST BES history and campaign controls: ces_prediction/experiments/PREREGIS
 B209 BES matched update campaign transfer: ces_prediction/experiments/PREREGISTRATION_B209.md, ces_prediction/experiments/b209.py.
 
 B210 BES channel loss sensitivity: ces_prediction/experiments/PREREGISTRATION_B210.md, ces_prediction/experiments/b210.py.
+
+B211 MAST spectrum provenance and recovery: ces_prediction/experiments/PREREGISTRATION_B211.md, ces_prediction/experiments/b211.py.
