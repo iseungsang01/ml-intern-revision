@@ -103,3 +103,5 @@ B212 Causal BES dynamics and radial ACT targets: ces_prediction/experiments/PRER
 B213 Carbon spectral shape and velocity moment reconstruction: ces_prediction/experiments/PREREGISTRATION_B213.md, ces_prediction/experiments/b213.py.
 
 B214 MAST time radial and spectral dynamics: ces_prediction/experiments/PREREGISTRATION_B214.md, ces_prediction/experiments/b214.py.
+
+B215 Spectral shape versus Gaussian and carbon velocity sensitivity: ces_prediction/experiments/PREREGISTRATION_B215.md, ces_prediction/experiments/b215.py.
