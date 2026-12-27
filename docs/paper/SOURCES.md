@@ -92,4 +92,6 @@ B207 BES cohort verification: ces_prediction/experiments/PREREGISTRATION_B207.md
 
 B208 MAST BES history and campaign controls: ces_prediction/experiments/PREREGISTRATION_B208.md, ces_prediction/experiments/b208.py.
 
+B209 BES matched update campaign transfer: ces_prediction/experiments/PREREGISTRATION_B209.md, ces_prediction/experiments/b209.py.
+
 B210 BES channel loss sensitivity: ces_prediction/experiments/PREREGISTRATION_B210.md, ces_prediction/experiments/b210.py.
