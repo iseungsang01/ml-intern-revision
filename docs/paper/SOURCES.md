@@ -101,3 +101,5 @@ B211 MAST spectrum provenance and recovery: ces_prediction/experiments/PREREGIST
 B212 Causal BES dynamics and radial ACT targets: ces_prediction/experiments/PREREGISTRATION_B212.md, ces_prediction/experiments/b212.py.
 
 B213 Carbon spectral shape and velocity moment reconstruction: ces_prediction/experiments/PREREGISTRATION_B213.md, ces_prediction/experiments/b213.py.
+
+B214 MAST time radial and spectral dynamics: ces_prediction/experiments/PREREGISTRATION_B214.md, ces_prediction/experiments/b214.py.
