@@ -97,3 +97,5 @@ B209 BES matched update campaign transfer: ces_prediction/experiments/PREREGISTR
 B210 BES channel loss sensitivity: ces_prediction/experiments/PREREGISTRATION_B210.md, ces_prediction/experiments/b210.py.
 
 B211 MAST spectrum provenance and recovery: ces_prediction/experiments/PREREGISTRATION_B211.md, ces_prediction/experiments/b211.py.
+
+B212 Causal BES dynamics and radial ACT targets: ces_prediction/experiments/PREREGISTRATION_B212.md, ces_prediction/experiments/b212.py.
