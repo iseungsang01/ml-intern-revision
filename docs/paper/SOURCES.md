@@ -89,3 +89,5 @@ B205 B200 diagnostic: ces_prediction/experiments/PREREGISTRATION_B205.md, ces_pr
 B206 KSTAR cleaning sensitivity on MAST: ces_prediction/experiments/PREREGISTRATION_B206.md, ces_prediction/experiments/b206.py.
 
 B207 BES cohort verification: ces_prediction/experiments/PREREGISTRATION_B207.md, ces_prediction/experiments/b207.py.
+
+B208 MAST BES history and campaign controls: ces_prediction/experiments/PREREGISTRATION_B208.md, ces_prediction/experiments/b208.py.
