@@ -1,0 +1,2 @@
+# B220 A2 Elice replay only
+First B220 attempt stopped before scoring because B217 reports contain ordered test IDs but no rows key. Verify row count against sum of recovered B216 per-shot test row counts, preserving the ordered test ID check and all A1 hash and numerical tolerances. Use fresh output replay220_A2 and keep prior logs. Use unchanged B221 code and separate working path via alias for replay220 if empty, or pass fresh output via path replacement at runtime. No change of data, models, thresholds, or tests.
