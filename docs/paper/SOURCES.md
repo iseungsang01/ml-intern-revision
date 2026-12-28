@@ -117,3 +117,5 @@ B219 Joint multiscale geometry and state MoE: ces_prediction/experiments/PREREGI
 B220 Geometry gate replay by operating state: ces_prediction/experiments/PREREGISTRATION_B220.md, ces_prediction/experiments/b220.py.
 
 B220_A1 Verify all B217 arms on Elice GPU: ces_prediction/experiments/PREREGISTRATION_B220_A1.md, ces_prediction/experiments/b220_A1.py.
+
+B221 Simultaneous uncertainty and influence audit: ces_prediction/experiments/PREREGISTRATION_B221.md, ces_prediction/experiments/b221.py.
