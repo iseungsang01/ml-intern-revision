@@ -1,0 +1,2 @@
+# B220 A1 before first replay
+Use Elice CUDA instead of CPU for model replay, Elice CPU for decoding, indexing and statistics. Same B220 planned metrics. Verify every archived B217 arm against freshly computed prediction on common rows with rtol 1e-4 and atol .05 eV to allow reduction order. Require all hashes. Preserve failed attempts and do not compute contrasts if verification fails. Small-batch inference at batch size 256, no fits, no interruption of other work. Implementation lives in b220.py with b220_A1.py as the GPU verification helper.
