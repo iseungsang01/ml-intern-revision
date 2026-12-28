@@ -113,3 +113,5 @@ B217 Directional geometry experts on MAST BES: ces_prediction/experiments/PREREG
 B218 Operating state and diagnostic resolution interactions: ces_prediction/experiments/PREREGISTRATION_B218.md, ces_prediction/experiments/b218.py.
 
 B219 Joint multiscale geometry and state MoE: ces_prediction/experiments/PREREGISTRATION_B219.md, ces_prediction/experiments/b219.py.
+
+B220 Geometry gate replay by operating state: ces_prediction/experiments/PREREGISTRATION_B220.md, ces_prediction/experiments/b220.py.
