@@ -109,3 +109,5 @@ B215 Spectral shape versus Gaussian and carbon velocity sensitivity: ces_predict
 B216 BES neighbour structure screening: ces_prediction/experiments/PREREGISTRATION_B216.md, ces_prediction/experiments/b216.py.
 
 B217 Directional geometry experts on MAST BES: ces_prediction/experiments/PREREGISTRATION_B217.md, ces_prediction/experiments/b217.py.
+
+B218 Operating state and diagnostic resolution interactions: ces_prediction/experiments/PREREGISTRATION_B218.md, ces_prediction/experiments/b218.py.
