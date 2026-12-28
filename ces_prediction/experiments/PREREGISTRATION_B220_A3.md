@@ -1,0 +1,2 @@
+# B220 A3, supersedes A1 batch length only
+A2 verification stopped at prediction discrepancy in 20/15698 values. Preserve all errors, do not relax rtol 1e-4 or atol .05. Reproduce B217 with original 512 batches, original full test input order and B216 scaled() function. Verify on all rows before filtering by B218 timestamps. Compute gate outputs using original float32 softmax, retain double for subsequent contrasts. Preserve original state definitions. Separate output replay220_A3. B221 same audit with path substitutions. No refit.

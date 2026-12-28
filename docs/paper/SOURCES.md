@@ -121,3 +121,5 @@ B220_A1 Verify all B217 arms on Elice GPU: ces_prediction/experiments/PREREGISTR
 B221 Simultaneous uncertainty and influence audit: ces_prediction/experiments/PREREGISTRATION_B221.md, ces_prediction/experiments/b221.py.
 
 B220_A2 B217 replay report schema correction: ces_prediction/experiments/PREREGISTRATION_B220_A2.md, ces_prediction/experiments/b220_A2.py.
+
+B220_A3 Exact full-batch replay before state selection: ces_prediction/experiments/PREREGISTRATION_B220_A3.md, ces_prediction/experiments/b220_A3.py.
