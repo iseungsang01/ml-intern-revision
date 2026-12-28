@@ -111,3 +111,5 @@ B216 BES neighbour structure screening: ces_prediction/experiments/PREREGISTRATI
 B217 Directional geometry experts on MAST BES: ces_prediction/experiments/PREREGISTRATION_B217.md, ces_prediction/experiments/b217.py.
 
 B218 Operating state and diagnostic resolution interactions: ces_prediction/experiments/PREREGISTRATION_B218.md, ces_prediction/experiments/b218.py.
+
+B219 Joint multiscale geometry and state MoE: ces_prediction/experiments/PREREGISTRATION_B219.md, ces_prediction/experiments/b219.py.
