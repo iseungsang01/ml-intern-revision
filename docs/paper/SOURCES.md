@@ -107,3 +107,5 @@ B214 MAST time radial and spectral dynamics: ces_prediction/experiments/PREREGIS
 B215 Spectral shape versus Gaussian and carbon velocity sensitivity: ces_prediction/experiments/PREREGISTRATION_B215.md, ces_prediction/experiments/b215.py.
 
 B216 BES neighbour structure screening: ces_prediction/experiments/PREREGISTRATION_B216.md, ces_prediction/experiments/b216.py.
+
+B217 Directional geometry experts on MAST BES: ces_prediction/experiments/PREREGISTRATION_B217.md, ces_prediction/experiments/b217.py.
