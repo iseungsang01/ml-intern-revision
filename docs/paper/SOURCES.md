@@ -125,3 +125,5 @@ B220_A2 B217 replay report schema correction: ces_prediction/experiments/PREREGI
 B220_A3 Exact full-batch replay before state selection: ces_prediction/experiments/PREREGISTRATION_B220_A3.md, ces_prediction/experiments/b220_A3.py.
 
 B220_A4 Restore replay accumulators: ces_prediction/experiments/PREREGISTRATION_B220_A4.md, ces_prediction/experiments/b220_A4.py.
+
+B222-B224 MAST D-alpha attribution, timing and stability. Under `ces_prediction/experiments/` see `PREREGISTRATION_B222.md`, `PREREGISTRATION_B223.md`, `PREREGISTRATION_B224.md`, `b222_224.py` and `queue222_224.sh`. Elice mast198 requires TRAIN checks and queue222_224.sha256 before launch.
