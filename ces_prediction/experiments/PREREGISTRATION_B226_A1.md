@@ -1,0 +1,2 @@
+# B226 prospective addendum A1
+B226 TRAIN qualification stopped before any electron fit because ATM is absent in B218 forward support. Preserve failed log. Replace ATM with level1 AYC only, hash downloads. At each AYC time choose nearest finite radius to 1.30 m within 0.05 m, then require positive finite Te and ne jointly and sample last eligible pair within 30 ms. No fallback. Other terms unchanged. Acquire on Elice, TRAIN smoke before production.
