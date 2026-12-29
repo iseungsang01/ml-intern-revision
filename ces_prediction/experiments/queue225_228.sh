@@ -3,7 +3,7 @@ set -euo pipefail
 exec 9>queue225_228.lock
 flock -n 9
 export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1
-test "$(tail -1 check225_228.log)" = "checks passed"
+test "$(tail -1 check225_228_A1.log)" = "checks passed"
 sha256sum -c queue225_228.sha256
 echo "$(date -u) waiting for B224"
 until grep -q ' completed 224$' queue222_224.log; do

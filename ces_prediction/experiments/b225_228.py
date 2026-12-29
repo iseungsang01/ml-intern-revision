@@ -113,16 +113,13 @@ def select(group,batch,audit):
                     z[:,:4],valid = past(d["time"].astype(float),a,t,.020)
                     ok &= valid
             if batch in (226,227):
-                with np.load(f"mast/extra/{s}.npz") as d:
-                    radius = d["atm_radius"].astype(float)
-                    if radius.ndim!=1 or not np.isfinite(radius).any():
-                        raise ValueError("radius")
-                    k = np.nanargmin(abs(radius-1.30))
-                    if abs(radius[k]-1.30)>.05:
-                        raise ValueError("distance")
-                    a = np.column_stack([d[key][:,k] for key in ("atm_te","atm_ne")]).astype(float)
-                    a[(a<=0).any(1)] = np.nan
-                    z[:,4:],valid = past(d["atm_time"].astype(float),a,t,.030)
+                with np.load(ef.AYC/f"{s}.npz") as d:
+                    dist = abs(d["radius"].astype(float)-1.30)
+                    dist[~np.isfinite(dist)] = np.inf
+                    idx = np.arange(len(dist)),dist.argmin(1)
+                    a = np.column_stack([d[key][idx] for key in ("te","ne")]).astype(float)
+                    a[(dist[idx]>.05)|(a<=0).any(1)] = np.nan
+                    z[:,4:],valid = past(d["time"].astype(float),a,t,.030)
                     ok &= valid
         except (FileNotFoundError,KeyError,ValueError,IndexError) as e:
             audit[str(s)] = repr(e)
@@ -165,10 +162,12 @@ def run(batch,check,tag,tr,te,excluded,digest):
                  for z in (x,add(u,h),(y-mu)/sd,v,add(a,j)))
     files = ["b225_228.py","efm225.py","b219.py","b218.py","b216.py","b208.py","b207.py","b200.py",
              f"PREREGISTRATION_B{batch}.md"]
+    if batch in (226,227):
+        files.append(f"PREREGISTRATION_B{batch}_A1.md")
     hashes = {f:sha256(Path(f).read_bytes()).hexdigest() for f in files}
-    if batch in (225,227):
+    for root in {225:[ef.ROOT],226:[ef.AYC],227:[ef.ROOT,ef.AYC],228:[]}[batch]:
         for s in set(tr)|set(te):
-            path = ef.ROOT/f"{s}.npz"
+            path = root/f"{s}.npz"
             hashes[str(path)] = sha256(path.read_bytes()).hexdigest()
             assert hashes[str(path)]==path.with_suffix(".sha").read_text()
     report = dict(hashes=hashes,train=list(tr),test=list(te),excluded=excluded,digest=digest,
@@ -205,6 +204,8 @@ if __name__=="__main__":
     shots,cache,aux,reasons,digest = b.load()
     if not check and int(sys.argv[1]) in (225,227):
         ef.acquire(sorted(shots))
+    if not check and int(sys.argv[1]) in (226,227):
+        ef.acquire(sorted(shots),ef.AYC)
     for batch in (ARMS if check else [int(sys.argv[1])]):
         for tag,tr,te,excluded in b.b216.designs(shots,cache):
             run(batch,check,tag,tr,te,[excluded,reasons],digest)

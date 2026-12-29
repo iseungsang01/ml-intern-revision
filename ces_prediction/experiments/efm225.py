@@ -12,8 +12,12 @@ ROOT = Path("efm225")
 KEYS = ("time","magnetic_axis_r","magnetic_axis_z","minor_radius","elongation")
 
 
-def fetch(s):
-    path = ROOT/f"{s}.npz"
+AYC = Path("ayc226")
+
+
+def fetch(s,root=ROOT):
+    group = "efm" if root==ROOT else "ayc"
+    path = root/f"{s}.npz"
     if path.exists():
         assert sha256(path.read_bytes()).hexdigest()==path.with_suffix(".sha").read_text()
         return
@@ -33,9 +37,23 @@ def fetch(s):
         try:
             meta = json.loads(get(".zmetadata"))["metadata"]
             data = {}
-            for k in KEYS:
-                prefix = "efm/"+k+"/"
+            for k in (KEYS if root==ROOT else ("time","radius","te","ne")):
+                prefix = group+"/"+k+"/"
                 spec = meta[prefix+".zarray"]
+                if group=="ayc":
+                    dims = ["time"] if k=="time" else ["time","radial_index"]
+                    assert meta[prefix+".zattrs"]["_ARRAY_DIMENSIONS"]==dims
+                    assert not spec["filters"] and spec["order"]=="C"
+                    shape,chunks = map(tuple,(spec["shape"],spec["chunks"]))
+                    data[k] = np.empty(shape,dtype=spec["dtype"])
+                    for index in np.ndindex(*[(n+c-1)//c for n,c in zip(shape,chunks)]):
+                        raw = get(prefix+".".join(map(str,index)))
+                        if spec["compressor"]:
+                            raw = numcodecs.get_codec(spec["compressor"]).decode(raw)
+                        chunk = np.frombuffer(raw,dtype=spec["dtype"]).reshape(chunks)
+                        region = tuple(slice(i*c,(i+1)*c) for i,c in zip(index,chunks))
+                        data[k][region] = chunk[tuple(slice(n) for n in data[k][region].shape)]
+                    continue
                 if len(spec["shape"])!=1 or spec["filters"] or meta[prefix+".zattrs"]["_ARRAY_DIMENSIONS"]!=["time"]:
                     raise ValueError("unsupported EFM format")
                 n,step = spec["shape"][0],spec["chunks"][0]
@@ -47,7 +65,7 @@ def fetch(s):
                     arrays.append(np.frombuffer(raw,dtype=spec["dtype"]))
                 data[k] = np.concatenate(arrays)[:n]
                 assert len(data[k])==n
-            assert meta["efm/time/.zattrs"]["units"].lower()=="s"
+            assert meta[group+"/time/.zattrs"]["units"].lower()=="s"
             np.savez(path,**data,hashes=json.dumps(hashes))
             path.with_suffix(".sha").write_text(sha256(path.read_bytes()).hexdigest())
         except (KeyError,ValueError,requests.HTTPError) as e:
@@ -56,9 +74,9 @@ def fetch(s):
             print("unavailable",s,repr(e),flush=True)
 
 
-def acquire(shots):
-    ROOT.mkdir(exist_ok=True)
+def acquire(shots,root=ROOT):
+    root.mkdir(exist_ok=True)
     with ThreadPoolExecutor(5) as pool:
-        for i,_ in enumerate(pool.map(fetch,shots)):
+        for i,_ in enumerate(pool.map(lambda s:fetch(s,root),shots)):
             if i%25==0:
-                print("EFM",i+1,flush=True)
+                print(root,i+1,flush=True)
