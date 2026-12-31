@@ -133,3 +133,5 @@ B225-B228 MAST equilibrium, kinetic inputs, expert routing and KSTAR-inspired tr
 B226 and B227 AYC source correction in `ces_prediction/experiments/PREREGISTRATION_B226_A1.md` and `ces_prediction/experiments/PREREGISTRATION_B227_A1.md`. Keep the failed ATM check separately.
 
 B229 frozen accuracy audit under ces_prediction/experiments/PREREGISTRATION_B229.md and ces_prediction/experiments/b229.py.
+
+B230-B239 MAST accuracy audits and fits in ces_prediction/experiments/ including b230_239.py, queue230_239.sh and PREREGISTRATION_B230.md, PREREGISTRATION_B231.md, PREREGISTRATION_B232.md, PREREGISTRATION_B233.md, PREREGISTRATION_B234.md, PREREGISTRATION_B235.md, PREREGISTRATION_B236.md, PREREGISTRATION_B237.md, PREREGISTRATION_B238.md, PREREGISTRATION_B239.md.
