@@ -131,3 +131,5 @@ B222-B224 MAST D-alpha attribution, timing and stability. Under `ces_prediction/
 B225-B228 MAST equilibrium, kinetic inputs, expert routing and KSTAR-inspired trend tests. Under `ces_prediction/experiments/` see `PREREGISTRATION_B225.md`, `PREREGISTRATION_B226.md`, `PREREGISTRATION_B227.md`, `PREREGISTRATION_B228.md`, `efm225.py`, `b225_228.py` and `queue225_228.sh`. Elice mast198 requires TRAIN checks, queue225_228.sha256 and successful B224.
 
 B226 and B227 AYC source correction in `ces_prediction/experiments/PREREGISTRATION_B226_A1.md` and `ces_prediction/experiments/PREREGISTRATION_B227_A1.md`. Keep the failed ATM check separately.
+
+B229 frozen accuracy audit under ces_prediction/experiments/PREREGISTRATION_B229.md and ces_prediction/experiments/b229.py.
